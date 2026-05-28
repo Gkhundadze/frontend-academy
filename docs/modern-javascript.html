@@ -70,9 +70,196 @@ console.log(PI); // 3.14159
 console.log(add(2, 3)); // 5</code></pre>
         </div>
 
+        <h2>4. Template Literals</h2>
+        <p>Template literals provide an easy way to interpolate variables and expressions into strings, as well as create multi-line strings without needing concatenation.</p>
+        <div class="code-example">
+          <div class="example-label">String Interpolation</div>
+          <pre><code class="language-javascript">const item = "apples";
+const price = 2.5;
+const quantity = 4;
+
+// Old way
+// const message = "You bought " + quantity + " " + item + " for a total of $" + (price * quantity) + ".";
+
+// Modern ES6 way (using backticks)
+const message = `You bought ${quantity} ${item} for a total of $${price * quantity}.`;
+
+// Multi-line strings
+const html = `
+  &lt;div class="card"&gt;
+    &lt;h2&gt;${item}&lt;/h2&gt;
+  &lt;/div&gt;
+`;</code></pre>
+        </div>
+
+        <h2>5. Optional Chaining (?.)</h2>
+        <p>Optional chaining allows you to read the value of a property located deep within a chain of connected objects without having to check that each reference in the chain is valid. It stops evaluation and returns <code>undefined</code> if a reference is nullish (<code>null</code> or <code>undefined</code>).</p>
+        <div class="code-example">
+          <div class="example-label">Safe Object Traversal</div>
+          <pre><code class="language-javascript">const user = {
+  name: "Alice",
+  address: {
+    city: "New York"
+  }
+};
+
+// Old way: Checking at every step to prevent "Cannot read properties of undefined"
+const zipCodeOld = user && user.address && user.address.zipCode;
+
+// Modern ES6+ way: Optional Chaining
+const zipCodeNew = user?.address?.zipCode; // Returns undefined (does not throw an error)
+const city = user?.address?.city; // "New York"
+
+// Works with array indexing and functions too!
+const firstItem = user.hobbies?.[0];
+user.getAvatar?.(); // Only calls getAvatar() if it exists</code></pre>
+        </div>
+
+        <h2>6. Nullish Coalescing Operator (??)</h2>
+        <p>The nullish coalescing operator (<code>??</code>) returns its right-hand side operand when its left-hand side is <code>null</code> or <code>undefined</code>. This is safer than the logical OR (<code>||</code>) operator when you want to allow falsy values like <code>0</code> or <code>""</code>.</p>
+        <div class="code-example">
+          <div class="example-label">Setting Defaults Safely</div>
+          <pre><code class="language-javascript">const volume = 0;
+
+// Logical OR (||) considers 0 as falsy and overwrites it
+const volumeOr = volume || 50; // Results in 50 (Incorrect, we wanted 0)
+
+// Nullish Coalescing (??) only overwrites null or undefined
+const volumeNullish = volume ?? 50; // Results in 0 (Correct!)
+
+const undefinedValue = undefined;
+const defaultValue = undefinedValue ?? "Default String"; // "Default String"</code></pre>
+        </div>
+
+        <h2>7. Object Property Shorthand</h2>
+        <p>When assigning a variable to an object property with the exact same name, you can omit the property name.</p>
+        <div class="code-example">
+          <div class="example-label">Object Shorthand</div>
+          <pre><code class="language-javascript">const username = "frontend_guru";
+const theme = "dark";
+const accessLevel = "admin";
+
+// Old way
+const configOld = {
+  username: username,
+  theme: theme,
+  accessLevel: accessLevel
+};
+
+// Modern ES6 way
+const configNew = {
+  username,
+  theme,
+  accessLevel
+};</code></pre>
+        </div>
+
+        <h2>8. Arrow Functions Deep Dive</h2>
+        <p>Arrow functions are more than just syntax sugar. They provide implicit returns and do not bind their own <code>this</code>, making them essential for callbacks and array methods.</p>
+        <div class="code-example">
+          <div class="example-label">Implicit Returns & Object Literals</div>
+          <pre><code class="language-javascript">const nums = [1, 2, 3];
+
+// Explicit return
+const doubled = nums.map((n) => {
+  return n * 2;
+});
+
+// Implicit return (no curly braces, no return keyword)
+const tripled = nums.map(n => n * 3);
+
+// Returning an object implicitly (REQUIRES parentheses)
+const createObj = (name, age) => ({ name, age });
+console.log(createObj("John", 30)); // { name: "John", age: 30 }</code></pre>
+        </div>
+
+        <h2>9. ES6 Classes</h2>
+        <p>Classes in ES6 provide a much cleaner, more object-oriented syntax over JavaScript's traditional prototypal inheritance. They are syntactical sugar over the existing prototype-based inheritance.</p>
+        <div class="code-example">
+          <div class="example-label">Classes, Getters, and Inheritance</div>
+          <pre><code class="language-javascript">class Animal {
+  constructor(name) {
+    this.name = name;
+  }
+  speak() {
+    console.log(`${this.name} makes a noise.`);
+  }
+}
+
+class Dog extends Animal {
+  constructor(name, breed) {
+    super(name); // Call the parent constructor
+    this.breed = breed;
+  }
+  
+  // Method overriding
+  speak() {
+    console.log(`${this.name} barks.`);
+  }
+  
+  // Getter method
+  get info() {
+    return `${this.name} is a ${this.breed}`;
+  }
+}
+
+const rex = new Dog("Rex", "German Shepherd");
+rex.speak(); // "Rex barks."
+console.log(rex.info); // "Rex is a German Shepherd" (Called without parentheses!)</code></pre>
+        </div>
+
+        <h2>10. Map and Set</h2>
+        <p>ES6 introduced new data structures. <strong>Map</strong> is a collection of keyed data items, similar to an Object, but it allows keys of any type. <strong>Set</strong> is a collection of unique values.</p>
+        <div class="code-example">
+          <div class="example-label">Using Map and Set</div>
+          <pre><code class="language-javascript">// SET: Storing unique values
+const uniqueNumbers = new Set([1, 1, 2, 3, 3, 3, 4]);
+console.log(uniqueNumbers); // Set(4) { 1, 2, 3, 4 }
+uniqueNumbers.add(5);
+console.log(uniqueNumbers.has(2)); // true
+
+// Quickly remove duplicates from an array
+const duplicates = [10, 10, 20, 30, 30];
+const noDuplicates = [...new Set(duplicates)]; // [10, 20, 30]
+
+// MAP: Key-Value pairs with any key type
+const map = new Map();
+const objKey = { id: 1 };
+
+map.set(objKey, "Secret Data");
+map.set("stringKey", "Normal Data");
+
+console.log(map.get(objKey)); // "Secret Data"
+console.log(map.size); // 2</code></pre>
+        </div>
+
+        <h2>11. Advanced Promise Combinators</h2>
+        <p>When working with multiple asynchronous operations, ES6+ provides several helper methods on the Promise object.</p>
+        <div class="code-example">
+          <div class="example-label">Promise.all vs Promise.race</div>
+          <pre><code class="language-javascript">const p1 = new Promise(res => setTimeout(() => res("A"), 1000));
+const p2 = new Promise(res => setTimeout(() => res("B"), 500));
+const p3 = new Promise((_, rej) => setTimeout(() => rej("Failed"), 800));
+
+// Promise.all(): Waits for ALL to succeed. Fails immediately if ONE fails.
+Promise.all([p1, p2])
+  .then(console.log) // ["A", "B"] (takes 1000ms total)
+  .catch(console.error);
+
+// Promise.race(): Returns the first one to finish, whether it succeeds or fails.
+Promise.race([p1, p2])
+  .then(console.log); // "B" (finished in 500ms)
+
+// Promise.allSettled(): Waits for all to finish, regardless of success or failure.
+Promise.allSettled([p1, p3]).then(results => {
+  console.log(results); 
+  // [{status: "fulfilled", value: "A"}, {status: "rejected", reason: "Failed"}]
+});</code></pre>
+        </div>
+
         <div class="page-navigation">
           <a href="advanced-javascript.html" class="nav-button">← Advanced JavaScript</a>
-          <a href="canvas-basics.html" class="nav-button">Canvas & Animation →</a>
+          <a href="javascript-classes.html" class="nav-button">JavaScript Classes →</a>
         </div>
       </div>
     </main>

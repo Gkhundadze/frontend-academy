@@ -51,6 +51,7 @@
         { href: 'fetch-api.html',                 label: 'Fetch API & AJAX' },
         { href: 'advanced-javascript.html',       label: 'Advanced JavaScript' },
         { href: 'modern-javascript.html',         label: 'Modern JS (ES6+)' },
+        { href: 'javascript-classes.html',        label: 'JavaScript Classes' },
         { href: 'canvas-basics.html',             label: 'Canvas & Animation' },
       ]
     },

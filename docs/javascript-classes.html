@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JavaScript Classes - Frontend Course</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-okaidia.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="icon" href="../favicon.ico">
+</head>
+<body>
+  <div class="docs-container">
+
+    <nav class="sidebar" data-current-title="JavaScript Classes"></nav>
+
+    <main class="main-content">
+      <div class="content-wrapper">
+
+        <h1>🏗️ JavaScript Classes (OOP)</h1>
+
+        <p>
+          Introduced in ECMAScript 2015 (ES6), JavaScript classes are primarily syntactical sugar over JavaScript's existing prototype-based inheritance. The class syntax does <strong>not</strong> introduce a new object-oriented inheritance model to JavaScript. However, it provides a much cleaner, clearer, and more familiar syntax to create objects and deal with inheritance.
+        </p>
+
+        <div class="info-box tip">
+          <div class="info-box-title">📖 The Story: Why do we need Classes?</div>
+          <p>Imagine you're building a video game. You need to create 100 enemies. If you just use normal objects <code>{ name: "Goblin", hp: 50, attack: function() {...} }</code>, you would have to write out that object 100 times, and every enemy would have its own copy of the <code>attack</code> function, wasting a massive amount of memory.</p>
+          <p><strong>Classes solve this problem.</strong> Think of a class as a <strong>blueprint</strong> or a cookie cutter. You define the blueprint once (the Class), and then use it to stamp out as many cookies (Instances) as you want. All instances share the same methods, saving memory, but they each have their own unique state (like current HP or position).</p>
+        </div>
+
+        <h2>1. Defining a Class</h2>
+        <p>
+          You define a class using the <code>class</code> keyword followed by the name of the class (usually capitalized by convention). Inside the class, you use a special <code>constructor()</code> method to initialize object properties.
+        </p>
+
+        <div class="code-example">
+          <div class="example-label">Basic Class Syntax</div>
+          <pre><code class="language-javascript">class User {
+  // The constructor runs automatically when 'new User()' is called
+  constructor(name, email) {
+    this.name = name;
+    this.email = email;
+    this.loggedIn = false;
+  }
+
+  // A method attached to the class
+  login() {
+    this.loggedIn = true;
+    console.log(`${this.name} has logged in.`);
+  }
+
+  logout() {
+    this.loggedIn = false;
+    console.log(`${this.name} has logged out.`);
+  }
+}
+
+// Creating INSTANCES of the class
+const user1 = new User("Alice", "alice@example.com");
+const user2 = new User("Bob", "bob@example.com");
+
+user1.login(); // "Alice has logged in."
+console.log(user2.loggedIn); // false</code></pre>
+        </div>
+
+        <div class="info-box note">
+          <div class="info-box-title">📝 Note on Hoisting</div>
+          <p>Unlike function declarations, class declarations are <strong>not hoisted</strong>. You must define a class before you can instantiate it with the <code>new</code> keyword, otherwise you will get a ReferenceError.</p>
+        </div>
+
+        <h2>2. Inheritance (Extends & Super)</h2>
+        <p>
+          Classes can inherit methods and properties from other classes using the <code>extends</code> keyword. If the child class has its own <code>constructor</code>, it <strong>must</strong> call <code>super()</code> before accessing <code>this</code>.
+        </p>
+
+        <div class="code-example">
+          <div class="example-label">Subclassing</div>
+          <pre><code class="language-javascript">class Animal {
+  constructor(name) {
+    this.name = name;
+  }
+
+  speak() {
+    console.log(`${this.name} makes a generic sound.`);
+  }
+}
+
+class Dog extends Animal {
+  constructor(name, breed) {
+    // super() calls the constructor of the parent class (Animal)
+    super(name);
+    this.breed = breed;
+  }
+
+  // Overriding the parent's speak method
+  speak() {
+    console.log(`${this.name} the ${this.breed} barks loudly!`);
+  }
+}
+
+const genericAnimal = new Animal("Creature");
+genericAnimal.speak(); // "Creature makes a generic sound."
+
+const myDog = new Dog("Rex", "German Shepherd");
+myDog.speak(); // "Rex the German Shepherd barks loudly!"</code></pre>
+        </div>
+
+        <h2>3. Getters and Setters</h2>
+        <p>
+          Classes allow you to use <code>get</code> and <code>set</code> keywords to define functions that are executed when a property is accessed or assigned. This is excellent for validation or computing derived state.
+        </p>
+
+        <div class="code-example">
+          <div class="example-label">Using get and set</div>
+          <pre><code class="language-javascript">class Temperature {
+  constructor(celsius) {
+    this._celsius = celsius; // '_' convention means "intended to be private"
+  }
+
+  // Getter: behaves like a property, not a method
+  get fahrenheit() {
+    return (this._celsius * 9) / 5 + 32;
+  }
+
+  // Setter: executes when we assign a value
+  set fahrenheit(value) {
+    if (value < -459.67) {
+      console.log("Temperature cannot be below absolute zero!");
+      return;
+    }
+    this._celsius = ((value - 32) * 5) / 9;
+  }
+}
+
+const temp = new Temperature(25);
+console.log(temp.fahrenheit); // 77 (called without parentheses!)
+
+temp.fahrenheit = 86; // Triggers the setter
+console.log(temp._celsius); // 30</code></pre>
+        </div>
+
+        <h2>4. Static Methods and Properties</h2>
+        <p>
+          Static methods and properties are bound to the class itself, <strong>not</strong> to instances of the class. You call them directly on the class name.
+        </p>
+
+        <div class="code-example">
+          <div class="example-label">Static Example</div>
+          <pre><code class="language-javascript">class MathUtils {
+  // Static property
+  static PI = 3.14159;
+
+  // Static method
+  static calculateArea(radius) {
+    return this.PI * radius * radius;
+  }
+}
+
+// We do NOT instantiate the class: const math = new MathUtils();
+console.log(MathUtils.PI); // 3.14159
+console.log(MathUtils.calculateArea(5)); // 78.53975</code></pre>
+        </div>
+
+        <h2>5. True Private Fields (#)</h2>
+        <p>
+          Historically, JavaScript developers used underscores (<code>_prop</code>) to denote private fields, but they were still accessible. Modern JavaScript supports <strong>true private class fields</strong> using the <code>#</code> prefix. Attempting to access them from outside the class throws a SyntaxError.
+        </p>
+
+        <div class="code-example">
+          <div class="example-label">Private Fields</div>
+          <pre><code class="language-javascript">class BankAccount {
+  // Must declare private fields at the top of the class
+  #balance = 0;
+  #pin;
+
+  constructor(owner, initialDeposit, pin) {
+    this.owner = owner;
+    this.#balance = initialDeposit;
+    this.#pin = pin;
+  }
+
+  deposit(amount) {
+    this.#balance += amount;
+    console.log(`Deposited ${amount}.`);
+  }
+
+  getBalance(pinCode) {
+    if (pinCode === this.#pin) {
+      return this.#balance;
+    }
+    return "Access Denied: Incorrect PIN.";
+  }
+}
+
+const myAccount = new BankAccount("John", 1000, 1234);
+
+myAccount.deposit(500); // "Deposited 500."
+console.log(myAccount.getBalance(1234)); // 1500
+
+// console.log(myAccount.#balance); // SyntaxError: Private field '#balance' must be declared in an enclosing class</code></pre>
+        </div>
+
+        <h2>6. Practical Real-World Example: UI Component</h2>
+        <p>Let's tie it all together. In modern frontend development, classes are often used to build reusable UI components (this is exactly how early React worked, and how native Web Components work today).</p>
+        <p>Here is a complete example of a <code>NotificationManager</code> that handles showing and hiding toast notifications on the screen.</p>
+        
+        <div class="code-example">
+          <div class="example-label">Real-World: Notification Manager</div>
+          <pre><code class="language-javascript">class NotificationManager {
+  // Static property to track how many total notifications have been shown
+  static totalShown = 0;
+
+  // Private field to store the DOM container
+  #container;
+
+  constructor(position = "top-right") {
+    this.position = position;
+    this.notifications = [];
+    
+    // Create the container element and attach it to the body
+    this.#container = document.createElement("div");
+    this.#container.className = `notification-container ${this.position}`;
+    // Uncomment this in a real browser:
+    // document.body.appendChild(this.#container);
+    
+    console.log(`Notification system initialized at ${this.position}`);
+  }
+
+  // A method to show a new notification
+  show(message, type = "info", duration = 3000) {
+    // 1. Create the DOM element (mocked object for this example)
+    const notifEl = { message, type, element: "<div>...</div>" };
+
+    // 2. Add it to our internal array
+    this.notifications.push(notifEl);
+    console.log(`[SHOW]: ${message} (${type})`);
+    
+    // 3. Update the static counter
+    NotificationManager.totalShown++;
+
+    // 4. Automatically remove it after the duration
+    setTimeout(() => {
+      this.remove(notifEl);
+    }, duration);
+  }
+
+  // Internal method to remove a specific notification
+  remove(notifEl) {
+    const index = this.notifications.indexOf(notifEl);
+    if (index > -1) {
+      this.notifications.splice(index, 1);
+      console.log(`[HIDE]: ${notifEl.message}`);
+    }
+  }
+
+  // Getter to quickly see how many active notifications there are
+  get activeCount() {
+    return this.notifications.length;
+  }
+}
+
+// -- Usage --
+// 1. Instantiate the manager
+const toaster = new NotificationManager("bottom-right");
+
+// 2. Trigger notifications
+toaster.show("Welcome back, User!", "success", 1000);
+toaster.show("Failed to save draft.", "error", 2000);
+
+// Check active notifications immediately
+console.log(`Active right now: ${toaster.activeCount}`);
+
+// Check static property
+console.log(`Total ever shown: ${NotificationManager.totalShown}`);</code></pre>
+        </div>
+
+        <div class="page-navigation">
+          <a href="modern-javascript.html" class="nav-button">← Modern JS (ES6+)</a>
+          <a href="canvas-basics.html" class="nav-button">Canvas & Animation →</a>
+        </div>
+
+      </div>
+    </main>
+  </div>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-css.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js"></script>
+
+  <script src="assets/sidebar.js"></script>
+  <script src="assets/script.js"></script>
+</body>
+</html>

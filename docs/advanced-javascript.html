@@ -72,6 +72,158 @@ user.greet(); // "Hello, my name is Alice"
 user.greetArrow(); // "Hello, my name is undefined" (this points to window)</code></pre>
         </div>
 
+        <h2>4. Call, Apply, and Bind</h2>
+        <p>You can explicitly define what <code>this</code> should point to using these three methods, which are available on all functions.</p>
+        <div class="code-example">
+          <div class="example-label">Manipulating 'this' context</div>
+          <pre><code class="language-javascript">const person1 = { name: "John" };
+const person2 = { name: "Jane" };
+
+function introduce(greeting, punctuation) {
+  console.log(`${greeting}, I am ${this.name}${punctuation}`);
+}
+
+// .call() passes arguments comma-separated
+introduce.call(person1, "Hello", "!"); // "Hello, I am John!"
+
+// .apply() passes arguments as an array
+introduce.apply(person2, ["Hi", "."]); // "Hi, I am Jane."
+
+// .bind() returns a NEW function with the context permanently bound
+const introduceJohn = introduce.bind(person1, "Hey");
+introduceJohn("!!"); // "Hey, I am John!!"</code></pre>
+        </div>
+
+        <h2>5. Prototypal Inheritance</h2>
+        <p>JavaScript uses a prototype-based inheritance model. Every object in JavaScript has a built-in property, which is called its prototype. The prototype is itself an object, so the prototype will have its own prototype, making what's called a prototype chain.</p>
+        <div class="code-example">
+          <div class="example-label">The Prototype Chain</div>
+          <pre><code class="language-javascript">const animal = {
+  eats: true,
+  walk() {
+    console.log("Animal walk");
+  }
+};
+
+const rabbit = {
+  jumps: true,
+  __proto__: animal // Sets animal as the prototype of rabbit (Legacy syntax, use Object.create() in production)
+};
+
+console.log(rabbit.jumps); // true (found on rabbit itself)
+console.log(rabbit.eats); // true (found on animal prototype)
+rabbit.walk(); // "Animal walk" (found on animal prototype)</code></pre>
+        </div>
+
+        <h2>6. The Event Loop</h2>
+        <p>JavaScript is single-threaded. It can only do one thing at a time. The <strong>Event Loop</strong> allows JavaScript to perform non-blocking operations by offloading tasks to the browser (Web APIs) and pushing callbacks to a queue.</p>
+        <div class="info-box note">
+          <div class="info-box-title">📝 Execution Order</div>
+          <p>The call stack executes synchronous code. Asynchronous callbacks are placed in the Task Queue (setTimeout) or Microtask Queue (Promises). The Event Loop checks if the call stack is empty; if so, it processes the Microtask Queue first, then the Task Queue.</p>
+        </div>
+        <div class="code-example">
+          <div class="example-label">Event Loop Demonstration</div>
+          <pre><code class="language-javascript">console.log("1. Synchronous Code (Call Stack)");
+
+setTimeout(() => {
+  console.log("4. Macrotask (Task Queue)");
+}, 0);
+
+Promise.resolve().then(() => {
+  console.log("3. Microtask (Microtask Queue)");
+});
+
+console.log("2. Synchronous Code (Call Stack)");
+
+// OUTPUT ORDER:
+// 1. Synchronous Code (Call Stack)
+// 2. Synchronous Code (Call Stack)
+// 4. Macrotask (Task Queue)</code></pre>
+        </div>
+
+        <h2>7. Value vs Reference Types</h2>
+        <p>In JavaScript, primitives (String, Number, Boolean, null, undefined) are passed by <strong>value</strong>. Objects and Arrays are passed by <strong>reference</strong>.</p>
+        <div class="code-example">
+          <div class="example-label">Mutation vs Reassignment</div>
+          <pre><code class="language-javascript">// Pass by Value (Primitives)
+let a = 10;
+let b = a;
+b = 20;
+console.log(a); // 10 (Original is untouched)
+
+// Pass by Reference (Objects/Arrays)
+const obj1 = { name: "Alice" };
+const obj2 = obj1;
+obj2.name = "Bob"; // We mutate the reference
+console.log(obj1.name); // "Bob" (Original IS changed!)
+
+// How to safely copy an object (Shallow Copy)
+const obj3 = { ...obj1 };
+obj3.name = "Charlie";
+console.log(obj1.name); // "Bob" (Safe!)</code></pre>
+        </div>
+
+        <h2>8. Immediately Invoked Function Expressions (IIFE)</h2>
+        <p>An IIFE is a JavaScript function that runs as soon as it is defined. It's an old but important pattern to avoid polluting the global namespace.</p>
+        <div class="code-example">
+          <div class="example-label">IIFE Syntax</div>
+          <pre><code class="language-javascript">(function() {
+  const privateVariable = "I cannot be accessed from outside";
+  console.log("IIFE ran automatically!");
+})();
+
+// console.log(privateVariable); // ReferenceError
+          </code></pre>
+        </div>
+
+        <h2>9. Currying</h2>
+        <p>Currying is the technique of translating the evaluation of a function that takes multiple arguments into evaluating a sequence of functions, each with a single argument.</p>
+        <div class="code-example">
+          <div class="example-label">Currying Example</div>
+          <pre><code class="language-javascript">// Standard function
+function multiply(a, b) {
+  return a * b;
+}
+
+// Curried version
+function curriedMultiply(a) {
+  return function(b) {
+    return a * b;
+  };
+}
+
+// Arrow function currying (Very common in React!)
+const curryMult = a =&gt; b =&gt; a * b;
+
+const double = curryMult(2);
+console.log(double(5)); // 10
+console.log(double(10)); // 20</code></pre>
+        </div>
+
+        <h2>10. Garbage Collection & Memory Leaks</h2>
+        <p>JavaScript automatically allocates memory when objects are created and frees it when they are not used anymore (Garbage Collection). The algorithm used is "Mark-and-Sweep". It checks if an object is reachable from the global object.</p>
+        <div class="info-box warning">
+          <div class="info-box-title">⚠️ Common Memory Leaks</div>
+          <ul>
+            <li><strong>Global Variables:</strong> Accidentally declaring variables without `let` or `const` attaches them to the `window` object forever.</li>
+            <li><strong>Forgotten Timers/Intervals:</strong> If you don't call `clearInterval`, the callback and its closures remain in memory.</li>
+            <li><strong>Lingering DOM References:</strong> Keeping a JS reference to a DOM element that was removed from the HTML page.</li>
+          </ul>
+        </div>
+        <div class="code-example">
+          <div class="example-label">Memory Leak Example</div>
+          <pre><code class="language-javascript">// This timer will run forever in the background!
+function startLeaking() {
+  const hugeData = new Array(100000).fill("Data");
+  
+  setInterval(() => {
+    // This closure keeps hugeData alive in memory indefinitely
+    console.log("Using data size: " + hugeData.length);
+  }, 1000);
+}
+// Solution: Store the interval ID and call clearInterval() when done.</code></pre>
+        </div>
+
         <div class="page-navigation">
           <a href="fetch-api.html" class="nav-button">← Fetch API & AJAX</a>
           <a href="modern-javascript.html" class="nav-button">Modern JS (ES6+) →</a>
