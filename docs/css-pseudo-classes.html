@@ -144,18 +144,18 @@
     /* ── :active ── */
     .demo-active-btn {
       padding: 0.6rem 1.4rem;
-      background: var(--accent-color);
-      color: #0b2e1a; /* dark text: white on light green is unreadable */
+      background: var(--success);
+      color: var(--text-inverse);
       border: none;
       border-radius: 6px;
       font-size: 1rem;
       cursor: pointer;
       transition: transform 0.08s, box-shadow 0.08s;
-      box-shadow: 0 4px 0 #2e8a50;
+      box-shadow: 0 4px 0 var(--success-border);
     }
     .demo-active-btn:active {
       transform: translateY(3px);
-      box-shadow: 0 1px 0 #2e8a50;
+      box-shadow: 0 1px 0 var(--success-border);
     }
 
     /* ── :focus ── */
@@ -500,12 +500,12 @@
     .mistake-card {
       padding: 1.2rem;
       border-radius: 8px;
-      border-left: 4px solid #e06c75;
+      border-left: 4px solid var(--danger);
       background: var(--bg-secondary);
     }
     .mistake-card h4 {
       margin: 0 0 0.5rem;
-      color: #e06c75;
+      color: var(--danger);
       font-size: 0.95rem;
     }
     .mistake-card p {
@@ -664,12 +664,12 @@ nav a:hover {
           <div class="code-example">
             <pre><code>/* 3D press illusion */
 .btn {
-  box-shadow: 0 4px 0 #2e8a50;
+  box-shadow: 0 4px 0 var(--success-border);
   transition: transform 0.08s, box-shadow 0.08s;
 }
 .btn:active {
   transform: translateY(3px);
-  box-shadow: 0 1px 0 #2e8a50;
+  box-shadow: 0 1px 0 var(--success-border);
 }</code></pre>
           </div>
 

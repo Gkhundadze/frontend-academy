@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Complete Frontend Development Course - Learn HTML, CSS, JavaScript, and React from scratch">
   <title>Frontend Development Course - Complete Learning Path</title>
-  <!-- Prism.js Syntax Highlighting (Okaidia Theme) -->
+  <!-- Prism.js syntax highlighting (colors are overridden by the course code tokens in style.css) -->
   <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-okaidia.min.css" rel="stylesheet" />
   <link rel="stylesheet" href="docs/assets/style.css">
   <link rel="icon" href="favicon.ico">
@@ -16,16 +16,19 @@
 
     <!-- Hero Section -->
     <section class="hero-section">
-      <h1>🚀 Frontend Development Course</h1>
-      <p>Master modern web development from HTML basics to React applications</p>
-      <p style="font-size: 1rem; margin-top: 1rem; opacity: 0.9;">
-        20 weeks • Hands-on projects • Complete learning path
-      </p>
+      <p class="hero-eyebrow">Frontend Academy</p>
+      <h1>Frontend Development Course</h1>
+      <p>Master modern web development, from HTML basics to React applications.</p>
+      <p class="hero-meta">20 weeks · Hands-on projects · Complete learning path</p>
+      <div class="hero-actions">
+        <a href="docs/web-fundamentals.html" class="btn">Start learning →</a>
+        <a href="#projects" class="btn btn-secondary">Browse projects</a>
+      </div>
     </section>
 
     <!-- Course Overview -->
     <section class="content-wrapper">
-      <h2>📚 Course Overview</h2>
+      <h2>Course Overview</h2>
       <p>
         This comprehensive course takes you from complete beginner to proficient frontend developer.
         You'll learn by building real projects, with clear explanations and hands-on practice every step of the way.
@@ -132,7 +135,7 @@
       </div>
 
       <!-- Practice Projects Section -->
-      <h2 style="margin-top: 3rem;">🛠️ Practice Projects</h2>
+      <h2 id="projects">Practice Projects</h2>
       <p>
         Hands-on projects to reinforce your learning. Each project includes starter code,
         detailed comments, and step-by-step guidance.
@@ -187,10 +190,10 @@
       </div>
 
       <!-- Getting Started Section -->
-      <section style="margin-top: 3rem; padding: 2rem; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 12px; color: white;">
-        <h2 style="color: white; border: none;">🎯 Getting Started</h2>
-        <ol style="color: white; line-height: 2;">
-          <li>Start with <a href="docs/web-fundamentals.html" style="color: #ffd700; border-bottom: 1px solid #ffd700;">Web Fundamentals</a></li>
+      <section class="getting-started" aria-labelledby="getting-started-title">
+        <h2 id="getting-started-title">Getting Started</h2>
+        <ol>
+          <li>Start with <a href="docs/web-fundamentals.html">Web Fundamentals</a></li>
           <li>Follow the course sequentially from Week 1 to Week 20</li>
           <li>Complete each practice project before moving to the next section</li>
           <li>Read all code comments carefully - they contain important explanations</li>
@@ -199,13 +202,13 @@
       </section>
 
       <!-- Additional Resources -->
-      <section style="margin-top: 2rem;">
-        <h2>📖 Additional Resources</h2>
+      <section>
+        <h2>Additional Resources</h2>
         <ul>
-          <li><a href="https://developer.mozilla.org/en-US/" target="_blank">MDN Web Docs</a> - Comprehensive web development documentation</li>
-          <li><a href="https://flexboxfroggy.com/" target="_blank">Flexbox Froggy</a> - Learn Flexbox through a game</li>
-          <li><a href="https://cssgridgarden.com/" target="_blank">Grid Garden</a> - Learn CSS Grid through a game</li>
-          <li><a href="https://react.dev/" target="_blank">React Documentation</a> - Official React docs</li>
+          <li><a href="https://developer.mozilla.org/en-US/" target="_blank" rel="noopener">MDN Web Docs</a> - Comprehensive web development documentation</li>
+          <li><a href="https://flexboxfroggy.com/" target="_blank" rel="noopener">Flexbox Froggy</a> - Learn Flexbox through a game</li>
+          <li><a href="https://cssgridgarden.com/" target="_blank" rel="noopener">Grid Garden</a> - Learn CSS Grid through a game</li>
+          <li><a href="https://react.dev/" target="_blank" rel="noopener">React Documentation</a> - Official React docs</li>
         </ul>
       </section>
 

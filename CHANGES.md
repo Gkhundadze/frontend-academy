@@ -302,3 +302,16 @@ the two demo forms intentionally have no submit button.
 **Verified in headless Chrome:** all Run buttons on the new pages work, no horizontal scroll at 375px, project interactions (menu open/close/Esc/focus trap, form validation, full memory game incl. best score) pass with no console errors. Local link check: 448 links, no broken ones (remaining hits are code examples).
 
 React lesson pages were not changed.
+
+## Design system: Modern Indigo
+
+The course site (dashboard and lessons) now uses the "Modern Indigo" palette. Practice projects keep their own designs.
+
+- **Tokens** (`docs/assets/style.css`): Indigo/Slate primitives and accents with the exact HEX values from the brief; semantic tokens for light (default) and dark (`[data-theme="dark"]`); a separate dark code scheme used in both themes; typography, spacing, radius and layout scales. Older variable names (`--primary-color`, `--border-color`, …) are aliases of the new tokens, so lesson pages' own styles follow the theme.
+- **Fonts:** Inter, Noto Sans Georgian (`:lang(ka)` and fallback), JetBrains Mono for code with ligatures turned off (`===` stays three characters).
+- **Theme:** stored on `<html data-theme>`, light by default, the choice is saved in localStorage and applied before the page renders; `body.dark-mode` is kept in sync for older lesson styles. The toggle has `aria-pressed`.
+- **Components:** light sidebar with an indigo active state, flatter headings, callouts mapped to info / success / warning / brand, neutral table headers, outlined prev/next buttons, Prism colors replaced by the code tokens, indigo Run button.
+- **Dashboard:** gradient hero and gradient "Getting Started" box replaced by token-based surfaces; inline styles removed; hero call-to-action buttons.
+- **Sandbox preview** default styles use the palette.
+- **Contrast:** no text below 3:1 in light or dark on any non-React page, except the six intentional CSS Colors swatches (white text on named colors such as `coral`). Lesson-specific colors in CSS Pseudo-Classes and CSS Architecture moved to tokens.
+- **Verified:** no horizontal scroll at 375px on 37 pages; Run buttons still work.

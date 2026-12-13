@@ -29,66 +29,71 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 
 /**
+ * Theme handling (Modern Indigo design system)
+ * The theme lives on <html data-theme="light|dark">, which switches every
+ * semantic color token in style.css. Light is the default; the user's
+ * choice is remembered in localStorage.
+ * body.dark-mode is kept in sync for older lesson styles that use it.
+ */
+function getSavedTheme() {
+  try {
+    const saved = localStorage.getItem('theme');
+    return saved === 'dark' ? 'dark' : 'light';
+  } catch (e) {
+    return 'light';
+  }
+}
+
+function applyTheme(theme) {
+  document.documentElement.setAttribute('data-theme', theme);
+  if (document.body) {
+    document.body.classList.toggle('dark-mode', theme === 'dark');
+  }
+}
+
+// Apply the theme immediately (before DOMContentLoaded) to avoid a flash
+applyTheme(getSavedTheme());
+
+/**
  * Initialize dark mode toggle
- * Checks localStorage for saved theme preference and creates toggle button
+ * Creates the toggle button and saves the choice to localStorage
  */
 function initDarkMode() {
-  // Check for saved theme preference or default to light mode
-  const savedTheme = localStorage.getItem('theme');
-  const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+  applyTheme(getSavedTheme());
 
-  // Apply saved theme or user's system preference
-  if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
-    document.body.classList.add('dark-mode');
-  }
-
-  // Create dark mode toggle button
   const themeToggle = document.createElement('button');
+  themeToggle.type = 'button';
   themeToggle.className = 'theme-toggle';
-  themeToggle.setAttribute('aria-label', 'Toggle dark mode');
-
-  // Set initial button text based on current theme
   updateToggleButton(themeToggle);
 
-  // Add click event to toggle dark mode
   themeToggle.addEventListener('click', function() {
-    document.body.classList.toggle('dark-mode');
-
-    // Save preference to localStorage
-    const isDarkMode = document.body.classList.contains('dark-mode');
-    localStorage.setItem('theme', isDarkMode ? 'dark' : 'light');
-
-    // Update button text
+    const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    applyTheme(next);
+    try {
+      localStorage.setItem('theme', next);
+    } catch (e) { /* storage unavailable: the choice lasts for this page only */ }
     updateToggleButton(themeToggle);
   });
 
-  // Place toggle button in sidebar header (documentation pages) or hero section (dashboard)
+  // Sidebar header on documentation pages, hero section on the dashboard
   const sidebarHeader = document.querySelector('.sidebar-header');
   const heroSection = document.querySelector('.hero-section');
-
   if (sidebarHeader) {
-    // Documentation pages - add to sidebar
     sidebarHeader.appendChild(themeToggle);
   } else if (heroSection) {
-    // Dashboard page - add to hero section
-    themeToggle.style.cssText = `
-      position: absolute;
-      top: 20px;
-      right: 20px;
-      width: auto;
-    `;
-    heroSection.style.position = 'relative';
     heroSection.appendChild(themeToggle);
   }
 }
 
 /**
- * Update dark mode toggle button text
+ * Update dark mode toggle button text and state
  * @param {HTMLElement} button - The toggle button element
  */
 function updateToggleButton(button) {
-  const isDarkMode = document.body.classList.contains('dark-mode');
-  button.innerHTML = isDarkMode ? '☀️ Light Mode' : '🌙 Dark Mode';
+  const isDarkMode = document.documentElement.getAttribute('data-theme') === 'dark';
+  button.textContent = isDarkMode ? '☀️ Light mode' : '🌙 Dark mode';
+  button.setAttribute('aria-pressed', String(isDarkMode));
+  button.setAttribute('aria-label', 'Dark mode');
 }
 
 /**
@@ -728,7 +733,7 @@ function ensureReferencedElements(doc, code) {
         el.width = 120;
         el.height = 80;
         el.src = "data:image/svg+xml," + encodeURIComponent(
-          '<svg xmlns="http://www.w3.org/2000/svg" width="120" height="80"><rect width="120" height="80" fill="#4a90e2"/><text x="60" y="45" font-size="14" text-anchor="middle" fill="#fff">image</text></svg>'
+          '<svg xmlns="http://www.w3.org/2000/svg" width="120" height="80"><rect width="120" height="80" fill="#6366F1"/><text x="60" y="45" font-size="14" text-anchor="middle" fill="#fff">image</text></svg>'
         );
         break;
       case "form": {
@@ -744,7 +749,7 @@ function ensureReferencedElements(doc, code) {
       case "canvas":
         el.width = 400;
         el.height = 200;
-        el.style.border = "1px solid #ddd";
+        el.style.border = "1px solid #E2E8F0";
         break;
       case "ul":
       case "ol":
@@ -761,7 +766,7 @@ function ensureReferencedElements(doc, code) {
       default:
         el.textContent = name;
         if (tagName === "div") {
-          el.style.cssText = "padding:8px 12px;margin:6px 0;border:1px dashed #bbb;border-radius:6px;";
+          el.style.cssText = "padding:8px 12px;margin:6px 0;border:1px dashed #CBD5E1;border-radius:6px;";
         }
     }
     return el;
@@ -1062,13 +1067,13 @@ function executeCode(codeText, targetConsole, htmlContent = "", previewBody = nu
         font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
         padding: 20px;
         margin: 0;
-        color: #222;
+        color: #0F172A;
         line-height: 1.6;
         background: #fff;
       }
       button {
         padding: 8px 16px;
-        background: #4a90e2;
+        background: #4F46E5;
         color: #fff;
         border: none;
         border-radius: 6px;
@@ -1076,10 +1081,10 @@ function executeCode(codeText, targetConsole, htmlContent = "", previewBody = nu
         font-size: 14px;
         transition: background 0.2s;
       }
-      button:hover { background: #357abd; }
+      button:hover { background: #4338CA; }
       input, select, textarea {
         padding: 8px 12px;
-        border: 1px solid #ddd;
+        border: 1px solid #CBD5E1;
         border-radius: 6px;
         font-size: 14px;
         font-family: inherit;
@@ -1088,8 +1093,8 @@ function executeCode(codeText, targetConsole, htmlContent = "", previewBody = nu
     </style>
   </head>
   <body>${htmlContent || `
-    <div id="loading" style="display:none; color: #4a90e2; font-weight: bold;">Loading...</div>
-    <div id="error" style="display:none; color: #ff5f56; font-weight: bold;"></div>
+    <div id="loading" style="display:none; color: #4F46E5; font-weight: bold;">Loading...</div>
+    <div id="error" style="display:none; color: #BE123C; font-weight: bold;"></div>
     <div id="content" style="display:none;">Content loaded successfully!</div>
     <div id="users"></div>
     <div id="todoList"></div>
@@ -1278,7 +1283,7 @@ function executeCode(codeText, targetConsole, htmlContent = "", previewBody = nu
           }
           if (last === 'text') return new Response('Hello from the mock API!', { headers: { 'Content-Type': 'text/plain' } });
           if (last === 'image') {
-            return new Response('<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40"><rect width="40" height="40" fill="#4a90e2"/></svg>',
+            return new Response('<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40"><rect width="40" height="40" fill="#6366F1"/></svg>',
               { headers: { 'Content-Type': 'image/svg+xml' } });
           }
           if (last === 'protected') return jsonResponse({ message: 'Secret data for authorised users' });
