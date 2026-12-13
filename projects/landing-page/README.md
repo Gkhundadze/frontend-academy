@@ -2,6 +2,8 @@
 
 A responsive product landing page using HTML, CSS, Flexbox, and Grid.
 
+> **Reference solution included.** Open `index.html` in a browser to see a finished example (`index.html`, `style.css`, `script.js`). Try building your own version from the requirements below first, then compare.
+
 ## Learning Objectives
 
 - Semantic HTML structure
@@ -56,10 +58,21 @@ Create a complete landing page with:
 
 ## Setup Instructions
 
-1. Create `index.html` file
-2. Create `style.css` (or `style.scss`)
-3. Create `assets/` folder for images
-4. Open `index.html` in browser
+1. Create a new folder for your version (keep the reference solution for comparing)
+2. Create `index.html` file
+3. Create `style.css` (or `style.scss`)
+4. Create `assets/` folder for images
+5. Open `index.html` in browser
+
+## Reference Solution Structure
+
+```
+landing-page/
+├── index.html    # Semantic structure: header, hero, features, pricing, reviews, sign-up, footer
+├── style.css     # Mobile-first layout with Flexbox, Grid, custom properties and dark mode
+├── script.js     # Mobile menu toggle, email validation, footer year
+└── README.md     # This file
+```
 
 ## Extension Ideas
 

@@ -1,0 +1,281 @@
+/*
+  Memory Game Styles
+  - CSS custom properties for the theme
+  - CSS Grid for the board (column count set from JavaScript)
+  - 3D flip animation with transform-style and backface-visibility
+*/
+
+:root {
+  --bg: #1e1b4b;
+  --bg-gradient: linear-gradient(135deg, #312e81 0%, #1e1b4b 60%, #0f172a 100%);
+  --panel: rgba(255, 255, 255, 0.08);
+  --text: #f8fafc;
+  --text-muted: #c7d2fe;
+  --card-back: linear-gradient(135deg, #6366f1, #8b5cf6);
+  --card-front: #ffffff;
+  --matched: #22c55e;
+  --focus: #fbbf24;
+  --radius: 12px;
+  --columns: 4;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  background: var(--bg);
+  background-image: var(--bg-gradient);
+  color: var(--text);
+  display: flex;
+  justify-content: center;
+  padding: 24px 16px;
+}
+
+.game {
+  width: 100%;
+  max-width: 720px;
+}
+
+.game-header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.game-header h1 {
+  margin: 0 0 4px;
+  font-size: clamp(1.8rem, 5vw, 2.6rem);
+}
+
+.subtitle {
+  margin: 0;
+  color: var(--text-muted);
+}
+
+/* ---------- Controls ---------- */
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.controls label {
+  font-weight: 600;
+}
+
+select,
+.btn {
+  font: inherit;
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: var(--panel);
+  color: var(--text);
+  cursor: pointer;
+}
+
+select option {
+  color: #111827;
+}
+
+.btn:hover,
+select:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.btn-primary {
+  background: #6366f1;
+  border-color: #6366f1;
+  font-weight: 600;
+}
+
+.btn-primary:hover {
+  background: #4f46e5;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+/* ---------- Stats ---------- */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin: 0 0 20px;
+}
+
+.stat {
+  background: var(--panel);
+  border-radius: var(--radius);
+  padding: 10px 6px;
+  text-align: center;
+}
+
+.stat dt {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+.stat dd {
+  margin: 2px 0 0;
+  font-size: 1.3rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Board ---------- */
+.board {
+  display: grid;
+  grid-template-columns: repeat(var(--columns), 1fr);
+  gap: clamp(6px, 2vw, 12px);
+  perspective: 1000px;
+}
+
+/* Each card is a <button> so it works with keyboard and screen readers */
+.card {
+  position: relative;
+  aspect-ratio: 1;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  border-radius: var(--radius);
+}
+
+.card-inner {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transition: transform 0.5s ease;
+  border-radius: var(--radius);
+}
+
+.card.flipped .card-inner,
+.card.matched .card-inner {
+  transform: rotateY(180deg);
+}
+
+.card-face {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius);
+  backface-visibility: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.card-back {
+  background: var(--card-back);
+  font-size: clamp(1.2rem, 4vw, 1.8rem);
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.card-front {
+  background: var(--card-front);
+  transform: rotateY(180deg);
+  font-size: clamp(1.6rem, 7vw, 2.8rem);
+}
+
+.card:not(.flipped):not(.matched):hover .card-back {
+  filter: brightness(1.15);
+}
+
+.card.matched {
+  cursor: default;
+}
+
+.card.matched .card-front {
+  box-shadow: 0 0 0 4px var(--matched), 0 4px 12px rgba(0, 0, 0, 0.3);
+  animation: pop 0.4s ease;
+}
+
+.card.wrong .card-front {
+  animation: shake 0.4s ease;
+}
+
+@keyframes pop {
+  50% { transform: rotateY(180deg) scale(1.08); }
+}
+
+@keyframes shake {
+  25% { transform: rotateY(180deg) translateX(-6px); }
+  75% { transform: rotateY(180deg) translateX(6px); }
+}
+
+/* ---------- Win dialog ---------- */
+.win-dialog {
+  border: none;
+  border-radius: 16px;
+  padding: 28px 32px;
+  text-align: center;
+  max-width: 360px;
+  color: #111827;
+}
+
+.win-dialog::backdrop {
+  background: rgba(15, 23, 42, 0.7);
+}
+
+.win-dialog h2 {
+  margin-top: 0;
+}
+
+.record {
+  font-weight: 700;
+  color: #15803d;
+}
+
+.win-dialog .btn-primary {
+  color: #fff;
+}
+
+/* ---------- Footer ---------- */
+.footer {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 24px;
+}
+
+.footer a {
+  color: var(--text-muted);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+@media (max-width: 480px) {
+  .stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-inner {
+    transition: none;
+  }
+
+  .card.matched .card-front,
+  .card.wrong .card-front {
+    animation: none;
+  }
+}

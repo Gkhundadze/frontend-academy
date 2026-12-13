@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Burger Menu - Practice Project</title>
+  <meta name="description" content="Accessible, animated hamburger navigation built with HTML, CSS and vanilla JavaScript.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!--
+    BURGER MENU PROJECT
+
+    Learning Objectives:
+    - DOM manipulation and the classList API
+    - Click and keyboard events (Esc to close)
+    - CSS transitions and transforms (☰ → ✕ animation)
+    - Mobile-first responsive design
+    - Accessibility: aria-expanded, aria-controls, focus management
+
+    Resize the window below 768px to see the burger menu.
+  -->
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <a href="#home" class="logo">Brand<span>.</span></a>
+
+    <!-- The button that opens/closes the menu on small screens -->
+    <button
+      type="button"
+      class="burger"
+      id="burger"
+      aria-label="Open menu"
+      aria-expanded="false"
+      aria-controls="primary-nav"
+    >
+      <span class="burger-line" aria-hidden="true"></span>
+      <span class="burger-line" aria-hidden="true"></span>
+      <span class="burger-line" aria-hidden="true"></span>
+    </button>
+
+    <nav class="nav" id="primary-nav" aria-label="Main">
+      <ul class="nav-list">
+        <li><a href="#home" class="nav-link" aria-current="page">Home</a></li>
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#services" class="nav-link">Services</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Dark overlay behind the open menu; clicking it closes the menu -->
+  <div class="overlay" id="overlay" hidden></div>
+
+  <main id="main">
+    <section id="home" class="section">
+      <h1>Responsive Burger Menu</h1>
+      <p>
+        Make the window narrower than <strong>768px</strong> (or open DevTools device mode)
+        and click the ☰ button. The menu slides in, the icon turns into ✕, and the page
+        behind it can't scroll.
+      </p>
+      <p>Close it by clicking ✕, clicking the dark overlay, choosing a link, or pressing <kbd>Esc</kbd>.</p>
+    </section>
+
+    <section id="about" class="section">
+      <h2>About</h2>
+      <p>
+        The button uses <code>aria-expanded</code> so screen readers announce whether the menu
+        is open. When the menu opens, focus moves to the first link; when it closes, focus
+        returns to the button.
+      </p>
+    </section>
+
+    <section id="services" class="section">
+      <h2>Services</h2>
+      <p>
+        On wide screens the same <code>&lt;nav&gt;</code> is shown as a normal horizontal menu.
+        There is only one copy of the links in the HTML; CSS media queries decide how they look.
+      </p>
+    </section>
+
+    <section id="contact" class="section">
+      <h2>Contact</h2>
+      <p>All animations are turned off when the user prefers reduced motion.</p>
+      <p class="links">
+        <a href="README.md">Project brief</a>
+        <a href="../../index.html">← Back to Course</a>
+      </p>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

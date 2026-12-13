@@ -871,6 +871,8 @@ tr:hover {
 /* Navigation buttons */
 .page-navigation {
   display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-sm);
   justify-content: space-between;
   margin-top: var(--spacing-xl);
   padding-top: var(--spacing-lg);
@@ -890,6 +892,12 @@ tr:hover {
   display: inline-flex;
   align-items: center;
   gap: var(--spacing-xs);
+}
+
+/* A lone "next" button stays on the right; long labels wrap on phones */
+.page-navigation .nav-button:last-child:not(:first-child) {
+  margin-left: auto;
+  text-align: right;
 }
 
 .nav-button:hover {

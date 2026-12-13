@@ -1460,6 +1460,8 @@ function getFileName(language) {
     json: "data.json",
     xml: "data.xml",
     sql: "query.sql",
+    yaml: "workflow.yml",
+    markdown: "README.md",
     bash: "terminal",
     shell: "terminal",
     none: "notes.txt",

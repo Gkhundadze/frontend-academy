@@ -91,13 +91,11 @@
     {
       title: 'Projects',
       items: [
-        // Landing Page, Burger Menu and Memory Game are build-it-yourself
-        // assignments: they link to their project brief (README) for now.
-        { href: '../projects/landing-page/README.md',       label: 'Landing Page (brief)', newTab: true },
+        { href: '../projects/landing-page/index.html',      label: 'Landing Page',     newTab: true },
         { href: '../projects/dark-mode/index.html',         label: 'Dark Mode Toggle', newTab: true },
-        { href: '../projects/burger-menu/README.md',        label: 'Burger Menu (brief)',  newTab: true },
+        { href: '../projects/burger-menu/index.html',       label: 'Burger Menu',      newTab: true },
         { href: '../projects/snake-game/index.html',        label: 'Snake Game',       newTab: true },
-        { href: '../projects/memory-game/README.md',        label: 'Memory Game (brief)',  newTab: true },
+        { href: '../projects/memory-game/index.html',       label: 'Memory Game',      newTab: true },
         { href: '../projects/quiz-app/index.html',          label: 'Quiz App',         newTab: true },
         { href: '../projects/react-tic-tac-toe/index.html', label: 'Tic Tac Toe',      newTab: true },
       ]

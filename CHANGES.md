@@ -286,3 +286,19 @@ the two demo forms intentionally have no submit button.
 
 ## Projects
 - **Snake:** swipe controls (pointer events) so it is playable on phones.
+
+## Remaining content and links
+
+**New lessons** (previously "Coming Soon" placeholders): Web Accessibility, Git & GitHub, Team Collaboration, Deployment, Tailwind CSS (v4, with runnable CDN demos). Web Storage API expanded from two examples to a full lesson.
+
+**New projects** (reference solutions; the READMEs still work as briefs): Landing Page, Burger Menu, Memory Game. Sidebar, dashboard and root README now link to the running projects.
+
+**Links:**
+- Prev/next buttons on every non-React lesson now follow the sidebar order (14 pages had wrong or circular links, e.g. Classes → Canvas → Async).
+- Dashboard lesson lists reordered to match the sidebar.
+- Missing  anchor added in CSS Pseudo-Classes.
+- Lesson navigation wraps on phones.
+
+**Verified in headless Chrome:** all Run buttons on the new pages work, no horizontal scroll at 375px, project interactions (menu open/close/Esc/focus trap, form validation, full memory game incl. best score) pass with no console errors. Local link check: 448 links, no broken ones (remaining hits are code examples).
+
+React lesson pages were not changed.

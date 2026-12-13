@@ -19,34 +19,410 @@
 
         <h1>🚀 Deployment</h1>
 
+        <p>
+          <strong>Deployment</strong> means putting your website on a server so anyone with the
+          link can open it. For frontend projects this is easier than ever: many hosts are free,
+          give you HTTPS automatically, and re-deploy every time you push to GitHub.
+        </p>
+
         <div class="info-box note">
-          <div class="info-box-title">📌 Coming Soon</div>
-          <p>Get your work online with GitHub Pages, Netlify, and Vercel.</p>
+          <div class="info-box-title">📌 What you'll learn</div>
+          <ul>
+            <li>Static sites vs sites that need a build step</li>
+            <li>Deploying with GitHub Pages, Netlify and Vercel</li>
+            <li>Environment variables and keeping secrets safe</li>
+            <li>Custom domains, DNS and HTTPS</li>
+            <li>Automating deploys with GitHub Actions</li>
+            <li>A pre-launch checklist</li>
+          </ul>
+        </div>
+
+        <h2>How a website gets to the user</h2>
+        <div class="code-example">
+          <div class="example-label">From your laptop to the browser</div>
+          <pre><code class="language-none">  Your code ──git push──▶ GitHub ──triggers──▶ Host builds &amp; uploads
+                                                        │
+                                                        ▼
+  Browser ◀──HTTPS── CDN edge server near the user ◀── Your files
+     ▲
+     └── DNS: "my-site.com" → IP address of the host</code></pre>
+        </div>
+
+        <p>
+          Most frontend hosts put your files on a <strong>CDN</strong> (Content Delivery Network):
+          copies of your site on servers all over the world, so a visitor in Tbilisi and a
+          visitor in Tokyo both load it from a server nearby.
+        </p>
+
+        <h2>Static site or build step?</h2>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Project type</th>
+              <th scope="col">What you deploy</th>
+              <th scope="col">Example</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Plain HTML/CSS/JS</strong></td>
+              <td>The project folder as it is</td>
+              <td>This course's Dark Mode and Snake Game projects</td>
+            </tr>
+            <tr>
+              <td><strong>Uses a build tool</strong> (Vite, SCSS, React)</td>
+              <td>The output of <code>npm run build</code>, usually the <code>dist/</code> folder</td>
+              <td>The React Tic Tac Toe project</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="code-example">
+          <div class="example-label">Building a Vite project</div>
+          <pre><code class="language-bash">npm install        # install dependencies
+npm run build      # creates an optimized dist/ folder
+npm run preview    # serve dist/ locally to check it before deploying</code></pre>
+        </div>
+
+        <div class="info-box warning">
+          <div class="info-box-title">⚠️ Test the production build locally</div>
           <p>
-            This lesson is part of the planned curriculum and will be added in an upcoming update.
-            In the meantime, jump to any other lesson from the sidebar — or head back to the
-            <a href="../index.html">course dashboard</a>.
+            Opening <code>index.html</code> by double-clicking (a <code>file://</code> URL) is not
+            the same as a real server: modules, <code>fetch</code> and absolute paths behave
+            differently. Use <code>npm run preview</code> or the VS Code <em>Live Server</em>
+            extension.
           </p>
         </div>
 
-        <h2>What this lesson will cover</h2>
-        <ul>
-          <li>Core concepts and terminology</li>
-          <li>Practical, runnable code examples</li>
-          <li>Common pitfalls and how to avoid them</li>
-          <li>Links to further reading on MDN and official docs</li>
-        </ul>
+        <h2>Option 1: GitHub Pages</h2>
+        <p>
+          Free hosting straight from a GitHub repository. Perfect for portfolios and static
+          projects. Your site will live at <code>https://&lt;username&gt;.github.io/&lt;repo&gt;/</code>.
+        </p>
+
+        <ol>
+          <li>Push your project to a GitHub repository (with <code>index.html</code> in the root or in <code>/docs</code>).</li>
+          <li>On GitHub open <strong>Settings → Pages</strong>.</li>
+          <li>Under <em>Build and deployment</em> choose <strong>Deploy from a branch</strong>, select <code>main</code> and the folder (<code>/ (root)</code> or <code>/docs</code>), then <strong>Save</strong>.</li>
+          <li>After a minute the page shows your live URL.</li>
+        </ol>
+
+        <div class="info-box important">
+          <div class="info-box-title">🔗 The sub-path trap</div>
+          <p>
+            On GitHub Pages your site is served from <code>/repo-name/</code>, not from
+            <code>/</code>. An absolute path like <code>/style.css</code> points to
+            <code>username.github.io/style.css</code> and returns 404. Use
+            <strong>relative paths</strong> (<code>style.css</code>, <code>./images/logo.png</code>).
+            For Vite set <code>base</code> in the config:
+          </p>
+        </div>
+
+        <div class="code-example">
+          <div class="example-label">vite.config.js for GitHub Pages</div>
+          <pre><code class="language-javascript">import { defineConfig } from 'vite';
+
+export default defineConfig({
+  // './' makes every asset path relative, so the build works in any sub-folder
+  base: './',
+});</code></pre>
+        </div>
+
+        <h2>Option 2: Netlify</h2>
+        <p>Netlify connects to your GitHub repo, builds the project and deploys every push. It also gives each pull request its own <strong>preview URL</strong>.</p>
+        <ol>
+          <li>Sign in at <a href="https://www.netlify.com/" target="_blank" rel="noopener">netlify.com</a> with GitHub.</li>
+          <li><strong>Add new site → Import an existing project</strong> → pick your repository.</li>
+          <li>Set the build settings (leave them empty for plain HTML):
+            <ul>
+              <li>Build command: <code>npm run build</code></li>
+              <li>Publish directory: <code>dist</code></li>
+            </ul>
+          </li>
+          <li>Click <strong>Deploy</strong>. You get a URL like <code>my-site.netlify.app</code>.</li>
+        </ol>
+
+        <p>
+          No Git yet? Drag and drop a folder onto <em>Netlify Drop</em> and it's online in seconds.
+          Settings can also live in the repository:
+        </p>
+
+        <div class="code-example">
+          <div class="example-label">netlify.toml</div>
+          <pre><code class="language-none">[build]
+  command = "npm run build"
+  publish = "dist"
+
+# Single-page apps: send every route to index.html
+# (otherwise refreshing /about returns 404)
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200</code></pre>
+        </div>
+
+        <h2>Option 3: Vercel</h2>
+        <p>
+          Very similar to Netlify and especially popular for React and Next.js. Import the
+          repository at <a href="https://vercel.com/" target="_blank" rel="noopener">vercel.com</a>;
+          it detects Vite automatically. Every push to <code>main</code> goes to production, and
+          every other branch gets a preview URL.
+        </p>
+
+        <h3>Which one should I use?</h3>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Host</th>
+              <th scope="col">Best for</th>
+              <th scope="col">Build step</th>
+              <th scope="col">PR previews</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>GitHub Pages</td>
+              <td>Portfolios, docs, plain HTML/CSS/JS</td>
+              <td>Only via GitHub Actions</td>
+              <td>No</td>
+            </tr>
+            <tr>
+              <td>Netlify</td>
+              <td>Any static site, forms, redirects</td>
+              <td>✅ Built in</td>
+              <td>✅</td>
+            </tr>
+            <tr>
+              <td>Vercel</td>
+              <td>React / Next.js apps</td>
+              <td>✅ Built in</td>
+              <td>✅</td>
+            </tr>
+            <tr>
+              <td>Cloudflare Pages</td>
+              <td>Fast global hosting, generous free tier</td>
+              <td>✅ Built in</td>
+              <td>✅</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h2>Environment variables</h2>
+        <p>
+          Some values change between your computer and production (an API URL), or are
+          secret. Store them in <strong>environment variables</strong> instead of in the code.
+        </p>
+
+        <div class="code-example">
+          <div class="example-label">.env (listed in .gitignore!)</div>
+          <pre><code class="language-bash"># Vite only exposes variables that start with VITE_
+VITE_API_URL=https://api.example.com
+VITE_MAPS_KEY=pk_public_123</code></pre>
+        </div>
+
+        <div class="code-example">
+          <div class="example-label">Reading them in Vite code</div>
+          <pre><code class="language-javascript">const apiUrl = import.meta.env.VITE_API_URL;
+
+fetch(`${apiUrl}/products`)
+  .then((response) =&gt; response.json())
+  .then((products) =&gt; console.log(products));</code></pre>
+        </div>
+
+        <p>On Netlify/Vercel, add the same variables in the project's <strong>Environment variables</strong> settings, then redeploy.</p>
+
+        <div class="info-box warning">
+          <div class="info-box-title">⚠️ Frontend code is public</div>
+          <p>
+            Everything that ends up in your JavaScript bundle can be read by anyone with
+            DevTools, including "env" variables. Only use them for <strong>public</strong> keys
+            (like a Maps key restricted to your domain). Truly secret keys (payment, database,
+            OpenAI) belong on a <strong>server</strong> or in a serverless function, never in
+            frontend code.
+          </p>
+        </div>
+
+        <h2>Custom domains and HTTPS</h2>
+        <ol>
+          <li>Buy a domain from a registrar (Namecheap, Cloudflare, Porkbun…).</li>
+          <li>In your host's settings add the domain (e.g. <code>my-portfolio.dev</code>).</li>
+          <li>At the registrar, create the DNS records the host tells you:</li>
+        </ol>
+
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Record</th>
+              <th scope="col">Name</th>
+              <th scope="col">Points to</th>
+              <th scope="col">Meaning</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>A</code></td>
+              <td><code>@</code></td>
+              <td>An IP address</td>
+              <td>The root domain → the host's server</td>
+            </tr>
+            <tr>
+              <td><code>CNAME</code></td>
+              <td><code>www</code></td>
+              <td><code>username.github.io</code></td>
+              <td>An alias → another domain name</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <p>
+          DNS changes can take from a few minutes to a few hours to spread. The host then issues
+          a free <strong>HTTPS certificate</strong> (Let's Encrypt) automatically. Always enable
+          <em>Enforce HTTPS</em>.
+        </p>
+
+        <h2>Automating with GitHub Actions</h2>
+        <p>
+          <strong>GitHub Actions</strong> runs scripts on GitHub's servers when something
+          happens in your repo. This workflow builds a Vite project and publishes it to GitHub
+          Pages on every push to <code>main</code> (set <em>Settings → Pages → Source</em> to
+          <strong>GitHub Actions</strong>).
+        </p>
+
+        <div class="code-example">
+          <div class="example-label">.github/workflows/deploy.yml</div>
+          <pre><code class="language-yaml">name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - run: npm ci
+      - run: npm run build
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+      - id: deployment
+        uses: actions/deploy-pages@v4</code></pre>
+        </div>
 
         <div class="info-box tip">
-          <div class="info-box-title">💡 While you wait</div>
+          <div class="info-box-title">💡 Add checks before the deploy</div>
           <p>
-            The best way to learn any topic is to experiment. Open a code editor,
-            try the concept out, break things on purpose, and read the error messages.
+            Add <code>- run: npm run lint</code> (and tests, if you have them) before the build
+            step. If a check fails, the broken version never reaches your users.
           </p>
         </div>
 
+        <h2>Pre-launch checklist</h2>
+        <div class="info-box note">
+          <div class="info-box-title">✅ Before you share the link</div>
+          <ul>
+            <li>Every page has a unique <code>&lt;title&gt;</code> and a <code>&lt;meta name="description"&gt;</code></li>
+            <li>A favicon is set</li>
+            <li>No broken links or missing images (check the DevTools Network tab for 404s)</li>
+            <li>No errors in the browser console</li>
+            <li>Tested on a real phone, not only in DevTools</li>
+            <li>Lighthouse: performance, accessibility, best practices and SEO all green</li>
+            <li>Images compressed and sized (see <a href="performance-optimization.html">Performance Optimization</a>)</li>
+            <li>No secrets or <code>.env</code> files in the repository</li>
+            <li>Social preview tags (<code>og:title</code>, <code>og:image</code>) for nice link previews</li>
+            <li>A custom 404 page</li>
+          </ul>
+        </div>
+
+        <div class="code-example">
+          <div class="example-label">SEO and social preview tags</div>
+          <pre><code class="language-html">&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+  &lt;title&gt;Ana Beridze, Frontend Developer&lt;/title&gt;
+  &lt;meta name="description" content="Portfolio of a frontend developer from Tbilisi."&gt;
+
+  &lt;!-- Link previews on Facebook, LinkedIn, Slack, Discord… --&gt;
+  &lt;meta property="og:title" content="Ana Beridze, Frontend Developer"&gt;
+  &lt;meta property="og:description" content="Projects built with HTML, CSS, JavaScript and React."&gt;
+  &lt;meta property="og:image" content="https://my-portfolio.dev/preview.png"&gt;
+  &lt;meta property="og:url" content="https://my-portfolio.dev/"&gt;
+
+  &lt;link rel="icon" href="favicon.ico"&gt;
+&lt;/head&gt;</code></pre>
+        </div>
+
+        <h2>Troubleshooting</h2>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Symptom</th>
+              <th scope="col">Likely cause</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Blank page, 404s for CSS/JS in the console</td>
+              <td>Absolute paths on a sub-path host. Use relative paths or set Vite's <code>base</code>.</td>
+            </tr>
+            <tr>
+              <td>Works locally, but the build fails on the host</td>
+              <td>File name case: <code>Logo.png</code> vs <code>logo.png</code>. Windows and macOS ignore case, Linux servers don't.</td>
+            </tr>
+            <tr>
+              <td>Refreshing <code>/about</code> gives 404</td>
+              <td>Single-page app without a redirect to <code>index.html</code></td>
+            </tr>
+            <tr>
+              <td>Old version still shows</td>
+              <td>Browser cache: hard-reload with <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd>; check that the deploy finished</td>
+            </tr>
+            <tr>
+              <td><code>undefined</code> instead of an env variable</td>
+              <td>Variable missing on the host, missing <code>VITE_</code> prefix, or no redeploy after adding it</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h2>Practice exercise</h2>
+        <div class="info-box note">
+          <div class="info-box-title">🏋️ Ship your portfolio</div>
+          <ol>
+            <li>Deploy one of the course projects (for example the Snake Game) to GitHub Pages.</li>
+            <li>Deploy the React Tic Tac Toe project to Netlify or Vercel (build command <code>npm run build</code>, publish directory <code>dist</code>).</li>
+            <li>Run Lighthouse on both live URLs and fix at least one issue it reports.</li>
+            <li>Add the live links to the README of each repository.</li>
+          </ol>
+        </div>
+
+        <h2>Further reading</h2>
+        <ul>
+          <li><a href="https://docs.github.com/en/pages" target="_blank" rel="noopener">GitHub Pages documentation</a></li>
+          <li><a href="https://vitejs.dev/guide/static-deploy" target="_blank" rel="noopener">Vite: Deploying a static site</a></li>
+          <li><a href="https://docs.netlify.com/" target="_blank" rel="noopener">Netlify docs</a></li>
+          <li><a href="https://developer.mozilla.org/en-US/docs/Learn/Common_questions/Web_mechanics/What_is_a_domain_name" target="_blank" rel="noopener">MDN: What is a domain name?</a></li>
+        </ul>
+
         <div class="page-navigation">
-          <a href="../index.html" class="nav-button">← Back to Dashboard</a>
+          <a href="team-collaboration.html" class="nav-button">← Team Collaboration</a>
+          <a href="../index.html" class="nav-button">Course Home →</a>
         </div>
 
       </div>
@@ -57,10 +433,9 @@
   <script src="assets/sidebar.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-css.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-jsx.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-json.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-yaml.min.js"></script>
   <script src="assets/script.js"></script>
 </body>
 </html>

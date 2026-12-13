@@ -19,34 +19,635 @@
 
         <h1>♿ Web Accessibility</h1>
 
+        <p>
+          <strong>Accessibility (a11y)</strong> means building websites that everyone can use,
+          including people who are blind, have low vision, are deaf, can't use a mouse, or have
+          cognitive disabilities. Around <strong>1 in 6 people</strong> worldwide lives with a
+          disability, and everyone benefits from accessible design: captions help in a noisy
+          café, good contrast helps in bright sunlight, keyboard shortcuts help power users.
+        </p>
+
         <div class="info-box note">
-          <div class="info-box-title">📌 Coming Soon</div>
-          <p>Build websites everyone can use — ARIA, keyboard nav, screen readers, color contrast.</p>
-          <p>
-            This lesson is part of the planned curriculum and will be added in an upcoming update.
-            In the meantime, jump to any other lesson from the sidebar — or head back to the
-            <a href="../index.html">course dashboard</a>.
-          </p>
+          <div class="info-box-title">📌 What you'll learn</div>
+          <ul>
+            <li>How assistive technology (screen readers, keyboards) reads your page</li>
+            <li>Why semantic HTML is the most important accessibility tool</li>
+            <li>Accessible names, labels, alt text and form errors</li>
+            <li>Keyboard navigation and focus management</li>
+            <li>When (and when <em>not</em>) to use ARIA</li>
+            <li>Color contrast and motion preferences</li>
+            <li>How to test your own pages</li>
+          </ul>
         </div>
 
-        <h2>What this lesson will cover</h2>
-        <ul>
-          <li>Core concepts and terminology</li>
-          <li>Practical, runnable code examples</li>
-          <li>Common pitfalls and how to avoid them</li>
-          <li>Links to further reading on MDN and official docs</li>
-        </ul>
+        <h2>The WCAG principles: POUR</h2>
+        <p>
+          The <strong>Web Content Accessibility Guidelines (WCAG)</strong> are the international
+          standard. Most companies and many laws target <strong>WCAG 2.2 level AA</strong>.
+          Every guideline belongs to one of four principles:
+        </p>
+
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Principle</th>
+              <th scope="col">Meaning</th>
+              <th scope="col">Example</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Perceivable</strong></td>
+              <td>Users can see or hear the content</td>
+              <td>Alt text for images, captions for video, enough contrast</td>
+            </tr>
+            <tr>
+              <td><strong>Operable</strong></td>
+              <td>Users can use every control</td>
+              <td>Everything works with a keyboard, no time traps</td>
+            </tr>
+            <tr>
+              <td><strong>Understandable</strong></td>
+              <td>Content and behavior make sense</td>
+              <td>Clear labels, helpful error messages, predictable navigation</td>
+            </tr>
+            <tr>
+              <td><strong>Robust</strong></td>
+              <td>Works with many browsers and assistive tools</td>
+              <td>Valid, semantic HTML; correct ARIA</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h2>1. Semantic HTML first</h2>
+        <p>
+          A screen reader doesn't see your CSS. It reads the <strong>accessibility tree</strong>,
+          which the browser builds from your HTML. Native elements come with a role, a name,
+          keyboard support and state for free. A <code>&lt;div&gt;</code> has none of that.
+        </p>
+
+        <div class="code-example">
+          <div class="example-label">❌ A "button" made from a div vs ✅ a real button</div>
+          <pre><code class="language-html">&lt;!-- ❌ Not focusable, no role, Enter/Space do nothing --&gt;
+&lt;div class="btn" onclick="save()"&gt;Save&lt;/div&gt;
+
+&lt;!-- ✅ Focusable, announced as "Save, button", works with Enter and Space --&gt;
+&lt;button type="button" onclick="save()"&gt;Save&lt;/button&gt;
+
+&lt;script&gt;
+  function save() {
+    console.log('Saved!');
+  }
+&lt;/script&gt;</code></pre>
+        </div>
+
+        <p>Try it: click <em>Run</em>, then press <kbd>Tab</kbd> inside the preview. Only the real button receives focus.</p>
+
+        <h3>Landmarks and headings</h3>
+        <p>
+          Screen reader users jump between <strong>landmarks</strong> and <strong>headings</strong>
+          the way sighted users scan a page. Use one <code>&lt;main&gt;</code>, label repeated
+          landmarks, and never skip heading levels just to get a smaller font.
+        </p>
+
+        <div class="code-example">
+          <div class="example-label">Page skeleton with landmarks</div>
+          <pre><code class="language-html">&lt;header&gt;
+  &lt;nav aria-label="Main"&gt;
+    &lt;a href="/"&gt;Home&lt;/a&gt;
+    &lt;a href="/blog"&gt;Blog&lt;/a&gt;
+  &lt;/nav&gt;
+&lt;/header&gt;
+
+&lt;main&gt;
+  &lt;h1&gt;Blog&lt;/h1&gt;
+  &lt;article&gt;
+    &lt;h2&gt;My first post&lt;/h2&gt;
+    &lt;p&gt;Hello world!&lt;/p&gt;
+  &lt;/article&gt;
+&lt;/main&gt;
+
+&lt;footer&gt;
+  &lt;nav aria-label="Footer"&gt;
+    &lt;a href="/privacy"&gt;Privacy&lt;/a&gt;
+  &lt;/nav&gt;
+&lt;/footer&gt;</code></pre>
+        </div>
 
         <div class="info-box tip">
-          <div class="info-box-title">💡 While you wait</div>
+          <div class="info-box-title">💡 Skip link</div>
           <p>
-            The best way to learn any topic is to experiment. Open a code editor,
-            try the concept out, break things on purpose, and read the error messages.
+            Keyboard users must Tab through every navigation link on every page. A
+            <strong>skip link</strong> as the first focusable element lets them jump straight to
+            the content:
+            <code>&lt;a class="skip-link" href="#main"&gt;Skip to content&lt;/a&gt;</code>.
+            Hide it visually until it receives focus.
           </p>
         </div>
 
+        <h2>2. Accessible names</h2>
+        <p>
+          Every interactive element needs a <strong>name</strong> that a screen reader can
+          announce. The name usually comes from the visible text. When there is no text
+          (icon buttons, images, inputs) you have to provide it.
+        </p>
+
+        <h3>Images: the <code>alt</code> attribute</h3>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Image type</th>
+              <th scope="col">What to write</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Informative (a photo, a chart)</td>
+              <td>Describe what matters: <code>alt="Bar chart: sales doubled in 2024"</code></td>
+            </tr>
+            <tr>
+              <td>Functional (an image inside a link or button)</td>
+              <td>Describe the action: <code>alt="Go to homepage"</code></td>
+            </tr>
+            <tr>
+              <td>Decorative (a background flourish)</td>
+              <td>Empty alt so it is skipped: <code>alt=""</code></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="info-box warning">
+          <div class="info-box-title">⚠️ Don't start with "Image of…"</div>
+          <p>
+            Screen readers already announce "image". Also never omit <code>alt</code>
+            completely: then many screen readers read the <em>file name</em> instead,
+            for example "IMG underscore 4032 dot jpeg".
+          </p>
+        </div>
+
+        <h3>Icon buttons and form labels</h3>
+        <div class="code-example">
+          <div class="example-label">Giving controls a name</div>
+          <pre><code class="language-html">&lt;!-- Icon-only button: name it with aria-label --&gt;
+&lt;button type="button" aria-label="Close dialog"&gt;✕&lt;/button&gt;
+
+&lt;!-- Inputs: connect a visible label with for/id --&gt;
+&lt;label for="email"&gt;Email address&lt;/label&gt;
+&lt;input id="email" type="email" autocomplete="email"&gt;
+
+&lt;!-- ❌ A placeholder is NOT a label: it disappears while typing --&gt;
+&lt;input type="text" placeholder="Name"&gt;</code></pre>
+        </div>
+
+        <h3>Accessible form errors</h3>
+        <p>
+          Error messages must be <strong>connected</strong> to their field and
+          <strong>announced</strong>. Use <code>aria-describedby</code> to link the message and
+          <code>aria-invalid</code> to mark the field. Don't rely on red color alone.
+        </p>
+
+        <div class="code-example">
+          <div class="example-label">Form validation that screen readers can follow</div>
+          <pre><code class="language-html">&lt;form id="signup" novalidate&gt;
+  &lt;label for="username"&gt;Username (required)&lt;/label&gt;
+  &lt;input id="username" aria-describedby="username-error"&gt;
+  &lt;p id="username-error" class="error" aria-live="polite"&gt;&lt;/p&gt;
+
+  &lt;button type="submit"&gt;Create account&lt;/button&gt;
+&lt;/form&gt;
+
+&lt;style&gt;
+  .error { color: #b00020; font-weight: bold; }
+  [aria-invalid="true"] { border: 2px solid #b00020; }
+&lt;/style&gt;
+
+&lt;script&gt;
+  const form = document.getElementById('signup');
+  const input = document.getElementById('username');
+  const error = document.getElementById('username-error');
+
+  form.addEventListener('submit', (event) =&gt; {
+    event.preventDefault();
+
+    if (input.value.trim() === '') {
+      input.setAttribute('aria-invalid', 'true');
+      error.textContent = '⚠ Please enter a username.';
+      input.focus();
+      console.log('Validation failed: focus moved to the field');
+    } else {
+      input.removeAttribute('aria-invalid');
+      error.textContent = '';
+      console.log('Account created for', input.value);
+    }
+  });
+&lt;/script&gt;</code></pre>
+        </div>
+
+        <h2>3. Keyboard navigation</h2>
+        <p>
+          Many people navigate with a keyboard only: blind users, people with motor
+          disabilities, and power users. The basic rules:
+        </p>
+        <ul>
+          <li><kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd> moves between interactive elements</li>
+          <li><kbd>Enter</kbd> activates links and buttons, <kbd>Space</kbd> activates buttons and checkboxes</li>
+          <li><kbd>Esc</kbd> closes dialogs and menus</li>
+          <li>Arrow keys move inside composite widgets (tabs, menus, radio groups)</li>
+        </ul>
+
+        <h3>Never remove the focus outline</h3>
+        <div class="code-example">
+          <div class="example-label">Visible focus styles</div>
+          <pre><code class="language-css">/* ❌ Keyboard users can no longer see where they are */
+button:focus {
+  outline: none;
+}
+
+/* ✅ Custom, clearly visible focus ring for keyboard users only */
+button:focus-visible {
+  outline: 3px solid #2f6db5;
+  outline-offset: 2px;
+}</code></pre>
+        </div>
+
+        <h3><code>tabindex</code></h3>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Value</th>
+              <th scope="col">Effect</th>
+              <th scope="col">Use it?</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>tabindex="0"</code></td>
+              <td>Adds an element to the natural Tab order</td>
+              <td>Only for custom widgets (prefer native elements)</td>
+            </tr>
+            <tr>
+              <td><code>tabindex="-1"</code></td>
+              <td>Focusable with <code>.focus()</code> but not with Tab</td>
+              <td>Yes: headings or containers you move focus to</td>
+            </tr>
+            <tr>
+              <td><code>tabindex="1"</code> or higher</td>
+              <td>Forces a custom order</td>
+              <td>❌ Almost never: it breaks the expected order</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3>Focus management: an accessible modal</h3>
+        <p>
+          When a dialog opens, focus must move <strong>into</strong> it; when it closes, focus
+          must return to the button that opened it. The native <code>&lt;dialog&gt;</code>
+          element with <code>showModal()</code> does most of this for you: it traps focus,
+          closes on <kbd>Esc</kbd> and makes the rest of the page inert.
+        </p>
+
+        <div class="code-example">
+          <div class="example-label">Native &lt;dialog&gt; with focus return</div>
+          <pre><code class="language-html">&lt;button type="button" id="open"&gt;Delete file…&lt;/button&gt;
+
+&lt;dialog id="confirm" aria-labelledby="confirm-title"&gt;
+  &lt;h2 id="confirm-title"&gt;Delete this file?&lt;/h2&gt;
+  &lt;p&gt;This cannot be undone.&lt;/p&gt;
+  &lt;button type="button" id="cancel"&gt;Cancel&lt;/button&gt;
+  &lt;button type="button" id="delete"&gt;Delete&lt;/button&gt;
+&lt;/dialog&gt;
+
+&lt;script&gt;
+  const openBtn = document.getElementById('open');
+  const dialog = document.getElementById('confirm');
+
+  openBtn.addEventListener('click', () =&gt; {
+    dialog.showModal();  // focus moves to the first button automatically
+  });
+
+  document.getElementById('cancel').addEventListener('click', () =&gt; dialog.close());
+  document.getElementById('delete').addEventListener('click', () =&gt; {
+    console.log('File deleted');
+    dialog.close();
+  });
+
+  // Runs for Cancel, Delete AND the Esc key
+  dialog.addEventListener('close', () =&gt; {
+    openBtn.focus();
+    console.log('Dialog closed, focus returned to the opener');
+  });
+&lt;/script&gt;</code></pre>
+        </div>
+
+        <h2>4. ARIA: use it carefully</h2>
+        <p>
+          <strong>ARIA</strong> (Accessible Rich Internet Applications) attributes change what
+          assistive technology announces. They do <em>not</em> add behavior: <code>role="button"</code>
+          doesn't make a div focusable or clickable with Enter.
+        </p>
+
+        <div class="info-box important">
+          <div class="info-box-title">🥇 The first rule of ARIA</div>
+          <p>
+            If a native HTML element already does what you need, use it instead of ARIA.
+            "No ARIA is better than bad ARIA": incorrect roles make pages <em>less</em>
+            accessible than none at all.
+          </p>
+        </div>
+
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Attribute</th>
+              <th scope="col">Purpose</th>
+              <th scope="col">Example</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>aria-label</code></td>
+              <td>Names an element that has no visible text</td>
+              <td><code>&lt;button aria-label="Search"&gt;🔍&lt;/button&gt;</code></td>
+            </tr>
+            <tr>
+              <td><code>aria-labelledby</code></td>
+              <td>Uses another element's text as the name</td>
+              <td><code>&lt;dialog aria-labelledby="title"&gt;</code></td>
+            </tr>
+            <tr>
+              <td><code>aria-describedby</code></td>
+              <td>Adds extra description (hints, errors)</td>
+              <td><code>&lt;input aria-describedby="pw-hint"&gt;</code></td>
+            </tr>
+            <tr>
+              <td><code>aria-expanded</code></td>
+              <td>Says whether a menu/accordion is open</td>
+              <td><code>&lt;button aria-expanded="false"&gt;</code></td>
+            </tr>
+            <tr>
+              <td><code>aria-pressed</code></td>
+              <td>State of a toggle button</td>
+              <td><code>&lt;button aria-pressed="true"&gt;Bold&lt;/button&gt;</code></td>
+            </tr>
+            <tr>
+              <td><code>aria-current</code></td>
+              <td>Marks the current item in a set</td>
+              <td><code>&lt;a aria-current="page"&gt;</code></td>
+            </tr>
+            <tr>
+              <td><code>aria-live</code></td>
+              <td>Announces content that changes dynamically</td>
+              <td><code>&lt;div aria-live="polite"&gt;</code></td>
+            </tr>
+            <tr>
+              <td><code>aria-hidden="true"</code></td>
+              <td>Hides decorative content from screen readers</td>
+              <td><code>&lt;span aria-hidden="true"&gt;★&lt;/span&gt;</code></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="code-example">
+          <div class="example-label">A disclosure (show/hide) button with aria-expanded</div>
+          <pre><code class="language-html">&lt;button type="button" id="faq-toggle" aria-expanded="false" aria-controls="faq-answer"&gt;
+  What is accessibility?
+&lt;/button&gt;
+&lt;div id="faq-answer" hidden&gt;
+  &lt;p&gt;Making websites usable for everyone.&lt;/p&gt;
+&lt;/div&gt;
+
+&lt;script&gt;
+  const toggle = document.getElementById('faq-toggle');
+  const answer = document.getElementById('faq-answer');
+
+  toggle.addEventListener('click', () =&gt; {
+    const isOpen = toggle.getAttribute('aria-expanded') === 'true';
+    toggle.setAttribute('aria-expanded', String(!isOpen));
+    answer.hidden = isOpen;
+    console.log('aria-expanded =', toggle.getAttribute('aria-expanded'));
+  });
+&lt;/script&gt;</code></pre>
+        </div>
+
+        <h3>Live regions</h3>
+        <p>
+          When content changes without a page load (a toast, a cart counter, search results),
+          screen reader users don't notice unless you announce it. Put the message in an
+          element with <code>aria-live="polite"</code> (waits until the user is idle) or
+          <code>role="alert"</code> (interrupts immediately, for errors only).
+        </p>
+
+        <div class="code-example">
+          <div class="example-label">Announcing a cart update</div>
+          <pre><code class="language-html">&lt;button type="button" id="add"&gt;Add to cart&lt;/button&gt;
+&lt;p id="status" aria-live="polite"&gt;&lt;/p&gt;
+
+&lt;script&gt;
+  let count = 0;
+  document.getElementById('add').addEventListener('click', () =&gt; {
+    count++;
+    // The live region must already exist in the DOM; only its text changes
+    document.getElementById('status').textContent = `${count} item(s) in your cart`;
+    console.log('Announced:', `${count} item(s) in your cart`);
+  });
+&lt;/script&gt;</code></pre>
+        </div>
+
+        <h2>5. Visually hidden text</h2>
+        <p>
+          Sometimes text should be read by screen readers but not shown on screen. Don't use
+          <code>display: none</code> (that hides it from everyone). Use a visually-hidden class:
+        </p>
+
+        <div class="code-example">
+          <div class="example-label">The .visually-hidden utility</div>
+          <pre><code class="language-css">.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}</code></pre>
+        </div>
+
+        <div class="code-example">
+          <div class="example-label">Using it: give context to repeated links</div>
+          <pre><code class="language-html">&lt;!-- A screen reader's link list would otherwise show "Read more" three times --&gt;
+&lt;a href="/posts/css-grid"&gt;
+  Read more&lt;span class="visually-hidden"&gt; about CSS Grid&lt;/span&gt;
+&lt;/a&gt;</code></pre>
+        </div>
+
+        <h2>6. Color and contrast</h2>
+        <p>WCAG AA sets minimum contrast ratios between text and its background:</p>
+        <ul>
+          <li><strong>4.5 : 1</strong> for normal text</li>
+          <li><strong>3 : 1</strong> for large text (24px, or 18.66px bold) and for UI parts like input borders and focus rings</li>
+        </ul>
+
+        <div class="info-box warning">
+          <div class="info-box-title">⚠️ Never use color alone</div>
+          <p>
+            About 1 in 12 men has a color vision deficiency. "Fields in red are required" or a
+            red/green status dot means nothing to them. Add text, an icon or a pattern:
+            <code>Required *</code>, <code>✔ Paid</code>, <code>✖ Failed</code>.
+          </p>
+        </div>
+
+        <h3>Respect user preferences</h3>
+        <div class="code-example">
+          <div class="example-label">Reduced motion</div>
+          <pre><code class="language-css">/* Animations can cause dizziness and nausea for people with
+   vestibular disorders. Turn them off when the user asks. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}</code></pre>
+        </div>
+
+        <p>
+          Also: don't disable zoom (<code>user-scalable=no</code>), size text in <code>rem</code>
+          so it follows the user's font setting, and make touch targets at least
+          <strong>24×24px</strong> (44×44px is better).
+        </p>
+
+        <h2>7. Testing accessibility</h2>
+        <p>Automated tools catch only about a third of problems. Combine them with manual checks:</p>
+
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Check</th>
+              <th scope="col">How</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Keyboard only</td>
+              <td>Unplug the mouse. Can you reach and use everything with Tab, Enter, Space and Esc? Can you always see the focus?</td>
+            </tr>
+            <tr>
+              <td>Automated audit</td>
+              <td>Chrome DevTools → <strong>Lighthouse</strong> → Accessibility, or the free <strong>axe DevTools</strong> extension</td>
+            </tr>
+            <tr>
+              <td>Accessibility tree</td>
+              <td>DevTools → Elements → <strong>Accessibility</strong> pane shows each element's role and name</td>
+            </tr>
+            <tr>
+              <td>Screen reader</td>
+              <td><strong>NVDA</strong> (Windows, free), <strong>VoiceOver</strong> (macOS/iOS: <kbd>Cmd</kbd>+<kbd>F5</kbd>), <strong>TalkBack</strong> (Android)</td>
+            </tr>
+            <tr>
+              <td>Zoom</td>
+              <td>Zoom the browser to 200% and 400%. Nothing should overlap or require horizontal scrolling.</td>
+            </tr>
+            <tr>
+              <td>Contrast</td>
+              <td>DevTools color picker shows the contrast ratio; or WebAIM Contrast Checker</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="code-example">
+          <div class="example-label">Quick self-audit you can paste into any page's console</div>
+          <pre><code class="language-javascript">// Builds a small demo page, then audits it like you would a real one
+document.body.innerHTML = `
+  &lt;img src="logo.png"&gt;
+  &lt;img src="divider.png" alt=""&gt;
+  &lt;button&gt;&lt;/button&gt;
+  &lt;button&gt;Save&lt;/button&gt;
+  &lt;input id="name"&gt;
+`;
+
+// 1. Images without an alt attribute
+const noAlt = document.querySelectorAll('img:not([alt])');
+console.log('Images missing alt:', noAlt.length);
+
+// 2. Buttons without an accessible name
+const unnamed = [...document.querySelectorAll('button')].filter(
+  (btn) =&gt; !btn.textContent.trim() &amp;&amp; !btn.getAttribute('aria-label')
+);
+console.log('Buttons without a name:', unnamed.length);
+
+// 3. Inputs without a label
+const unlabeled = [...document.querySelectorAll('input')].filter(
+  (input) =&gt; !input.labels.length &amp;&amp; !input.getAttribute('aria-label')
+);
+console.log('Inputs without a label:', unlabeled.length);</code></pre>
+        </div>
+
+        <h2>Checklist</h2>
+        <div class="info-box tip">
+          <div class="info-box-title">✅ Before you ship a page</div>
+          <ul>
+            <li><code>&lt;html lang="…"&gt;</code> is set and the page has a meaningful <code>&lt;title&gt;</code></li>
+            <li>One <code>&lt;h1&gt;</code>, headings in order, landmarks used</li>
+            <li>All images have a suitable <code>alt</code></li>
+            <li>Every input has a visible <code>&lt;label&gt;</code></li>
+            <li>Clickable things are <code>&lt;button&gt;</code> or <code>&lt;a href&gt;</code>, not divs</li>
+            <li>Everything works with a keyboard and focus is always visible</li>
+            <li>Text contrast is at least 4.5:1, and color is never the only signal</li>
+            <li>Dynamic messages use a live region</li>
+            <li>Animations respect <code>prefers-reduced-motion</code></li>
+          </ul>
+        </div>
+
+        <h2>Practice exercise</h2>
+        <div class="info-box note">
+          <div class="info-box-title">🏋️ Fix the inaccessible card</div>
+          <p>Run the snippet below and fix every problem you find. There are at least six.</p>
+        </div>
+
+        <div class="code-example">
+          <div class="example-label">Exercise: find and fix the problems</div>
+          <pre><code class="language-html">&lt;div class="card"&gt;
+  &lt;img src="https://picsum.photos/300/150"&gt;
+  &lt;div class="title"&gt;Summer Sale&lt;/div&gt;
+  &lt;input placeholder="Your email"&gt;
+  &lt;div class="btn" onclick="console.log('Subscribed')"&gt;Subscribe&lt;/div&gt;
+  &lt;p style="color: #bbb;"&gt;Fields in red are required&lt;/p&gt;
+&lt;/div&gt;
+
+&lt;style&gt;
+  .btn { background: #2f6db5; color: #fff; padding: 8px; display: inline-block; cursor: pointer; }
+  input:focus { outline: none; }
+&lt;/style&gt;</code></pre>
+        </div>
+
+        <details>
+          <summary><strong>Show the hints</strong></summary>
+          <ol>
+            <li>The image has no <code>alt</code>.</li>
+            <li>The title should be a heading (<code>&lt;h2&gt;</code>).</li>
+            <li>The input has no <code>&lt;label&gt;</code> (the placeholder is not one).</li>
+            <li>The "button" is a div: not focusable, no role, no keyboard support.</li>
+            <li><code>outline: none</code> hides the focus indicator.</li>
+            <li><code>#bbb</code> on white is only about 1.9:1 contrast, and the hint relies on color.</li>
+          </ol>
+        </details>
+
+        <h2>Further reading</h2>
+        <ul>
+          <li><a href="https://developer.mozilla.org/en-US/docs/Learn/Accessibility" target="_blank" rel="noopener">MDN: Accessibility</a></li>
+          <li><a href="https://www.w3.org/WAI/WCAG22/quickref/" target="_blank" rel="noopener">WCAG 2.2 Quick Reference</a></li>
+          <li><a href="https://www.w3.org/WAI/ARIA/apg/" target="_blank" rel="noopener">ARIA Authoring Practices Guide (widget patterns)</a></li>
+          <li><a href="https://webaim.org/resources/contrastchecker/" target="_blank" rel="noopener">WebAIM Contrast Checker</a></li>
+        </ul>
+
         <div class="page-navigation">
-          <a href="../index.html" class="nav-button">← Back to Dashboard</a>
+          <a href="performance-optimization.html" class="nav-button">← Performance Optimization</a>
+          <a href="git-workflow.html" class="nav-button">Git &amp; GitHub →</a>
         </div>
 
       </div>
@@ -59,8 +660,6 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-css.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-jsx.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-json.min.js"></script>
   <script src="assets/script.js"></script>
 </body>
 </html>

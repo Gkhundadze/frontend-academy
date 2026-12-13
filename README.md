@@ -43,11 +43,11 @@ frontend-academy/
 │   ├── react-hooks.html
 │   └── ... (more lessons)
 ├── projects/                  # Practice projects
-│   ├── landing-page/         # Brief (README) — build it yourself
+│   ├── landing-page/         # Responsive product landing page
 │   ├── dark-mode/
-│   ├── burger-menu/          # Brief (README) — build it yourself
+│   ├── burger-menu/          # Accessible hamburger navigation
 │   ├── snake-game/
-│   ├── memory-game/          # Brief (README) — build it yourself
+│   ├── memory-game/          # Card-matching game with best scores
 │   ├── quiz-app/
 │   └── react-tic-tac-toe/    # React + Vite (npm install && npm run dev)
 └── README.md                  # This file
@@ -133,8 +133,8 @@ Build modern single-page applications:
 
 Industry best practices:
 
-- **Week 19**: Design thinking, working in teams, Git workflow
-- **Week 20**: Deployment, project presentation, portfolio
+- **Week 19**: Design thinking, user research, wireframing, performance, accessibility
+- **Week 20**: Git & GitHub, team collaboration, deployment, portfolio
 
 ## 💡 Key Features
 
