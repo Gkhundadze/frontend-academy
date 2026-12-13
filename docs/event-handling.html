@@ -41,9 +41,9 @@
         <table>
           <thead>
             <tr>
-              <th>Category</th>
-              <th>Events</th>
-              <th>Description</th>
+              <th scope="col">Category</th>
+              <th scope="col">Events</th>
+              <th scope="col">Description</th>
             </tr>
           </thead>
           <tbody>
@@ -91,8 +91,8 @@
 
         <div class="code-example">
           <div class="example-label">addEventListener() - Modern Approach</div>
-          <pre><code>// Syntax
-element.addEventListener(eventType, handlerFunction, options);
+          <pre><code>// Syntax (template):
+// element.addEventListener(eventType, handlerFunction, options);
 
 // Example: Click event
 const button = document.querySelector('#myButton');
@@ -169,7 +169,9 @@ button.onclick = function() {
 
         <div class="code-example">
           <div class="example-label">Event Object Properties</div>
-          <pre><code>button.addEventListener('click', function(event) {
+          <pre><code>const button = document.querySelector('button');
+
+button.addEventListener('click', function(event) {
   // event (or 'e') is the event object
 
   console.log(event.type);           // "click"
@@ -184,6 +186,7 @@ button.addEventListener('click', (e) => {
 });
 
 // Mouse event properties
+const element = document.querySelector('#box');
 element.addEventListener('click', (e) => {
   console.log(e.clientX);    // Mouse X coordinate (viewport)
   console.log(e.clientY);    // Mouse Y coordinate (viewport)
@@ -193,6 +196,7 @@ element.addEventListener('click', (e) => {
 });
 
 // Keyboard event properties
+const input = document.querySelector('#textInput');
 input.addEventListener('keydown', (e) => {
   console.log(e.key);         // Key that was pressed ("a", "Enter", "Escape")
   console.log(e.code);        // Physical key code ("KeyA", "Enter")
@@ -251,8 +255,8 @@ box.addEventListener('contextmenu', (e) => {
 });</code></pre>
         </div>
 
-        <div class="demo-section">
-          <div class="demo-title">Interactive Demo: Mouse Tracker</div>
+        <div class="code-example">
+          <div class="example-label">Try it: press ▶ Run, then move your mouse over the box in the preview</div>
           <pre><code>const tracker = document.querySelector('#tracker');
 const display = document.querySelector('#display');
 
@@ -352,7 +356,7 @@ input.addEventListener('input', (e) => {
   console.log('Current value:', e.target.value);
 
   // Real-time validation
-  if (e.target.value.length < 3) {
+  if (e.target.value.length &lt; 3) {
     console.log('Username too short');
   }
 });
@@ -599,18 +603,22 @@ button.addEventListener('click', () => {
         <div class="code-example">
           <div class="example-label">preventDefault()</div>
           <pre><code>// Prevent form submission
+const form = document.querySelector('form');
+
 form.addEventListener('submit', (e) => {
   e.preventDefault();
   console.log('Form not submitted - handling with JS');
 });
 
 // Prevent link navigation
+const link = document.querySelector('a');
 link.addEventListener('click', (e) => {
   e.preventDefault();
   console.log('Link not followed');
 });
 
 // Prevent context menu
+const element = document.querySelector('#box');
 element.addEventListener('contextmenu', (e) => {
   e.preventDefault();
   console.log('Custom context menu here');
@@ -883,8 +891,8 @@ window.addEventListener('scroll', handleScroll);</code></pre>
 
         <!-- Navigation -->
         <div class="page-navigation">
-          <a href="dom-manipulation.html" class="nav-button">← DOM Manipulation</a>
-          <a href="canvas-basics.html" class="nav-button">Canvas & Animation →</a>
+          <a href="web-storage.html" class="nav-button">← Web Storage API</a>
+          <a href="async-javascript.html" class="nav-button">Async JavaScript →</a>
         </div>
 
       </div>

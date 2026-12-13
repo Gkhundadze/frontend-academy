@@ -21,7 +21,7 @@
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.09em;
-      color: var(--accent-color);
+      color: var(--accent-text);
       margin-bottom: 1rem;
       display: flex;
       align-items: center;
@@ -36,8 +36,8 @@
     .pseudo-tag {
       display: inline-block;
       padding: 0.15rem 0.55rem;
-      background: var(--primary-color);
-      color: white;
+      background: var(--primary-fill);
+      color: var(--on-primary);
       border-radius: 4px;
       font-size: 0.78rem;
       font-family: monospace;
@@ -88,14 +88,14 @@
       font-weight: 700;
       margin-bottom: 0.6rem;
     }
-    .badge-pseudo-class { background: rgba(74,144,226,0.15); color: var(--primary-color); }
-    .badge-pseudo-elem  { background: rgba(80,200,120,0.15); color: var(--accent-color); }
+    .badge-pseudo-class { background: rgba(74,144,226,0.15); color: var(--primary-text); }
+    .badge-pseudo-elem  { background: rgba(80,200,120,0.15); color: var(--accent-text); }
 
     /* ── :hover ── */
     .demo-hover-btn {
       padding: 0.6rem 1.4rem;
-      background: var(--primary-color);
-      color: white;
+      background: var(--primary-fill);
+      color: var(--on-primary);
       border: none;
       border-radius: 6px;
       font-size: 1rem;
@@ -137,25 +137,25 @@
     }
     .demo-hover-nav a:last-child { border-right: none; }
     .demo-hover-nav a:hover {
-      background: var(--primary-color);
-      color: white;
+      background: var(--primary-fill);
+      color: var(--on-primary);
     }
 
     /* ── :active ── */
     .demo-active-btn {
       padding: 0.6rem 1.4rem;
-      background: var(--accent-color);
-      color: white;
+      background: var(--success);
+      color: var(--text-inverse);
       border: none;
       border-radius: 6px;
       font-size: 1rem;
       cursor: pointer;
       transition: transform 0.08s, box-shadow 0.08s;
-      box-shadow: 0 4px 0 #2e8a50;
+      box-shadow: 0 4px 0 var(--success-border);
     }
     .demo-active-btn:active {
       transform: translateY(3px);
-      box-shadow: 0 1px 0 #2e8a50;
+      box-shadow: 0 1px 0 var(--success-border);
     }
 
     /* ── :focus ── */
@@ -198,7 +198,7 @@
       outline-offset: 3px;
     }
     .demo-fv-link {
-      color: var(--primary-color);
+      color: var(--primary-text);
       text-decoration: underline;
       cursor: pointer;
       outline: none;
@@ -297,8 +297,8 @@
     }
     .demo-dis-btn {
       padding: 0.55rem 1.2rem;
-      background: var(--primary-color);
-      color: white;
+      background: var(--primary-fill);
+      color: var(--on-primary);
       border: none;
       border-radius: 6px;
       font-size: 0.95rem;
@@ -369,12 +369,12 @@
     .demo-styled-list li:first-child {
       background: rgba(74,144,226,0.12);
       font-weight: 700;
-      color: var(--primary-color);
+      color: var(--primary-text);
     }
     .demo-styled-list li:last-child {
       background: rgba(80,200,120,0.12);
       font-weight: 700;
-      color: var(--accent-color);
+      color: var(--accent-text);
     }
     .demo-styled-list li:nth-child(even):not(:first-child):not(:last-child) {
       background: var(--bg-secondary);
@@ -398,12 +398,12 @@
     .demo-nth-item.highlight {
       background: rgba(74,144,226,0.15);
       border-color: var(--primary-color);
-      color: var(--primary-color);
+      color: var(--primary-text);
     }
     .demo-nth-item.highlight-3n {
       background: rgba(80,200,120,0.15);
-      border-color: var(--accent-color);
-      color: var(--accent-color);
+      border-color: var(--accent-text);
+      color: var(--accent-text);
     }
 
     .demo-not-pills {
@@ -425,8 +425,8 @@
     }
     .demo-not-pills li:not(.is-active) { opacity: 0.35; }
     .demo-not-pills li.is-active {
-      background: var(--primary-color);
-      color: white;
+      background: var(--primary-fill);
+      color: var(--on-primary);
       border-color: var(--primary-color);
       opacity: 1;
     }
@@ -485,7 +485,7 @@
       background: var(--bg-primary);
     }
     .demo-is-box :is(h3, h4, h5) {
-      color: var(--primary-color);
+      color: var(--primary-text);
       margin: 0 0 0.4rem;
     }
     .demo-is-box p { margin: 0; font-size: 0.9rem; color: var(--text-secondary); }
@@ -500,12 +500,12 @@
     .mistake-card {
       padding: 1.2rem;
       border-radius: 8px;
-      border-left: 4px solid #e06c75;
+      border-left: 4px solid var(--danger);
       background: var(--bg-secondary);
     }
     .mistake-card h4 {
       margin: 0 0 0.5rem;
-      color: #e06c75;
+      color: var(--danger);
       font-size: 0.95rem;
     }
     .mistake-card p {
@@ -635,7 +635,7 @@ nav a:hover {
             <div class="demo-row">
               <button class="demo-hover-btn">Hover me</button>
               <div class="demo-hover-card">Hover this card</div>
-              <nav class="demo-hover-nav">
+              <nav class="demo-hover-nav" aria-label="Demo navigation">
                 <a href="#">Home</a>
                 <a href="#">About</a>
                 <a href="#">Work</a>
@@ -664,12 +664,12 @@ nav a:hover {
           <div class="code-example">
             <pre><code>/* 3D press illusion */
 .btn {
-  box-shadow: 0 4px 0 #2e8a50;
+  box-shadow: 0 4px 0 var(--success-border);
   transition: transform 0.08s, box-shadow 0.08s;
 }
 .btn:active {
   transform: translateY(3px);
-  box-shadow: 0 1px 0 #2e8a50;
+  box-shadow: 0 1px 0 var(--success-border);
 }</code></pre>
           </div>
 
@@ -1028,9 +1028,9 @@ li:nth-child(-n+3) { font-weight: bold; } /* first 3 only */</code></pre>
           <table>
             <thead>
               <tr>
-                <th>Formula</th>
-                <th>Selects</th>
-                <th>Use case</th>
+                <th scope="col">Formula</th>
+                <th scope="col">Selects</th>
+                <th scope="col">Use case</th>
               </tr>
             </thead>
             <tbody>
@@ -1122,7 +1122,7 @@ p:not(.intro):not(.note) {
         <!-- ============================================================
              SECTION 4 — LINK PSEUDO-CLASSES
         ============================================================= -->
-        <h2>4. Link Pseudo-Classes</h2>
+        <h2 id="lvha">4. Link Pseudo-Classes</h2>
         <p class="section-intro">
           These four pseudo-classes target the lifecycle states of
           <code>&lt;a&gt;</code> elements. The order you write them matters.

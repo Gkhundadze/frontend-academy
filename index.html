@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Complete Frontend Development Course - Learn HTML, CSS, JavaScript, and React from scratch">
   <title>Frontend Development Course - Complete Learning Path</title>
-  <!-- Prism.js Syntax Highlighting (Okaidia Theme) -->
+  <!-- Prism.js syntax highlighting (colors are overridden by the course code tokens in style.css) -->
   <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-okaidia.min.css" rel="stylesheet" />
   <link rel="stylesheet" href="docs/assets/style.css">
   <link rel="icon" href="favicon.ico">
@@ -16,16 +16,19 @@
 
     <!-- Hero Section -->
     <section class="hero-section">
-      <h1>🚀 Frontend Development Course</h1>
-      <p>Master modern web development from HTML basics to React applications</p>
-      <p style="font-size: 1rem; margin-top: 1rem; opacity: 0.9;">
-        20 weeks • 4 major projects • Complete learning path
-      </p>
+      <p class="hero-eyebrow">Frontend Academy</p>
+      <h1>Frontend Development Course</h1>
+      <p>Master modern web development, from HTML basics to React applications.</p>
+      <p class="hero-meta">20 weeks · Hands-on projects · Complete learning path</p>
+      <div class="hero-actions">
+        <a href="docs/web-fundamentals.html" class="btn">Start learning →</a>
+        <a href="#projects" class="btn btn-secondary">Browse projects</a>
+      </div>
     </section>
 
     <!-- Course Overview -->
     <section class="content-wrapper">
-      <h2>📚 Course Overview</h2>
+      <h2>Course Overview</h2>
       <p>
         This comprehensive course takes you from complete beginner to proficient frontend developer.
         You'll learn by building real projects, with clear explanations and hands-on practice every step of the way.
@@ -69,18 +72,21 @@
             <li><a href="docs/javascript-objects-arrays.html">Objects & Arrays</a></li>
             <li><a href="docs/array-methods.html">Array Methods</a></li>
             <li><a href="docs/dom-manipulation.html">DOM Manipulation</a></li>
+            <li><a href="docs/web-storage.html">Web Storage API</a></li>
             <li><a href="docs/event-handling.html">Event Handling</a></li>
-            <li><a href="docs/canvas-basics.html">Canvas & Animation</a></li>
             <li><a href="docs/async-javascript.html">Async JavaScript</a></li>
             <li><a href="docs/fetch-api.html">Working with APIs</a></li>
             <li><a href="docs/advanced-javascript.html">Advanced JavaScript</a></li>
             <li><a href="docs/modern-javascript.html">Modern JS (ES6+)</a></li>
             <li><a href="docs/javascript-classes.html">JavaScript Classes</a></li>
+            <li><a href="docs/canvas-basics.html">Canvas & Animation</a></li>
           </ul>
           <p><strong>Projects:</strong>
             <a href="projects/dark-mode/index.html">Dark Mode</a>,
             <a href="projects/burger-menu/index.html">Burger Menu</a>,
-            <a href="projects/snake-game/index.html">Snake Game</a>
+            <a href="projects/snake-game/index.html">Snake Game</a>,
+            <a href="projects/memory-game/index.html">Memory Game</a>,
+            <a href="projects/quiz-app/index.html">Quiz App</a>
           </p>
         </div>
 
@@ -100,12 +106,12 @@
             <li>
               <a href="docs/react-hooks-usecontext.html">useContext Hook</a>
             </li>
-            <li><a href="docs/tailwind-css.html">Tailwind CSS</a></li>
             <li><a href="docs/react-context.html">Context API</a></li>
+            <li><a href="docs/tailwind-css.html">Tailwind CSS</a></li>
           </ul>
           <p><strong>Projects:</strong>
             <a href="projects/react-tic-tac-toe/index.html">Tic Tac Toe</a>,
-            <a href="projects/react-movie-app/index.html">Movie App</a>
+            Movie App <em>(coming soon)</em>
           </p>
         </div>
 
@@ -118,18 +124,18 @@
             <li><a href="docs/design-thinking-intro.html">Design Thinking</a></li>
             <li><a href="docs/user-research.html">User Research & Personas</a></li>
             <li><a href="docs/wireframing.html">Wireframing & Prototyping</a></li>
+            <li><a href="docs/performance-optimization.html">Performance Optimization</a></li>
+            <li><a href="docs/accessibility.html">Web Accessibility</a></li>
             <li><a href="docs/git-workflow.html">Git & GitHub</a></li>
             <li><a href="docs/team-collaboration.html">Team Collaboration</a></li>
             <li><a href="docs/deployment.html">Deployment</a></li>
-            <li><a href="docs/accessibility.html">Web Accessibility</a></li>
-            <li><a href="docs/performance-optimization.html">Performance Optimization</a></li>
           </ul>
           <p><strong>Final:</strong> Portfolio Showcase</p>
         </div>
       </div>
 
       <!-- Practice Projects Section -->
-      <h2 style="margin-top: 3rem;">🛠️ Practice Projects</h2>
+      <h2 id="projects">Practice Projects</h2>
       <p>
         Hands-on projects to reinforce your learning. Each project includes starter code,
         detailed comments, and step-by-step guidance.
@@ -139,7 +145,7 @@
       <div class="project-grid">
         <div class="project-card">
           <h4><a href="projects/landing-page/index.html">Landing Page</a></h4>
-          <p>Responsive product landing page using Flexbox and Grid</p>
+          <p>Responsive product landing page using Flexbox and Grid (<a href="projects/landing-page/README.md">brief</a>)</p>
         </div>
       </div>
 
@@ -151,7 +157,7 @@
         </div>
         <div class="project-card">
           <h4><a href="projects/burger-menu/index.html">Burger Menu</a></h4>
-          <p>Responsive navigation with smooth animations</p>
+          <p>Accessible responsive navigation with smooth animations (<a href="projects/burger-menu/README.md">brief</a>)</p>
         </div>
         <div class="project-card">
           <h4><a href="projects/snake-game/index.html">Snake Game</a></h4>
@@ -159,11 +165,11 @@
         </div>
         <div class="project-card">
           <h4><a href="projects/memory-game/index.html">Memory Game</a></h4>
-          <p>Card matching game with scoring system</p>
+          <p>Card matching game with difficulty levels and best scores (<a href="projects/memory-game/README.md">brief</a>)</p>
         </div>
         <div class="project-card">
           <h4><a href="projects/quiz-app/index.html">Quiz Application</a></h4>
-          <p>Interactive quiz with API integration</p>
+          <p>Timed multiple-choice quiz with scoring and answer review</p>
         </div>
       </div>
 
@@ -171,23 +177,23 @@
       <div class="project-grid">
         <div class="project-card">
           <h4><a href="projects/react-tic-tac-toe/index.html">Tic Tac Toe</a></h4>
-          <p>Classic game with state management</p>
+          <p>Classic game with state management (React + Vite: run with <code>npm run dev</code>)</p>
         </div>
         <div class="project-card">
-          <h4><a href="projects/react-movie-app/index.html">Movie Database App</a></h4>
-          <p>Search movies using external API</p>
+          <h4>Movie Database App</h4>
+          <p>Search movies using external API <em>(coming soon)</em></p>
         </div>
         <div class="project-card">
-          <h4><a href="projects/react-mini-ecommerce/index.html">Mini E-commerce</a></h4>
-          <p>Shopping cart with Context API</p>
+          <h4>Mini E-commerce</h4>
+          <p>Shopping cart with Context API <em>(coming soon)</em></p>
         </div>
       </div>
 
       <!-- Getting Started Section -->
-      <section style="margin-top: 3rem; padding: 2rem; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 12px; color: white;">
-        <h2 style="color: white; border: none;">🎯 Getting Started</h2>
-        <ol style="color: white; line-height: 2;">
-          <li>Start with <a href="docs/web-fundamentals.html" style="color: #ffd700; border-bottom: 1px solid #ffd700;">Web Fundamentals</a></li>
+      <section class="getting-started" aria-labelledby="getting-started-title">
+        <h2 id="getting-started-title">Getting Started</h2>
+        <ol>
+          <li>Start with <a href="docs/web-fundamentals.html">Web Fundamentals</a></li>
           <li>Follow the course sequentially from Week 1 to Week 20</li>
           <li>Complete each practice project before moving to the next section</li>
           <li>Read all code comments carefully - they contain important explanations</li>
@@ -196,13 +202,13 @@
       </section>
 
       <!-- Additional Resources -->
-      <section style="margin-top: 2rem;">
-        <h2>📖 Additional Resources</h2>
+      <section>
+        <h2>Additional Resources</h2>
         <ul>
-          <li><a href="https://developer.mozilla.org/en-US/" target="_blank">MDN Web Docs</a> - Comprehensive web development documentation</li>
-          <li><a href="https://flexboxfroggy.com/" target="_blank">Flexbox Froggy</a> - Learn Flexbox through a game</li>
-          <li><a href="https://cssgridgarden.com/" target="_blank">Grid Garden</a> - Learn CSS Grid through a game</li>
-          <li><a href="https://react.dev/" target="_blank">React Documentation</a> - Official React docs</li>
+          <li><a href="https://developer.mozilla.org/en-US/" target="_blank" rel="noopener">MDN Web Docs</a> - Comprehensive web development documentation</li>
+          <li><a href="https://flexboxfroggy.com/" target="_blank" rel="noopener">Flexbox Froggy</a> - Learn Flexbox through a game</li>
+          <li><a href="https://cssgridgarden.com/" target="_blank" rel="noopener">Grid Garden</a> - Learn CSS Grid through a game</li>
+          <li><a href="https://react.dev/" target="_blank" rel="noopener">React Documentation</a> - Official React docs</li>
         </ul>
       </section>
 

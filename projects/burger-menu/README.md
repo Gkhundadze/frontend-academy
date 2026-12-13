@@ -2,6 +2,8 @@
 
 A responsive hamburger menu that toggles mobile navigation with smooth animations.
 
+> **Reference solution included.** Open `index.html` in a browser and make the window narrower than 768px to see a finished example. Try building your own version from the steps below first, then compare.
+
 ## Learning Objectives
 
 - DOM manipulation

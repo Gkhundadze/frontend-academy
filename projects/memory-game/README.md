@@ -2,6 +2,8 @@
 
 A classic card-matching memory game built with JavaScript.
 
+> **Reference solution included.** Open `index.html` in a browser to play a finished example with three difficulty levels and saved best scores. Try building your own version from the steps below first, then compare.
+
 ## Learning Objectives
 
 - Array manipulation and shuffling

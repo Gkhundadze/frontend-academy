@@ -10,72 +10,440 @@
 </head>
 <body>
   <div class="docs-container">
+
+    <!-- Shared sidebar (rendered by sidebar.js) -->
     <nav class="sidebar" data-current-title="Web Storage API"></nav>
+
     <main class="main-content">
       <div class="content-wrapper">
-        <h1>💾 Web Storage API</h1>
-        <p>The Web Storage API provides mechanisms by which browsers can store key/value pairs, in a much more intuitive fashion than using cookies.</p>
 
-        <h2>localStorage vs sessionStorage</h2>
+        <h1>💾 Web Storage API</h1>
+
+        <p>
+          The <strong>Web Storage API</strong> lets a website save small pieces of data
+          (key/value pairs) in the user's browser. The data survives page reloads, so you can
+          remember a theme choice, a shopping cart, a draft or a high score without a server.
+        </p>
+
         <div class="info-box note">
-          <div class="info-box-title">Key Difference</div>
-          <p><strong>localStorage:</strong> Persists even when the browser is closed and reopened.<br>
-          <strong>sessionStorage:</strong> Is cleared when the page session ends (when the tab is closed).</p>
+          <div class="info-box-title">📌 What you'll learn</div>
+          <ul>
+            <li>The difference between <code>localStorage</code> and <code>sessionStorage</code></li>
+            <li>Saving, reading, updating and deleting data</li>
+            <li>Storing objects and arrays with JSON</li>
+            <li>Handling errors and missing data safely</li>
+            <li>Syncing between tabs with the <code>storage</code> event</li>
+            <li>What you should <em>never</em> put in storage</li>
+          </ul>
         </div>
 
+        <h2>localStorage vs sessionStorage</h2>
+        <p>Both have exactly the same methods. The difference is how long the data lives:</p>
+
+        <table>
+          <thead>
+            <tr>
+              <th scope="col"></th>
+              <th scope="col"><code>localStorage</code></th>
+              <th scope="col"><code>sessionStorage</code></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Lifetime</strong></td>
+              <td>Until the code or the user deletes it</td>
+              <td>Until the tab is closed</td>
+            </tr>
+            <tr>
+              <td><strong>Shared between tabs?</strong></td>
+              <td>Yes, all tabs of the same site</td>
+              <td>No, each tab has its own</td>
+            </tr>
+            <tr>
+              <td><strong>Size limit</strong></td>
+              <td colspan="2">About 5 MB per origin (protocol + domain + port)</td>
+            </tr>
+            <tr>
+              <td><strong>Typical use</strong></td>
+              <td>Theme, language, cart, saved progress</td>
+              <td>Multi-step form data, one-time messages</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h2>The basic methods</h2>
         <div class="code-example">
-          <div class="example-label">Basic Storage Usage</div>
-          <pre><code>// 1. Save data to localStorage
+          <div class="example-label">Save, read, remove, clear</div>
+          <pre><code class="language-javascript">// 1. Save a value under a key
 localStorage.setItem('username', 'JohnDoe');
 
-// 2. Read data from localStorage
+// 2. Read it back (returns null if the key doesn't exist)
 const name = localStorage.getItem('username');
-console.log('Saved name:', name);
+console.log('Saved name:', name);              // JohnDoe
+console.log('Missing key:', localStorage.getItem('nope')); // null
 
-// 3. Remove specific item
+// 3. Remove one item
 localStorage.removeItem('username');
+console.log('After remove:', localStorage.getItem('username')); // null
 
-// 4. Clear ALL items in localStorage
+// 4. Remove EVERYTHING this site saved (use with care)
 localStorage.clear();</code></pre>
         </div>
 
-        <h2>Storing Objects and Arrays</h2>
-        <p>Web Storage can only store <strong>Strings</strong>. If you want to store objects or arrays, you must convert them using JSON!</p>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Method / property</th>
+              <th scope="col">What it does</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>setItem(key, value)</code></td><td>Saves or overwrites a value</td></tr>
+            <tr><td><code>getItem(key)</code></td><td>Returns the value, or <code>null</code></td></tr>
+            <tr><td><code>removeItem(key)</code></td><td>Deletes one key</td></tr>
+            <tr><td><code>clear()</code></td><td>Deletes all keys of this origin</td></tr>
+            <tr><td><code>key(index)</code></td><td>Returns the name of the key at a position</td></tr>
+            <tr><td><code>length</code></td><td>Number of stored keys</td></tr>
+          </tbody>
+        </table>
+
+        <h2>Everything is a string</h2>
+        <p>
+          Web Storage can only store <strong>strings</strong>. Numbers and booleans are converted
+          automatically, which leads to classic bugs:
+        </p>
+
         <div class="code-example">
-          <div class="example-label">Using JSON.stringify and JSON.parse</div>
-          <pre><code>const userPrefs = {
+          <div class="example-label">The string trap</div>
+          <pre><code class="language-javascript">localStorage.setItem('score', 10);
+localStorage.setItem('muted', false);
+
+const score = localStorage.getItem('score');
+console.log(score, typeof score);   // 10 string
+console.log(score + 5);             // 105  ← string concatenation!
+console.log(Number(score) + 5);     // 15   ✅
+
+const muted = localStorage.getItem('muted');
+console.log(muted);                 // false (the STRING "false")
+if (muted) {
+  console.log('This runs, because "false" is a non-empty string!');
+}
+console.log(muted === 'true');      // false ✅ compare as a string
+
+localStorage.removeItem('score');
+localStorage.removeItem('muted');</code></pre>
+        </div>
+
+        <h2>Storing objects and arrays</h2>
+        <p>
+          Convert objects and arrays to a string with <code>JSON.stringify()</code> before saving,
+          and back with <code>JSON.parse()</code> when reading.
+        </p>
+
+        <div class="code-example">
+          <div class="example-label">JSON.stringify and JSON.parse</div>
+          <pre><code class="language-javascript">const userPrefs = {
   theme: 'dark',
   fontSize: 16,
   notifications: true
 };
 
-// ❌ BAD: This will just store the string "[object Object]"
-// localStorage.setItem('prefs', userPrefs);
+// ❌ BAD: stores the useless string "[object Object]"
+localStorage.setItem('prefsBad', userPrefs);
+console.log(localStorage.getItem('prefsBad'));
 
-// ✅ GOOD: Convert to string first
+// ✅ GOOD: convert to a JSON string first
 localStorage.setItem('prefs', JSON.stringify(userPrefs));
+console.log(localStorage.getItem('prefs'));
 
-// Read it back and convert it back to an Object
-const savedPrefsString = localStorage.getItem('prefs');
+// Read it back and convert it to an object again
+const saved = localStorage.getItem('prefs');
+if (saved) {
+  const prefs = JSON.parse(saved);
+  console.log('Restored theme:', prefs.theme);
+  console.log('Font size + 2:', prefs.fontSize + 2); // numbers stay numbers inside JSON
+}
 
-if (savedPrefsString) {
-  const prefsObj = JSON.parse(savedPrefsString);
-  console.log('Restored theme:', prefsObj.theme);
-}</code></pre>
+localStorage.removeItem('prefsBad');
+localStorage.removeItem('prefs');</code></pre>
         </div>
+
+        <h2>Safe helper functions</h2>
+        <p>Real-world code has to handle three problems:</p>
+        <ul>
+          <li>The key doesn't exist yet (first visit) → <code>getItem</code> returns <code>null</code></li>
+          <li>The saved text is broken (old format, edited by hand) → <code>JSON.parse</code> throws</li>
+          <li>Storage is full or blocked (quota exceeded, some privacy modes) → <code>setItem</code> throws</li>
+        </ul>
+
+        <div class="code-example">
+          <div class="example-label">A tiny storage utility you can reuse in projects</div>
+          <pre><code class="language-javascript">function loadJSON(key, fallback) {
+  try {
+    const raw = localStorage.getItem(key);
+    return raw === null ? fallback : JSON.parse(raw);
+  } catch (error) {
+    console.warn(`Could not read "${key}":`, error.message);
+    return fallback;
+  }
+}
+
+function saveJSON(key, value) {
+  try {
+    localStorage.setItem(key, JSON.stringify(value));
+    return true;
+  } catch (error) {
+    // QuotaExceededError, or storage disabled by the browser
+    console.warn(`Could not save "${key}":`, error.message);
+    return false;
+  }
+}
+
+// First visit: nothing saved yet → we get the fallback
+console.log(loadJSON('cart', []));                  // []
+
+saveJSON('cart', [{ id: 1, name: 'Keyboard', qty: 2 }]);
+console.log(loadJSON('cart', []));                  // [ { id: 1, name: 'Keyboard', qty: 2 } ]
+
+// Corrupted data doesn't crash the app
+localStorage.setItem('cart', '{broken json');
+console.log(loadJSON('cart', []));                  // [] plus a warning
+
+localStorage.removeItem('cart');</code></pre>
+        </div>
+
+        <h2>Updating stored data</h2>
+        <p>
+          You can't change one property inside a stored object directly. The pattern is always
+          <strong>read → change → write back</strong>:
+        </p>
+
+        <div class="code-example">
+          <div class="example-label">Adding to a saved list</div>
+          <pre><code class="language-javascript">function addFavorite(movie) {
+  const favorites = JSON.parse(localStorage.getItem('favorites')) || [];  // read
+  if (!favorites.includes(movie)) {
+    favorites.push(movie);                                                // change
+  }
+  localStorage.setItem('favorites', JSON.stringify(favorites));           // write
+  return favorites;
+}
+
+addFavorite('Inception');
+addFavorite('Interstellar');
+console.log(addFavorite('Inception'));   // [ 'Inception', 'Interstellar' ] (no duplicate)
+
+localStorage.removeItem('favorites');</code></pre>
+        </div>
+
+        <h2>Listing all keys</h2>
+        <div class="code-example">
+          <div class="example-label">Loop over everything in storage</div>
+          <pre><code class="language-javascript">localStorage.setItem('app:theme', 'dark');
+localStorage.setItem('app:lang', 'ka');
+
+// Option 1: key(index) and length
+for (let i = 0; i &lt; localStorage.length; i++) {
+  const key = localStorage.key(i);
+  console.log(key, '=', localStorage.getItem(key));
+}
+
+// Option 2: Object.keys()
+const appKeys = Object.keys(localStorage).filter((key) =&gt; key.startsWith('app:'));
+console.log(appKeys);
+
+// Prefixing keys ("app:") lets you clean up only YOUR data
+appKeys.forEach((key) =&gt; localStorage.removeItem(key));</code></pre>
+        </div>
+
+        <h2>sessionStorage in practice</h2>
+        <div class="code-example">
+          <div class="example-label">Keep a multi-step form alive during reloads</div>
+          <pre><code class="language-html">&lt;label for="draft"&gt;Message (survives reload, gone when the tab closes):&lt;/label&gt;
+&lt;textarea id="draft" rows="4" cols="40"&gt;&lt;/textarea&gt;
+
+&lt;script&gt;
+  const draft = document.getElementById('draft');
+
+  // Restore on load
+  draft.value = sessionStorage.getItem('draft') || '';
+
+  // Save on every keystroke
+  draft.addEventListener('input', () =&gt; {
+    sessionStorage.setItem('draft', draft.value);
+    console.log('Draft saved:', draft.value.length, 'characters');
+  });
+&lt;/script&gt;</code></pre>
+        </div>
+
+        <h2>Syncing tabs: the <code>storage</code> event</h2>
+        <p>
+          When one tab changes <code>localStorage</code>, every <strong>other</strong> tab of the
+          same site receives a <code>storage</code> event. Use it to keep tabs in sync (for
+          example: log out everywhere, or update the cart badge).
+        </p>
+
+        <div class="code-example">
+          <div class="example-label">Listening for changes from other tabs</div>
+          <pre><code class="language-javascript">window.addEventListener('storage', (event) =&gt; {
+  // event.key      → which key changed (null if clear() was called)
+  // event.oldValue → previous value
+  // event.newValue → new value (null if removed)
+  if (event.key === 'theme') {
+    document.documentElement.dataset.theme = event.newValue;
+    console.log('Theme changed in another tab:', event.newValue);
+  }
+});
+
+console.log('Open this page in two tabs and change the theme in one of them.');</code></pre>
+        </div>
+
+        <div class="info-box note">
+          <div class="info-box-title">📌 Not in the same tab</div>
+          <p>
+            The tab that made the change does <strong>not</strong> receive its own
+            <code>storage</code> event. Update your own UI directly after calling
+            <code>setItem</code>.
+          </p>
+        </div>
+
+        <h2>Full example: a persistent to-do list</h2>
+        <div class="code-example">
+          <div class="example-label">Run it, add tasks, then run it again: they're still there</div>
+          <pre><code class="language-html">&lt;form id="todo-form"&gt;
+  &lt;label for="todo-input"&gt;New task&lt;/label&gt;
+  &lt;input id="todo-input" required&gt;
+  &lt;button type="submit"&gt;Add&lt;/button&gt;
+&lt;/form&gt;
+&lt;ul id="todo-list"&gt;&lt;/ul&gt;
+&lt;button type="button" id="clear"&gt;Clear all&lt;/button&gt;
+
+&lt;script&gt;
+  const KEY = 'demo:todos';
+  const form = document.getElementById('todo-form');
+  const input = document.getElementById('todo-input');
+  const list = document.getElementById('todo-list');
+
+  let todos = JSON.parse(localStorage.getItem(KEY)) || [];
+
+  function save() {
+    localStorage.setItem(KEY, JSON.stringify(todos));
+  }
+
+  function render() {
+    list.innerHTML = '';
+    todos.forEach((todo, index) =&gt; {
+      const li = document.createElement('li');
+      const label = document.createElement('label');
+      const checkbox = document.createElement('input');
+      checkbox.type = 'checkbox';
+      checkbox.checked = todo.done;
+      checkbox.addEventListener('change', () =&gt; {
+        todos[index].done = checkbox.checked;
+        save();
+      });
+      label.append(checkbox, ' ', todo.text);  // textContent-safe: no innerHTML with user input
+      li.append(label);
+      list.append(li);
+    });
+    console.log(`${todos.length} task(s) loaded from localStorage`);
+  }
+
+  form.addEventListener('submit', (event) =&gt; {
+    event.preventDefault();
+    todos.push({ text: input.value.trim(), done: false });
+    input.value = '';
+    save();
+    render();
+  });
+
+  document.getElementById('clear').addEventListener('click', () =&gt; {
+    todos = [];
+    localStorage.removeItem(KEY);
+    render();
+  });
+
+  render();
+&lt;/script&gt;</code></pre>
+        </div>
+
+        <h2>Security and limits</h2>
+        <div class="info-box warning">
+          <div class="info-box-title">⚠️ Never store sensitive data</div>
+          <p>
+            Any JavaScript running on your page can read <code>localStorage</code>, including a
+            malicious script injected through an XSS bug or a compromised third-party library.
+            Don't store passwords, credit card numbers or long-lived authentication tokens there.
+            Sessions are usually kept in <code>HttpOnly</code> cookies, which JavaScript can't read.
+          </p>
+        </div>
+
+        <ul>
+          <li><strong>Synchronous:</strong> every call blocks the page for a moment. Fine for small data, slow for megabytes.</li>
+          <li><strong>~5 MB limit</strong> per origin. For large or structured data (offline apps, files) use <strong>IndexedDB</strong>.</li>
+          <li><strong>Per origin:</strong> <code>http://site.com</code> and <code>https://site.com</code> have separate storage.</li>
+          <li><strong>Can be cleared</strong> at any time by the user or the browser. Treat it as a convenience, not a database.</li>
+        </ul>
+
+        <h3>Storage options compared</h3>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col"></th>
+              <th scope="col">localStorage</th>
+              <th scope="col">sessionStorage</th>
+              <th scope="col">Cookies</th>
+              <th scope="col">IndexedDB</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Capacity</strong></td><td>~5 MB</td><td>~5 MB</td><td>~4 KB each</td><td>Hundreds of MB+</td></tr>
+            <tr><td><strong>Sent to the server</strong></td><td>No</td><td>No</td><td>Yes, with every request</td><td>No</td></tr>
+            <tr><td><strong>API</strong></td><td>Simple, sync</td><td>Simple, sync</td><td>Awkward string</td><td>Async, complex</td></tr>
+            <tr><td><strong>Good for</strong></td><td>Preferences, small state</td><td>Per-tab temporary state</td><td>Sessions (HttpOnly)</td><td>Offline data, files</td></tr>
+          </tbody>
+        </table>
+
+        <h2>Inspecting storage in DevTools</h2>
+        <p>
+          Open DevTools (<kbd>F12</kbd>) → <strong>Application</strong> tab →
+          <strong>Storage → Local storage / Session storage</strong>. You can see, edit and delete
+          every key. This is the fastest way to debug storage problems.
+        </p>
+
+        <h2>Practice exercise</h2>
+        <div class="info-box note">
+          <div class="info-box-title">🏋️ Remember the user</div>
+          <ol>
+            <li>Build a page with a "Your name" input and a greeting <code>Hello, ___!</code>.</li>
+            <li>Save the name in <code>localStorage</code> so the greeting survives a reload.</li>
+            <li>Add a visit counter: "This is your 3rd visit" (remember: stored numbers are strings).</li>
+            <li>Add a "Forget me" button that removes only your keys.</li>
+            <li>Bonus: sync the name between two open tabs with the <code>storage</code> event.</li>
+          </ol>
+        </div>
+
+        <h2>Further reading</h2>
+        <ul>
+          <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Web_Storage_API" target="_blank" rel="noopener">MDN: Web Storage API</a></li>
+          <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Window/storage_event" target="_blank" rel="noopener">MDN: storage event</a></li>
+          <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/IndexedDB_API" target="_blank" rel="noopener">MDN: IndexedDB</a></li>
+        </ul>
 
         <div class="page-navigation">
           <a href="dom-manipulation.html" class="nav-button">← DOM Manipulation</a>
           <a href="event-handling.html" class="nav-button">Event Handling →</a>
         </div>
+
       </div>
     </main>
+
   </div>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-css.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js"></script>
+
   <script src="assets/sidebar.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
   <script src="assets/script.js"></script>
 </body>
 </html>

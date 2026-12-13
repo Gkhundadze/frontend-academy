@@ -1,0 +1,299 @@
+/*
+  Burger Menu Styles
+  Mobile-first: the slide-in menu is the default,
+  the horizontal menu is added with a min-width media query.
+*/
+
+:root {
+  --header-height: 64px;
+  --primary: #0f766e;
+  --primary-dark: #115e59;
+  --text: #1f2937;
+  --text-muted: #4b5563;
+  --bg: #f8fafc;
+  --nav-bg: #0f172a;
+  --nav-text: #f1f5f9;
+  --focus: #f59e0b;
+  --transition: 0.3s ease;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--header-height);
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--bg);
+}
+
+/* Applied by JS while the menu is open: stops the page behind from scrolling */
+body.menu-open {
+  overflow: hidden;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+/* ---------- Skip link ---------- */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 16px;
+  z-index: 100;
+  padding: 8px 16px;
+  background: var(--primary);
+  color: #fff;
+  border-radius: 0 0 8px 8px;
+}
+
+.skip-link:focus {
+  top: 0;
+}
+
+/* ---------- Header ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;             /* above the overlay: the nav and burger live in here */
+  height: var(--header-height);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  background: #fff;
+  box-shadow: 0 1px 8px rgba(0, 0, 0, 0.08);
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.logo span {
+  color: var(--primary);
+}
+
+/* ---------- Burger button ---------- */
+.burger {
+  position: relative;
+  z-index: 50;           /* stays above the open menu so it can close it */
+  width: 44px;           /* 44×44px: comfortable touch target */
+  height: 44px;
+  padding: 10px 8px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.burger-line {
+  display: block;
+  width: 100%;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--text);
+  transition: transform var(--transition), opacity var(--transition), background var(--transition);
+  transform-origin: center;
+}
+
+/* ☰ → ✕ : the middle line fades, the outer lines rotate into an X.
+   10.5px = distance from the top/bottom line to the centre of the button */
+.burger.active .burger-line {
+  background: var(--nav-text);
+}
+
+.burger.active .burger-line:nth-child(1) {
+  transform: translateY(10.5px) rotate(45deg);
+}
+
+.burger.active .burger-line:nth-child(2) {
+  opacity: 0;
+}
+
+.burger.active .burger-line:nth-child(3) {
+  transform: translateY(-10.5px) rotate(-45deg);
+}
+
+/* ---------- Mobile navigation (default) ---------- */
+.nav {
+  position: fixed;
+  top: 0;
+  right: 0;
+  z-index: 40;             /* inside the header's stacking context */
+  width: min(80vw, 320px);
+  height: 100vh;
+  height: 100dvh;
+  padding: calc(var(--header-height) + 24px) 24px 24px;
+  background: var(--nav-bg);
+  transform: translateX(100%);
+  visibility: hidden;          /* hidden links can't be reached with Tab */
+  /* Closing: slide out first, THEN hide (visibility waits 0.3s) */
+  transition: transform var(--transition), visibility 0s linear 0.3s;
+}
+
+.nav.active {
+  transform: translateX(0);
+  visibility: visible;
+  /* Opening: become visible immediately, so the first link can receive focus */
+  transition: transform var(--transition), visibility 0s;
+}
+
+.nav-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-list li {
+  opacity: 0;
+  transform: translateX(20px);
+  transition: opacity var(--transition), transform var(--transition);
+}
+
+/* Staggered entrance: each link appears a little later */
+.nav.active .nav-list li {
+  opacity: 1;
+  transform: none;
+}
+
+.nav.active .nav-list li:nth-child(2) { transition-delay: 0.05s; }
+.nav.active .nav-list li:nth-child(3) { transition-delay: 0.1s; }
+.nav.active .nav-list li:nth-child(4) { transition-delay: 0.15s; }
+
+.nav-link {
+  display: block;
+  padding: 14px 8px;
+  font-size: 1.25rem;
+  color: var(--nav-text);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.nav-link:hover,
+.nav-link[aria-current="page"] {
+  color: #5eead4;
+}
+
+/* ---------- Overlay ---------- */
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  background: rgba(15, 23, 42, 0.5);
+  backdrop-filter: blur(2px);
+}
+
+.overlay[hidden] {
+  display: none;
+}
+
+/* ---------- Page content ---------- */
+main {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0 20px 60px;
+}
+
+.section {
+  min-height: 70vh;
+  padding-top: 40px;
+}
+
+.section h1 {
+  font-size: clamp(2rem, 6vw, 3rem);
+  line-height: 1.2;
+}
+
+code,
+kbd {
+  background: #e2e8f0;
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-size: 0.9em;
+}
+
+.links {
+  display: flex;
+  gap: 24px;
+}
+
+.links a {
+  color: var(--primary-dark);
+}
+
+/* ---------- Desktop: horizontal menu ---------- */
+@media (min-width: 768px) {
+  .burger,
+  .overlay {
+    display: none;
+  }
+
+  .nav {
+    position: static;
+    width: auto;
+    height: auto;
+    padding: 0;
+    background: none;
+    transform: none;
+    visibility: visible;
+    transition: none;
+  }
+
+  .nav-list {
+    display: flex;
+    gap: 8px;
+  }
+
+  .nav-list li {
+    opacity: 1;
+    transform: none;
+  }
+
+  .nav-link {
+    font-size: 1rem;
+    padding: 8px 14px;
+    border: none;
+    border-radius: 8px;
+    color: var(--text);
+  }
+
+  .nav-link:hover {
+    background: #f1f5f9;
+    color: var(--primary-dark);
+  }
+
+  .nav-link[aria-current="page"] {
+    color: var(--primary-dark);
+    font-weight: 700;
+  }
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .burger-line,
+  .nav,
+  .nav-list li {
+    transition: none;
+  }
+}

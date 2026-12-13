@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Git & GitHub - Frontend Course</title>
+  <title>Git &amp; GitHub - Frontend Course</title>
   <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-okaidia.min.css" rel="stylesheet" />
   <link rel="stylesheet" href="assets/style.css">
   <link rel="icon" href="../favicon.ico">
@@ -12,41 +12,393 @@
   <div class="docs-container">
 
     <!-- Shared sidebar (rendered by sidebar.js) -->
-    <nav class="sidebar" data-current-title="Git & GitHub"></nav>
+    <nav class="sidebar" data-current-title="Git &amp; GitHub"></nav>
 
     <main class="main-content">
       <div class="content-wrapper">
 
-        <h1>🌳 Git & GitHub</h1>
+        <h1>🌿 Git &amp; GitHub</h1>
+
+        <p>
+          <strong>Git</strong> is a <em>version control system</em>: it records snapshots of your
+          project so you can go back in time, see who changed what, and work on several features
+          in parallel without breaking anything. <strong>GitHub</strong> is a website that hosts
+          Git repositories online and adds collaboration tools: pull requests, code review,
+          issues and automation.
+        </p>
 
         <div class="info-box note">
-          <div class="info-box-title">📌 Coming Soon</div>
-          <p>Version control fundamentals: commits, branches, pull requests, and collaboration.</p>
+          <div class="info-box-title">📌 Git ≠ GitHub</div>
           <p>
-            This lesson is part of the planned curriculum and will be added in an upcoming update.
-            In the meantime, jump to any other lesson from the sidebar — or head back to the
-            <a href="../index.html">course dashboard</a>.
+            Git runs on your computer and works fully offline. GitHub (like GitLab or Bitbucket)
+            is one place to store a copy of your repository and share it with others.
           </p>
         </div>
 
-        <h2>What this lesson will cover</h2>
-        <ul>
-          <li>Core concepts and terminology</li>
-          <li>Practical, runnable code examples</li>
-          <li>Common pitfalls and how to avoid them</li>
-          <li>Links to further reading on MDN and official docs</li>
-        </ul>
+        <h2>Setup (once per computer)</h2>
+        <p>Install Git from <a href="https://git-scm.com/downloads" target="_blank" rel="noopener">git-scm.com</a>, then tell it who you are. This name and email appear in every commit.</p>
+
+        <div class="code-example">
+          <div class="example-label">First-time configuration</div>
+          <pre><code class="language-bash"># Check that Git is installed
+git --version
+
+# Your identity (use the email from your GitHub account)
+git config --global user.name "Your Name"
+git config --global user.email "you@example.com"
+
+# Name the first branch "main" in new repositories
+git config --global init.defaultBranch main
+
+# See all settings
+git config --list</code></pre>
+        </div>
+
+        <h2>The three areas</h2>
+        <p>Understanding where your changes live is the key to Git:</p>
+
+        <div class="code-example">
+          <div class="example-label">How a change travels</div>
+          <pre><code class="language-none">  Working directory  ──git add──▶  Staging area  ──git commit──▶  Repository (.git)
+  (files you edit)                 (next snapshot)                 (saved history)
+                                                                         │
+                                                                    git push
+                                                                         ▼
+                                                                 Remote (GitHub)</code></pre>
+        </div>
+
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Area</th>
+              <th scope="col">What it is</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Working directory</strong></td>
+              <td>The files on your disk, as you edit them</td>
+            </tr>
+            <tr>
+              <td><strong>Staging area</strong> (index)</td>
+              <td>The changes you have chosen for the next commit</td>
+            </tr>
+            <tr>
+              <td><strong>Repository</strong></td>
+              <td>The full history of commits, stored in the hidden <code>.git</code> folder</td>
+            </tr>
+            <tr>
+              <td><strong>Remote</strong></td>
+              <td>A copy of the repository on a server, usually called <code>origin</code></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h2>Your first repository</h2>
+        <div class="code-example">
+          <div class="example-label">Create a repo and make the first commit</div>
+          <pre><code class="language-bash">mkdir my-portfolio
+cd my-portfolio
+git init                      # creates the .git folder
+
+echo "# My Portfolio" &gt; README.md
+
+git status                    # README.md is "untracked"
+git add README.md             # stage it
+git commit -m "Add README"    # save the snapshot
+
+git log --oneline             # a1b2c3d Add README</code></pre>
+        </div>
+
+        <h3>Everyday commands</h3>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Command</th>
+              <th scope="col">What it does</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>git status</code></td><td>Shows changed, staged and untracked files. Run it often!</td></tr>
+            <tr><td><code>git add file.html</code></td><td>Stages one file</td></tr>
+            <tr><td><code>git add .</code></td><td>Stages all changes in the current folder</td></tr>
+            <tr><td><code>git diff</code></td><td>Shows unstaged changes line by line</td></tr>
+            <tr><td><code>git diff --staged</code></td><td>Shows what will go into the next commit</td></tr>
+            <tr><td><code>git commit -m "msg"</code></td><td>Saves the staged changes as a commit</td></tr>
+            <tr><td><code>git log --oneline --graph</code></td><td>Compact history with branch lines</td></tr>
+            <tr><td><code>git restore file.html</code></td><td>Discards unstaged changes in a file ⚠️</td></tr>
+            <tr><td><code>git restore --staged file.html</code></td><td>Unstages a file (keeps your edits)</td></tr>
+          </tbody>
+        </table>
+
+        <h2>Ignoring files: <code>.gitignore</code></h2>
+        <p>Some files should never be committed: dependencies, build output, secrets and editor settings.</p>
+
+        <div class="code-example">
+          <div class="example-label">.gitignore for a frontend project</div>
+          <pre><code class="language-none"># Dependencies (reinstall with npm install)
+node_modules/
+
+# Build output
+dist/
+build/
+
+# Environment variables and secrets
+.env
+.env.local
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/</code></pre>
+        </div>
+
+        <div class="info-box warning">
+          <div class="info-box-title">⚠️ Never commit secrets</div>
+          <p>
+            API keys and passwords pushed to a public repository are found by bots within
+            minutes. Deleting the file in a later commit is <strong>not</strong> enough: the key
+            stays in history. If it happens, revoke (rotate) the key immediately.
+          </p>
+        </div>
+
+        <h2>Writing good commit messages</h2>
+        <p>A commit message explains <em>why</em> a change was made. Your future self and your team will read it.</p>
+
+        <div class="code-example">
+          <div class="example-label">Bad vs good messages</div>
+          <pre><code class="language-none">❌ fix
+❌ changes
+❌ asdfgh
+❌ updated stuff
+
+✅ Fix mobile menu not closing after link click
+✅ Add dark mode toggle to header
+✅ Remove unused jQuery dependency</code></pre>
+        </div>
+
+        <p>
+          Many teams use <strong>Conventional Commits</strong>, a prefix that says what kind of
+          change it is: <code>feat:</code> new feature, <code>fix:</code> bug fix,
+          <code>docs:</code> documentation, <code>style:</code> formatting,
+          <code>refactor:</code> restructuring without behavior change, <code>chore:</code>
+          maintenance. Example: <code>feat: add search to product list</code>.
+        </p>
 
         <div class="info-box tip">
-          <div class="info-box-title">💡 While you wait</div>
+          <div class="info-box-title">💡 Small, focused commits</div>
           <p>
-            The best way to learn any topic is to experiment. Open a code editor,
-            try the concept out, break things on purpose, and read the error messages.
+            One commit = one logical change. If your message needs the word "and", consider two
+            commits. Small commits are easier to review, revert and understand.
           </p>
         </div>
 
+        <h2>Branches</h2>
+        <p>
+          A <strong>branch</strong> is an independent line of work. You build a feature on its own
+          branch while <code>main</code> stays stable, then merge it back when it's ready.
+        </p>
+
+        <div class="code-example">
+          <div class="example-label">Branch history</div>
+          <pre><code class="language-none">main:        A───B───────────E (merge)
+                  \           /
+feature/nav:       C─────D───</code></pre>
+        </div>
+
+        <div class="code-example">
+          <div class="example-label">Working with branches</div>
+          <pre><code class="language-bash">git branch                       # list branches (* marks the current one)
+git switch -c feature/navbar     # create a branch and switch to it
+# ...edit files, add, commit...
+
+git switch main                  # go back to main
+git merge feature/navbar         # bring the feature into main
+git branch -d feature/navbar     # delete the merged branch</code></pre>
+        </div>
+
+        <p>
+          Branch names usually describe the work: <code>feature/contact-form</code>,
+          <code>fix/footer-overlap</code>, <code>docs/readme-setup</code>.
+        </p>
+
+        <h2>Merge conflicts</h2>
+        <p>
+          A <strong>conflict</strong> happens when two branches change the <em>same lines</em>
+          of the same file. Git can't decide which version wins, so it asks you. It is normal
+          and not dangerous.
+        </p>
+
+        <div class="code-example">
+          <div class="example-label">What a conflict looks like inside the file</div>
+          <pre><code class="language-none">&lt;h1&gt;
+&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
+Welcome to my site
+=======
+Welcome to my portfolio
+&gt;&gt;&gt;&gt;&gt;&gt;&gt; feature/new-title
+&lt;/h1&gt;</code></pre>
+        </div>
+
+        <ol>
+          <li>Open the file and decide what the final text should be (one side, the other, or a mix).</li>
+          <li>Delete the markers <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code>, <code>=======</code> and <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code>.</li>
+          <li><code>git add</code> the file, then <code>git commit</code> to finish the merge.</li>
+        </ol>
+
+        <div class="info-box tip">
+          <div class="info-box-title">💡 VS Code helps</div>
+          <p>
+            VS Code highlights conflicts and offers buttons: <em>Accept Current</em>,
+            <em>Accept Incoming</em>, <em>Accept Both</em>. If you get lost,
+            <code>git merge --abort</code> returns to the state before the merge.
+          </p>
+        </div>
+
+        <h2>Working with GitHub</h2>
+
+        <h3>Connect a local repo to GitHub</h3>
+        <div class="code-example">
+          <div class="example-label">Push an existing project</div>
+          <pre><code class="language-bash"># 1. Create an EMPTY repository on github.com (no README), then:
+git remote add origin https://github.com/your-name/my-portfolio.git
+git push -u origin main        # -u remembers the upstream for next time
+
+# Later pushes are just:
+git push</code></pre>
+        </div>
+
+        <h3>Clone, pull and push</h3>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Command</th>
+              <th scope="col">What it does</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>git clone &lt;url&gt;</code></td><td>Downloads a repository with its full history</td></tr>
+            <tr><td><code>git pull</code></td><td>Downloads new commits from the remote and merges them into your branch</td></tr>
+            <tr><td><code>git push</code></td><td>Uploads your commits to the remote</td></tr>
+            <tr><td><code>git fetch</code></td><td>Downloads remote changes without merging (safe to run any time)</td></tr>
+            <tr><td><code>git remote -v</code></td><td>Lists the remotes and their URLs</td></tr>
+          </tbody>
+        </table>
+
+        <div class="info-box note">
+          <div class="info-box-title">📌 Authentication</div>
+          <p>
+            GitHub no longer accepts your account password on the command line. Sign in through
+            <strong>GitHub Desktop</strong>, the <strong>GitHub CLI</strong>
+            (<code>gh auth login</code>), a <strong>personal access token</strong>, or an
+            <strong>SSH key</strong>.
+          </p>
+        </div>
+
+        <h2>The pull request workflow</h2>
+        <p>This is how almost every professional team works (often called <em>GitHub Flow</em>):</p>
+
+        <ol>
+          <li><strong>Update main:</strong> <code>git switch main</code> then <code>git pull</code></li>
+          <li><strong>Branch:</strong> <code>git switch -c feature/contact-form</code></li>
+          <li><strong>Commit</strong> small steps as you work</li>
+          <li><strong>Push the branch:</strong> <code>git push -u origin feature/contact-form</code></li>
+          <li><strong>Open a pull request (PR)</strong> on GitHub: describe what and why, add screenshots</li>
+          <li><strong>Review:</strong> teammates comment, you push fixes to the same branch</li>
+          <li><strong>Merge</strong> once approved and checks pass, then delete the branch</li>
+        </ol>
+
+        <div class="code-example">
+          <div class="example-label">The whole cycle in commands</div>
+          <pre><code class="language-bash">git switch main
+git pull
+
+git switch -c fix/footer-links
+# ...edit footer.html...
+git add footer.html
+git commit -m "fix: correct broken links in footer"
+
+git push -u origin fix/footer-links
+# → open the "Compare &amp; pull request" link GitHub prints</code></pre>
+        </div>
+
+        <h3>Contributing to someone else's project: forks</h3>
+        <p>
+          You can't push to a repository you don't own. Instead you <strong>fork</strong> it
+          (make your own copy on GitHub), clone your fork, push a branch to it, and open a pull
+          request from your fork to the original project.
+        </p>
+
+        <h2>Undoing things</h2>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Situation</th>
+              <th scope="col">Command</th>
+              <th scope="col">Safe on shared branches?</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Fix the message (or add a forgotten file) of the <em>last</em> commit</td>
+              <td><code>git commit --amend</code></td>
+              <td>Only if not pushed yet</td>
+            </tr>
+            <tr>
+              <td>Undo a commit by creating an opposite commit</td>
+              <td><code>git revert &lt;commit&gt;</code></td>
+              <td>✅ Yes</td>
+            </tr>
+            <tr>
+              <td>Undo the last commit but keep the changes</td>
+              <td><code>git reset --soft HEAD~1</code></td>
+              <td>Only if not pushed yet</td>
+            </tr>
+            <tr>
+              <td>Throw away all local changes ⚠️</td>
+              <td><code>git reset --hard</code></td>
+              <td>Destroys uncommitted work</td>
+            </tr>
+            <tr>
+              <td>Put unfinished work aside temporarily</td>
+              <td><code>git stash</code> / <code>git stash pop</code></td>
+              <td>✅ Yes (local only)</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="info-box important">
+          <div class="info-box-title">🚫 Don't rewrite shared history</div>
+          <p>
+            Never <code>--amend</code>, <code>reset</code> or <code>push --force</code> commits that
+            teammates may already have pulled. Use <code>git revert</code> instead: it adds a new
+            commit, so nobody's history breaks.
+          </p>
+        </div>
+
+        <h2>Practice exercise</h2>
+        <div class="info-box note">
+          <div class="info-box-title">🏋️ Your first pull request</div>
+          <ol>
+            <li>Create a repository <code>git-practice</code> on GitHub and clone it.</li>
+            <li>Add an <code>index.html</code> with a heading, commit and push to <code>main</code>.</li>
+            <li>Create a branch <code>feature/about</code>, add an "About me" section, commit, push.</li>
+            <li>Open a pull request, read the "Files changed" tab, then merge it.</li>
+            <li>Bonus: create two branches that change the same heading, merge both and resolve the conflict.</li>
+          </ol>
+        </div>
+
+        <h2>Further reading</h2>
+        <ul>
+          <li><a href="https://git-scm.com/book/en/v2" target="_blank" rel="noopener">Pro Git book (free)</a></li>
+          <li><a href="https://docs.github.com/en/get-started/using-github/github-flow" target="_blank" rel="noopener">GitHub Flow</a></li>
+          <li><a href="https://learngitbranching.js.org/" target="_blank" rel="noopener">Learn Git Branching (interactive)</a></li>
+          <li><a href="https://www.conventionalcommits.org/" target="_blank" rel="noopener">Conventional Commits</a></li>
+        </ul>
+
         <div class="page-navigation">
-          <a href="../index.html" class="nav-button">← Back to Dashboard</a>
+          <a href="accessibility.html" class="nav-button">← Web Accessibility</a>
+          <a href="team-collaboration.html" class="nav-button">Team Collaboration →</a>
         </div>
 
       </div>
@@ -57,10 +409,7 @@
   <script src="assets/sidebar.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-css.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-jsx.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-json.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
   <script src="assets/script.js"></script>
 </body>
 </html>

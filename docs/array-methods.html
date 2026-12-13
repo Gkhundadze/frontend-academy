@@ -38,10 +38,10 @@
 
         <div class="code-example">
           <div class="example-label">forEach() Syntax and Usage</div>
-          <pre><code>// Basic syntax
-array.forEach((element, index, array) => {
-  // Code to execute for each element
-});
+          <pre><code>// Basic syntax (template — not runnable on its own)
+// array.forEach((element, index, array) => {
+//   // Code to execute for each element
+// });
 
 // Example: Logging each element
 const fruits = ['apple', 'banana', 'orange'];
@@ -86,10 +86,10 @@ console.log(sum);  // 15</code></pre>
 
         <div class="code-example">
           <div class="example-label">map() - Creating New Arrays</div>
-          <pre><code>// Basic syntax
-const newArray = array.map((element, index, array) => {
-  return newValue;
-});
+          <pre><code>// Basic syntax (template — not runnable on its own)
+// const newArray = array.map((element, index, array) => {
+//   return newValue;
+// });
 
 // Example: Double each number
 const numbers = [1, 2, 3, 4, 5];
@@ -140,10 +140,10 @@ console.log(uppercase);  // ['HELLO', 'WORLD', 'JAVASCRIPT']</code></pre>
 
         <div class="code-example">
           <div class="example-label">filter() - Creating Filtered Arrays</div>
-          <pre><code>// Basic syntax
-const newArray = array.filter((element, index, array) => {
-  return condition; // Return true to keep element, false to exclude
-});
+          <pre><code>// Basic syntax (template — not runnable on its own)
+// const newArray = array.filter((element, index, array) => {
+//   return condition; // Return true to keep element, false to exclude
+// });
 
 // Example: Filter even numbers
 const numbers = [1, 2, 3, 4, 5, 6, 7, 8];
@@ -185,10 +185,10 @@ console.log(truthy);  // [1, 2, 3, 4]</code></pre>
 
         <div class="code-example">
           <div class="example-label">reduce() - Reducing to Single Value</div>
-          <pre><code>// Basic syntax
-const result = array.reduce((accumulator, currentValue, index, array) => {
-  return newAccumulator;
-}, initialValue);
+          <pre><code>// Basic syntax (template — not runnable on its own)
+// const result = array.reduce((accumulator, currentValue, index, array) => {
+//   return newAccumulator;
+// }, initialValue);
 
 // Example: Sum all numbers
 const numbers = [1, 2, 3, 4, 5];
@@ -333,7 +333,7 @@ const people = [
   { name: 'Charlie', age: 17 }
 ];
 
-const hasMinor = people.some((person) => person.age < 18);
+const hasMinor = people.some((person) => person.age &lt; 18);
 console.log(hasMinor);  // true
 
 const allAdults = people.every((person) => person.age >= 18);
@@ -707,7 +707,7 @@ console.log(result);   // [12, 16, 20]
 console.log(result2);  // [12, 16, 20]
 
 // When to use chaining vs single loop:
-// - Small arrays (< 1000 elements): Use chaining for readability
+// - Small arrays (&lt; 1000 elements): Use chaining for readability
 // - Large arrays or performance-critical: Consider single loop
 // - Always measure if performance matters
 
@@ -861,10 +861,10 @@ console.log('Top 3 words:', topWords);
         <table>
           <thead>
             <tr>
-              <th>Method</th>
-              <th>Mutates?</th>
-              <th>Returns</th>
-              <th>Use Case</th>
+              <th scope="col">Method</th>
+              <th scope="col">Mutates?</th>
+              <th scope="col">Returns</th>
+              <th scope="col">Use Case</th>
             </tr>
           </thead>
           <tbody>
@@ -985,7 +985,7 @@ console.log('Top 3 words:', topWords);
 
         <!-- Navigation -->
         <div class="page-navigation">
-          <a href="javascript-objects-arrays.html" class="nav-button">← Objects & Arrays</a>
+          <a href="javascript-objects-arrays.html" class="nav-button">← Objects &amp; Arrays</a>
           <a href="dom-manipulation.html" class="nav-button">DOM Manipulation →</a>
         </div>
 

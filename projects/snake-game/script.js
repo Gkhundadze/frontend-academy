@@ -52,7 +52,8 @@ let food = {
 
 // Game status
 let score = 0;
-let highScore = localStorage.getItem('snakeHighScore') || 0;
+// localStorage always stores strings, so convert back to a number
+let highScore = Number(localStorage.getItem('snakeHighScore')) || 0;
 let gameLoop = null; // Will store setInterval ID
 let isPaused = false;
 let gameStarted = false;
@@ -213,6 +214,13 @@ function moveSnake() {
   Ensures food doesn't spawn on snake
 */
 function generateFood() {
+  // If the snake fills the whole board there is no free cell left —
+  // without this check the loop below would never end.
+  if (snake.length >= TILE_COUNT * TILE_COUNT) {
+    food = { x: -1, y: -1 }; // off-board: nothing to eat
+    return;
+  }
+
   let newFood;
   let foodOnSnake = true;
 
@@ -399,28 +407,43 @@ restartBtn.addEventListener('click', startGame);
   Arrow keys change direction
 */
 document.addEventListener('keydown', (event) => {
-  // Prevent default scrolling behavior for arrow keys
-  if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space'].includes(event.code)) {
-    event.preventDefault();
-  }
-
   // Space bar toggles pause
   if (event.code === 'Space') {
+    // If a button has focus, Space already "clicks" it — don't also pause,
+    // or pressing Space on the focused Pause button would toggle twice.
+    if (event.target.closest && event.target.closest('button')) return;
+    event.preventDefault();
     pauseGame();
     return;
   }
 
+  const isArrowKey = ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(event.code);
+  if (!isArrowKey) return; // Ignore every other key
+
+  // Prevent default scrolling behavior for arrow keys
+  event.preventDefault();
+
+  changeDirection(event.code);
+});
+
+/*
+  changeDirection - Turns the snake (shared by keyboard and touch input)
+  @param {string} key - 'ArrowUp' | 'ArrowDown' | 'ArrowLeft' | 'ArrowRight'
+*/
+function changeDirection(key) {
   // Only change direction if game is running
+  // (and only once per tick, so two quick turns can't reverse the snake)
   if (!gameStarted || isPaused || changingDirection) return;
 
-  changingDirection = true;
+  let turned = false;
 
-  switch (event.code) {
+  switch (key) {
     case 'ArrowUp':
       // Can't reverse direction (go up if already going down)
       if (dy === 0) {
         dx = 0;
         dy = -1;
+        turned = true;
       }
       break;
 
@@ -428,6 +451,7 @@ document.addEventListener('keydown', (event) => {
       if (dy === 0) {
         dx = 0;
         dy = 1;
+        turned = true;
       }
       break;
 
@@ -435,6 +459,7 @@ document.addEventListener('keydown', (event) => {
       if (dx === 0) {
         dx = -1;
         dy = 0;
+        turned = true;
       }
       break;
 
@@ -442,9 +467,44 @@ document.addEventListener('keydown', (event) => {
       if (dx === 0) {
         dx = 1;
         dy = 0;
+        turned = true;
       }
       break;
   }
+
+  // Lock further turns until the next update() only if we actually turned
+  if (turned) changingDirection = true;
+}
+
+/*
+  Touch controls - swipe on the canvas to steer (phones and tablets)
+  Pointer events cover touch, pen and mouse with one API.
+*/
+let swipeStart = null;
+const SWIPE_MIN_DISTANCE = 20; // pixels; shorter movements are ignored
+
+canvas.addEventListener('pointerdown', (event) => {
+  swipeStart = { x: event.clientX, y: event.clientY };
+});
+
+canvas.addEventListener('pointerup', (event) => {
+  if (!swipeStart) return;
+  const deltaX = event.clientX - swipeStart.x;
+  const deltaY = event.clientY - swipeStart.y;
+  swipeStart = null;
+
+  if (Math.max(Math.abs(deltaX), Math.abs(deltaY)) < SWIPE_MIN_DISTANCE) return;
+
+  // The longer axis decides the direction
+  if (Math.abs(deltaX) > Math.abs(deltaY)) {
+    changeDirection(deltaX > 0 ? 'ArrowRight' : 'ArrowLeft');
+  } else {
+    changeDirection(deltaY > 0 ? 'ArrowDown' : 'ArrowUp');
+  }
+});
+
+canvas.addEventListener('pointercancel', () => {
+  swipeStart = null;
 });
 
 // ===================================

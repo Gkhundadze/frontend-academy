@@ -53,9 +53,9 @@
       opacity: 0.75;
       text-transform: uppercase;
     }
-    .score-id   { background: rgba(231,76,60,0.15);  color: #e74c3c; border: 1px solid rgba(231,76,60,0.3); }
-    .score-cls  { background: rgba(52,152,219,0.15); color: #3498db; border: 1px solid rgba(52,152,219,0.3); }
-    .score-elem { background: rgba(46,204,113,0.15); color: #27ae60; border: 1px solid rgba(46,204,113,0.3); }
+    .score-id   { background: rgba(231,76,60,0.15);  color: var(--danger); border: 1px solid rgba(231,76,60,0.3); }
+    .score-cls  { background: rgba(52,152,219,0.15); color: #1f6fa8; border: 1px solid rgba(52,152,219,0.3); }
+    .score-elem { background: rgba(46,204,113,0.15); color: #1e7b45; border: 1px solid rgba(46,204,113,0.3); }
     .specificity-label {
       font-size: 0.8rem;
       color: var(--text-secondary);
@@ -85,9 +85,14 @@
       text-transform: uppercase;
       letter-spacing: 0.08em;
     }
-    .bem-block h4   { color: #3498db; }
-    .bem-element h4 { color: #9b59b6; }
-    .bem-modifier h4{ color: #e67e22; }
+    .bem-block h4   { color: #1f6fa8; }
+    .bem-element h4 { color: #7d3c98; }
+    .bem-modifier h4{ color: #a8500f; }
+    body.dark-mode .bem-block h4    { color: #5dade2; }
+    body.dark-mode .bem-element h4  { color: #c39bd3; }
+    body.dark-mode .bem-modifier h4 { color: #f0a35e; }
+    body.dark-mode .score-cls  { color: #5dade2; }
+    body.dark-mode .score-elem { color: #58d68d; }
     .bem-part .bem-syntax {
       font-family: var(--font-code);
       font-size: 0.88rem;
@@ -105,12 +110,13 @@
     .file-tree {
       font-family: var(--font-code);
       font-size: 0.9rem;
-      background: var(--bg-secondary);
+      /* dark "editor" background: the syntax colours below are made for it */
+      background: var(--bg-code);
       border: 1px solid var(--border-color);
       border-radius: 8px;
       padding: 1.25rem 1.5rem;
       line-height: 2;
-      color: var(--text-primary);
+      color: var(--code-text-color);
     }
     .file-tree .dir  { color: var(--syntax-function); font-weight: 600; }
     .file-tree .file { color: var(--syntax-string); }
@@ -140,6 +146,8 @@
     }
     .compare-bad  .compare-card-header { background: rgba(231,76,60,0.15);  color: #c0392b; }
     .compare-good .compare-card-header { background: rgba(46,204,113,0.15); color: #1e8449; }
+    body.dark-mode .compare-bad  .compare-card-header { color: #f1948a; }
+    body.dark-mode .compare-good .compare-card-header { color: #7dcea0; }
 
     /* ── Layer / cascade visual ── */
     .cascade-stack {
@@ -170,8 +178,8 @@
       font-weight: 700;
       font-size: 0.82rem;
       flex-shrink: 0;
-      background: var(--primary-color);
-      color: white;
+      background: var(--primary-fill);
+      color: var(--on-primary);
     }
     .cascade-layer .layer-name { font-weight: 600; min-width: 120px; }
     .cascade-layer .layer-desc { color: var(--text-secondary); font-size: 0.85rem; }
@@ -224,7 +232,7 @@
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.09em;
-      color: var(--accent-color);
+      color: var(--accent-text);
       margin-bottom: 1rem;
     }
 
@@ -265,8 +273,8 @@
       display: inline-flex;
       align-items: center;
       gap: 0.4rem;
-      background: var(--primary-color);
-      color: white;
+      background: var(--primary-fill);
+      color: var(--on-primary);
       border-radius: 20px;
       padding: 0.25rem 0.9rem;
       font-size: 0.78rem;
@@ -847,9 +855,9 @@ body {
 
         <div class="var-demo">
           <div class="var-swatch" style="background:#3498db;">--primary</div>
-          <div class="var-swatch" style="background:#2ecc71;">--success</div>
+          <div class="var-swatch" style="background:#2ecc71; color:#0b2e1a;">--success</div>
           <div class="var-swatch" style="background:#e74c3c;">--danger</div>
-          <div class="var-swatch" style="background:#f39c12;">--warning</div>
+          <div class="var-swatch" style="background:#f39c12; color:#3d2600;">--warning</div>
           <div class="var-swatch" style="background:#9b59b6;">--purple</div>
           <div class="var-swatch" style="background:#2c3e50;">--text</div>
         </div>
@@ -1065,9 +1073,9 @@ h1, h2, h3 { line-height: 1.3; margin-bottom: 0.5em; }</code></pre>
         <table>
           <thead>
             <tr>
-              <th>Unit</th>
-              <th>Relative to</th>
-              <th>Best used for</th>
+              <th scope="col">Unit</th>
+              <th scope="col">Relative to</th>
+              <th scope="col">Best used for</th>
             </tr>
           </thead>
           <tbody>
@@ -1157,9 +1165,9 @@ h1 {
         <table>
           <thead>
             <tr>
-              <th>Physical property</th>
-              <th>Logical equivalent</th>
-              <th>Meaning</th>
+              <th scope="col">Physical property</th>
+              <th scope="col">Logical equivalent</th>
+              <th scope="col">Meaning</th>
             </tr>
           </thead>
           <tbody>
@@ -1460,8 +1468,8 @@ div.card {
         <table>
           <thead>
             <tr>
-              <th>Principle</th>
-              <th>Rule</th>
+              <th scope="col">Principle</th>
+              <th scope="col">Rule</th>
             </tr>
           </thead>
           <tbody>
@@ -1494,7 +1502,7 @@ div.card {
         ══════════════════════════════════════ -->
         <div class="page-navigation">
           <a href="scss-basics.html" class="nav-button">← SCSS Basics</a>
-          <a href="../index.html" class="nav-button">Back to Course →</a>
+          <a href="javascript-basics.html" class="nav-button">JavaScript Basics →</a>
         </div>
 
       </div><!-- /.content-wrapper -->

@@ -69,9 +69,9 @@
         <table>
           <thead>
             <tr>
-              <th>Technology</th>
-              <th>Purpose</th>
-              <th>Analogy</th>
+              <th scope="col">Technology</th>
+              <th scope="col">Purpose</th>
+              <th scope="col">Analogy</th>
             </tr>
           </thead>
           <tbody>
@@ -187,8 +187,8 @@ button.<span class="function">addEventListener</span>(<span class="string">'clic
         <table>
           <thead>
             <tr>
-              <th>Panel</th>
-              <th>What it does</th>
+              <th scope="col">Panel</th>
+              <th scope="col">What it does</th>
             </tr>
           </thead>
           <tbody>
@@ -226,7 +226,7 @@ button.<span class="function">addEventListener</span>(<span class="string">'clic
 
         <div class="demo-section">
           <div class="demo-title">URL Structure</div>
-          <pre><code>https://www.example.com:443/products/shoes?color=blue&size=10#reviews
+          <pre><code>https://www.example.com:443/products/shoes?color=blue&amp;size=10#reviews
 ━━━━━  ━━━━━━━━━━━━━━━  ━━━  ━━━━━━━━━━━━━━━  ━━━━━━━━━━━━━━━━  ━━━━━━━
   ↓           ↓           ↓          ↓                 ↓             ↓
 protocol    domain       port      path           query         fragment</code></pre>
@@ -236,7 +236,7 @@ protocol    domain       port      path           query         fragment</code><
             <li><strong>Domain</strong>: <code>www.example.com</code> - The server address</li>
             <li><strong>Port</strong>: <code>:443</code> - Optional, defaults to 80 (HTTP) or 443 (HTTPS)</li>
             <li><strong>Path</strong>: <code>/products/shoes</code> - Location of the resource on the server</li>
-            <li><strong>Query</strong>: <code>?color=blue&size=10</code> - Additional parameters</li>
+            <li><strong>Query</strong>: <code>?color=blue&amp;size=10</code> - Additional parameters</li>
             <li><strong>Fragment</strong>: <code>#reviews</code> - Anchor to specific page section</li>
           </ul>
         </div>

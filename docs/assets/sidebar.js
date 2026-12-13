@@ -152,6 +152,20 @@
     // Read page title from data-attribute (falls back to document.title)
     const pageTitle = sidebar.dataset.currentTitle || document.title;
     sidebar.innerHTML = buildSidebarHTML(pageTitle);
+
+    // Give the landmark a name so screen readers can tell it apart from
+    // other <nav> elements on the page
+    if (!sidebar.hasAttribute('aria-label')) {
+      sidebar.setAttribute('aria-label', 'Course navigation');
+    }
+
+    // Mark the current page for assistive technology (and for styling)
+    const currentFile = window.location.pathname.split('/').pop();
+    sidebar.querySelectorAll('a').forEach(function (link) {
+      if (link.getAttribute('href') === currentFile) {
+        link.setAttribute('aria-current', 'page');
+      }
+    });
   }
 
   // Run as soon as the sidebar element exists — ideally before script.js so

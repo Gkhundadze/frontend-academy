@@ -29,66 +29,71 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 
 /**
+ * Theme handling (Modern Indigo design system)
+ * The theme lives on <html data-theme="light|dark">, which switches every
+ * semantic color token in style.css. Light is the default; the user's
+ * choice is remembered in localStorage.
+ * body.dark-mode is kept in sync for older lesson styles that use it.
+ */
+function getSavedTheme() {
+  try {
+    const saved = localStorage.getItem('theme');
+    return saved === 'dark' ? 'dark' : 'light';
+  } catch (e) {
+    return 'light';
+  }
+}
+
+function applyTheme(theme) {
+  document.documentElement.setAttribute('data-theme', theme);
+  if (document.body) {
+    document.body.classList.toggle('dark-mode', theme === 'dark');
+  }
+}
+
+// Apply the theme immediately (before DOMContentLoaded) to avoid a flash
+applyTheme(getSavedTheme());
+
+/**
  * Initialize dark mode toggle
- * Checks localStorage for saved theme preference and creates toggle button
+ * Creates the toggle button and saves the choice to localStorage
  */
 function initDarkMode() {
-  // Check for saved theme preference or default to light mode
-  const savedTheme = localStorage.getItem('theme');
-  const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+  applyTheme(getSavedTheme());
 
-  // Apply saved theme or user's system preference
-  if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
-    document.body.classList.add('dark-mode');
-  }
-
-  // Create dark mode toggle button
   const themeToggle = document.createElement('button');
+  themeToggle.type = 'button';
   themeToggle.className = 'theme-toggle';
-  themeToggle.setAttribute('aria-label', 'Toggle dark mode');
-
-  // Set initial button text based on current theme
   updateToggleButton(themeToggle);
 
-  // Add click event to toggle dark mode
   themeToggle.addEventListener('click', function() {
-    document.body.classList.toggle('dark-mode');
-
-    // Save preference to localStorage
-    const isDarkMode = document.body.classList.contains('dark-mode');
-    localStorage.setItem('theme', isDarkMode ? 'dark' : 'light');
-
-    // Update button text
+    const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    applyTheme(next);
+    try {
+      localStorage.setItem('theme', next);
+    } catch (e) { /* storage unavailable: the choice lasts for this page only */ }
     updateToggleButton(themeToggle);
   });
 
-  // Place toggle button in sidebar header (documentation pages) or hero section (dashboard)
+  // Sidebar header on documentation pages, hero section on the dashboard
   const sidebarHeader = document.querySelector('.sidebar-header');
   const heroSection = document.querySelector('.hero-section');
-
   if (sidebarHeader) {
-    // Documentation pages - add to sidebar
     sidebarHeader.appendChild(themeToggle);
   } else if (heroSection) {
-    // Dashboard page - add to hero section
-    themeToggle.style.cssText = `
-      position: absolute;
-      top: 20px;
-      right: 20px;
-      width: auto;
-    `;
-    heroSection.style.position = 'relative';
     heroSection.appendChild(themeToggle);
   }
 }
 
 /**
- * Update dark mode toggle button text
+ * Update dark mode toggle button text and state
  * @param {HTMLElement} button - The toggle button element
  */
 function updateToggleButton(button) {
-  const isDarkMode = document.body.classList.contains('dark-mode');
-  button.innerHTML = isDarkMode ? '☀️ Light Mode' : '🌙 Dark Mode';
+  const isDarkMode = document.documentElement.getAttribute('data-theme') === 'dark';
+  button.textContent = isDarkMode ? '☀️ Light mode' : '🌙 Dark mode';
+  button.setAttribute('aria-pressed', String(isDarkMode));
+  button.setAttribute('aria-label', 'Dark mode');
 }
 
 /**
@@ -171,16 +176,23 @@ function initSmoothScroll() {
 
   anchorLinks.forEach(link => {
     link.addEventListener('click', function(e) {
+      const hash = this.getAttribute('href');
+      const targetId = decodeURIComponent(hash.substring(1));
+      const targetElement = targetId ? document.getElementById(targetId) : null;
+
+      // Only take over when there is a real target; otherwise let the
+      // browser handle the link normally (e.g. demo links like "#lvha").
+      if (!targetElement) return;
+
       e.preventDefault();
+      targetElement.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start'
+      });
 
-      const targetId = this.getAttribute('href').substring(1);
-      const targetElement = document.getElementById(targetId);
-
-      if (targetElement) {
-        targetElement.scrollIntoView({
-          behavior: 'smooth',
-          block: 'start'
-        });
+      // Keep the URL in sync so the section can be bookmarked/shared
+      if (history.pushState) {
+        history.pushState(null, '', hash);
       }
     });
   });
@@ -213,6 +225,7 @@ function initCodeEditor() {
     const language = languageClass
       ? languageClass[1]
       : detectLanguage(codeText);
+    const runnable = isRunnable(language, codeText);
 
     // Get line count
     const lines = codeText.trim().split("\n");
@@ -262,7 +275,7 @@ function initCodeEditor() {
     const runCode = document.createElement("button");
     runCode.className = "run-code-btn";
     runCode.innerHTML = "▶ Run";
-    if (language !== "javascript" && language !== "html" && language !== "markup") {
+    if (!runnable) {
       runCode.style.display = "none";
     }
 
@@ -305,34 +318,15 @@ function initCodeEditor() {
     textarea.className = "code-editor-textarea";
     textarea.value = codeText;
     textarea.spellcheck = false;
-    textarea.style.position = "absolute";
-    textarea.style.top = "0";
-    textarea.style.left = "0";
-    textarea.style.width = "100%";
-    textarea.style.height = "100%";
-    textarea.style.background = "transparent";
-    textarea.style.color = "transparent";
-    textarea.style.caretColor = "#f8f8f2"; // Default Okaidia text color
-    textarea.style.border = "none";
-    textarea.style.outline = "none";
-    textarea.style.resize = "none";
-    textarea.style.margin = "0";
-    textarea.style.padding = "1em"; // Match Prism padding
-    textarea.style.fontFamily = "Consolas, Monaco, 'Andale Mono', 'Ubuntu Mono', monospace";
-    textarea.style.fontSize = "1em";
-    textarea.style.lineHeight = "1.5";
-    textarea.style.overflow = "auto";
-    textarea.style.whiteSpace = "pre";
-    textarea.style.zIndex = "1";
-    textarea.style.tabSize = "4"; // Match Prism default
+    textarea.setAttribute("autocapitalize", "off");
+    textarea.setAttribute("autocomplete", "off");
+    textarea.setAttribute("aria-label", `Editable ${language} code`);
+    // Font, line-height, padding and tab-size live in style.css
+    // (.code-editor-textarea / .code-editor-pre) so the textarea, the
+    // highlighted <pre> and the line numbers share ONE set of metrics.
 
     const newPre = document.createElement("pre");
-    newPre.className = `language-${language}`;
-    newPre.style.margin = "0";
-    newPre.style.width = "100%";
-    newPre.style.height = "100%";
-    newPre.style.pointerEvents = "none"; // Let clicks pass to textarea
-    newPre.style.overflow = "hidden"; // Scroll is handled by textarea if needed
+    newPre.className = `language-${language} code-editor-pre`;
 
     const newCode = document.createElement("code");
     newCode.className = `language-${language}`;
@@ -352,7 +346,7 @@ function initCodeEditor() {
     // Sync input to code block
     textarea.addEventListener('input', function() {
       newCode.textContent = this.value;
-      Prism.highlightElement(newCode);
+      highlight(newCode);
       updateLineNumbers(this.value);
     });
 
@@ -364,7 +358,7 @@ function initCodeEditor() {
 
     // Initial highlight deployment
     newCode.textContent = codeText;
-    Prism.highlightElement(newCode);
+    highlight(newCode);
 
     newPre.appendChild(newCode);
     editorContainer.appendChild(newPre);
@@ -540,7 +534,419 @@ function initEditorEvents() {
 }
 
 /**
- * Execute code in an isolated scope and output to a specific inline console
+ * Highlight a <code> element with Prism if Prism is available.
+ * Pages that forget to load Prism still get a working (plain) editor.
+ * @param {HTMLElement} codeElement
+ */
+function highlight(codeElement) {
+  if (window.Prism && typeof window.Prism.highlightElement === "function") {
+    window.Prism.highlightElement(codeElement);
+  }
+}
+
+/**
+ * Format any value for the inline console, in the same style the lessons use
+ * in their "// output" comments (Node/DevTools style):
+ *   { name: 'Alice', age: 25 }   [1, 2, 3, empty × 2]   Map(1) { 'a' => 1 }
+ *   <div id="main">Content</div>  User { name: 'Bob' }
+ * Works with values created inside the sandbox iframe, so it never relies
+ * on `instanceof` (which fails across realms).
+ * @param {*} value
+ * @param {boolean} pretty - allow multi-line output for large objects
+ *                           (used for single-argument logs)
+ * @returns {string}
+ */
+function formatConsoleValue(value, pretty) {
+  // Top-level strings print as-is (no quotes), like console.log does
+  if (typeof value === "string") return value;
+  return inspectValue(value, pretty ? 0 : Infinity, new Set(), 0);
+}
+
+const INSPECT_MAX_DEPTH = 4;
+const INSPECT_MAX_ITEMS = 100;
+const INSPECT_LINE_WIDTH = 72;
+
+function inspectValue(value, indentLevel, seen, depth) {
+  const tag = Object.prototype.toString.call(value);
+
+  if (value === null) return "null";
+  if (value === undefined) return "undefined";
+  if (typeof value === "string") return `'${value.replace(/\n/g, "\\n")}'`;
+  if (typeof value === "number") return Object.is(value, -0) ? "-0" : String(value);
+  if (typeof value === "bigint") return `${value}n`;
+  if (typeof value === "symbol") return value.toString();
+  if (typeof value === "boolean") return String(value);
+  if (typeof value === "function") {
+    const isClass = /^class\b/.test(Function.prototype.toString.call(value));
+    return isClass ? `[class ${value.name || "(anonymous)"}]` : `ƒ ${value.name || "anonymous"}()`;
+  }
+
+  // DOM nodes: show the markup like DevTools does
+  if (typeof value.nodeType === "number" && typeof value.nodeName === "string") {
+    if (value.nodeType === 1) {
+      const html = value.outerHTML;
+      if (html.length <= 120) return html;
+      const open = html.slice(0, html.indexOf(">") + 1);
+      return `${open}…</${value.nodeName.toLowerCase()}>`;
+    }
+    if (value.nodeType === 3) return `"${value.textContent}"`;
+    return value.nodeName;
+  }
+
+  if (tag === "[object Error]") return value.stack && depth === 0 ? `${value.name}: ${value.message}` : `[${value.name}: ${value.message}]`;
+  if (tag === "[object Date]") return isNaN(value) ? "Invalid Date" : value.toISOString();
+  if (tag === "[object RegExp]") return String(value);
+  if (tag === "[object Promise]") return "Promise { <pending> }";
+
+  if (seen.has(value)) return "[Circular]";
+  if (depth >= INSPECT_MAX_DEPTH) return tag === "[object Array]" ? "[Array]" : "[Object]";
+  seen.add(value);
+
+  const child = (v) => inspectValue(v, indentLevel === Infinity ? Infinity : indentLevel + 1, seen, depth + 1);
+  let prefix = "";
+  let open = "{";
+  let close = "}";
+  const parts = [];
+
+  try {
+    if (tag === "[object Array]") {
+      open = "["; close = "]";
+      let holes = 0;
+      const flushHoles = () => { if (holes) { parts.push(`empty × ${holes}`); holes = 0; } };
+      for (let i = 0; i < value.length && parts.length < INSPECT_MAX_ITEMS; i++) {
+        if (!(i in value)) { holes++; continue; }
+        flushHoles();
+        parts.push(child(value[i]));
+      }
+      flushHoles();
+      if (value.length > INSPECT_MAX_ITEMS) parts.push(`… ${value.length - INSPECT_MAX_ITEMS} more items`);
+      if (parts.length === 0) return "[]";
+    } else if (tag === "[object Map]") {
+      prefix = `Map(${value.size}) `;
+      for (const [k, v] of value) parts.push(`${child(k)} => ${child(v)}`);
+    } else if (tag === "[object Set]") {
+      prefix = `Set(${value.size}) `;
+      for (const v of value) parts.push(child(v));
+    } else {
+      const proto = Object.getPrototypeOf(value);
+      const ctorName = proto && proto.constructor && proto.constructor.name;
+      if (proto === null) prefix = "[Object: null prototype] ";
+      else if (ctorName && ctorName !== "Object") prefix = `${ctorName} `;
+      for (const key of Object.keys(value)) {
+        const safeKey = /^[A-Za-z_$][\w$]*$/.test(key) ? key : `'${key}'`;
+        parts.push(`${safeKey}: ${child(value[key])}`);
+      }
+    }
+  } finally {
+    seen.delete(value);
+  }
+
+  if (parts.length === 0) return `${prefix}${open}${close}`;
+
+  const singleLine = open === "["
+    ? `${prefix}[${parts.join(", ")}]`
+    : `${prefix}${open} ${parts.join(", ")} ${close}`;
+  if (indentLevel === Infinity || (singleLine.length <= INSPECT_LINE_WIDTH && !singleLine.includes("\n"))) {
+    return singleLine;
+  }
+  const pad = "  ".repeat(indentLevel + 1);
+  const endPad = "  ".repeat(indentLevel);
+
+  // Long arrays of short values: pack several per line (like Node does)
+  // instead of one value per line.
+  if (open === "[" && parts.every((p) => p.length <= 16 && !p.includes("\n"))) {
+    const lines = [];
+    let current = "";
+    for (const p of parts) {
+      const piece = current ? `${current}, ${p}` : p;
+      if (piece.length + pad.length > INSPECT_LINE_WIDTH && current) {
+        lines.push(current);
+        current = p;
+      } else {
+        current = piece;
+      }
+    }
+    if (current) lines.push(current);
+    return `${prefix}[\n${lines.map((l) => pad + l).join(",\n")}\n${endPad}]`;
+  }
+
+  return `${prefix}${open}\n${parts.map((p) => pad + p).join(",\n")}\n${endPad}${close}`;
+}
+
+/**
+ * Lesson snippets often select elements that only exist in the reader's
+ * imagination (`document.querySelector('.box')`, `getElementById('myForm')`…).
+ * Without them every DOM example fails with "Cannot read properties of null".
+ * This finds the simple selectors a snippet uses and creates a matching
+ * placeholder element in the sandbox for each one that doesn't exist yet.
+ * @param {Document} doc - the sandbox iframe's document
+ * @param {string} code - the snippet's source
+ */
+function ensureReferencedElements(doc, code) {
+  const selectors = [];
+  for (const m of code.matchAll(/getElementById\(\s*['"]([\w-]+)['"]\s*\)/g)) {
+    selectors.push({ selector: `#${m[1]}`, all: false });
+  }
+  for (const m of code.matchAll(/(\w+)\.querySelector(All)?\(\s*['"]([^'"]+)['"]\s*\)/g)) {
+    // `parent.querySelector('.x')` (not `document.`) means .x must live INSIDE
+    // another element, e.g. an existing child of a container
+    selectors.push({ selector: m[3].trim(), all: Boolean(m[2]), nested: m[1] !== "document" });
+  }
+  for (const m of code.matchAll(/getElementsByClassName\(\s*['"]([\w-]+)['"]\s*\)/g)) {
+    selectors.push({ selector: `.${m[1]}`, all: true });
+  }
+
+  const area = doc.createElement("div");
+  area.className = "auto-elements";
+
+  const guessTag = (name) => {
+    const n = name.toLowerCase();
+    if (/form/.test(n)) return "form";
+    if (/input|search|field|email|password|username/.test(n)) return "input";
+    if (/btn|button/.test(n)) return "button";
+    if (/canvas/.test(n)) return "canvas";
+    if (/list|todos?$|items$|menu$/.test(n)) return "ul";
+    if (/item$|todo-?item|menu-item/.test(n)) return "li";
+    if (/img|image|photo/.test(n)) return "img";
+    if (/link/.test(n)) return "a";
+    return "div";
+  };
+
+  const build = (selector) => {
+    // Only simple selectors: tag, #id, .class and combinations like div.active
+    const m = selector.match(/^([a-zA-Z][\w-]*)?((?:[#.][\w-]+)*)$/);
+    if (!m) return null;
+    const ids = [...m[2].matchAll(/#([\w-]+)/g)].map((x) => x[1]);
+    const classes = [...m[2].matchAll(/\.([\w-]+)/g)].map((x) => x[1]);
+    const name = ids[0] || classes[0] || m[1] || "div";
+    const tagName = m[1] || guessTag(name);
+    const el = doc.createElement(tagName);
+    if (ids[0]) el.id = ids[0];
+    if (classes.length) el.className = classes.join(" ");
+
+    switch (tagName) {
+      case "input":
+        el.placeholder = name;
+        break;
+      case "img":
+        el.alt = "Example image";
+        el.width = 120;
+        el.height = 80;
+        el.src = "data:image/svg+xml," + encodeURIComponent(
+          '<svg xmlns="http://www.w3.org/2000/svg" width="120" height="80"><rect width="120" height="80" fill="#6366F1"/><text x="60" y="45" font-size="14" text-anchor="middle" fill="#fff">image</text></svg>'
+        );
+        break;
+      case "form": {
+        const input = doc.createElement("input");
+        input.name = "name";
+        input.placeholder = "Type something";
+        const submit = doc.createElement("button");
+        submit.type = "submit";
+        submit.textContent = "Submit";
+        el.append(input, " ", submit);
+        break;
+      }
+      case "canvas":
+        el.width = 400;
+        el.height = 200;
+        el.style.border = "1px solid #E2E8F0";
+        break;
+      case "ul":
+      case "ol":
+        for (let i = 1; i <= 3; i++) {
+          const li = doc.createElement("li");
+          li.textContent = `Item ${i}`;
+          el.appendChild(li);
+        }
+        break;
+      case "a":
+        el.href = "#";
+        el.textContent = name;
+        break;
+      default:
+        el.textContent = name;
+        if (tagName === "div") {
+          el.style.cssText = "padding:8px 12px;margin:6px 0;border:1px dashed #CBD5E1;border-radius:6px;";
+        }
+    }
+    return el;
+  };
+
+  for (const { selector, all, nested } of selectors) {
+    let found = null;
+    try { found = doc.querySelector(selector); } catch (e) { continue; } // invalid selector
+    if (found) continue;
+    // Nested lookups go inside the first container-like element we created
+    const host = (nested && [...area.children].find((c) => c.tagName === "DIV" || c.tagName === "UL")) || area;
+    const count = all ? 3 : 1; // querySelectorAll examples need a few matches
+    for (let i = 0; i < count; i++) {
+      const el = build(selector);
+      if (!el) break;
+      if (all && el.textContent && !el.children.length) el.textContent += ` ${i + 1}`;
+      host.appendChild(el);
+    }
+  }
+
+  if (area.childNodes.length) doc.body.appendChild(area);
+}
+
+/**
+ * Rewrite user code so every `for`, `while` and `do` loop calls a guard
+ * (`__lp(id)`) on each iteration. If one loop keeps running for longer than
+ * the limit, the guard breaks out of it instead of freezing the tab.
+ *
+ * A timer can't do this: the sandbox iframe shares the page's main thread,
+ * so a synchronous `while (true) {}` would block any setTimeout from firing.
+ *
+ * The scanner skips strings, template literals, comments and regex literals
+ * so it never touches loop keywords that appear inside them.
+ * @param {string} code
+ * @returns {string}
+ */
+function instrumentLoops(code) {
+  const n = code.length;
+  let out = "";
+  let i = 0;
+  let loopId = 0;
+  let last = ""; // last significant (non-space) char/token class, for regex detection
+
+  const isIdStart = (c) => /[A-Za-z_$]/.test(c);
+  const isIdChar = (c) => /[\w$]/.test(c);
+  const skipWs = (k) => {
+    while (k < n) {
+      if (/\s/.test(code[k])) { k++; continue; }
+      if (code[k] === "/" && code[k + 1] === "/") { const e = code.indexOf("\n", k); k = e === -1 ? n : e; continue; }
+      if (code[k] === "/" && code[k + 1] === "*") { const e = code.indexOf("*/", k + 2); k = e === -1 ? n : e + 2; continue; }
+      break;
+    }
+    return k;
+  };
+
+  // Returns index just past the end of the string/template starting at k
+  function skipString(k) {
+    const quote = code[k];
+    k++;
+    while (k < n) {
+      const c = code[k];
+      if (c === "\\") { k += 2; continue; }
+      if (c === quote) return k + 1;
+      if (quote === "`" && c === "$" && code[k + 1] === "{") {
+        k = skipBalanced(k + 1, "{", "}");
+        continue;
+      }
+      if (quote !== "`" && c === "\n") return k; // unterminated string
+      k++;
+    }
+    return n;
+  }
+
+  // Returns index just past the end of the regex literal starting at k
+  function skipRegex(k) {
+    k++;
+    let inClass = false;
+    while (k < n) {
+      const c = code[k];
+      if (c === "\\") { k += 2; continue; }
+      if (c === "\n") return k;
+      if (c === "[") inClass = true;
+      else if (c === "]") inClass = false;
+      else if (c === "/" && !inClass) {
+        k++;
+        while (k < n && /[a-z]/i.test(code[k])) k++;
+        return k;
+      }
+      k++;
+    }
+    return n;
+  }
+
+  // k points at `open`; returns index just past the matching `close` (or -1)
+  function skipBalanced(k, open, close) {
+    let depth = 0;
+    while (k < n) {
+      const c = code[k];
+      if (c === '"' || c === "'" || c === "`") { k = skipString(k); continue; }
+      if (c === "/" && code[k + 1] === "/") { const e = code.indexOf("\n", k); k = e === -1 ? n : e; continue; }
+      if (c === "/" && code[k + 1] === "*") { const e = code.indexOf("*/", k + 2); k = e === -1 ? n : e + 2; continue; }
+      if (c === open) depth++;
+      else if (c === close) {
+        depth--;
+        if (depth === 0) return k + 1;
+      }
+      k++;
+    }
+    return -1;
+  }
+
+  const guard = () => `if(__lp(${loopId++}))break;`;
+
+  while (i < n) {
+    const c = code[i];
+    const next = code[i + 1];
+
+    if (c === "/" && next === "/") {
+      const e = code.indexOf("\n", i);
+      const j = e === -1 ? n : e;
+      out += code.slice(i, j); i = j; continue;
+    }
+    if (c === "/" && next === "*") {
+      const e = code.indexOf("*/", i + 2);
+      const j = e === -1 ? n : e + 2;
+      out += code.slice(i, j); i = j; continue;
+    }
+    if (c === '"' || c === "'" || c === "`") {
+      const j = skipString(i);
+      out += code.slice(i, j); i = j; last = "v"; continue;
+    }
+    if (c === "/" && (last === "" || "(,=:[!&|?{};+-*%<>~^".includes(last))) {
+      const j = skipRegex(i);
+      out += code.slice(i, j); i = j; last = "v"; continue;
+    }
+
+    if (isIdStart(c)) {
+      let j = i;
+      while (j < n && isIdChar(code[j])) j++;
+      const word = code.slice(i, j);
+      const isProperty = last === ".";
+
+      if (!isProperty && (word === "for" || word === "while")) {
+        let k = skipWs(j);
+        if (word === "for" && code.startsWith("await", k)) k = skipWs(k + 5);
+        if (code[k] === "(") {
+          const afterParen = skipBalanced(k, "(", ")");
+          if (afterParen !== -1) {
+            const b = skipWs(afterParen);
+            if (code[b] === "{") {
+              out += code.slice(i, b + 1) + guard();
+              i = b + 1; last = "{"; continue;
+            }
+          }
+        }
+      } else if (!isProperty && word === "do") {
+        const b = skipWs(j);
+        if (code[b] === "{") {
+          out += code.slice(i, b + 1) + guard();
+          i = b + 1; last = "{"; continue;
+        }
+      }
+
+      out += word;
+      i = j;
+      // After these keywords an expression (possibly a regex) can follow
+      last = /^(return|typeof|instanceof|in|of|new|delete|void|throw|case|do|else|yield|await)$/.test(word) ? "(" : "v";
+      continue;
+    }
+
+    out += c;
+    if (!/\s/.test(c)) last = c;
+    i++;
+  }
+
+  return out;
+}
+
+/**
+ * Execute code in an isolated iframe and output to a specific inline console
  * @param {string} codeText - The raw JavaScript code to execute
  * @param {HTMLElement} targetConsole - The target container for console output logs
  * @param {string} htmlContent - Optional HTML content to mount inside the iframe preview
@@ -549,39 +955,81 @@ function initEditorEvents() {
  */
 function executeCode(codeText, targetConsole, htmlContent = "", previewBody = null, showPreview = false) {
   if (!targetConsole) return;
-  
+
   // Clear the target console body before running
   targetConsole.innerHTML = "";
   if (previewBody) previewBody.innerHTML = "";
 
-  const addToConsole = (data, type = "log") => {
+  const appendLine = (text, type) => {
     const line = document.createElement("div");
     line.className = `log-entry log-${type}`;
-
-    if (typeof data === "object" && data !== null) {
-      try {
-        line.textContent = "❯ " + JSON.stringify(data, null, 2);
-      } catch (e) {
-        line.textContent = "❯ [Circular/Unserializable Object]";
-      }
-    } else {
-      line.textContent = "❯ " + String(data);
-    }
+    line.textContent = "❯ " + text;
     targetConsole.appendChild(line);
-    
-    // Auto-scroll to the latest log
     targetConsole.scrollTop = targetConsole.scrollHeight;
   };
 
-  try {
-    // Custom Console Object intercepting standard methods
-    const customConsole = {
-      log: (...args) => addToConsole(args.length > 1 ? args.map(a => typeof a === 'object' ? JSON.stringify(a) : String(a)).join(' ') : args[0], "log"),
-      error: (...args) => addToConsole(args.length > 1 ? args.map(a => typeof a === 'object' ? JSON.stringify(a) : String(a)).join(' ') : args[0], "error"),
-      warn: (...args) => addToConsole(args.length > 1 ? args.map(a => typeof a === 'object' ? JSON.stringify(a) : String(a)).join(' ') : args[0], "warn"),
-    };
+  const formatArgs = (args) => {
+    if (args.length === 0) return "";
+    if (args.length === 1) return formatConsoleValue(args[0], true);
+    return args.map((a) => formatConsoleValue(a, false)).join(" ");
+  };
 
-    // Always use the robust iframe execution sandbox to prevent 'Identifier already declared' via fresh environments
+  const renderTable = (data) => {
+    if (data === null || typeof data !== "object") {
+      appendLine(formatConsoleValue(data, true), "log");
+      return;
+    }
+    const rows = Object.keys(data);
+    const columns = [];
+    let hasPrimitiveValues = false;
+    rows.forEach((key) => {
+      const row = data[key];
+      if (row !== null && typeof row === "object") {
+        Object.keys(row).forEach((col) => { if (!columns.includes(col)) columns.push(col); });
+      } else {
+        hasPrimitiveValues = true;
+      }
+    });
+
+    const table = document.createElement("table");
+    table.className = "log-table";
+    const headRow = table.insertRow();
+    ["(index)", ...columns, ...(hasPrimitiveValues ? ["Value"] : [])].forEach((h) => {
+      const th = document.createElement("th");
+      th.textContent = h;
+      headRow.appendChild(th);
+    });
+    rows.forEach((key) => {
+      const row = data[key];
+      const tr = table.insertRow();
+      tr.insertCell().textContent = key;
+      const isObj = row !== null && typeof row === "object";
+      columns.forEach((col) => {
+        tr.insertCell().textContent = isObj && col in row ? formatConsoleValue(row[col], false) : "";
+      });
+      if (hasPrimitiveValues) tr.insertCell().textContent = isObj ? "" : formatConsoleValue(row, false);
+    });
+
+    const wrapper = document.createElement("div");
+    wrapper.className = "log-entry log-log";
+    wrapper.appendChild(table);
+    targetConsole.appendChild(wrapper);
+  };
+
+  // Bridge object the iframe's console forwards to
+  const bridge = {
+    log: (args) => appendLine(formatArgs(args), "log"),
+    info: (args) => appendLine(formatArgs(args), "log"),
+    warn: (args) => appendLine(formatArgs(args), "warn"),
+    error: (args) => appendLine(formatArgs(args), "error"),
+    table: (data) => renderTable(data),
+    clear: () => {
+      targetConsole.innerHTML = "";
+      appendLine("Console was cleared", "log");
+    },
+  };
+
+  try {
     if (previewBody) {
       previewBody.style.display = showPreview ? "block" : "none";
     }
@@ -592,6 +1040,12 @@ function executeCode(codeText, targetConsole, htmlContent = "", previewBody = nu
     iframe.style.background = "#ffffff";
     iframe.style.minHeight = showPreview ? "200px" : "0px";
     iframe.style.display = showPreview ? "block" : "none";
+    iframe.title = "Code output preview";
+    // NOTE: allow-same-origin is required so this page can write into the
+    // iframe and receive its console output. That means the iframe is NOT a
+    // security boundary — it only gives each run a fresh global scope.
+    // That's fine here because the only code it runs is code the reader
+    // typed or chose to run themselves.
     iframe.sandbox = "allow-scripts allow-same-origin allow-modals allow-forms";
 
     if (previewBody) {
@@ -603,7 +1057,6 @@ function executeCode(codeText, targetConsole, htmlContent = "", previewBody = nu
 
     const doc = iframe.contentWindow.document;
     doc.open();
-    // Mount optional HTML component into authentic rendering pipeline
     doc.write(`<!DOCTYPE html>
 <html>
   <head>
@@ -614,13 +1067,13 @@ function executeCode(codeText, targetConsole, htmlContent = "", previewBody = nu
         font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
         padding: 20px;
         margin: 0;
-        color: #222;
+        color: #0F172A;
         line-height: 1.6;
         background: #fff;
       }
       button {
         padding: 8px 16px;
-        background: #4a90e2;
+        background: #4F46E5;
         color: #fff;
         border: none;
         border-radius: 6px;
@@ -628,10 +1081,10 @@ function executeCode(codeText, targetConsole, htmlContent = "", previewBody = nu
         font-size: 14px;
         transition: background 0.2s;
       }
-      button:hover { background: #357abd; }
+      button:hover { background: #4338CA; }
       input, select, textarea {
         padding: 8px 12px;
-        border: 1px solid #ddd;
+        border: 1px solid #CBD5E1;
         border-radius: 6px;
         font-size: 14px;
         font-family: inherit;
@@ -640,8 +1093,8 @@ function executeCode(codeText, targetConsole, htmlContent = "", previewBody = nu
     </style>
   </head>
   <body>${htmlContent || `
-    <div id="loading" style="display:none; color: #4a90e2; font-weight: bold;">Loading...</div>
-    <div id="error" style="display:none; color: #ff5f56; font-weight: bold;"></div>
+    <div id="loading" style="display:none; color: #4F46E5; font-weight: bold;">Loading...</div>
+    <div id="error" style="display:none; color: #BE123C; font-weight: bold;"></div>
     <div id="content" style="display:none;">Content loaded successfully!</div>
     <div id="users"></div>
     <div id="todoList"></div>
@@ -653,28 +1106,113 @@ function executeCode(codeText, targetConsole, htmlContent = "", previewBody = nu
 </html>`);
     doc.close();
 
-    // Funnel console logs dynamically to parent unified tracker
-    iframe.contentWindow._parentConsole = customConsole;
+    // Create placeholder elements for selectors the snippet uses but the
+    // preview HTML doesn't contain (so DOM examples don't fail on null)
+    if (codeText) ensureReferencedElements(doc, codeText);
+
+    iframe.contentWindow._parentConsole = bridge;
     const interceptor = doc.createElement("script");
     interceptor.textContent = `
-      var console = {
-        log: function() {
-          var args = Array.prototype.slice.call(arguments);
-          window._parentConsole.log.apply(null, args);
-        },
-        error: function() {
-          var args = Array.prototype.slice.call(arguments);
-          window._parentConsole.error.apply(null, args);
-        },
-        warn: function() {
-          var args = Array.prototype.slice.call(arguments);
-          window._parentConsole.warn.apply(null, args);
+      (function () {
+        var bridge = window._parentConsole;
+        var slice = Array.prototype.slice;
+        var counts = {};
+        var timers = {};
+        var groupDepth = 0;
+        function indent(args) {
+          if (!groupDepth) return args;
+          return [new Array(groupDepth + 1).join('  ') + (typeof args[0] === 'string' ? args.shift() : '')].concat(args);
         }
-      };
-      window.onerror = function(msg, url, line) {
-        window._parentConsole.error('❌ ' + msg + ' (line ' + (line > 1 ? line - 1 : line) + ')');
-        return true;
-      };
+        function fwd(type) {
+          return function () { bridge[type](indent(slice.call(arguments))); };
+        }
+        var customConsole = {
+          log: fwd('log'),
+          info: fwd('info'),
+          debug: fwd('log'),
+          dir: fwd('log'),
+          trace: fwd('log'),
+          warn: fwd('warn'),
+          error: fwd('error'),
+          table: function (data) { bridge.table(data); },
+          clear: function () { bridge.clear(); },
+          assert: function (condition) {
+            if (!condition) {
+              var rest = slice.call(arguments, 1);
+              bridge.error(['Assertion failed:'].concat(rest.length ? rest : ['console.assert']));
+            }
+          },
+          count: function (label) {
+            label = label === undefined ? 'default' : String(label);
+            counts[label] = (counts[label] || 0) + 1;
+            bridge.log([label + ': ' + counts[label]]);
+          },
+          countReset: function (label) { counts[label === undefined ? 'default' : String(label)] = 0; },
+          time: function (label) { timers[label === undefined ? 'default' : String(label)] = performance.now(); },
+          timeLog: function (label) {
+            label = label === undefined ? 'default' : String(label);
+            if (label in timers) bridge.log([label + ': ' + (performance.now() - timers[label]).toFixed(3) + ' ms']);
+          },
+          timeEnd: function (label) {
+            label = label === undefined ? 'default' : String(label);
+            if (label in timers) {
+              bridge.log([label + ': ' + (performance.now() - timers[label]).toFixed(3) + ' ms']);
+              delete timers[label];
+            }
+          },
+          group: function () { if (arguments.length) bridge.log(indent(['▾ '].concat(slice.call(arguments)))); groupDepth++; },
+          groupCollapsed: function () { if (arguments.length) bridge.log(indent(['▸ '].concat(slice.call(arguments)))); groupDepth++; },
+          groupEnd: function () { if (groupDepth > 0) groupDepth--; }
+        };
+        try {
+          Object.defineProperty(window, 'console', { value: customConsole, configurable: true, writable: true });
+        } catch (e) {
+          window.console = customConsole;
+        }
+
+        function describeError(err) {
+          if (err && typeof err === 'object' && 'message' in err) {
+            return (err.name || 'Error') + ': ' + err.message;
+          }
+          return 'Uncaught ' + String(err);
+        }
+        window.__reportError = function (err) {
+          bridge.error(['❌ ' + describeError(err)]);
+        };
+
+        // Synchronous errors (syntax errors, errors thrown in timers/events)
+        window.onerror = function (msg, url, line) {
+          bridge.error(['❌ ' + msg + (line ? ' (line ' + (line > 1 ? line - 1 : line) + ')' : '')]);
+          return true;
+        };
+        // Errors from promises nobody handled (e.g. fetch().then(...) throwing)
+        window.addEventListener('unhandledrejection', function (event) {
+          event.preventDefault();
+          window.__reportError(event.reason);
+        });
+
+        // Loop guard used by instrumented code (see instrumentLoops in script.js)
+        var LOOP_LIMIT_MS = 5000;
+        var loops = {};
+        var loopReported = false;
+        window.__lp = function (id) {
+          var now = Date.now();
+          var state = loops[id];
+          if (!state || now - state.last > 100) {
+            state = loops[id] = { start: now, last: now };
+          }
+          state.last = now;
+          if (now - state.start > LOOP_LIMIT_MS) {
+            delete loops[id];
+            if (!loopReported) {
+              loopReported = true;
+              bridge.error(['⏱ Loop stopped after ' + (LOOP_LIMIT_MS / 1000) + 's — this looks like an infinite loop. Check the loop condition.']);
+            }
+            return true;
+          }
+          return false;
+        };
+      })();
 
       // Global Mocks for Educational Async/Fetch Snippets
       window.fetchUser = (id, cb) => { const p = new Promise(r => setTimeout(() => r({ id: id || 1, name: 'John Doe', email: 'john@example.com' }), 500)); if(typeof cb === 'function') p.then(cb); return p; };
@@ -702,32 +1240,91 @@ function executeCode(codeText, targetConsole, htmlContent = "", previewBody = nu
       window.displayUserProfile = (p) => console.log('UI: Displayed User Profile');
       window.renderDashboard = (d) => console.log('UI: Rendered Dashboard');
       window.updateUI = (s) => console.log('UI State Updated:', JSON.stringify(s));
+      window.gtag = (...args) => console.log('[analytics] gtag', ...args); // Google Analytics stand-in
+
+      // Mock API for placeholder URLs used in lessons (api.example.com, /api/...).
+      // Those hosts don't exist, so without this every such example fails with
+      // "Failed to fetch". Real URLs (e.g. jsonplaceholder) still hit the network.
+      (function () {
+        var realFetch = window.fetch.bind(window);
+        var noticeShown = false;
+        var users = [
+          { id: 1, name: 'Leanne Graham', email: 'leanne@example.com' },
+          { id: 2, name: 'Ervin Howell', email: 'ervin@example.com' },
+          { id: 3, name: 'Clementine Bauch', email: 'clementine@example.com' }
+        ];
+        function isPlaceholder(url) {
+          if (url.indexOf('/api/') === 0) return true;
+          try {
+            var host = new URL(url).hostname;
+            return host === 'example.com' || host.slice(-12) === '.example.com';
+          } catch (e) { return false; }
+        }
+        function jsonResponse(data, status) {
+          return new Response(JSON.stringify(data), {
+            status: status || 200,
+            headers: { 'Content-Type': 'application/json' }
+          });
+        }
+        function mockResponse(url, init) {
+          var method = ((init && init.method) || 'GET').toUpperCase();
+          var path = url.indexOf('/api/') === 0 ? url : new URL(url).pathname + new URL(url).search;
+          var parts = path.split('?')[0].split('/').filter(Boolean);
+          var last = parts[parts.length - 1];
+          var body = null;
+          try { body = init && init.body ? JSON.parse(init.body) : null; } catch (e) { body = init.body; }
+
+          // Many lesson snippets call response.json() after DELETE, so answer with JSON
+          if (method === 'DELETE') return jsonResponse({});
+          if (method === 'POST' || method === 'PUT' || method === 'PATCH') {
+            if (last === 'login') return jsonResponse({ token: 'demo-token-123', user: users[0] });
+            var saved = Object.assign({ id: Number(last) || 101 }, body || {});
+            return jsonResponse(saved, method === 'POST' ? 201 : 200);
+          }
+          if (last === 'text') return new Response('Hello from the mock API!', { headers: { 'Content-Type': 'text/plain' } });
+          if (last === 'image') {
+            return new Response('<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40"><rect width="40" height="40" fill="#6366F1"/></svg>',
+              { headers: { 'Content-Type': 'image/svg+xml' } });
+          }
+          if (last === 'protected') return jsonResponse({ message: 'Secret data for authorised users' });
+          var idx = parts.indexOf('users') !== -1 ? parts.indexOf('users') : parts.indexOf('user');
+          if (idx !== -1) {
+            var id = Number(parts[idx + 1]);
+            if (id) return jsonResponse(users.find(function (u) { return u.id === id; }) || { id: id, name: 'User ' + id, email: 'user' + id + '@example.com' });
+            var q = new URLSearchParams(path.split('?')[1] || '').get('search');
+            return jsonResponse(q ? users.filter(function (u) { return u.name.toLowerCase().indexOf(q.toLowerCase()) !== -1; }) : users);
+          }
+          return jsonResponse({ message: 'Mock data', items: [1, 2, 3] });
+        }
+        window.fetch = function (input, init) {
+          var url = typeof input === 'string' ? input : (input && input.url) || String(input);
+          if (!isPlaceholder(url)) return realFetch(input, init);
+          if (!noticeShown) {
+            noticeShown = true;
+            console.info('ℹ️ ' + url.split('?')[0] + ' is a placeholder address — this preview answers with mock data.');
+          }
+          return new Promise(function (resolve) {
+            setTimeout(function () { resolve(mockResponse(url, init)); }, 300);
+          });
+        };
+      })();
     `;
     doc.head.appendChild(interceptor);
 
-    // Spin up the executable string wrapped firmly in native block scope
-    // We use an async IIFE instead of a simple block {} so top-level await works magically!
+    // Run the code inside an async IIFE so top-level `await` works and each
+    // run gets its own scope. Because the function is async, a thrown error
+    // becomes a rejected promise (window.onerror never sees it), so we catch
+    // it explicitly and report it to the inline console.
     if (codeText && codeText.trim().length > 0) {
       const userScript = doc.createElement("script");
-      userScript.textContent = `(async () => {\n${codeText}\n})();`;
+      userScript.textContent =
+        `(async () => {\n${instrumentLoops(codeText)}\n})().catch(function (e) { window.__reportError(e); });`;
       doc.body.appendChild(userScript);
     }
 
-    // Safety net: if the user's code runs longer than 4 seconds (likely an
-    // infinite loop), nuke the iframe and log a timeout error. Without this,
-    // `while(true){}` hangs the whole browser tab until force-refresh.
-    const timeoutMs = 4000;
-    const timeoutId = setTimeout(() => {
-      addToConsole(`⏱ Execution timeout (${timeoutMs}ms) — likely infinite loop. Iframe terminated.`, "error");
-      if (iframe && iframe.parentNode) iframe.parentNode.removeChild(iframe);
-    }, timeoutMs);
-
-    // If the iframe finishes cleanly (load event), clear the timeout.
-    iframe.addEventListener('load', () => clearTimeout(timeoutId), { once: true });
-
     // Auto-resize iframe to fit content after render
     const resizeIframe = () => {
-      if (doc && doc.body && showPreview) {
+      if (doc && doc.body && showPreview && iframe.isConnected) {
         const height = Math.max(doc.body.scrollHeight, doc.documentElement.scrollHeight);
         iframe.style.height = (height + 40) + "px";
       }
@@ -735,34 +1332,110 @@ function executeCode(codeText, targetConsole, htmlContent = "", previewBody = nu
     setTimeout(resizeIframe, 100);
     setTimeout(resizeIframe, 500); // second pass for dynamic content
   } catch (err) {
-    addToConsole(err.message, "error");
+    appendLine(err.message, "error");
   }
 }
 
 /**
+ * Check whether a string is syntactically valid (non-module) JavaScript.
+ * Parsing only — the code is never executed.
+ * @param {string} code
+ * @returns {boolean}
+ */
+function parsesAsScript(code) {
+  try {
+    const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
+    // eslint-disable-next-line no-new
+    new AsyncFunction(code);
+    return true;
+  } catch (e) {
+    return false;
+  }
+}
+
+/**
+ * ES module syntax (import/export) can be highlighted but not run inline.
+ * @param {string} code
+ * @returns {boolean}
+ */
+function isModuleCode(code) {
+  return /^\s*import\s+(?:[\w*{][^;]*\s+from\s+)?['"]/m.test(code) ||
+         /^\s*export\s+(?:default|const|let|var|function|class|async|\{|\*)/m.test(code);
+}
+
+/**
+ * Decide whether a code block gets a "Run" button.
+ * @param {string} language
+ * @param {string} code
+ * @returns {boolean}
+ */
+function isRunnable(language, code) {
+  if (language === "html" || language === "markup") return true;
+  if (language === "javascript" || language === "js") {
+    // Nothing to run if the block is only comments (e.g. DevTools instructions)
+    const withoutComments = code.replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
+    if (withoutComments.trim() === "") return false;
+    return !isModuleCode(code) && parsesAsScript(code);
+  }
+  return false;
+}
+
+/**
  * Auto-detect programming language from code content
+ * (used only for code blocks without an explicit `language-*` class)
  * @param {string} code - The code to analyze
  * @returns {string} Detected language
  */
 function detectLanguage(code) {
-  // HTML: Look for HTML tags
-  if (/<[a-z][\s\S]*>/i.test(code) && /<\/[a-z]+>/i.test(code)) {
+  const firstLine = (code.split("\n").find((l) => l.trim() !== "") || "").trim();
+
+  // HTML: the block starts with a tag or an HTML comment
+  if (/^<(?:!--|!doctype|\/?[a-z])/i.test(firstLine)) {
     return "html";
   }
 
-  // CSS: Look for CSS selectors and properties
-  // Ensure it doesn't have 'function', 'const', 'let', '=>' which are JS signatures
-  if (!/(?:function|const|let|=>)/.test(code) && /^[ \t]*[a-zA-Z0-9.#:*,> \t-]+\s*\{[^}]*:[^}]+;/m.test(code)) {
+  // JSON: parses as JSON and is an object/array
+  if (/^[\[{]/.test(firstLine)) {
+    try {
+      JSON.parse(code);
+      return "json";
+    } catch (e) { /* not JSON */ }
+  }
+
+  // JavaScript modules (import/export) don't parse as a plain script
+  if (isModuleCode(code)) {
+    return "javascript";
+  }
+
+  // SCSS: variables ($name: value) or Sass at-rules
+  if (/^\s*\$[\w-]+\s*:/m.test(code) || /@(?:mixin|include|extend|use|forward|function|each|return)\b/.test(code)) {
+    return "scss";
+  }
+
+  // Valid JavaScript
+  if (parsesAsScript(code)) {
+    return "javascript";
+  }
+
+  // CSS: rule blocks with declarations, or CSS at-rules
+  if (/@(?:media|supports|container|keyframes|font-face|import|layer)\b/.test(code) ||
+      /[^{}\n]+\{[^}]*[\w-]+\s*:[^;}]+;?[^}]*\}/.test(code)) {
+    // `//` line comments and `&` parent selectors don't exist in plain CSS:
+    // that's SCSS (e.g. nesting examples without any $variables)
+    if (/^\s*\/\/(?!\/)/m.test(code) || /^\s*&[:.\-\w\s[]/m.test(code)) {
+      return "scss";
+    }
     return "css";
   }
 
-  // JSON: Starts with { or [ and looks like JSON
-  if (/^\s*[\[{]/.test(code) && /"[\w-]+":\s*/.test(code)) {
-    return "json";
+  // Looks like JS but has a syntax error — highlight it as JS, but
+  // isRunnable() will hide the Run button.
+  if (/\b(?:const|let|var|function|return|console\.|document\.)\b|=>/.test(code)) {
+    return "javascript";
   }
 
-  // Default to JavaScript for code-like content
-  return "javascript";
+  // Diagrams, prose, file trees, terminal output…
+  return "none";
 }
 
 /**
@@ -773,8 +1446,11 @@ function detectLanguage(code) {
 function getFileName(language) {
   const fileNames = {
     javascript: "script.js",
+    js: "script.js",
     html: "index.html",
+    markup: "index.html",
     css: "style.css",
+    scss: "style.scss",
     python: "main.py",
     java: "Main.java",
     cpp: "main.cpp",
@@ -789,8 +1465,13 @@ function getFileName(language) {
     json: "data.json",
     xml: "data.xml",
     sql: "query.sql",
-    bash: "script.sh",
-    shell: "script.sh",
+    yaml: "workflow.yml",
+    markdown: "README.md",
+    bash: "terminal",
+    shell: "terminal",
+    none: "notes.txt",
+    plaintext: "notes.txt",
+    text: "notes.txt",
   };
 
   return fileNames[language] || "code.txt";
@@ -839,60 +1520,3 @@ function fallbackCopy(text) {
     return false;
   }
 }
-
-/**
- * Utility function to create notification/toast messages
- * @param {string} message - The message to display
- * @param {string} type - Type of notification (success, error, info)
- */
-function showNotification(message, type = 'info') {
-  const notification = document.createElement('div');
-  notification.textContent = message;
-  notification.style.cssText = `
-    position: fixed;
-    bottom: 20px;
-    right: 20px;
-    padding: 16px 24px;
-    background-color: ${type === 'success' ? '#4caf50' : type === 'error' ? '#f44336' : '#2196f3'};
-    color: white;
-    border-radius: 4px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-    z-index: 1000;
-    animation: slideIn 0.3s ease;
-  `;
-
-  document.body.appendChild(notification);
-
-  // Remove notification after 3 seconds
-  setTimeout(() => {
-    notification.style.animation = 'slideOut 0.3s ease';
-    setTimeout(() => notification.remove(), 300);
-  }, 3000);
-}
-
-// Add CSS animations for notifications
-const style = document.createElement('style');
-style.textContent = `
-  @keyframes slideIn {
-    from {
-      transform: translateX(100%);
-      opacity: 0;
-    }
-    to {
-      transform: translateX(0);
-      opacity: 1;
-    }
-  }
-
-  @keyframes slideOut {
-    from {
-      transform: translateX(0);
-      opacity: 1;
-    }
-    to {
-      transform: translateX(100%);
-      opacity: 0;
-    }
-  }
-`;
-document.head.appendChild(style);

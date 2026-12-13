@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flowly: Plan your week in minutes</title>
+  <meta name="description" content="Flowly is a simple weekly planner for students and small teams. Practice landing page built with HTML and CSS.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!--
+    LANDING PAGE PROJECT
+
+    Learning Objectives:
+    - Semantic HTML structure (header, nav, main, section, article, footer)
+    - Flexbox for the navigation, hero and footer
+    - CSS Grid for the feature cards, pricing and testimonials
+    - Mobile-first responsive design with media queries
+    - CSS custom properties for a consistent color scheme
+    - Accessible forms with client-side validation
+
+    "Flowly" is a fictional product. Every image is drawn with CSS,
+    so the project works offline without any asset files.
+  -->
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ============ Header / Navigation ============ -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="logo" aria-label="Flowly home">
+        <span class="logo-mark" aria-hidden="true">◆</span> Flowly
+      </a>
+
+      <button type="button" class="menu-toggle" id="menuToggle"
+              aria-expanded="false" aria-controls="siteNav">
+        <span aria-hidden="true">☰</span>
+        <span class="visually-hidden">Menu</span>
+      </button>
+
+      <nav class="site-nav" id="siteNav" aria-label="Main">
+        <ul>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#how">How it works</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#testimonials">Reviews</a></li>
+        </ul>
+        <a href="#signup" class="btn btn-small">Get started</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ============ Hero ============ -->
+    <section class="hero" id="top">
+      <div class="container hero-inner">
+        <div class="hero-text">
+          <p class="eyebrow">Weekly planning, simplified</p>
+          <h1>Plan your week in <span class="highlight">five minutes</span>.</h1>
+          <p class="lead">
+            Flowly turns your scattered to-dos into a calm, realistic plan.
+            Drag tasks onto your week, see your free time, and stop overbooking yourself.
+          </p>
+          <div class="hero-actions">
+            <a href="#signup" class="btn">Start for free</a>
+            <a href="#how" class="btn btn-ghost">See how it works</a>
+          </div>
+          <p class="hero-note">No credit card required · Free for students</p>
+        </div>
+
+        <!-- Decorative app mock-up drawn with CSS -->
+        <div class="hero-visual" aria-hidden="true">
+          <div class="mock-window">
+            <div class="mock-bar"><span></span><span></span><span></span></div>
+            <div class="mock-grid">
+              <div class="mock-day"><b>Mon</b><i class="t t1"></i><i class="t t2"></i></div>
+              <div class="mock-day"><b>Tue</b><i class="t t3"></i></div>
+              <div class="mock-day"><b>Wed</b><i class="t t2"></i><i class="t t1"></i><i class="t t3"></i></div>
+              <div class="mock-day"><b>Thu</b><i class="t t1"></i></div>
+              <div class="mock-day"><b>Fri</b><i class="t t3"></i><i class="t t2"></i></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Logos / social proof ============ -->
+    <section class="trusted" aria-labelledby="trusted-title">
+      <div class="container">
+        <h2 id="trusted-title" class="trusted-title">Used by students and teams at</h2>
+        <ul class="logo-row">
+          <li>Northwind</li>
+          <li>Acme Labs</li>
+          <li>Globex</li>
+          <li>Initech</li>
+          <li>Umbrella U.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ Features ============ -->
+    <section class="section" id="features" aria-labelledby="features-title">
+      <div class="container">
+        <header class="section-header">
+          <p class="eyebrow">Features</p>
+          <h2 id="features-title">Everything you need, nothing you don't</h2>
+          <p>Flowly is intentionally small. These six features cover how most people actually plan.</p>
+        </header>
+
+        <div class="feature-grid">
+          <article class="feature-card">
+            <span class="feature-icon" aria-hidden="true">🗓️</span>
+            <h3>Drag-and-drop week</h3>
+            <p>Move tasks between days in one gesture. Your week updates instantly.</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-icon" aria-hidden="true">⏱️</span>
+            <h3>Time estimates</h3>
+            <p>Add a duration and Flowly warns you before a day gets overloaded.</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-icon" aria-hidden="true">🔁</span>
+            <h3>Recurring tasks</h3>
+            <p>Gym on Mondays, reports on Fridays. Set it once and forget it.</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-icon" aria-hidden="true">👥</span>
+            <h3>Shared boards</h3>
+            <p>Plan group projects together and see who is working on what.</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-icon" aria-hidden="true">🌙</span>
+            <h3>Dark mode</h3>
+            <p>Easy on the eyes for late-night study sessions. Follows your system setting.</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-icon" aria-hidden="true">📱</span>
+            <h3>Works everywhere</h3>
+            <p>Phone, tablet or laptop: your plan syncs and works offline.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ How it works ============ -->
+    <section class="section section-alt" id="how" aria-labelledby="how-title">
+      <div class="container">
+        <header class="section-header">
+          <p class="eyebrow">How it works</p>
+          <h2 id="how-title">Three steps to a calmer week</h2>
+        </header>
+
+        <ol class="steps">
+          <li class="step">
+            <h3>Dump everything</h3>
+            <p>Type every task in your head into the inbox. Don't sort yet.</p>
+          </li>
+          <li class="step">
+            <h3>Estimate</h3>
+            <p>Give each task a rough duration: 15 min, 1 hour, half a day.</p>
+          </li>
+          <li class="step">
+            <h3>Drop into your week</h3>
+            <p>Drag tasks onto days. Flowly shows how much free time is left.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ Pricing ============ -->
+    <section class="section" id="pricing" aria-labelledby="pricing-title">
+      <div class="container">
+        <header class="section-header">
+          <p class="eyebrow">Pricing</p>
+          <h2 id="pricing-title">Simple plans</h2>
+        </header>
+
+        <div class="pricing-grid">
+          <article class="plan">
+            <h3>Student</h3>
+            <p class="price"><span class="amount">$0</span> / month</p>
+            <ul>
+              <li>Unlimited tasks</li>
+              <li>1 personal board</li>
+              <li>Mobile app</li>
+            </ul>
+            <a href="#signup" class="btn btn-ghost">Choose Student</a>
+          </article>
+          <article class="plan plan-featured">
+            <p class="badge">Most popular</p>
+            <h3>Pro</h3>
+            <p class="price"><span class="amount">$6</span> / month</p>
+            <ul>
+              <li>Everything in Student</li>
+              <li>Time estimates and warnings</li>
+              <li>Recurring tasks</li>
+              <li>Calendar sync</li>
+            </ul>
+            <a href="#signup" class="btn">Choose Pro</a>
+          </article>
+          <article class="plan">
+            <h3>Team</h3>
+            <p class="price"><span class="amount">$12</span> / user / month</p>
+            <ul>
+              <li>Everything in Pro</li>
+              <li>Shared boards</li>
+              <li>Admin controls</li>
+            </ul>
+            <a href="#signup" class="btn btn-ghost">Choose Team</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Testimonials ============ -->
+    <section class="section section-alt" id="testimonials" aria-labelledby="testimonials-title">
+      <div class="container">
+        <header class="section-header">
+          <p class="eyebrow">Reviews</p>
+          <h2 id="testimonials-title">People sleep better on Sunday night</h2>
+        </header>
+
+        <div class="testimonial-grid">
+          <figure class="testimonial">
+            <blockquote>
+              <p>"I used to have five to-do apps. Now I have one plan, and I actually finish it."</p>
+            </blockquote>
+            <figcaption>
+              <span class="avatar" aria-hidden="true">NK</span>
+              <span><strong>Nino K.</strong><br>Computer science student</span>
+            </figcaption>
+          </figure>
+          <figure class="testimonial">
+            <blockquote>
+              <p>"Our group project was the first one that didn't end with an all-nighter."</p>
+            </blockquote>
+            <figcaption>
+              <span class="avatar avatar-2" aria-hidden="true">LM</span>
+              <span><strong>Luka M.</strong><br>Design student</span>
+            </figcaption>
+          </figure>
+          <figure class="testimonial">
+            <blockquote>
+              <p>"The overload warning alone is worth it. I stopped promising things I can't deliver."</p>
+            </blockquote>
+            <figcaption>
+              <span class="avatar avatar-3" aria-hidden="true">SB</span>
+              <span><strong>Sara B.</strong><br>Freelance developer</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Sign-up / CTA ============ -->
+    <section class="cta" id="signup" aria-labelledby="signup-title">
+      <div class="container cta-inner">
+        <h2 id="signup-title">Start planning this week</h2>
+        <p>Get early access and a free Pro month. We'll never share your email.</p>
+
+        <form class="signup-form" id="signupForm" novalidate>
+          <label for="email" class="visually-hidden">Email address</label>
+          <input type="email" id="email" name="email" placeholder="you@example.com"
+                 autocomplete="email" required aria-describedby="formMessage">
+          <button type="submit" class="btn btn-light">Get early access</button>
+        </form>
+        <p id="formMessage" class="form-message" aria-live="polite"></p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ Footer ============ -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <a href="#top" class="logo logo-footer">
+          <span class="logo-mark" aria-hidden="true">◆</span> Flowly
+        </a>
+        <p class="footer-text">A practice project from the Frontend Academy course.</p>
+      </div>
+
+      <nav aria-label="Footer">
+        <ul class="footer-links">
+          <li><a href="#features">Features</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="README.md">Project brief</a></li>
+          <li><a href="../../index.html">← Back to Course</a></li>
+        </ul>
+      </nav>
+
+      <ul class="social" aria-label="Social media">
+        <li><a href="https://github.com/" target="_blank" rel="noopener" aria-label="GitHub (opens in a new tab)">GH</a></li>
+        <li><a href="https://www.linkedin.com/" target="_blank" rel="noopener" aria-label="LinkedIn (opens in a new tab)">in</a></li>
+        <li><a href="https://x.com/" target="_blank" rel="noopener" aria-label="X (opens in a new tab)">X</a></li>
+      </ul>
+    </div>
+    <p class="copyright">© <span id="year">2025</span> Flowly. All rights reserved.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -40,6 +40,9 @@ if (savedTheme === 'dark') {
   document.body.classList.add('dark-mode');
 }
 
+// aria-pressed tells screen readers whether the toggle is currently "on"
+themeToggle.setAttribute('aria-pressed', String(document.body.classList.contains('dark-mode')));
+
 // ===================================
 // STEP 3: ADD EVENT LISTENER
 // ===================================
@@ -66,6 +69,9 @@ themeToggle.addEventListener('click', function() {
   */
 
   document.body.classList.toggle('dark-mode');
+
+  // Keep the accessible state in sync with the visual state
+  themeToggle.setAttribute('aria-pressed', String(document.body.classList.contains('dark-mode')));
 
   // ===================================
   // STEP 5: SAVE PREFERENCE

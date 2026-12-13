@@ -17,36 +17,456 @@
     <main class="main-content">
       <div class="content-wrapper">
 
-        <h1>💨 Tailwind CSS</h1>
+        <h1>🌬️ Tailwind CSS</h1>
+
+        <p>
+          <strong>Tailwind CSS</strong> is a <em>utility-first</em> CSS framework. Instead of
+          writing your own class names and CSS rules, you style elements by combining many small,
+          single-purpose classes directly in the HTML: <code>p-4</code> for padding,
+          <code>text-xl</code> for font size, <code>bg-blue-600</code> for a background color.
+        </p>
 
         <div class="info-box note">
-          <div class="info-box-title">📌 Coming Soon</div>
-          <p>Utility-first CSS framework that pairs beautifully with React.</p>
+          <div class="info-box-title">📌 Before you start</div>
           <p>
-            This lesson is part of the planned curriculum and will be added in an upcoming update.
-            In the meantime, jump to any other lesson from the sidebar — or head back to the
-            <a href="../index.html">course dashboard</a>.
+            Tailwind doesn't replace CSS knowledge: <code>flex</code> is still Flexbox and
+            <code>grid-cols-3</code> is still CSS Grid. Make sure you're comfortable with
+            <a href="flexbox.html">Flexbox</a>, <a href="css-grid.html">Grid</a> and
+            <a href="responsive-design.html">responsive design</a> first. This lesson uses
+            <strong>Tailwind v4</strong>. Every <em>Run</em> example loads Tailwind from a CDN,
+            so you need an internet connection.
           </p>
         </div>
 
-        <h2>What this lesson will cover</h2>
+        <h2>Traditional CSS vs utility-first</h2>
+
+        <div class="code-example">
+          <div class="example-label">The same button, two ways</div>
+          <pre><code class="language-html">&lt;!-- Traditional: invent a class name, write CSS in another file --&gt;
+&lt;button class="primary-button"&gt;Save&lt;/button&gt;
+&lt;style&gt;
+  .primary-button {
+    background: #2563eb;
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    font-weight: 600;
+  }
+  .primary-button:hover { background: #1d4ed8; }
+&lt;/style&gt;
+
+&lt;!-- Tailwind: compose utilities right in the markup --&gt;
+&lt;script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"&gt;&lt;/script&gt;
+&lt;button class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg font-semibold"&gt;
+  Save
+&lt;/button&gt;</code></pre>
+        </div>
+
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">👍 Advantages</th>
+              <th scope="col">👎 Trade-offs</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>No naming things, no switching between files</td>
+              <td>Long class lists can look messy</td>
+            </tr>
+            <tr>
+              <td>A built-in design system: consistent spacing and colors</td>
+              <td>You have to learn the class names</td>
+            </tr>
+            <tr>
+              <td>Only the classes you use end up in the final CSS (tiny files)</td>
+              <td>Needs a build step for production</td>
+            </tr>
+            <tr>
+              <td>Changing a component never breaks another page</td>
+              <td>Repeated markup must be extracted into components</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h2>Setup</h2>
+
+        <h3>Quick start: CDN (for learning and prototypes)</h3>
+        <div class="code-example">
+          <div class="example-label">index.html</div>
+          <pre><code class="language-html">&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+  &lt;script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"&gt;&lt;/script&gt;
+&lt;/head&gt;
+&lt;body class="bg-slate-100 p-8"&gt;
+  &lt;h1 class="text-3xl font-bold text-slate-800"&gt;Hello Tailwind!&lt;/h1&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+        </div>
+
+        <div class="info-box warning">
+          <div class="info-box-title">⚠️ CDN is for development only</div>
+          <p>
+            The browser build compiles CSS at runtime on every page load. For real projects
+            install Tailwind with a build tool, which generates a small static CSS file.
+          </p>
+        </div>
+
+        <h3>Real projects: Vite</h3>
+        <div class="code-example">
+          <div class="example-label">Terminal</div>
+          <pre><code class="language-bash">npm create vite@latest my-app
+cd my-app
+npm install tailwindcss @tailwindcss/vite</code></pre>
+        </div>
+
+        <div class="code-example">
+          <div class="example-label">vite.config.js</div>
+          <pre><code class="language-javascript">import { defineConfig } from 'vite';
+import tailwindcss from '@tailwindcss/vite';
+
+export default defineConfig({
+  plugins: [tailwindcss()],
+});</code></pre>
+        </div>
+
+        <div class="code-example">
+          <div class="example-label">src/style.css</div>
+          <pre><code class="language-css">@import "tailwindcss";</code></pre>
+        </div>
+
+        <p>
+          That's all. Tailwind scans your HTML/JS files for class names and generates only the
+          CSS you actually use. Install the <strong>Tailwind CSS IntelliSense</strong> extension
+          in VS Code for autocomplete and hover previews.
+        </p>
+
+        <h2>Core utilities</h2>
+
+        <h3>The spacing scale</h3>
+        <p>
+          Spacing numbers are multiples of <code>0.25rem</code> (4px):
+          <code>p-1</code> = 4px, <code>p-2</code> = 8px, <code>p-4</code> = 16px,
+          <code>p-8</code> = 32px. The same scale works for padding, margin, gap, width and height.
+        </p>
+
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Class</th>
+              <th scope="col">CSS</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>p-4</code></td><td><code>padding: 1rem</code></td></tr>
+            <tr><td><code>px-4</code> / <code>py-2</code></td><td>horizontal / vertical padding</td></tr>
+            <tr><td><code>mt-6</code></td><td><code>margin-top: 1.5rem</code></td></tr>
+            <tr><td><code>mx-auto</code></td><td><code>margin-left: auto; margin-right: auto</code></td></tr>
+            <tr><td><code>w-full</code> / <code>max-w-md</code></td><td><code>width: 100%</code> / <code>max-width: 28rem</code></td></tr>
+            <tr><td><code>gap-4</code></td><td><code>gap: 1rem</code></td></tr>
+            <tr><td><code>space-y-2</code></td><td>vertical space between children</td></tr>
+          </tbody>
+        </table>
+
+        <h3>Typography and color</h3>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Class</th>
+              <th scope="col">Meaning</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>text-sm</code> … <code>text-5xl</code></td><td>Font size</td></tr>
+            <tr><td><code>font-medium</code>, <code>font-bold</code></td><td>Font weight</td></tr>
+            <tr><td><code>text-center</code>, <code>leading-relaxed</code></td><td>Alignment, line height</td></tr>
+            <tr><td><code>text-slate-700</code></td><td>Text color: color name + shade (50 light … 950 dark)</td></tr>
+            <tr><td><code>bg-emerald-500</code></td><td>Background color</td></tr>
+            <tr><td><code>bg-black/50</code></td><td>Color with 50% opacity</td></tr>
+            <tr><td><code>border border-gray-200 rounded-xl</code></td><td>Border, border color, rounded corners</td></tr>
+            <tr><td><code>shadow-md</code></td><td>Box shadow</td></tr>
+          </tbody>
+        </table>
+
+        <div class="code-example">
+          <div class="example-label">A profile card</div>
+          <pre><code class="language-html">&lt;script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"&gt;&lt;/script&gt;
+
+&lt;div class="max-w-sm mx-auto mt-6 bg-white rounded-2xl shadow-lg p-6 text-center"&gt;
+  &lt;img class="w-24 h-24 rounded-full mx-auto mb-4"
+       src="https://i.pravatar.cc/150?img=47" alt="Portrait of Nino"&gt;
+  &lt;h2 class="text-xl font-bold text-slate-800"&gt;Nino Kapanadze&lt;/h2&gt;
+  &lt;p class="text-sm text-slate-500 mb-4"&gt;Frontend Developer&lt;/p&gt;
+  &lt;p class="text-slate-600 leading-relaxed"&gt;
+    Building accessible interfaces with HTML, CSS and React.
+  &lt;/p&gt;
+  &lt;button type="button" class="mt-6 w-full bg-indigo-600 text-white py-2 rounded-lg font-semibold"&gt;
+    Follow
+  &lt;/button&gt;
+&lt;/div&gt;</code></pre>
+        </div>
+
+        <h3>Flexbox and Grid</h3>
+        <div class="code-example">
+          <div class="example-label">A navbar with flex and a card grid</div>
+          <pre><code class="language-html">&lt;script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"&gt;&lt;/script&gt;
+
+&lt;nav class="flex items-center justify-between bg-slate-900 text-white px-6 py-4"&gt;
+  &lt;span class="text-lg font-bold"&gt;Brand&lt;/span&gt;
+  &lt;ul class="flex gap-6"&gt;
+    &lt;li&gt;&lt;a href="#" class="hover:text-sky-400"&gt;Home&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="#" class="hover:text-sky-400"&gt;About&lt;/a&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/nav&gt;
+
+&lt;div class="grid grid-cols-3 gap-4 p-6"&gt;
+  &lt;div class="bg-sky-100 rounded-lg p-4"&gt;One&lt;/div&gt;
+  &lt;div class="bg-sky-200 rounded-lg p-4"&gt;Two&lt;/div&gt;
+  &lt;div class="bg-sky-300 rounded-lg p-4"&gt;Three&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+        </div>
+
+        <h2>State variants: hover, focus and more</h2>
+        <p>Prefix any utility with a <strong>variant</strong> to apply it only in that state:</p>
+
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Variant</th>
+              <th scope="col">Applies when…</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>hover:</code></td><td>the pointer is over the element</td></tr>
+            <tr><td><code>focus-visible:</code></td><td>it has keyboard focus</td></tr>
+            <tr><td><code>active:</code></td><td>it is being pressed</td></tr>
+            <tr><td><code>disabled:</code></td><td>the element is disabled</td></tr>
+            <tr><td><code>first:</code> / <code>last:</code> / <code>odd:</code></td><td>position among siblings</td></tr>
+            <tr><td><code>group-hover:</code></td><td>a parent with class <code>group</code> is hovered</td></tr>
+            <tr><td><code>dark:</code></td><td>the user prefers a dark color scheme</td></tr>
+          </tbody>
+        </table>
+
+        <div class="code-example">
+          <div class="example-label">Accessible, interactive button and a hover card</div>
+          <pre><code class="language-html">&lt;script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"&gt;&lt;/script&gt;
+
+&lt;div class="p-6 space-y-6"&gt;
+  &lt;button type="button"
+    class="bg-emerald-600 text-white px-5 py-2 rounded-lg
+           hover:bg-emerald-700 active:scale-95 transition
+           focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-emerald-800
+           disabled:opacity-50 disabled:cursor-not-allowed"&gt;
+    Hover, click or Tab to me
+  &lt;/button&gt;
+
+  &lt;a href="#" class="group block max-w-xs rounded-xl border border-slate-200 p-4 hover:bg-slate-900"&gt;
+    &lt;h3 class="font-bold text-slate-800 group-hover:text-white"&gt;Group hover&lt;/h3&gt;
+    &lt;p class="text-slate-500 group-hover:text-slate-300"&gt;The whole card reacts.&lt;/p&gt;
+  &lt;/a&gt;
+&lt;/div&gt;</code></pre>
+        </div>
+
+        <h2>Responsive design</h2>
+        <p>
+          Tailwind is <strong>mobile-first</strong>. Unprefixed classes apply to all screens;
+          a breakpoint prefix applies <em>from that width upward</em>.
+        </p>
+
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Prefix</th>
+              <th scope="col">Min width</th>
+              <th scope="col">CSS</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>sm:</code></td><td>640px</td><td><code>@media (width &gt;= 40rem)</code></td></tr>
+            <tr><td><code>md:</code></td><td>768px</td><td><code>@media (width &gt;= 48rem)</code></td></tr>
+            <tr><td><code>lg:</code></td><td>1024px</td><td><code>@media (width &gt;= 64rem)</code></td></tr>
+            <tr><td><code>xl:</code></td><td>1280px</td><td><code>@media (width &gt;= 80rem)</code></td></tr>
+          </tbody>
+        </table>
+
+        <div class="code-example">
+          <div class="example-label">1 column on phones, 2 on tablets, 4 on desktops</div>
+          <pre><code class="language-html">&lt;script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"&gt;&lt;/script&gt;
+
+&lt;div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 p-4"&gt;
+  &lt;div class="bg-rose-200 p-6 rounded-lg text-center"&gt;1&lt;/div&gt;
+  &lt;div class="bg-amber-200 p-6 rounded-lg text-center"&gt;2&lt;/div&gt;
+  &lt;div class="bg-lime-200 p-6 rounded-lg text-center"&gt;3&lt;/div&gt;
+  &lt;div class="bg-sky-200 p-6 rounded-lg text-center"&gt;4&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;p class="text-center text-sm md:text-lg font-semibold p-4"&gt;
+  Small text on mobile, larger from 768px. Resize the window to see it.
+&lt;/p&gt;</code></pre>
+        </div>
+
+        <h2>Dark mode</h2>
+        <p>
+          The <code>dark:</code> variant follows the operating system setting
+          (<code>prefers-color-scheme</code>) by default:
+        </p>
+
+        <div class="code-example">
+          <div class="example-label">Light and dark styles side by side</div>
+          <pre><code class="language-html">&lt;script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"&gt;&lt;/script&gt;
+
+&lt;div class="bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 p-6 rounded-xl"&gt;
+  &lt;h2 class="text-xl font-bold"&gt;Switch your OS to dark mode&lt;/h2&gt;
+  &lt;p class="text-slate-500 dark:text-slate-400"&gt;This card follows the system theme.&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+        </div>
+
+        <p>
+          To control it with a toggle button instead (like the
+          <a href="../projects/dark-mode/index.html" target="_blank" rel="noopener">Dark Mode project</a>),
+          redefine the variant in your CSS and toggle a <code>dark</code> class on
+          <code>&lt;html&gt;</code>:
+        </p>
+
+        <div class="code-example">
+          <div class="example-label">Class-based dark mode (v4)</div>
+          <pre><code class="language-css">@import "tailwindcss";
+
+@custom-variant dark (&amp;:where(.dark, .dark *));</code></pre>
+        </div>
+
+        <h2>Customizing the theme</h2>
+        <p>
+          In Tailwind v4 the design system is configured in CSS with <code>@theme</code>. Every
+          variable you define becomes utilities automatically: <code>--color-brand</code> gives
+          you <code>bg-brand</code>, <code>text-brand</code>, <code>border-brand</code>…
+        </p>
+
+        <div class="code-example">
+          <div class="example-label">src/style.css</div>
+          <pre><code class="language-css">@import "tailwindcss";
+
+@theme {
+  --color-brand: #4f46e5;
+  --color-brand-dark: #3730a3;
+  --font-display: "Poppins", sans-serif;
+  --breakpoint-3xl: 120rem;
+}</code></pre>
+        </div>
+
+        <div class="code-example">
+          <div class="example-label">Using the custom theme</div>
+          <pre><code class="language-html">&lt;script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"&gt;&lt;/script&gt;
+&lt;style type="text/tailwindcss"&gt;
+  @theme {
+    --color-brand: #4f46e5;
+    --color-brand-dark: #3730a3;
+  }
+&lt;/style&gt;
+
+&lt;div class="p-6"&gt;
+  &lt;button type="button" class="bg-brand hover:bg-brand-dark text-white px-4 py-2 rounded-md"&gt;
+    Brand button
+  &lt;/button&gt;
+&lt;/div&gt;</code></pre>
+        </div>
+
+        <h3>Arbitrary values</h3>
+        <p>
+          When you need one exact value that isn't in the scale, use square brackets:
+          <code>w-[327px]</code>, <code>bg-[#1da1f2]</code>, <code>grid-cols-[200px_1fr]</code>
+          (underscores become spaces). Use them sparingly; if a value repeats, add it to
+          <code>@theme</code>.
+        </p>
+
+        <h2>Avoiding repetition</h2>
+        <p>
+          Ten buttons with the same twelve classes are hard to maintain. In order of preference:
+        </p>
+        <ol>
+          <li><strong>Loops:</strong> render repeated items from an array in JavaScript, so the classes appear once.</li>
+          <li><strong>Components:</strong> in React, a <code>&lt;Button&gt;</code> component holds the classes in one place.</li>
+          <li><strong><code>@apply</code></strong> as a last resort for plain HTML projects:</li>
+        </ol>
+
+        <div class="code-example">
+          <div class="example-label">Extracting a class with @apply</div>
+          <pre><code class="language-css">@import "tailwindcss";
+
+@layer components {
+  .btn-primary {
+    @apply bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg font-semibold;
+  }
+}</code></pre>
+        </div>
+
+        <div class="code-example">
+          <div class="example-label">Rendering repeated items with JavaScript</div>
+          <pre><code class="language-html">&lt;script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"&gt;&lt;/script&gt;
+
+&lt;ul id="features" class="grid gap-3 p-6"&gt;&lt;/ul&gt;
+
+&lt;script&gt;
+  const features = ['Fast', 'Accessible', 'Responsive'];
+  const list = document.getElementById('features');
+
+  // The class list is written once, no matter how many items there are
+  list.innerHTML = features
+    .map((name) =&gt; `&lt;li class="rounded-lg bg-violet-100 text-violet-900 px-4 py-3 font-medium"&gt;✔ ${name}&lt;/li&gt;`)
+    .join('');
+
+  console.log(`Rendered ${features.length} items`);
+&lt;/script&gt;</code></pre>
+        </div>
+
+        <div class="info-box warning">
+          <div class="info-box-title">⚠️ Don't build class names dynamically</div>
+          <p>
+            Tailwind finds classes by scanning your files as plain text. <code>`bg-${color}-500`</code>
+            is never found, so the CSS isn't generated. Write full class names:
+            <code>color === 'red' ? 'bg-red-500' : 'bg-green-500'</code>.
+          </p>
+        </div>
+
+        <h2>Practice exercise</h2>
+        <div class="info-box note">
+          <div class="info-box-title">🏋️ Pricing section</div>
+          <p>Build a responsive pricing section with Tailwind only (no custom CSS):</p>
+          <ul>
+            <li>Three plan cards (Free, Pro, Team): stacked on mobile, side by side from <code>md:</code></li>
+            <li>The middle card is highlighted (ring, slightly larger, "Popular" badge)</li>
+            <li>Each card has a title, price, feature list with ✔ icons and a button</li>
+            <li>Buttons have hover and visible focus styles</li>
+            <li>Bonus: support dark mode with <code>dark:</code></li>
+          </ul>
+          <p>Start from the editor below: click <em>Edit</em>, then <em>Run</em>.</p>
+        </div>
+
+        <div class="code-example">
+          <div class="example-label">Starter</div>
+          <pre><code class="language-html">&lt;script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"&gt;&lt;/script&gt;
+
+&lt;section class="bg-slate-50 p-6"&gt;
+  &lt;h2 class="text-2xl font-bold text-center mb-6"&gt;Pricing&lt;/h2&gt;
+  &lt;div class="grid gap-6"&gt;
+    &lt;!-- Your cards here --&gt;
+  &lt;/div&gt;
+&lt;/section&gt;</code></pre>
+        </div>
+
+        <h2>Further reading</h2>
         <ul>
-          <li>Core concepts and terminology</li>
-          <li>Practical, runnable code examples</li>
-          <li>Common pitfalls and how to avoid them</li>
-          <li>Links to further reading on MDN and official docs</li>
+          <li><a href="https://tailwindcss.com/docs" target="_blank" rel="noopener">Tailwind CSS documentation</a></li>
+          <li><a href="https://play.tailwindcss.com/" target="_blank" rel="noopener">Tailwind Play (online playground)</a></li>
+          <li><a href="https://tailwindcss.com/docs/upgrade-guide" target="_blank" rel="noopener">Upgrading from v3 to v4</a></li>
         </ul>
 
-        <div class="info-box tip">
-          <div class="info-box-title">💡 While you wait</div>
-          <p>
-            The best way to learn any topic is to experiment. Open a code editor,
-            try the concept out, break things on purpose, and read the error messages.
-          </p>
-        </div>
-
         <div class="page-navigation">
-          <a href="../index.html" class="nav-button">← Back to Dashboard</a>
+          <a href="react-context.html" class="nav-button">← Context API</a>
+          <a href="design-thinking-intro.html" class="nav-button">Introduction to Design Thinking →</a>
         </div>
 
       </div>
@@ -59,8 +479,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-css.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-jsx.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-json.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
   <script src="assets/script.js"></script>
 </body>
 </html>

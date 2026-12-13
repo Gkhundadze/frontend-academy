@@ -206,7 +206,7 @@
 
         <table>
           <thead>
-            <tr><th>Attribute</th><th>Downloads</th><th>Executes</th><th>Order preserved</th><th>Use for</th></tr>
+            <tr><th scope="col">Attribute</th><th scope="col">Downloads</th><th scope="col">Executes</th><th scope="col">Order preserved</th><th scope="col">Use for</th></tr>
           </thead>
           <tbody>
             <tr>
@@ -270,7 +270,7 @@
 
         <table>
           <thead>
-            <tr><th>Hint</th><th>What it does</th><th>Use when</th></tr>
+            <tr><th scope="col">Hint</th><th scope="col">What it does</th><th scope="col">Use when</th></tr>
           </thead>
           <tbody>
             <tr>
@@ -320,7 +320,7 @@
 
         <table>
           <thead>
-            <tr><th>Cost</th><th>Operations</th><th>Examples</th></tr>
+            <tr><th scope="col">Cost</th><th scope="col">Operations</th><th scope="col">Examples</th></tr>
           </thead>
           <tbody>
             <tr>
@@ -428,6 +428,10 @@
 
         <div class="code-example">
           <pre><code><span class="comment">// Debounce: wait until the user stops typing for 300ms</span>
+<span class="comment">// (setup for this example)</span>
+<span class="keyword">const</span> input = document.querySelector(<span class="string">'#search-input'</span>);
+<span class="keyword">const</span> searchAPI = (e) => console.log(<span class="string">'Searching for:'</span>, e.target.value);
+
 <span class="keyword">function</span> <span class="string">debounce</span>(fn, delay) {
   <span class="keyword">let</span> timer;
   <span class="keyword">return</span> <span class="keyword">function</span>(...args) {
@@ -454,6 +458,9 @@ input.addEventListener(<span class="string">'input'</span>, debouncedSearch); <s
 
         <div class="code-example">
           <pre><code><span class="comment">// Throttle: run at most once every 100ms</span>
+<span class="comment">// (setup for this example)</span>
+<span class="keyword">const</span> updateProgressBar = () => console.log(<span class="string">'Scrolled to'</span>, window.scrollY);
+
 <span class="keyword">function</span> <span class="string">throttle</span>(fn, limit) {
   <span class="keyword">let</span> lastCall = <span class="number">0</span>;
   <span class="keyword">return</span> <span class="keyword">function</span>(...args) {
@@ -484,6 +491,8 @@ window.addEventListener(<span class="string">'scroll'</span>, throttledScroll);
 
         <div class="code-example">
           <pre><code><span class="comment">// ❌ Layout thrashing — read/write/read/write alternating</span>
+<span class="keyword">const</span> elements = [...document.querySelectorAll(<span class="string">'.box'</span>)]; <span class="comment">// setup</span>
+
 elements.forEach(el => {
   <span class="keyword">const</span> width = el.offsetWidth;   <span class="comment">// READ  → forces layout</span>
   el.style.width = width + <span class="number">10</span> + <span class="string">'px'</span>; <span class="comment">// WRITE → invalidates layout</span>
@@ -507,6 +516,8 @@ elements.forEach((el, i) => {
 
         <div class="code-example">
           <pre><code><span class="comment">// ❌ setTimeout for animation — doesn't sync with the screen refresh</span>
+<span class="keyword">const</span> element = document.querySelector(<span class="string">'.box'</span>); <span class="comment">// setup</span>
+
 setTimeout(animate, <span class="number">16</span>); <span class="comment">// might fire at the wrong moment</span>
 
 <span class="comment">// ✅ requestAnimationFrame — syncs with the browser's repaint cycle
@@ -525,7 +536,7 @@ requestAnimationFrame(animate);</code></pre>
           <pre><code><span class="comment">// ❌ Recalculates every time, even with the same input</span>
 <span class="keyword">function</span> <span class="string">expensiveCalc</span>(n) {
   <span class="comment">/* complex logic */</span>
-  <span class="keyword">return</span> result;
+  <span class="keyword">return</span> n * n; <span class="comment">// stand-in for an expensive calculation</span>
 }
 
 <span class="comment">// ✅ Returns cached result for repeated inputs</span>
@@ -548,6 +559,8 @@ fastCalc(<span class="number">42</span>); <span class="comment">// returned from
 
         <div class="code-example">
           <pre><code><span class="comment">// ❌ One listener per item — slow for large lists, breaks on dynamic items</span>
+<span class="keyword">const</span> handleClick = (e) => console.log(<span class="string">'Clicked:'</span>, e.target.textContent); <span class="comment">// setup</span>
+
 document.querySelectorAll(<span class="string">'.item'</span>).forEach(item => {
   item.addEventListener(<span class="string">'click'</span>, handleClick);
 });
@@ -792,7 +805,8 @@ debounce(fn, <span class="number">300</span>);
         </div>
 
         <div class="page-navigation">
-          <a href="../index.html" class="nav-button">← Home</a>
+          <a href="wireframing.html" class="nav-button">← Wireframing &amp; Prototyping</a>
+          <a href="accessibility.html" class="nav-button">Web Accessibility →</a>
         </div>
 
       </div>
