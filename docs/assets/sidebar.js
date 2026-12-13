@@ -91,11 +91,13 @@
     {
       title: 'Projects',
       items: [
-        { href: '../projects/landing-page/index.html',      label: 'Landing Page',     newTab: true },
+        // Landing Page, Burger Menu and Memory Game are build-it-yourself
+        // assignments: they link to their project brief (README) for now.
+        { href: '../projects/landing-page/README.md',       label: 'Landing Page (brief)', newTab: true },
         { href: '../projects/dark-mode/index.html',         label: 'Dark Mode Toggle', newTab: true },
-        { href: '../projects/burger-menu/index.html',       label: 'Burger Menu',      newTab: true },
+        { href: '../projects/burger-menu/README.md',        label: 'Burger Menu (brief)',  newTab: true },
         { href: '../projects/snake-game/index.html',        label: 'Snake Game',       newTab: true },
-        { href: '../projects/memory-game/index.html',       label: 'Memory Game',      newTab: true },
+        { href: '../projects/memory-game/README.md',        label: 'Memory Game (brief)',  newTab: true },
         { href: '../projects/quiz-app/index.html',          label: 'Quiz App',         newTab: true },
         { href: '../projects/react-tic-tac-toe/index.html', label: 'Tic Tac Toe',      newTab: true },
       ]
@@ -152,6 +154,20 @@
     // Read page title from data-attribute (falls back to document.title)
     const pageTitle = sidebar.dataset.currentTitle || document.title;
     sidebar.innerHTML = buildSidebarHTML(pageTitle);
+
+    // Give the landmark a name so screen readers can tell it apart from
+    // other <nav> elements on the page
+    if (!sidebar.hasAttribute('aria-label')) {
+      sidebar.setAttribute('aria-label', 'Course navigation');
+    }
+
+    // Mark the current page for assistive technology (and for styling)
+    const currentFile = window.location.pathname.split('/').pop();
+    sidebar.querySelectorAll('a').forEach(function (link) {
+      if (link.getAttribute('href') === currentFile) {
+        link.setAttribute('aria-current', 'page');
+      }
+    });
   }
 
   // Run as soon as the sidebar element exists — ideally before script.js so

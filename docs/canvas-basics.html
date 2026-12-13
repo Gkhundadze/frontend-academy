@@ -394,7 +394,7 @@ function animate() {
   x += speed;
 
   // Bounce at edges
-  if (x + 50 > canvas.width || x < 0) {
+  if (x + 50 > canvas.width || x &lt; 0) {
     speed = -speed;
   }
 
@@ -453,11 +453,11 @@ function updateBall() {
   ball.y += ball.dy;
 
   // Bounce off walls
-  if (ball.x + ball.radius > canvas.width || ball.x - ball.radius < 0) {
+  if (ball.x + ball.radius > canvas.width || ball.x - ball.radius &lt; 0) {
     ball.dx = -ball.dx;
   }
 
-  if (ball.y + ball.radius > canvas.height || ball.y - ball.radius < 0) {
+  if (ball.y + ball.radius > canvas.height || ball.y - ball.radius &lt; 0) {
     ball.dy = -ball.dy;
   }
 }
@@ -522,7 +522,7 @@ function update() {
   });
 
   // Spawn enemies
-  if (Math.random() < 0.02) {
+  if (Math.random() &lt; 0.02) {
     gameState.enemies.push({
       x: Math.random() * (canvas.width - 30),
       y: -30,
@@ -581,9 +581,9 @@ function draw() {
 
 // Collision detection
 function checkCollision(rect1, rect2) {
-  return rect1.x < rect2.x + rect2.width &&
+  return rect1.x &lt; rect2.x + rect2.width &&
          rect1.x + rect1.width > rect2.x &&
-         rect1.y < rect2.y + rect2.height &&
+         rect1.y &lt; rect2.y + rect2.height &&
          rect1.y + rect1.height > rect2.y;
 }
 
@@ -642,7 +642,7 @@ canvas.addEventListener('click', (e) => {
   const x = e.clientX - rect.left;
   const y = e.clientY - rect.top;
 
-  for (let i = 0; i < 30; i++) {
+  for (let i = 0; i &lt; 30; i++) {
     particles.push(new Particle(x, y));
   }
 });
@@ -657,7 +657,7 @@ function animate() {
     particles[i].draw();
 
     // Remove dead particles
-    if (particles[i].life <= 0) {
+    if (particles[i].life &lt;= 0) {
       particles.splice(i, 1);
     }
   }
@@ -754,7 +754,7 @@ function drawBackgroundOnce(c) {
 }
 function drawStaticElementsOnce(c) {
   c.fillStyle = 'white';
-  for(let i = 0; i < 100; i++) {
+  for(let i = 0; i &lt; 100; i++) {
     c.fillRect(Math.random() * canvas.width, Math.random() * canvas.height, 2, 2);
   }
 }
@@ -837,7 +837,7 @@ function drawClock() {
   ctx.textBaseline = 'middle';
   ctx.fillStyle = 'black';
 
-  for (let i = 1; i <= 12; i++) {
+  for (let i = 1; i &lt;= 12; i++) {
     const angle = (i * 30 - 90) * Math.PI / 180;
     const x = centerX + Math.cos(angle) * (radius - 30);
     const y = centerY + Math.sin(angle) * (radius - 30);
@@ -906,7 +906,7 @@ class Star {
 
   update() {
     this.z -= 5;
-    if (this.z <= 0) {
+    if (this.z &lt;= 0) {
       this.z = canvas.width;
       this.x = Math.random() * canvas.width;
       this.y = Math.random() * canvas.height;

@@ -1,0 +1,9 @@
+# Dependencies and build output (React/Vite projects)
+node_modules/
+dist/
+
+# OS / editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

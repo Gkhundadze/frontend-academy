@@ -124,7 +124,7 @@ myDog.speak(); // "Rex the German Shepherd barks loudly!"</code></pre>
 
   // Setter: executes when we assign a value
   set fahrenheit(value) {
-    if (value < -459.67) {
+    if (value &lt; -459.67) {
       console.log("Temperature cannot be below absolute zero!");
       return;
     }
@@ -229,7 +229,7 @@ console.log(myAccount.getBalance(1234)); // 1500
   // A method to show a new notification
   show(message, type = "info", duration = 3000) {
     // 1. Create the DOM element (mocked object for this example)
-    const notifEl = { message, type, element: "<div>...</div>" };
+    const notifEl = { message, type, element: "&lt;div>...&lt;/div>" };
 
     // 2. Add it to our internal array
     this.notifications.push(notifEl);

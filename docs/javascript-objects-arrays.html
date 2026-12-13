@@ -553,8 +553,8 @@ console.log(matrix[1][2]);  // 6
 console.log(matrix[2][1]);  // 8
 
 // Iterating through 2D array
-for (let i = 0; i < matrix.length; i++) {
-  for (let j = 0; j < matrix[i].length; j++) {
+for (let i = 0; i &lt; matrix.length; i++) {
+  for (let j = 0; j &lt; matrix[i].length; j++) {
     console.log(`Element at [${i}][${j}]: ${matrix[i][j]}`);
   }
 }
@@ -762,12 +762,16 @@ const nested = [1, [2, 3], [4, [5, 6]]];
 const flat = nested.flat(2);  // [1, 2, 3, 4, 5, 6]
 
 // Check if array is empty
+const arr = [];
 if (arr.length === 0) {
   console.log('Array is empty');
 }
 
 // Optional chaining (avoid errors with nested properties)
+// Note: the variable itself must exist — ?. only protects the properties
+const person = { name: 'Ana' };
 const city = person?.address?.city;  // undefined if address doesn't exist
+console.log(city);  // undefined
 
 // Array from range
 const range = Array.from({ length: 5 }, (_, i) => i + 1);

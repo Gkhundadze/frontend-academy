@@ -37,6 +37,9 @@
       font-size: 0.78rem;
       font-family: monospace;
       border: 1px solid rgba(0,0,0,0.1);
+      /* white labels sit on bright swatches (coral, hotpink…): a dark
+         outline keeps them readable on every colour */
+      text-shadow: 0 0 2px rgba(0,0,0,0.85), 0 1px 3px rgba(0,0,0,0.6);
     }
     .hsl-wheel {
       display: flex;
@@ -45,6 +48,7 @@
       margin: 12px 0;
     }
     .hsl-wheel .hue-cell {
+      text-shadow: 0 0 2px rgba(0,0,0,0.85);
       width: 36px;
       height: 36px;
       border-radius: 4px;
@@ -185,7 +189,7 @@
           <div class="info-box-title">📝 How hex digits map to opacity</div>
           <p>The alpha channel in 8-digit hex goes from <code>00</code> (transparent) to <code>FF</code> (opaque). Some common values:</p>
           <table>
-            <thead><tr><th>Hex alpha</th><th>Opacity</th></tr></thead>
+            <thead><tr><th scope="col">Hex alpha</th><th scope="col">Opacity</th></tr></thead>
             <tbody>
               <tr><td><code>FF</code></td><td>100% (fully opaque)</td></tr>
               <tr><td><code>CC</code></td><td>80%</td></tr>
@@ -297,7 +301,7 @@
 
         <table>
           <thead>
-            <tr><th>Channel</th><th>Range</th><th>Meaning</th></tr>
+            <tr><th scope="col">Channel</th><th scope="col">Range</th><th scope="col">Meaning</th></tr>
           </thead>
           <tbody>
             <tr>
@@ -435,7 +439,7 @@
 
         <table>
           <thead>
-            <tr><th>Channel</th><th>Range</th><th>Meaning</th></tr>
+            <tr><th scope="col">Channel</th><th scope="col">Range</th><th scope="col">Meaning</th></tr>
           </thead>
           <tbody>
             <tr>
@@ -661,7 +665,7 @@
 
         <table>
           <thead>
-            <tr><th>Level</th><th>Normal text</th><th>Large text (18px+ bold)</th></tr>
+            <tr><th scope="col">Level</th><th scope="col">Normal text</th><th scope="col">Large text (18px+ bold)</th></tr>
           </thead>
           <tbody>
             <tr><td>AA (minimum)</td><td>4.5:1</td><td>3:1</td></tr>
@@ -761,7 +765,7 @@
 
         <table>
           <thead>
-            <tr><th>Situation</th><th>Best format</th><th>Why</th></tr>
+            <tr><th scope="col">Situation</th><th scope="col">Best format</th><th scope="col">Why</th></tr>
           </thead>
           <tbody>
             <tr>

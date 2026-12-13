@@ -30,25 +30,41 @@ react-tic-tac-toe/
 
 ## Setup Instructions
 
-### 1. Create React App with Vite
+This folder is already a complete Vite project (`package.json`, `vite.config.js`, `src/main.jsx`).
+You need [Node.js](https://nodejs.org/) 18 or newer.
+
+### 1. Install dependencies
 
 ```bash
-npm create vite@latest react-tic-tac-toe -- --template react
-cd react-tic-tac-toe
+cd projects/react-tic-tac-toe
 npm install
 ```
 
-### 2. Replace Default Files
-
-Replace the contents of `src/App.jsx`, `src/App.css`, etc. with the provided files.
-
-### 3. Run Development Server
+### 2. Run the development server
 
 ```bash
 npm run dev
 ```
 
 Open [http://localhost:5173](http://localhost:5173) in your browser.
+
+> Opening `index.html` directly (or via `python -m http.server`) only shows a
+> "run it with Vite" message — browsers can't execute JSX without a build step.
+
+### 3. (Optional) Production build
+
+```bash
+npm run build     # outputs static files to dist/
+npm run preview   # serves dist/ locally
+```
+
+### Starting from scratch instead
+
+To build the same project yourself, create a fresh Vite app and copy in the files from `src/`:
+
+```bash
+npm create vite@latest react-tic-tac-toe -- --template react
+```
 
 ## Game Features
 

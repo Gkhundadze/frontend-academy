@@ -90,6 +90,8 @@ const quizState = {
   answers: [],  // Store user's answers
   timeLeft: 20,
   timerInterval: null,
+  answered: false,        // Has the current question been answered/skipped?
+  feedbackTimeout: null,  // Pending "show correct/incorrect" timeout
   questions: [...quizQuestions] // Copy of questions (can shuffle later)
 };
 
@@ -187,14 +189,19 @@ function loadQuestion() {
   // Clear previous options
   elements.optionsContainer.innerHTML = '';
 
-  // Create option buttons
+  // Create option buttons (real <button>s so they work with the keyboard too)
   question.options.forEach((option, index) => {
-    const optionElement = document.createElement('div');
+    const optionElement = document.createElement('button');
+    optionElement.type = 'button';
     optionElement.className = 'option';
     optionElement.textContent = option;
     optionElement.addEventListener('click', () => selectOption(index));
     elements.optionsContainer.appendChild(optionElement);
   });
+
+  // New question: nothing answered yet
+  quizState.answered = false;
+  elements.skipBtn.disabled = false;
 
   // Reset and start timer
   resetTimer();
@@ -205,14 +212,25 @@ function loadQuestion() {
 }
 
 function selectOption(selectedIndex) {
+  // Only the first answer counts — ignore further clicks
+  // (otherwise you could click the highlighted correct answer afterwards)
+  if (quizState.answered) return;
+  quizState.answered = true;
+
   const question = quizState.questions[quizState.currentQuestionIndex];
   const options = elements.optionsContainer.querySelectorAll('.option');
 
   // Stop timer when answer is selected
   stopTimer();
 
+  // Answered questions can't be skipped anymore
+  elements.skipBtn.disabled = true;
+
   // Disable all options
-  options.forEach((option) => option.classList.add('disabled'));
+  options.forEach((option) => {
+    option.classList.add('disabled');
+    option.disabled = true;
+  });
 
   // Highlight selected option
   options[selectedIndex].classList.add('selected');
@@ -226,7 +244,8 @@ function selectOption(selectedIndex) {
   };
 
   // Show correct/incorrect feedback
-  setTimeout(() => {
+  quizState.feedbackTimeout = setTimeout(() => {
+    quizState.feedbackTimeout = null;
     options[selectedIndex].classList.remove('selected');
 
     if (selectedIndex === question.correctAnswer) {
@@ -248,6 +267,10 @@ function selectOption(selectedIndex) {
 }
 
 function skipQuestion() {
+  // Can't skip a question that was already answered
+  if (quizState.answered) return;
+  quizState.answered = true;
+
   // Stop timer
   stopTimer();
 
@@ -264,6 +287,15 @@ function skipQuestion() {
 }
 
 function nextQuestion() {
+  // Never leave a question without an answer record
+  if (!quizState.answered) return;
+
+  // Cancel pending feedback so it can't touch the next question
+  if (quizState.feedbackTimeout) {
+    clearTimeout(quizState.feedbackTimeout);
+    quizState.feedbackTimeout = null;
+  }
+
   quizState.currentQuestionIndex++;
 
   // Check if quiz is complete
@@ -421,7 +453,13 @@ function showReview() {
 
   // Create review items for each question
   quizState.questions.forEach((question, index) => {
-    const answer = quizState.answers[index];
+    // Fall back to "skipped" if a question somehow has no answer record
+    const answer = quizState.answers[index] || {
+      selected: null,
+      correct: question.correctAnswer,
+      isCorrect: false,
+      skipped: true
+    };
     const reviewItem = createReviewItem(question, answer, index);
     elements.reviewContainer.appendChild(reviewItem);
   });

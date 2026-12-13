@@ -89,6 +89,8 @@ header h1 {
   /* Prevent canvas from being selected/highlighted */
   -webkit-user-select: none;
   user-select: none;
+  /* Swipes on the canvas steer the snake instead of scrolling the page */
+  touch-action: none;
 }
 
 /* ===================================

@@ -97,10 +97,10 @@ button.<span class="function">addEventListener</span>(<span class="string">'clic
         <table>
           <thead>
             <tr>
-              <th>Keyword</th>
-              <th>Scope</th>
-              <th>Can Reassign?</th>
-              <th>When to Use</th>
+              <th scope="col">Keyword</th>
+              <th scope="col">Scope</th>
+              <th scope="col">Can Reassign?</th>
+              <th scope="col">When to Use</th>
             </tr>
           </thead>
           <tbody>
@@ -226,9 +226,9 @@ x--;     <span class="comment">// Same as: x = x - 1  (x is now 4)</span></code>
 
 <span class="comment">// Comparisons</span>
 <span class="number">5</span> > <span class="number">3</span>           <span class="comment">// true (greater than)</span>
-<span class="number">5</span> < <span class="number">3</span>           <span class="comment">// false (less than)</span>
+<span class="number">5</span> &lt; <span class="number">3</span>           <span class="comment">// false (less than)</span>
 <span class="number">5</span> >= <span class="number">5</span>          <span class="comment">// true (greater than or equal)</span>
-<span class="number">3</span> <= <span class="number">5</span>          <span class="comment">// true (less than or equal)</span></code></pre>
+<span class="number">3</span> &lt;= <span class="number">5</span>          <span class="comment">// true (less than or equal)</span></code></pre>
         </div>
 
         <div class="info-box important">
@@ -309,13 +309,18 @@ console.<span class="function">log</span>(message); <span class="comment">// "He
 };
 
 <span class="comment">// Short form (implicit return, no curly braces)</span>
-<span class="keyword">const</span> greet = name => <span class="string">`Hello, ${name}!`</span>;
+<span class="keyword">const</span> greetShort = name => <span class="string">`Hello, ${name}!`</span>;
 
 <span class="comment">// Multiple parameters</span>
 <span class="keyword">const</span> add = (a, b) => a + b;
 
 <span class="comment">// No parameters (empty parentheses required)</span>
-<span class="keyword">const</span> sayHello = () => <span class="string">'Hello!'</span>;</code></pre>
+<span class="keyword">const</span> sayHello = () => <span class="string">'Hello!'</span>;
+
+console.<span class="function">log</span>(<span class="function">greet</span>(<span class="string">'Alice'</span>));      <span class="comment">// "Hello, Alice!"</span>
+console.<span class="function">log</span>(<span class="function">greetShort</span>(<span class="string">'Bob'</span>));   <span class="comment">// "Hello, Bob!"</span>
+console.<span class="function">log</span>(<span class="function">add</span>(<span class="number">2</span>, <span class="number">3</span>));           <span class="comment">// 5</span>
+console.<span class="function">log</span>(<span class="function">sayHello</span>());          <span class="comment">// "Hello!"</span></code></pre>
         </div>
 
         <h2>Conditionals</h2>
@@ -325,11 +330,11 @@ console.<span class="function">log</span>(message); <span class="comment">// "He
         <div class="code-example">
           <pre><code><span class="keyword">const</span> age = <span class="number">18</span>;
 
-<span class="keyword">if</span> (age < <span class="number">13</span>) {
+<span class="keyword">if</span> (age &lt; <span class="number">13</span>) {
   console.<span class="function">log</span>(<span class="string">'Child'</span>);
-} <span class="keyword">else if</span> (age < <span class="number">18</span>) {
+} <span class="keyword">else if</span> (age &lt; <span class="number">18</span>) {
   console.<span class="function">log</span>(<span class="string">'Teenager'</span>);
-} <span class="keyword">else if</span> (age < <span class="number">65</span>) {
+} <span class="keyword">else if</span> (age &lt; <span class="number">65</span>) {
   console.<span class="function">log</span>(<span class="string">'Adult'</span>);
 } <span class="keyword">else</span> {
   console.<span class="function">log</span>(<span class="string">'Senior'</span>);
@@ -432,9 +437,11 @@ console.<span class="function">clear</span>();</code></pre>
 console.<span class="function">log</span>(<span class="function">checkAge</span>(<span class="string">'Alice'</span>, <span class="number">25</span>)); <span class="comment">// "Welcome, Alice!"</span>
 console.<span class="function">log</span>(<span class="function">checkAge</span>(<span class="string">'Bob'</span>, <span class="number">16</span>));   <span class="comment">// "Sorry, Bob. You must be 18 or older."</span>
 
-<span class="comment">// Arrow function version</span>
-<span class="keyword">const</span> checkAge = (name, age) =>
-  age >= <span class="number">18</span> ? <span class="string">`Welcome, ${name}!`</span> : <span class="string">`Sorry, ${name}. You must be 18 or older.`</span>;</code></pre>
+<span class="comment">// Arrow function version (needs a different name — checkAge already exists)</span>
+<span class="keyword">const</span> checkAgeArrow = (name, age) =>
+  age >= <span class="number">18</span> ? <span class="string">`Welcome, ${name}!`</span> : <span class="string">`Sorry, ${name}. You must be 18 or older.`</span>;
+
+console.<span class="function">log</span>(<span class="function">checkAgeArrow</span>(<span class="string">'Carol'</span>, <span class="number">30</span>)); <span class="comment">// "Welcome, Carol!"</span></code></pre>
         </div>
 
         <h2>Summary</h2>

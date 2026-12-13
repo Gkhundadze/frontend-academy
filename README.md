@@ -11,7 +11,7 @@ This comprehensive course covers:
 - **Professional Skills**: Git, deployment, collaboration
 
 **Duration**: 20 weeks
-**Projects**: 10+ hands-on practice projects
+**Projects**: 7 hands-on practice projects (4 with full source code, 3 build-it-yourself briefs), more coming
 **Format**: Web-based documentation with code examples
 
 ## 🗂️ Repository Structure
@@ -22,7 +22,8 @@ frontend-academy/
 ├── docs/                      # Documentation pages
 │   ├── assets/               # Shared CSS and JavaScript
 │   │   ├── style.css        # Documentation styling
-│   │   └── script.js        # Interactive features
+│   │   ├── sidebar.js       # Shared sidebar navigation (single source of truth)
+│   │   └── script.js        # Code editor, Run sandbox, dark mode, mobile menu
 │   ├── web-fundamentals.html
 │   ├── html-basics.html
 │   ├── semantic-html.html
@@ -42,16 +43,13 @@ frontend-academy/
 │   ├── react-hooks.html
 │   └── ... (more lessons)
 ├── projects/                  # Practice projects
-│   ├── landing-page/
+│   ├── landing-page/         # Brief (README) — build it yourself
 │   ├── dark-mode/
-│   ├── burger-menu/
-│   ├── canvas-ball-game/
+│   ├── burger-menu/          # Brief (README) — build it yourself
 │   ├── snake-game/
-│   ├── memory-game/
+│   ├── memory-game/          # Brief (README) — build it yourself
 │   ├── quiz-app/
-│   ├── react-tic-tac-toe/
-│   ├── react-movie-app/
-│   └── react-mini-ecommerce/
+│   └── react-tic-tac-toe/    # React + Vite (npm install && npm run dev)
 └── README.md                  # This file
 ```
 
@@ -129,7 +127,7 @@ Build modern single-page applications:
 - **Week 17**: Context API, avoiding props drilling
 - **Week 18**: Final React project
 
-**Projects**: Tic Tac Toe, Movie App (API), Mini E-commerce
+**Projects**: Tic Tac Toe (Movie App and Mini E-commerce coming soon)
 
 ### Part 4: Professional Skills (Weeks 19-20)
 

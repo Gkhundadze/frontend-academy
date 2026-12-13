@@ -49,10 +49,10 @@
         <table>
           <thead>
             <tr>
-              <th>Method</th>
-              <th>When to Use</th>
-              <th>Time Required</th>
-              <th>Best For</th>
+              <th scope="col">Method</th>
+              <th scope="col">When to Use</th>
+              <th scope="col">Time Required</th>
+              <th scope="col">Best For</th>
             </tr>
           </thead>
           <tbody>
@@ -250,9 +250,9 @@ improve. Please think aloud as you work."
         <table>
           <thead>
             <tr>
-              <th>Metric</th>
-              <th>What It Tells You</th>
-              <th>How to Improve It</th>
+              <th scope="col">Metric</th>
+              <th scope="col">What It Tells You</th>
+              <th scope="col">How to Improve It</th>
             </tr>
           </thead>
           <tbody>
@@ -287,6 +287,10 @@ improve. Please think aloud as you work."
         <h3>Analyzing User Flows</h3>
 
         <pre><code class="language-javascript">// Example: Track checkout abandonment with Google Analytics
+const cartItems = [{ item_id: 'SKU-1', quantity: 2 }];  // example data
+const totalPrice = 49.98;
+const orderId = 'ORDER-1001';
+
 gtag('event', 'begin_checkout', {
   items: cartItems,
   value: totalPrice
@@ -473,9 +477,9 @@ Pain Points: Food cold/wrong, difficult to contact support
         <table>
           <thead>
             <tr>
-              <th>Tool</th>
-              <th>Purpose</th>
-              <th>Cost</th>
+              <th scope="col">Tool</th>
+              <th scope="col">Purpose</th>
+              <th scope="col">Cost</th>
             </tr>
           </thead>
           <tbody>

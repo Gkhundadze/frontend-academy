@@ -8,6 +8,16 @@
   --primary-color: #4a90e2;
   --primary-dark: #2e5f8e;
   --accent-color: #50c878;
+  /* Filled surfaces with white text on top (buttons, table headers, badges).
+     Darker than --primary-color so white text passes WCAG AA (≥ 4.5:1)
+     in BOTH themes — #5ca3f5 / #4a90e2 with white text only reach ~2.6–3.3:1. */
+  --primary-fill: #2f6db5;
+  --primary-fill-hover: #255a96;
+  --on-primary: #ffffff;
+  /* Primary colour for TEXT on light/tinted backgrounds (AA contrast) */
+  --primary-text: #2f6db5;
+  /* Accent green is fine for borders/backgrounds but too light for text */
+  --accent-text: #1e7b45;
   --bg-primary: #ffffff;
   --bg-secondary: #f8f9fa;
   --bg-code: #282c34;
@@ -77,6 +87,8 @@ body.dark-mode {
   --primary-color: #5ca3f5;
   --primary-dark: #4a8fd4;
   --accent-color: #5dd890;
+  --accent-text: #5dd890;
+  --primary-text: #7ab6f7;
   --bg-primary: #1a1a1a;
   --bg-secondary: #2d2d2d;
   --bg-code: #1e1e1e;
@@ -273,8 +285,8 @@ body {
 }
 
 .nav-list a.active {
-  background-color: var(--primary-color);
-  color: #ffffff;
+  background-color: var(--primary-fill);
+  color: var(--on-primary);
   font-weight: 500;
 }
 
@@ -282,6 +294,9 @@ body {
 .main-content {
   margin-left: var(--sidebar-width);
   flex: 1;
+  /* Flex items default to min-width: auto, so one long code line would
+     stretch the whole page (horizontal scroll on phones). Let it shrink. */
+  min-width: 0;
   padding: var(--spacing-xl) var(--spacing-lg);
   background-color: var(--bg-primary);
   min-height: 100vh;
@@ -468,17 +483,85 @@ code {
   overflow-x: auto;
 }
 
+/* One set of metrics shared by the line numbers, the highlighted <pre>
+   and the transparent <textarea> on top of it. If these drift apart, the
+   line numbers (and the caret) slowly stop matching the code lines. */
+.code-editor {
+  --editor-font: Consolas, Monaco, 'Andale Mono', 'Ubuntu Mono', monospace;
+  --editor-font-size: 1rem;
+  --editor-line-height: 1.5;
+  --editor-padding: 1rem;
+}
+
 .code-with-lines {
   display: flex;
-  font-family: var(--font-code);
-  font-size: 1rem;
-  line-height: 1.7;
+  font-family: var(--editor-font);
+  font-size: var(--editor-font-size);
+  line-height: var(--editor-line-height);
+}
+
+/* The code area may shrink (long lines scroll inside the textarea);
+   the line-number gutter keeps its width. */
+.code-with-lines > .line-numbers {
+  flex-shrink: 0;
+}
+
+.code-with-lines > :not(.line-numbers) {
+  min-width: 0;
+}
+
+.code-editor .code-editor-pre[class*="language-"],
+.code-editor .code-editor-pre code[class*="language-"] {
+  font-family: var(--editor-font);
+  font-size: var(--editor-font-size);
+  line-height: var(--editor-line-height);
+  tab-size: 4;
+  white-space: pre;
+}
+
+.code-editor .code-editor-pre[class*="language-"] {
+  margin: 0;
+  padding: var(--editor-padding);
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+  overflow: hidden;      /* the textarea scrolls; the pre follows it */
+  pointer-events: none;  /* clicks go to the textarea underneath */
+}
+
+.code-editor-textarea {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: var(--editor-padding);
+  border: none;
+  outline: none;
+  resize: none;
+  overflow: auto;
+  background: transparent;
+  color: transparent;
+  caret-color: #f8f8f2; /* Okaidia text color */
+  font-family: var(--editor-font);
+  font-size: var(--editor-font-size);
+  line-height: var(--editor-line-height);
+  white-space: pre;
+  tab-size: 4;
+  z-index: 1;
+}
+
+.code-editor-textarea:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--primary-color);
+}
+
+.code-editor-textarea::selection {
+  background: rgba(255, 255, 255, 0.25);
+  color: transparent;
 }
 
 .line-numbers {
-  padding: 1rem 0;
-  padding-right: 1rem;
-  padding-left: 1rem;
+  padding: var(--editor-padding, 1rem) 1rem;
   text-align: right;
   color: var(--line-number-color);
   user-select: none;
@@ -489,7 +572,7 @@ code {
 
 .line-numbers span {
   display: block;
-  line-height: 1.7;
+  line-height: var(--editor-line-height, 1.5);
 }
 
 pre {
@@ -619,6 +702,25 @@ body > pre {
   border-bottom: none;
 }
 
+/* console.table() output */
+.log-table {
+  border-collapse: collapse;
+  margin: 4px 0;
+  white-space: nowrap;
+}
+
+.log-table th,
+.log-table td {
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  padding: 2px 10px;
+  text-align: left;
+}
+
+.log-table th {
+  background: rgba(255, 255, 255, 0.06);
+  font-weight: 600;
+}
+
 .log-log {
   color: #a6acff;
 }
@@ -698,6 +800,14 @@ code *::selection {
   color: inherit;
 }
 
+/* Links inside coloured info boxes use the box's own (high-contrast) text
+   colour instead of the blue link colour, which is too light on these tints */
+.info-box a {
+  color: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
 /* Demo/Example sections */
 .demo-section {
   background-color: var(--bg-secondary);
@@ -739,8 +849,8 @@ table {
 }
 
 thead {
-  background-color: var(--primary-color);
-  color: #ffffff;
+  background-color: var(--primary-fill);
+  color: var(--on-primary);
 }
 
 th {
@@ -769,8 +879,8 @@ tr:hover {
 
 .nav-button {
   padding: var(--spacing-sm) var(--spacing-md);
-  background-color: var(--primary-color);
-  color: #ffffff;
+  background-color: var(--primary-fill);
+  color: var(--on-primary);
   border: none;
   border-radius: 6px;
   cursor: pointer;
@@ -783,7 +893,7 @@ tr:hover {
 }
 
 .nav-button:hover {
-  background-color: var(--primary-dark);
+  background-color: var(--primary-fill-hover);
   transform: translateY(-2px);
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
 }
@@ -795,8 +905,8 @@ tr:hover {
   top: var(--spacing-md);
   left: var(--spacing-md);
   z-index: 200;
-  background-color: var(--primary-color);
-  color: #ffffff;
+  background-color: var(--primary-fill);
+  color: var(--on-primary);
   border: none;
   padding: var(--spacing-sm);
   border-radius: 6px;
@@ -831,6 +941,15 @@ tr:hover {
 @media (max-width: 768px) {
   :root {
     --sidebar-width: 100%;
+  }
+
+  /* Wide tables scroll sideways inside themselves instead of
+     stretching the whole page (no page-level horizontal scroll) */
+  .main-content table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
   }
 
   h1 {
@@ -921,7 +1040,7 @@ tr:hover {
 }
 
 .project-card h4 {
-  color: var(--accent-color);
+  color: var(--accent-text);
   margin-top: 0;
   margin-bottom: var(--spacing-xs);
 }

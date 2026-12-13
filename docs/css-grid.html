@@ -8,20 +8,21 @@
   <link rel="stylesheet" href="assets/style.css">
   <style>
     .grid-demo {
-      background: #f0f0f0;
-      border: 2px dashed #999;
+      /* theme-aware: readable in light and dark mode */
+      background: var(--bg-secondary);
+      border: 2px dashed var(--border-color);
       padding: 20px;
       margin: 20px 0;
     }
     .grid-container {
       display: grid;
       gap: 10px;
-      background: #e3f2fd;
+      background: var(--info-note-bg);
       padding: 10px;
     }
     .grid-item {
-      background: #4a90e2;
-      color: white;
+      background: var(--primary-fill);
+      color: var(--on-primary);
       padding: 20px;
       text-align: center;
       font-weight: bold;
@@ -58,9 +59,9 @@
         <table>
           <thead>
             <tr>
-              <th>Feature</th>
-              <th>Flexbox</th>
-              <th>Grid</th>
+              <th scope="col">Feature</th>
+              <th scope="col">Flexbox</th>
+              <th scope="col">Grid</th>
             </tr>
           </thead>
           <tbody>

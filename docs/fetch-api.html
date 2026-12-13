@@ -56,10 +56,10 @@
         <table>
           <thead>
             <tr>
-              <th>Method</th>
-              <th>CRUD</th>
-              <th>Purpose</th>
-              <th>Example</th>
+              <th scope="col">Method</th>
+              <th scope="col">CRUD</th>
+              <th scope="col">Purpose</th>
+              <th scope="col">Example</th>
             </tr>
           </thead>
           <tbody>
@@ -101,9 +101,9 @@
         <table>
           <thead>
             <tr>
-              <th>Code</th>
-              <th>Meaning</th>
-              <th>Description</th>
+              <th scope="col">Code</th>
+              <th scope="col">Meaning</th>
+              <th scope="col">Description</th>
             </tr>
           </thead>
           <tbody>
@@ -735,12 +735,12 @@ async function deleteTodo(id) {
 function displayTodos(todos) {
   const list = document.getElementById('todoList');
   list.innerHTML = todos.map((todo) => `
-    <li>
-      <input type="checkbox" ${todo.completed ? 'checked' : ''}
+    &lt;li>
+      &lt;input type="checkbox" ${todo.completed ? 'checked' : ''}
              onchange="updateTodo(${todo.id}, this.checked)">
       <span>${todo.title}</span>
-      <button onclick="deleteTodo(${todo.id})">Delete</button>
-    </li>
+      &lt;button onclick="deleteTodo(${todo.id})">Delete&lt;/button>
+    &lt;/li>
   `).join('');
 }
 
@@ -780,7 +780,7 @@ async function searchUsers(query) {
 
   } catch (error) {
     console.error('Search error:', error);
-    document.getElementById('results').innerHTML = '<p>Search failed</p>';
+    document.getElementById('results').innerHTML = '&lt;p>Search failed&lt;/p>';
   }
 }
 
@@ -795,15 +795,15 @@ document.getElementById('searchInput').addEventListener('input', (e) => {
 function displayResults(users) {
   const resultsEl = document.getElementById('results');
   if (users.length === 0) {
-    resultsEl.innerHTML = '<p>No results found</p>';
+    resultsEl.innerHTML = '&lt;p>No results found&lt;/p>';
     return;
   }
 
   resultsEl.innerHTML = users.map((user) => `
-    <div class="user-result">
-      <h3>${user.name}</h3>
-      <p>${user.email}</p>
-    </div>
+    &lt;div class="user-result">
+      &lt;h3>${user.name}&lt;/h3>
+      &lt;p>${user.email}&lt;/p>
+    &lt;/div>
   `).join('');
 }</code></pre>
         </div>
@@ -822,7 +822,7 @@ function displayResults(users) {
   async fetchPage(page = 1) {
     try {
       const response = await fetch(
-        `https://api.example.com/users?page=${page}&limit=${this.pageSize}`
+        `https://api.example.com/users?page=${page}&amp;limit=${this.pageSize}`
       );
 
       if (!response.ok) throw new Error('Failed to fetch users');
@@ -843,25 +843,25 @@ function displayResults(users) {
   displayUsers(users) {
     const container = document.getElementById('userList');
     container.innerHTML = users.map((user) => `
-      <div class="user-card">
-        <h3>${user.name}</h3>
-        <p>${user.email}</p>
-      </div>
+      &lt;div class="user-card">
+        &lt;h3>${user.name}&lt;/h3>
+        &lt;p>${user.email}&lt;/p>
+      &lt;/div>
     `).join('');
   }
 
   updatePaginationControls() {
     const controls = document.getElementById('pagination');
     controls.innerHTML = `
-      <button ${this.currentPage === 1 ? 'disabled' : ''}
+      &lt;button ${this.currentPage === 1 ? 'disabled' : ''}
               onclick="pagination.fetchPage(${this.currentPage - 1})">
         Previous
-      </button>
+      &lt;/button>
       <span>Page ${this.currentPage} of ${this.totalPages}</span>
-      <button ${this.currentPage === this.totalPages ? 'disabled' : ''}
+      &lt;button ${this.currentPage === this.totalPages ? 'disabled' : ''}
               onclick="pagination.fetchPage(${this.currentPage + 1})">
         Next
-      </button>
+      &lt;/button>
     `;
   }
 }

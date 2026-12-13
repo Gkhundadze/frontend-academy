@@ -9,21 +9,22 @@
   <style>
     /* Demo styles for Flexbox examples */
     .flex-demo {
-      background: #f0f0f0;
-      border: 2px dashed #999;
+      /* theme-aware: readable in light and dark mode */
+      background: var(--bg-secondary);
+      border: 2px dashed var(--border-color);
       padding: 20px;
       margin: 20px 0;
     }
     .flex-container {
       display: flex;
-      background: #e3f2fd;
+      background: var(--info-note-bg);
       padding: 10px;
       gap: 10px;
       min-height: 100px;
     }
     .flex-item {
-      background: #4a90e2;
-      color: white;
+      background: var(--primary-fill);
+      color: var(--on-primary);
       padding: 20px;
       text-align: center;
       font-weight: bold;
@@ -99,8 +100,8 @@
         <table>
           <thead>
             <tr>
-              <th>Value</th>
-              <th>Description</th>
+              <th scope="col">Value</th>
+              <th scope="col">Description</th>
             </tr>
           </thead>
           <tbody>
@@ -164,8 +165,8 @@
         <table>
           <thead>
             <tr>
-              <th>Value</th>
-              <th>Description</th>
+              <th scope="col">Value</th>
+              <th scope="col">Description</th>
             </tr>
           </thead>
           <tbody>
@@ -232,8 +233,8 @@
         <table>
           <thead>
             <tr>
-              <th>Value</th>
-              <th>Description</th>
+              <th scope="col">Value</th>
+              <th scope="col">Description</th>
             </tr>
           </thead>
           <tbody>
@@ -535,9 +536,9 @@
         <table>
           <thead>
             <tr>
-              <th>Property</th>
-              <th>Applied To</th>
-              <th>Common Values</th>
+              <th scope="col">Property</th>
+              <th scope="col">Applied To</th>
+              <th scope="col">Common Values</th>
             </tr>
           </thead>
           <tbody>
