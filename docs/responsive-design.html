@@ -127,37 +127,49 @@
 
         <h3>Common Breakpoints</h3>
 
+        <p>
+          With mobile-first CSS the base styles are for phones, and every breakpoint is a <code>min-width</code>
+          query that adds styles for wider screens:
+        </p>
+
         <table>
           <thead>
             <tr>
-              <th scope="col">Device</th>
-              <th scope="col">Width Range</th>
+              <th scope="col">Name</th>
+              <th scope="col">Applies from</th>
               <th scope="col">Media Query</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td>Mobile</td>
-              <td>320px - 480px</td>
-              <td><code>@media (max-width: 480px)</code></td>
+              <td>Mobile (base)</td>
+              <td>0px</td>
+              <td>no query: your default styles</td>
             </tr>
             <tr>
               <td>Tablet</td>
-              <td>768px - 1024px</td>
+              <td>768px</td>
               <td><code>@media (min-width: 768px)</code></td>
             </tr>
             <tr>
               <td>Desktop</td>
-              <td>1200px+</td>
-              <td><code>@media (min-width: 1200px)</code></td>
+              <td>1024px</td>
+              <td><code>@media (min-width: 1024px)</code></td>
             </tr>
             <tr>
               <td>Large Desktop</td>
-              <td>1920px+</td>
-              <td><code>@media (min-width: 1920px)</code></td>
+              <td>1280px</td>
+              <td><code>@media (min-width: 1280px)</code></td>
             </tr>
           </tbody>
         </table>
+
+        <div class="info-box tip">
+          <div class="info-box-title">💡 Let the content decide</div>
+          <p>There are no "official" breakpoints. Make the browser narrower until your layout looks broken and add a
+          breakpoint <em>there</em>. Often you need far fewer than you think, especially with
+          <a href="css-grid.html#auto-fit"><code>auto-fit</code></a> grids and <code>clamp()</code>.</p>
+        </div>
 
         <div class="code-example">
           <div class="example-label">Responsive Navigation Example</div>
@@ -214,156 +226,210 @@
 }</code></pre>
         </div>
 
-        <h2>Responsive Units</h2>
+        <h3>Range Syntax</h3>
 
-        <h3>Relative Units</h3>
-
-        <table>
-          <thead>
-            <tr>
-              <th scope="col">Unit</th>
-              <th scope="col">Relative To</th>
-              <th scope="col">Best For</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><code>%</code></td>
-              <td>Parent element</td>
-              <td>Widths, fluid layouts</td>
-            </tr>
-            <tr>
-              <td><code>em</code></td>
-              <td>Parent font size</td>
-              <td>Padding, margin</td>
-            </tr>
-            <tr>
-              <td><code>rem</code></td>
-              <td>Root font size</td>
-              <td>Font sizes, spacing</td>
-            </tr>
-            <tr>
-              <td><code>vw</code></td>
-              <td>Viewport width</td>
-              <td>Full-width sections</td>
-            </tr>
-            <tr>
-              <td><code>vh</code></td>
-              <td>Viewport height</td>
-              <td>Full-height sections</td>
-            </tr>
-            <tr>
-              <td><code>vmin</code></td>
-              <td>Smaller viewport dimension</td>
-              <td>Responsive elements</td>
-            </tr>
-            <tr>
-              <td><code>vmax</code></td>
-              <td>Larger viewport dimension</td>
-              <td>Responsive elements</td>
-            </tr>
-          </tbody>
-        </table>
+        <p>Modern browsers also understand a shorter, math-like syntax for ranges:</p>
 
         <div class="code-example">
-          <pre><code><span class="comment">/* Fluid width */</span>
-<span class="tag">.container</span> {
-  <span class="attr">width</span>: <span class="number">90%</span>;      <span class="comment">/* 90% of parent */</span>
-  <span class="attr">max-width</span>: <span class="number">1200</span>px; <span class="comment">/* But never larger than 1200px */</span>
+          <pre><code class="language-css">@media (width >= 768px) {
+  /* same as (min-width: 768px) */
 }
 
-<span class="comment">/* Responsive font size */</span>
-<span class="tag">html</span> {
-  <span class="attr">font-size</span>: <span class="number">16</span>px; <span class="comment">/* Base size */</span>
+@media (768px <= width < 1024px) {
+  /* tablets only, no overlapping 1024px edge */
+}</code></pre>
+        </div>
+
+        <h3 id="user-preferences">Device Capabilities and User Preferences</h3>
+
+        <p>Media queries can ask about much more than width:</p>
+
+        <div class="code-example">
+          <pre><code class="language-css">/* Only devices with a real hover (mouse, trackpad), not touch screens */
+@media (hover: hover) {
+  .card:hover { transform: translateY(-4px); }
 }
 
-<span class="tag">h1</span> {
-  <span class="attr">font-size</span>: <span class="number">2</span>rem;  <span class="comment">/* 32px (2 × 16px) */</span>
+/* Touch screens: make tap targets bigger */
+@media (pointer: coarse) {
+  .btn { min-height: 44px; }
 }
 
-<span class="comment">/* Full viewport height */</span>
-<span class="tag">.hero</span> {
-  <span class="attr">height</span>: <span class="number">100</span>vh; <span class="comment">/* Always full screen height */</span>
+/* The user turned on "dark mode" in the operating system */
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #111; --text: #eee; }
+}
+
+/* The user asked the OS to reduce motion */
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+/* Print styles */
+@media print {
+  nav, .ads { display: none; }
+}</code></pre>
+        </div>
+
+        <p>
+          Motion preferences are explained in <a href="css-transitions-animations.html#reduced-motion">Transitions &amp; Animations</a>,
+          and colors for dark mode in <a href="css-colors.html#color-variables">CSS Colors</a> (including the modern <a href="css-colors.html#light-dark"><code>light-dark()</code></a>).
+        </p>
+
+        <h2 id="container-queries">🆕 Container Queries</h2>
+
+        <p>
+          Media queries ask: <em>"how wide is the <strong>screen</strong>?"</em> That works for page layout, but a
+          component doesn't know where it will be placed. The same card might sit in a wide main column
+          <em>and</em> in a narrow sidebar on the same screen. <strong>Container queries</strong> ask:
+          <em>"how wide is <strong>my container</strong>?"</em>
+        </p>
+
+        <div class="code-example">
+          <div class="example-label">Classic way: the card reacts to the screen width</div>
+          <pre><code class="language-css no-run">.card { display: block; }
+
+/* Horizontal layout on wide SCREENS, even if this card is in a 250px sidebar */
+@media (min-width: 600px) {
+  .card { display: flex; }
+}</code></pre>
+        </div>
+
+        <div class="code-example">
+          <div class="example-label">Modern way: the card reacts to its container</div>
+          <pre><code class="language-html">&lt;style&gt;
+  body { font-family: system-ui, sans-serif; }
+  .layout { display: grid; grid-template-columns: 1fr 220px; gap: 16px; }
+
+  /* 1. Mark the element whose width the children may ask about */
+  .card-wrapper { container-type: inline-size; }
+
+  .card { border: 1px solid #cbd5e1; border-radius: 10px; overflow: hidden; }
+  .card img { display: block; width: 100%; height: 120px; object-fit: cover; }
+  .card div { padding: 12px; }
+
+  /* 2. Query the CONTAINER instead of the screen */
+  @container (min-width: 400px) {
+    .card { display: flex; }
+    .card img { width: 160px; height: auto; }
+  }
+&lt;/style&gt;
+
+&lt;div class="layout"&gt;
+  &lt;main class="card-wrapper"&gt;
+    &lt;article class="card"&gt;
+      &lt;img src="https://picsum.photos/id/1015/400/240" alt="River"&gt;
+      &lt;div&gt;&lt;strong&gt;In the wide column&lt;/strong&gt;&lt;p&gt;Side by side: the container is wider than 400px.&lt;/p&gt;&lt;/div&gt;
+    &lt;/article&gt;
+  &lt;/main&gt;
+  &lt;aside class="card-wrapper"&gt;
+    &lt;article class="card"&gt;
+      &lt;img src="https://picsum.photos/id/1015/400/240" alt="River"&gt;
+      &lt;div&gt;&lt;strong&gt;In the sidebar&lt;/strong&gt;&lt;p&gt;Same CSS, stacked.&lt;/p&gt;&lt;/div&gt;
+    &lt;/article&gt;
+  &lt;/aside&gt;
+&lt;/div&gt;</code></pre>
+        </div>
+
+        <h3>Container query units</h3>
+        <p>
+          Inside a container you can also size things relative to it: <code>1cqi</code> is 1% of the container's
+          inline size (width in English). <code>font-size: clamp(1rem, 5cqi, 2rem)</code> makes a heading grow with its
+          card instead of with the screen. Units are covered in <a href="css-units.html">CSS Units</a>.
+        </p>
+
+        <h3>Named containers</h3>
+        <div class="code-example">
+          <pre><code class="language-css no-run">.sidebar { container: sidebar / inline-size; } /* name / type in one line */
+
+@container sidebar (max-width: 300px) {
+  .widget { font-size: 0.875rem; }
+}</code></pre>
+        </div>
+
+        <div class="info-box tip">
+          <div class="info-box-title">💡 Which one to use?</div>
+          <ul>
+            <li><strong>Media queries</strong> for the page layout (how many columns, when the navigation collapses) and
+            for user preferences (dark mode, reduced motion). They are not going away.</li>
+            <li><strong>Container queries</strong> for reusable components (cards, widgets, forms) that can appear in
+            different places.</li>
+          </ul>
+        </div>
+
+        <div class="info-box note">
+          <div class="info-box-title">🧭 Browser support</div>
+          <ul>
+            <li>Container size queries and <code>cq*</code> units: all modern browsers (Chrome/Edge 105+, Safari 16+, Firefox 110+, since 2023).</li>
+            <li>Older browsers ignore <code>@container</code> rules, so write the mobile (stacked) layout first and put the wider layout inside the query.</li>
+            <li>Current status: <a href="https://caniuse.com/css-container-queries" target="_blank" rel="noopener">caniuse.com</a></li>
+          </ul>
+        </div>
+
+        <h2>Responsive Units</h2>
+
+        <p>
+          Responsive layouts rely on relative units: <code>%</code> for fluid widths, <code>rem</code> for font sizes
+          and spacing, <code>vw</code>/<code>dvh</code> for the viewport, <code>ch</code> for line length.
+          They're explained one by one in <a href="css-units.html">CSS Units</a>. The most common combination:
+        </p>
+
+        <div class="code-example">
+          <pre><code class="language-css">.container {
+  width: 90%;          /* fluid: 90% of the parent */
+  max-width: 1200px;   /* but never wider than 1200px */
+  margin-inline: auto; /* centered */
 }</code></pre>
         </div>
 
         <h2>Responsive Images</h2>
 
-        <h3>Fluid Images</h3>
+        <p>One rule makes every image fluid:</p>
 
         <div class="code-example">
-          <pre><code><span class="comment">/* Make images scale with container */</span>
-<span class="tag">img</span> {
-  <span class="attr">max-width</span>: <span class="number">100%</span>;  <span class="comment">/* Never larger than container */</span>
-  <span class="attr">height</span>: <span class="string">auto</span>;     <span class="comment">/* Maintain aspect ratio */</span>
-  <span class="attr">display</span>: <span class="string">block</span>;   <span class="comment">/* Remove inline spacing */</span>
+          <pre><code class="language-css">img {
+  max-width: 100%;  /* never wider than its container */
+  height: auto;     /* keep the aspect ratio */
+  display: block;   /* remove the small gap under inline images */
 }</code></pre>
         </div>
 
-        <h3>Picture Element</h3>
-
-        <div class="code-example">
-          <div class="example-label">Different images for different screens</div>
-          <pre><code class="language-html">&lt;picture&gt;
-  &lt;!-- Large screens: use high-res image --&gt;
-  &lt;source media="(min-width: 1200px)" srcset="hero-large.jpg"&gt;
-
-  &lt;!-- Medium screens: use medium image --&gt;
-  &lt;source media="(min-width: 768px)" srcset="hero-medium.jpg"&gt;
-
-  &lt;!-- Small screens: use small image (default) --&gt;
-  &lt;img src="hero-small.jpg" alt="Hero image"&gt;
-&lt;/picture&gt;</code></pre>
-        </div>
-
-        <h3>Srcset Attribute</h3>
-
-        <div class="code-example">
-          <pre><code class="language-html">&lt;!-- Browser chooses best image based on screen density --&gt;
-&lt;img
-  src="image.jpg"
-  srcset="image-small.jpg 480w,
-          image-medium.jpg 768w,
-          image-large.jpg 1200w"
-  sizes="(max-width: 768px) 100vw,
-         (max-width: 1200px) 50vw,
-         33vw"
-  alt="Responsive image"
-&gt;</code></pre>
-        </div>
+        <p>
+          Serving smaller files to phones (<code>srcset</code>, <code>sizes</code>, <code>&lt;picture&gt;</code>),
+          modern formats and lazy loading are covered in the next lesson,
+          <a href="responsive-images.html">Responsive Images</a>.
+        </p>
 
         <h2>Responsive Typography</h2>
 
-        <h3>Using clamp()</h3>
+        <h3>Fluid type with clamp()</h3>
 
         <div class="code-example">
-          <pre><code><span class="comment">/* Fluid font size that scales with viewport */</span>
-<span class="tag">h1</span> {
-  <span class="attr">font-size</span>: <span class="function">clamp</span>(<span class="number">1.5rem, 5vw, 3rem</span>);
-  <span class="comment">/*            min     ideal   max */</span>
-  <span class="comment">/* Never smaller than 1.5rem */</span>
-  <span class="comment">/* Never larger than 3rem */</span>
-  <span class="comment">/* Grows with viewport between those values */</span>
+          <pre><code class="language-css">h1 {
+  font-size: clamp(1.75rem, 1rem + 3vw, 3rem);
+  /*               min     preferred    max */
+  /* Never smaller than 1.75rem, never larger than 3rem, grows smoothly in between.
+     The rem part of the preferred value keeps it zoomable. */
 }</code></pre>
         </div>
 
-        <h3>Responsive Font Scales</h3>
+        <h3>Stepped font scales</h3>
 
         <div class="code-example">
-          <pre><code><span class="comment">/* Mobile font sizes */</span>
-<span class="tag">body</span>   { <span class="attr">font-size</span>: <span class="number">16</span>px; }
-<span class="tag">h1</span>     { <span class="attr">font-size</span>: <span class="number">24</span>px; }
-<span class="tag">h2</span>     { <span class="attr">font-size</span>: <span class="number">20</span>px; }
-<span class="tag">h3</span>     { <span class="attr">font-size</span>: <span class="number">18</span>px; }
+          <pre><code class="language-css">/* Mobile font sizes (rem, so the user's font setting is respected) */
+h1 { font-size: 1.75rem; }
+h2 { font-size: 1.375rem; }
+h3 { font-size: 1.125rem; }
 
-<span class="comment">/* Desktop font sizes */</span>
-<span class="keyword">@media</span> (<span class="attr">min-width</span>: <span class="number">1200</span>px) {
-  <span class="tag">body</span> { <span class="attr">font-size</span>: <span class="number">18</span>px; }
-  <span class="tag">h1</span>   { <span class="attr">font-size</span>: <span class="number">48</span>px; }
-  <span class="tag">h2</span>   { <span class="attr">font-size</span>: <span class="number">36</span>px; }
-  <span class="tag">h3</span>   { <span class="attr">font-size</span>: <span class="number">24</span>px; }
+/* Desktop font sizes */
+@media (min-width: 1024px) {
+  h1 { font-size: 3rem; }
+  h2 { font-size: 2.25rem; }
+  h3 { font-size: 1.5rem; }
 }</code></pre>
         </div>
+
+        <p>More on readable text (line length, line height, font loading) in <a href="css-typography.html">Typography &amp; Web Fonts</a>.</p>
 
         <h2>Responsive Layout Patterns</h2>
 
@@ -594,10 +660,11 @@
             <li>How to use the viewport meta tag</li>
             <li>Mobile-first design approach</li>
             <li>Media queries and breakpoints</li>
-            <li>Responsive units (%, rem, vw, vh)</li>
-            <li>Responsive images techniques</li>
+            <li>Range syntax and media features: <code>hover</code>, <code>pointer</code>, <code>prefers-color-scheme</code>, <code>prefers-reduced-motion</code></li>
+            <li>Fluid containers, images and typography (<code>max-width</code>, <code>clamp()</code>)</li>
             <li>Common responsive patterns</li>
             <li>Testing and best practices</li>
+            <li>🆕 Container queries (<code>@container</code>) let components respond to their container instead of the screen (<a href="#container-queries">Container Queries</a>).</li>
           </ul>
         </div>
 

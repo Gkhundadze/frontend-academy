@@ -212,16 +212,32 @@ console.log(double(10)); // 20</code></pre>
         </div>
         <div class="code-example">
           <div class="example-label">Memory Leak Example</div>
-          <pre><code class="language-javascript">// This timer will run forever in the background!
+          <pre><code class="language-javascript">// ❌ This timer will run forever in the background!
 function startLeaking() {
   const hugeData = new Array(100000).fill("Data");
-  
-  setInterval(() => {
+
+  setInterval(() =&gt; {
     // This closure keeps hugeData alive in memory indefinitely
     console.log("Using data size: " + hugeData.length);
   }, 1000);
 }
-// Solution: Store the interval ID and call clearInterval() when done.</code></pre>
+
+// ✅ Solution: store the interval ID and call clearInterval() when done
+function startSafely() {
+  const hugeData = new Array(100000).fill("Data");
+
+  const intervalId = setInterval(() =&gt; {
+    console.log("Using data size: " + hugeData.length);
+  }, 1000);
+
+  return () =&gt; {
+    clearInterval(intervalId); // timer gone → closure gone → hugeData can be freed
+    console.log("Timer cleared — hugeData can now be garbage collected");
+  };
+}
+
+const stop = startSafely();
+setTimeout(stop, 3500); // logs 3 times, then stops</code></pre>
         </div>
 
         <div class="page-navigation">

@@ -91,6 +91,10 @@
 
         <div class="code-example">
           <div class="example-label">addEventListener() - Modern Approach</div>
+          <div class="example-label">HTML</div>
+          <pre><code class="language-html">&lt;button id="myButton"&gt;Click me&lt;/button&gt;</code></pre>
+
+          <div class="example-label">JavaScript</div>
           <pre><code>// Syntax (template):
 // element.addEventListener(eventType, handlerFunction, options);
 
@@ -142,6 +146,10 @@ button.addEventListener('click', () => {
 
         <div class="code-example">
           <div class="example-label">DOM Event Properties</div>
+          <div class="example-label">HTML</div>
+          <pre><code class="language-html">&lt;button id="myButton"&gt;Click me&lt;/button&gt;</code></pre>
+
+          <div class="example-label">JavaScript</div>
           <pre><code>// ⚠️ Limited - can only have ONE handler per event type
 const button = document.querySelector('#myButton');
 
@@ -169,6 +177,12 @@ button.onclick = function() {
 
         <div class="code-example">
           <div class="example-label">Event Object Properties</div>
+          <div class="example-label">HTML</div>
+          <pre><code class="language-html">&lt;button&gt;Click me&lt;/button&gt;
+&lt;div id="box" style="padding:30px;border:2px dashed #94a3b8;border-radius:8px;user-select:none;"&gt;Click anywhere in this box&lt;/div&gt;
+&lt;p&gt;&lt;input id="textInput" placeholder="Type here"&gt;&lt;/p&gt;</code></pre>
+
+          <div class="example-label">JavaScript</div>
           <pre><code>const button = document.querySelector('button');
 
 button.addEventListener('click', function(event) {
@@ -212,6 +226,10 @@ input.addEventListener('keydown', (e) => {
 
         <div class="code-example">
           <div class="example-label">Mouse Event Examples</div>
+          <div class="example-label">HTML</div>
+          <pre><code class="language-html">&lt;div id="box" style="padding:30px;border:2px dashed #94a3b8;border-radius:8px;user-select:none;"&gt;Hover, click, double-click or right-click this box&lt;/div&gt;</code></pre>
+
+          <div class="example-label">JavaScript</div>
           <pre><code>const box = document.querySelector('#box');
 
 // Click events
@@ -257,6 +275,13 @@ box.addEventListener('contextmenu', (e) => {
 
         <div class="code-example">
           <div class="example-label">Try it: press ▶ Run, then move your mouse over the box in the preview</div>
+          <div class="example-label">HTML</div>
+          <pre><code class="language-html">&lt;div id="tracker" style="height:150px;display:grid;place-items:center;background:#eef2ff;border-radius:8px;"&gt;
+  Move the mouse over this area
+&lt;/div&gt;
+&lt;p id="display"&gt;Position: (0, 0)&lt;/p&gt;</code></pre>
+
+          <div class="example-label">JavaScript</div>
           <pre><code>const tracker = document.querySelector('#tracker');
 const display = document.querySelector('#display');
 
@@ -271,6 +296,10 @@ tracker.addEventListener('mousemove', (e) => {
 
         <div class="code-example">
           <div class="example-label">Keyboard Event Examples</div>
+          <div class="example-label">HTML</div>
+          <pre><code class="language-html">&lt;input id="textInput" placeholder="Type here, try Enter and Escape"&gt;</code></pre>
+
+          <div class="example-label">JavaScript</div>
           <pre><code>const input = document.querySelector('#textInput');
 
 // keydown - fires when key is pressed
@@ -335,6 +364,23 @@ document.addEventListener('keydown', (e) => {
 
         <div class="code-example">
           <div class="example-label">Form Event Examples</div>
+          <div class="example-label">HTML</div>
+          <pre><code class="language-html">&lt;form id="myForm"&gt;
+  &lt;p&gt;&lt;label&gt;Username &lt;input id="username" name="username"&gt;&lt;/label&gt;&lt;/p&gt;
+  &lt;p&gt;
+    &lt;label&gt;Country
+      &lt;select id="country" name="country"&gt;
+        &lt;option value="ge"&gt;Georgia&lt;/option&gt;
+        &lt;option value="de"&gt;Germany&lt;/option&gt;
+        &lt;option value="us"&gt;USA&lt;/option&gt;
+      &lt;/select&gt;
+    &lt;/label&gt;
+  &lt;/p&gt;
+  &lt;p&gt;&lt;label&gt;&lt;input type="checkbox" id="agree" name="agree"&gt; I agree to the terms&lt;/label&gt;&lt;/p&gt;
+  &lt;button type="submit"&gt;Submit&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+
+          <div class="example-label">JavaScript</div>
           <pre><code>const form = document.querySelector('#myForm');
 const input = document.querySelector('#username');
 const select = document.querySelector('#country');
@@ -393,7 +439,7 @@ checkbox.addEventListener('change', (e) => {
 
         <div class="code-example">
           <div class="example-label">Document Lifecycle Events</div>
-          <pre><code>// DOMContentLoaded - fires when HTML is parsed (before images load)
+          <pre><code class="no-run">// DOMContentLoaded - fires when HTML is parsed (before images load)
 document.addEventListener('DOMContentLoaded', () => {
   console.log('DOM is ready!');
   // Safe to manipulate DOM here
@@ -467,7 +513,17 @@ parent.addEventListener('click', () => {
 
         <div class="code-example">
           <div class="example-label">stopPropagation()</div>
-          <pre><code>child.addEventListener('click', (e) => {
+          <div class="example-label">HTML</div>
+          <pre><code class="language-html">&lt;div id="parent" style="padding:20px;background:#eef2ff;border-radius:8px;"&gt;
+  Parent
+  &lt;button id="child"&gt;Click Me (child)&lt;/button&gt;
+&lt;/div&gt;</code></pre>
+
+          <div class="example-label">JavaScript</div>
+          <pre><code>const parent = document.querySelector('#parent');
+const child = document.querySelector('#child');
+
+child.addEventListener('click', (e) => {
   console.log('Child clicked');
   e.stopPropagation();  // Stop event from bubbling up
 });
@@ -491,7 +547,17 @@ child.addEventListener('click', () => {
 
         <div class="code-example">
           <div class="example-label">Event Capturing (useCapture)</div>
-          <pre><code>// Third parameter: useCapture (default false)
+          <div class="example-label">HTML</div>
+          <pre><code class="language-html">&lt;div id="parent" style="padding:20px;background:#eef2ff;border-radius:8px;"&gt;
+  Parent
+  &lt;button id="child"&gt;Click Me (child)&lt;/button&gt;
+&lt;/div&gt;</code></pre>
+
+          <div class="example-label">JavaScript</div>
+          <pre><code>const parent = document.querySelector('#parent');
+const child = document.querySelector('#child');
+
+// Third parameter: useCapture (default false)
 parent.addEventListener('click', () => {
   console.log('Parent (capturing)');
 }, true);  // true = capturing phase
@@ -522,6 +588,14 @@ parent.addEventListener('click', () => {
 
         <div class="code-example">
           <div class="example-label">Event Delegation Pattern</div>
+          <div class="example-label">HTML</div>
+          <pre><code class="language-html">&lt;ul id="list"&gt;
+  &lt;li class="item" data-id="1"&gt;Item 1 &lt;button class="delete-btn"&gt;✕&lt;/button&gt;&lt;/li&gt;
+  &lt;li class="item" data-id="2"&gt;Item 2 &lt;button class="delete-btn"&gt;✕&lt;/button&gt;&lt;/li&gt;
+  &lt;li class="item" data-id="3"&gt;Item 3 &lt;button class="delete-btn"&gt;✕&lt;/button&gt;&lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+
+          <div class="example-label">JavaScript</div>
           <pre><code>// ❌ Bad: Adding listener to each item
 const items = document.querySelectorAll('.item');
 items.forEach((item) => {
@@ -567,6 +641,10 @@ list.addEventListener('click', (e) => {
 
         <div class="code-example">
           <div class="example-label">removeEventListener()</div>
+          <div class="example-label">HTML</div>
+          <pre><code class="language-html">&lt;button id="myButton"&gt;Click me&lt;/button&gt;</code></pre>
+
+          <div class="example-label">JavaScript</div>
           <pre><code>// Must use named function to remove listener
 function handleClick() {
   console.log('Clicked!');
@@ -602,6 +680,15 @@ button.addEventListener('click', () => {
 
         <div class="code-example">
           <div class="example-label">preventDefault()</div>
+          <div class="example-label">HTML</div>
+          <pre><code class="language-html">&lt;form&gt;
+  &lt;input placeholder="Type and press Enter"&gt;
+  &lt;button type="submit"&gt;Submit&lt;/button&gt;
+&lt;/form&gt;
+&lt;p&gt;&lt;a href="https://example.com"&gt;This link won't navigate&lt;/a&gt;&lt;/p&gt;
+&lt;div id="box" style="padding:30px;border:2px dashed #94a3b8;border-radius:8px;user-select:none;"&gt;Right-click me, or try to select this text&lt;/div&gt;</code></pre>
+
+          <div class="example-label">JavaScript</div>
           <pre><code>// Prevent form submission
 const form = document.querySelector('form');
 
@@ -683,7 +770,16 @@ document.addEventListener('itemAdded', (e) => {
   console.log('Item added:', e.detail.item);
   console.log('Total items:', e.detail.totalItems);
   updateCartBadge(e.detail.totalItems);
-});</code></pre>
+});
+
+// (for this demo) the badge just logs the new count
+function updateCartBadge(count) {
+  console.log('Cart badge now shows:', count);
+}
+
+const cart = new ShoppingCart();
+cart.addItem('JavaScript book');
+cart.addItem('Coffee mug');</code></pre>
         </div>
 
         <!-- Practical Examples -->
@@ -693,6 +789,20 @@ document.addEventListener('itemAdded', (e) => {
 
         <div class="code-example">
           <div class="example-label">Complete Todo List with Events</div>
+          <div class="example-label">HTML</div>
+          <pre><code class="language-html">&lt;style&gt;
+  #todoList li { display: flex; gap: 8px; align-items: center; margin: 6px 0; }
+  #todoList button { padding: 2px 8px; }
+  .completed .todo-text { text-decoration: line-through; color: #94a3b8; }
+&lt;/style&gt;
+
+&lt;form id="todoForm"&gt;
+  &lt;input id="todoInput" placeholder="What needs to be done?"&gt;
+  &lt;button type="submit"&gt;Add&lt;/button&gt;
+&lt;/form&gt;
+&lt;ul id="todoList"&gt;&lt;/ul&gt;</code></pre>
+
+          <div class="example-label">JavaScript</div>
           <pre><code>const todoForm = document.querySelector('#todoForm');
 const todoInput = document.querySelector('#todoInput');
 const todoList = document.querySelector('#todoList');
@@ -742,6 +852,21 @@ todoList.addEventListener('click', (e) => {
 
         <div class="code-example">
           <div class="example-label">Arrow Key Navigation</div>
+          <div class="example-label">HTML</div>
+          <pre><code class="language-html">&lt;style&gt;
+  .menu-item { padding: 6px 10px; border-radius: 6px; list-style: none; }
+  .menu-item.focused { background: #e0e7ff; outline: 2px solid #6366f1; }
+&lt;/style&gt;
+
+&lt;p&gt;Click here once, then use ↑ and ↓&lt;/p&gt;
+&lt;ul&gt;
+  &lt;li class="menu-item"&gt;Home&lt;/li&gt;
+  &lt;li class="menu-item"&gt;Products&lt;/li&gt;
+  &lt;li class="menu-item"&gt;About&lt;/li&gt;
+  &lt;li class="menu-item"&gt;Contact&lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+
+          <div class="example-label">JavaScript</div>
           <pre><code>const items = document.querySelectorAll('.menu-item');
 let currentIndex = 0;
 
@@ -776,6 +901,21 @@ updateFocus();</code></pre>
 
         <div class="code-example">
           <div class="example-label">Simple Drag and Drop</div>
+          <div class="example-label">HTML</div>
+          <pre><code class="language-html">&lt;style&gt;
+  .container { min-height: 90px; padding: 8px; margin-bottom: 10px; border: 2px dashed #94a3b8; border-radius: 8px; }
+  .container.drag-over { background: #eef2ff; border-color: #6366f1; }
+  .draggable { padding: 8px 12px; margin: 4px 0; background: #c7d2fe; border-radius: 6px; cursor: grab; }
+  .draggable.dragging { opacity: 0.5; }
+&lt;/style&gt;
+
+&lt;div class="container"&gt;
+  &lt;div class="draggable" draggable="true"&gt;Task 1&lt;/div&gt;
+  &lt;div class="draggable" draggable="true"&gt;Task 2&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="container"&gt;Drop tasks here&lt;/div&gt;</code></pre>
+
+          <div class="example-label">JavaScript</div>
           <pre><code>const draggables = document.querySelectorAll('.draggable');
 const containers = document.querySelectorAll('.container');
 
@@ -818,6 +958,10 @@ containers.forEach((container) => {
 
         <div class="code-example">
           <div class="example-label">Performance Optimization</div>
+          <div class="example-label">HTML</div>
+          <pre><code class="language-html">&lt;input id="search" placeholder="Type to search (logs 500ms after you stop)"&gt;</code></pre>
+
+          <div class="example-label">JavaScript</div>
           <pre><code>// Debounce - wait until user stops typing
 function debounce(func, delay) {
   let timeoutId;

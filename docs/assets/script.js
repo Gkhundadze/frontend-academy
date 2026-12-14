@@ -482,7 +482,8 @@ function initEditorEvents() {
         executeCode("", targetConsoleBody, buildReactPreview(rawCode), previewBody, true);
       } else if (language === "html" || language === "markup") {
         if (outputLabelEl) outputLabelEl.textContent = "🖥️ HTML Preview";
-        targetConsoleBody.style.display = "none"; // Hide console for pure HTML preview
+        // Pure markup needs no console; a page with a <script> may log (e.g. on click)
+        targetConsoleBody.style.display = /<script\b/i.test(rawCode) ? "block" : "none";
         previewBody.style.display = "block";
         executeCode("", targetConsoleBody, rawCode, previewBody, true);
       } else {
@@ -500,15 +501,18 @@ function initEditorEvents() {
         
         let htmlContent = "";
         if (needsDOM) {
-          // Locate the closest preceding HTML block dynamically without forcing strict filename bounds
-          const allEditors = Array.from(document.querySelectorAll(".code-editor"));
-          const currentIndex = allEditors.indexOf(wrapper);
-          
+          // Use the HTML block that belongs to THIS example (same .code-example box,
+          // written before the JS). Never borrow markup from an unrelated example
+          // further up the page: it made demos act on the wrong elements.
+          const box = wrapper.closest(".code-example");
+          const boxEditors = box ? Array.from(box.querySelectorAll(".code-editor")) : [];
+          const currentIndex = boxEditors.indexOf(wrapper);
+
           for (let i = currentIndex - 1; i >= 0; i--) {
-            const checkLang = allEditors[i].dataset.language;
+            const checkLang = boxEditors[i].dataset.language;
             if (checkLang === "html" || checkLang === "markup") {
-              const htmlTextarea = allEditors[i].querySelector("textarea");
-              htmlContent = htmlTextarea ? htmlTextarea.value : allEditors[i].querySelector("code").textContent;
+              const htmlTextarea = boxEditors[i].querySelector("textarea");
+              htmlContent = htmlTextarea ? htmlTextarea.value : boxEditors[i].querySelector("code").textContent;
               break;
             }
           }
@@ -961,6 +965,8 @@ function instrumentLoops(code) {
  * @param {HTMLElement} previewBody - The target container for HTML preview rendering
  * @param {boolean} showPreview - Dictates whether the iframe sandbox should be visible in the UI
  */
+const PREVIEW_MAX_HEIGHT = 640;
+
 function executeCode(codeText, targetConsole, htmlContent = "", previewBody = null, showPreview = false) {
   if (!targetConsole) return;
 
@@ -969,6 +975,9 @@ function executeCode(codeText, targetConsole, htmlContent = "", previewBody = nu
   if (previewBody) previewBody.innerHTML = "";
 
   const appendLine = (text, type) => {
+    // Real output replaces the "ran without output" hint (async code can
+    // print after the hint appeared, e.g. from a timer or a fetch)
+    if (type !== "info") targetConsole.querySelectorAll(".log-hint").forEach((h) => h.remove());
     const line = document.createElement("div");
     line.className = `log-entry log-${type}`;
     line.textContent = "❯ " + text;
@@ -1085,6 +1094,10 @@ function executeCode(codeText, targetConsole, htmlContent = "", previewBody = nu
   <head>
     <meta charset="UTF-8">
     <style>
+      /* Preview defaults live in a cascade layer: ANY style from the example
+         (plain CSS, or a framework like Tailwind that uses its own layers)
+         overrides them, regardless of specificity. */
+      @layer preview-defaults {
       * { box-sizing: border-box; }
       body {
         font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
@@ -1113,25 +1126,35 @@ function executeCode(codeText, targetConsole, htmlContent = "", previewBody = nu
         font-family: inherit;
       }
       h1,h2,h3,h4 { margin-top: 0; }
+      }
     </style>
   </head>
-  <body>${htmlContent || `
-    <div id="loading" style="display:none; color: #4F46E5; font-weight: bold;">Loading...</div>
-    <div id="error" style="display:none; color: #BE123C; font-weight: bold;"></div>
-    <div id="content" style="display:none;">Content loaded successfully!</div>
-    <div id="users"></div>
-    <div id="todoList"></div>
-    <div id="results"></div>
-    <input id="searchInput" placeholder="Search..." />
-    <div id="userList"></div>
-    <div id="pagination"></div>
-  `}</body>
+  <body>${htmlContent}</body>
 </html>`);
     doc.close();
 
     // Create placeholder elements for selectors the snippet uses but the
-    // preview HTML doesn't contain (so DOM examples don't fail on null)
-    if (codeText) ensureReferencedElements(doc, codeText);
+    // preview HTML doesn't contain (so DOM examples don't fail on null).
+    // When the example ships its own HTML, that HTML is the truth: a lookup
+    // that finds nothing must really return null.
+    if (codeText && !htmlContent) ensureReferencedElements(doc, codeText);
+
+    // Canvas lessons write several short snippets that continue the first one
+    // and use `canvas` / `ctx` without declaring them: provide both.
+    if (codeText && /\b(?:ctx|canvas)\b/.test(codeText) &&
+        !/\b(?:const|let|var)\s+ctx\b/.test(codeText)) {
+      let c = doc.querySelector("canvas");
+      if (!c) {
+        c = doc.createElement("canvas");
+        c.id = "myCanvas";
+        c.width = 600;
+        c.height = 400;
+        c.style.cssText = "border:1px solid #E2E8F0;max-width:100%;height:auto;";
+        doc.body.appendChild(c);
+      }
+      if (!/\b(?:const|let|var)\s+canvas\b/.test(codeText)) iframe.contentWindow.canvas = c;
+      iframe.contentWindow.ctx = c.getContext("2d");
+    }
 
     iframe.contentWindow._parentConsole = bridge;
     const interceptor = doc.createElement("script");
@@ -1312,6 +1335,15 @@ function executeCode(codeText, targetConsole, htmlContent = "", previewBody = nu
           if (last === 'protected') return jsonResponse({ message: 'Secret data for authorised users' });
           var idx = parts.indexOf('users') !== -1 ? parts.indexOf('users') : parts.indexOf('user');
           if (idx !== -1) {
+            var params = new URLSearchParams(path.split('?')[1] || '');
+            // Paginated list (?page=2&limit=10): answer { users, total, page }
+            if (params.get('page')) {
+              var page = Number(params.get('page')) || 1;
+              var limit = Number(params.get('limit')) || 10;
+              var all = [];
+              for (var n = 1; n <= 25; n++) all.push({ id: n, name: 'User ' + n, email: 'user' + n + '@example.com' });
+              return jsonResponse({ users: all.slice((page - 1) * limit, page * limit), total: all.length, page: page });
+            }
             var id = Number(parts[idx + 1]);
             if (id) return jsonResponse(users.find(function (u) { return u.id === id; }) || { id: id, name: 'User ' + id, email: 'user' + id + '@example.com' });
             var q = new URLSearchParams(path.split('?')[1] || '').get('search');
@@ -1339,10 +1371,31 @@ function executeCode(codeText, targetConsole, htmlContent = "", previewBody = nu
     // becomes a rejected promise (window.onerror never sees it), so we catch
     // it explicitly and report it to the inline console.
     if (codeText && codeText.trim().length > 0) {
+      // When the snippet has finished (including its awaits), tell the reader
+      // if it printed nothing: an empty console otherwise looks like "Run is broken".
+      iframe.contentWindow.__runDone = () => {
+        setTimeout(() => {
+          if (!iframe.isConnected || targetConsole.querySelector(".log-entry")) return;
+          appendLine(showPreview
+            ? "Code ran without console output. Interact with the preview above, or add console.log(...) to print values."
+            : "Code ran without output. Add console.log(...) to print the values you want to see.", "info");
+          const hint = targetConsole.lastElementChild;
+          if (hint) hint.classList.add("log-hint");
+        }, 2500);
+      };
+
       const userScript = doc.createElement("script");
       userScript.textContent =
-        `(async () => {\n${instrumentLoops(codeText)}\n})().catch(function (e) { window.__reportError(e); });`;
+        `(async () => {\n${instrumentLoops(codeText)}\n})().catch(function (e) { window.__reportError(e); })` +
+        `.then(function () { if (window.__runDone) window.__runDone(); });`;
       doc.body.appendChild(userScript);
+
+      // Keyboard demos (games, shortcuts) listen inside the preview, so the
+      // preview needs focus; otherwise the keys scroll the lesson page instead.
+      if (showPreview && /\bkey(?:down|up|press)\b/.test(codeText)) {
+        setTimeout(() => { if (iframe.isConnected) iframe.contentWindow.focus(); }, 150);
+        appendLine("⌨️ Keyboard demo: if the keys don't respond, click inside the preview first.", "info");
+      }
     }
 
     // Auto-resize iframe to fit content after render
@@ -1350,7 +1403,9 @@ function executeCode(codeText, targetConsole, htmlContent = "", previewBody = nu
       if (doc && doc.body && showPreview && iframe.isConnected) {
         // Measure the body, not <html>: <html> is at least as tall as the
         // iframe itself, so measuring it would grow the preview on every pass.
-        const height = (doc.body.scrollHeight + 20) + "px";
+        // Capped: a taller page scrolls INSIDE the preview, so demos of
+        // scrolling (position: fixed / sticky, scroll events) still work.
+        const height = Math.min(doc.body.scrollHeight + 20, PREVIEW_MAX_HEIGHT) + "px";
         if (iframe.style.height !== height) iframe.style.height = height;
       }
     };
@@ -1403,7 +1458,7 @@ function isModuleCode(code) {
  * @returns {boolean}
  */
 function isRunnable(language, code) {
-  if (language === "html" || language === "markup") return true;
+  if (language === "html" || language === "markup") return rendersSomething(code);
   if (language === "jsx") return isRunnableReact(code);
   if (language === "javascript" || language === "js") {
     // Nothing to run if the block is only comments (e.g. DevTools instructions)
@@ -1412,6 +1467,32 @@ function isRunnable(language, code) {
     return !isModuleCode(code) && parsesAsScript(code);
   }
   return false;
+}
+
+/**
+ * An HTML snippet gets a Run button only if running it can show something.
+ * Fragments that are only <head> content (meta, link, title, script src) or
+ * only images from local files that don't exist in the sandbox would render
+ * an empty preview, which looks like a broken Run button.
+ * @param {string} code
+ * @returns {boolean}
+ */
+function rendersSomething(code) {
+  const visible = code
+    .replace(/<!--[\s\S]*?-->/g, "")
+    .replace(/<head[\s\S]*?<\/head>/gi, "")
+    .replace(/<(title|style|script)\b[\s\S]*?<\/\1>/gi, "")
+    .replace(/<\/?(?:!doctype|html|body|meta|link|base)\b[^>]*>/gi, "");
+  const tags = visible.match(/<([a-z][\w-]*)\b[^>]*>/gi) || [];
+  const text = visible.replace(/<[^>]*>/g, "").trim();
+  if (tags.length === 0 && text === "") return false;
+  // Only images/sources whose files are local (photo.jpg): nothing to show
+  const onlyImages = tags.length > 0 && text === "" && tags.every((t) => /^<\/?(?:img|picture|source|figure)\b/i.test(t));
+  if (onlyImages) {
+    const remote = /\s(?:src|srcset)\s*=\s*["'](?:https?:|data:)/i.test(visible);
+    return remote;
+  }
+  return true;
 }
 
 /* ===========================
@@ -1431,6 +1512,7 @@ const REACT_IMPORT_MAP = {
   },
 };
 const BABEL_URL = "https://cdn.jsdelivr.net/npm/@babel/standalone@7/babel.min.js";
+const TAILWIND_URL = "https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4";
 
 /**
  * A JSX block gets a Run button only when it is a complete little app:
@@ -1466,7 +1548,12 @@ function buildReactPreview(code) {
   // "<" is escaped so a "</script>" inside the user's code can't end the tag
   const json = (value) => JSON.stringify(value).replace(/</g, "\\u003c");
 
+  // A snippet that mentions Tailwind gets the Tailwind browser build, which
+  // stands in for the `@import "tailwindcss"` a real Vite project would have
+  const tailwind = /\btailwind\b/i.test(code) ? `<script src="${TAILWIND_URL}"></script>` : "";
+
   return `
+    ${tailwind}
     <div id="root"></div>
     <script type="importmap">${json(REACT_IMPORT_MAP)}</script>
     <script src="${BABEL_URL}"></script>

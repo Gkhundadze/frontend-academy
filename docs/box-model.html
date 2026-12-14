@@ -150,10 +150,14 @@
         <div class="info-box tip">
           <div class="info-box-title">💡 Best Practice</div>
           <p>Always set <code>box-sizing: border-box</code> globally:</p>
-          <pre><code><span class="tag">*</span> {
-  <span class="attr">box-sizing</span>: <span class="string">border-box</span>;
+          <pre><code class="language-css">*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }</code></pre>
-          <p>This makes sizing much more intuitive!</p>
+          <p>This makes sizing much more intuitive! <code>::before</code> and <code>::after</code> are listed
+          because <code>*</code> doesn't match pseudo-elements (you'll meet them in
+          <a href="css-pseudo-classes.html#pseudo-elements">Pseudo-Classes &amp; Elements</a>).</p>
         </div>
 
         <h2>Margin</h2>
@@ -195,8 +199,12 @@
 
         <div class="info-box note">
           <div class="info-box-title">📝 Note</div>
-          <p>Margin collapse only happens with <strong>vertical</strong> margins (top/bottom).
-          Horizontal margins (left/right) don't collapse.</p>
+          <p>Margin collapse only happens with <strong>vertical</strong> margins (top/bottom) of
+          normal block elements. Horizontal margins never collapse, and margins of
+          <strong>flex and grid items don't collapse either</strong>. That's one reason many
+          layouts use <code>gap</code> instead of margins (see <a href="flexbox.html#gap">Flexbox</a>).</p>
+          <p>A child's top margin can also "leak" out of its parent (parent–child collapse) when the
+          parent has no border, padding or other content above it.</p>
         </div>
 
         <h3>Centering with Margin</h3>
@@ -268,6 +276,109 @@
 }</code></pre>
         </div>
 
+        <h2 id="sizing">Sizing: min and max</h2>
+
+        <p>
+          Fixed widths break on small screens. Let elements be fluid and only set limits:
+        </p>
+
+        <div class="code-example">
+          <pre><code class="language-css">.container {
+  width: 100%;         /* fill the parent... */
+  max-width: 1200px;   /* ...but never wider than 1200px */
+  margin: 0 auto;      /* center it */
+}
+
+.card {
+  min-height: 200px;   /* at least 200px tall, grows with content */
+}
+
+.sidebar {
+  min-width: 200px;
+  max-width: 300px;
+}</code></pre>
+        </div>
+
+        <div class="info-box warning">
+          <div class="info-box-title">⚠️ Avoid fixed heights on text containers</div>
+          <p><code>height: 200px</code> on a box with text makes the text overflow as soon as it's longer than
+          you expected (or the user enlarges the font). Prefer <code>min-height</code>.</p>
+        </div>
+
+        <h2 id="inline-boxes">Block vs Inline Boxes</h2>
+
+        <p>
+          The box model applies fully only to <strong>block</strong> (and inline-block) elements.
+          Inline elements such as <code>&lt;span&gt;</code>, <code>&lt;a&gt;</code> and <code>&lt;strong&gt;</code> behave differently:
+        </p>
+
+        <table>
+          <thead>
+            <tr><th>Property</th><th>Block (<code>div</code>, <code>p</code>)</th><th>Inline (<code>span</code>, <code>a</code>)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>width</code> / <code>height</code></td><td>✅ work</td><td>❌ ignored</td></tr>
+            <tr><td>vertical <code>margin</code></td><td>✅ works</td><td>❌ ignored</td></tr>
+            <tr><td>vertical <code>padding</code></td><td>✅ works</td><td>⚠️ painted, but doesn't push lines apart</td></tr>
+            <tr><td>horizontal margin / padding</td><td>✅ works</td><td>✅ works</td></tr>
+          </tbody>
+        </table>
+
+        <p>Need a link that behaves like a button? Give it <code>display: inline-block</code> (or make its parent a flex container).</p>
+
+        <h2 id="overflow">Overflow</h2>
+
+        <p>
+          When content is bigger than its box, <code>overflow</code> decides what happens to the part that doesn't fit:
+        </p>
+
+        <div class="code-example">
+          <pre><code class="language-html">&lt;style&gt;
+  .box {
+    width: 220px;
+    height: 80px;
+    border: 2px solid #4a90e2;
+    margin-bottom: 12px;
+    padding: 8px;
+    font-family: system-ui, sans-serif;
+  }
+  .visible { overflow: visible; } /* default: content spills out */
+  .hidden  { overflow: hidden; }  /* cut off */
+  .auto    { overflow: auto; }    /* scrollbar only when needed */
+  .ellipsis {
+    height: auto;
+    white-space: nowrap;     /* keep text on one line */
+    overflow: hidden;
+    text-overflow: ellipsis; /* show … at the end */
+  }
+&lt;/style&gt;
+
+&lt;div class="box auto"&gt;overflow: auto. This text is far too long for such a small box, so a scrollbar appears and you can scroll to read the rest of it.&lt;/div&gt;
+&lt;div class="box hidden"&gt;overflow: hidden. This text is far too long for such a small box, so the end of it is simply cut off and lost.&lt;/div&gt;
+&lt;div class="box ellipsis"&gt;text-overflow: ellipsis on a single line of text&lt;/div&gt;</code></pre>
+        </div>
+
+        <div class="info-box tip">
+          <div class="info-box-title">💡 Horizontal scrollbar on your page?</div>
+          <p>Usually one element is wider than the screen (a fixed width, a long word or URL, <code>100vw</code>).
+          Find it in DevTools instead of hiding it with <code>overflow-x: hidden</code> on <code>body</code>.
+          For long words use <code>overflow-wrap: anywhere;</code>.</p>
+        </div>
+
+        <h2 id="outline">Outline vs Border</h2>
+
+        <p>
+          <code>outline</code> looks like a border but is <strong>not part of the box model</strong>: it takes no space
+          and never moves other elements. That's why browsers use it for focus rings.
+        </p>
+
+        <div class="code-example">
+          <pre><code class="language-css">button:focus-visible {
+  outline: 3px solid #4a90e2;
+  outline-offset: 2px;   /* gap between the element and the ring */
+}</code></pre>
+        </div>
+
         <h2>Practical Examples</h2>
 
         <h3>Card Component</h3>
@@ -332,13 +443,23 @@
             <li>Margin collapses vertically, padding doesn't</li>
             <li>Use margin for space between elements</li>
             <li>Use padding for space inside elements</li>
+            <li><code>max-width</code> + <code>min-height</code> instead of fixed sizes</li>
+            <li>Inline elements ignore <code>width</code>, <code>height</code> and vertical margins</li>
+            <li><code>overflow</code> controls content that doesn't fit</li>
+            <li><code>outline</code> takes no space; use it for focus rings</li>
             <li>DevTools shows the box model visually</li>
           </ul>
         </div>
 
+        <div class="info-box tip">
+          <div class="info-box-title">➡️ Next</div>
+          <p>Margins and padding move elements inside the normal page flow. To take an element <em>out</em> of
+          the flow (badges, sticky headers, modals) you need <a href="css-positioning.html">Positioning</a>.</p>
+        </div>
+
         <div class="page-navigation">
-          <a href="css-colors.html" class="nav-button">← CSS Colors</a>
-          <a href="css-units.html" class="nav-button">CSS Units →</a>
+          <a href="css-typography.html" class="nav-button">← Typography &amp; Web Fonts</a>
+          <a href="css-positioning.html" class="nav-button">Positioning &amp; z-index →</a>
         </div>
 
       </div>

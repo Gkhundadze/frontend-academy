@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Positioning &amp; z-index - Frontend Course</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-okaidia.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="icon" href="../favicon.ico">
+</head>
+<body>
+  <div class="docs-container">
+
+    <!-- Shared sidebar (rendered by sidebar.js) -->
+    <nav class="sidebar" data-current-title="Positioning &amp; z-index"></nav>
+
+    <main class="main-content">
+      <div class="content-wrapper">
+
+        <h1>📍 Positioning &amp; z-index</h1>
+
+        <p>
+          By default every element sits in the <strong>normal flow</strong>: block elements stack from top to
+          bottom, inline elements run along the line like text. The <code>position</code> property lets you move an
+          element away from that spot, pin it to the screen, or lay it on top of other content.
+          Badges, dropdowns, sticky headers, modals and tooltips are all built with it.
+        </p>
+
+        <div class="info-box note">
+          <div class="info-box-title">📌 Before you start</div>
+          <p>You should be comfortable with the <a href="box-model.html">Box Model</a>. Every example with a
+          <strong>Run</strong> button can be edited: change the values and run it again.</p>
+        </div>
+
+        <h2 id="values">The Five Values</h2>
+
+        <table>
+          <thead>
+            <tr><th scope="col">Value</th><th scope="col">Stays in the flow?</th><th scope="col">Positioned relative to</th><th scope="col">Typical use</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>static</code></td><td>✅ yes</td><td>— (offsets are ignored)</td><td>The default</td></tr>
+            <tr><td><code>relative</code></td><td>✅ yes</td><td>its own normal position</td><td>Anchor for absolute children, small nudges</td></tr>
+            <tr><td><code>absolute</code></td><td>❌ no</td><td>nearest <em>positioned</em> ancestor</td><td>Badges, dropdowns, icons inside inputs</td></tr>
+            <tr><td><code>fixed</code></td><td>❌ no</td><td>the viewport (browser window)</td><td>Modals, "back to top" buttons, cookie bars</td></tr>
+            <tr><td><code>sticky</code></td><td>✅ yes</td><td>its scroll container, within its parent</td><td>Sticky headers, table headers, sidebars</td></tr>
+          </tbody>
+        </table>
+
+        <p>
+          A <strong>positioned</strong> element is one whose <code>position</code> is anything except <code>static</code>.
+          Only positioned elements react to the offset properties <code>top</code>, <code>right</code>,
+          <code>bottom</code>, <code>left</code> (and <code>z-index</code>).
+        </p>
+
+        <h2 id="relative">position: relative</h2>
+
+        <p>
+          The element is drawn shifted from where it would normally be, but its original space is
+          <strong>kept</strong>: nothing around it moves.
+        </p>
+
+        <div class="code-example">
+          <pre><code class="language-html">&lt;style&gt;
+  .box {
+    display: inline-block;
+    width: 90px;
+    padding: 20px 0;
+    text-align: center;
+    background: #c7d2fe;
+    border-radius: 6px;
+    font-family: system-ui, sans-serif;
+  }
+  .moved {
+    position: relative;
+    top: 20px;    /* 20px DOWN from its normal place */
+    left: 30px;   /* 30px to the RIGHT */
+    background: #fca5a5;
+  }
+&lt;/style&gt;
+
+&lt;div class="box"&gt;1&lt;/div&gt;
+&lt;div class="box moved"&gt;2 (relative)&lt;/div&gt;
+&lt;div class="box"&gt;3&lt;/div&gt;</code></pre>
+        </div>
+
+        <div class="info-box tip">
+          <div class="info-box-title">💡 Offsets push <em>away</em> from the side they name</div>
+          <p><code>top: 20px</code> means "20px away from the top", so the element moves <strong>down</strong>.
+          <code>left: 30px</code> moves it <strong>right</strong>.</p>
+        </div>
+
+        <p>
+          On its own, <code>relative</code> is rarely used for moving things. Its real job is to become the
+          <strong>anchor</strong> (the containing block) for absolutely positioned children.
+        </p>
+
+        <h2 id="absolute">position: absolute</h2>
+
+        <p>
+          The element is taken <strong>out of the flow</strong>: other elements behave as if it weren't there.
+          It's placed relative to its nearest positioned ancestor. If there is none, it uses the whole page.
+        </p>
+
+        <div class="code-example">
+          <pre><code class="language-html">&lt;style&gt;
+  body { font-family: system-ui, sans-serif; padding: 1rem; }
+
+  .card {
+    position: relative;        /* 1. the anchor for the badge */
+    width: 220px;
+    padding: 1.5rem 1rem 1rem;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+  }
+
+  .badge {
+    position: absolute;        /* 2. out of the flow... */
+    top: -10px;                /* 3. ...10px above the card's top edge */
+    right: -10px;              /*    and 10px past its right edge */
+    padding: 4px 10px;
+    background: crimson;
+    color: white;
+    font-size: 0.8rem;
+    border-radius: 999px;
+  }
+&lt;/style&gt;
+
+&lt;div class="card"&gt;
+  &lt;span class="badge"&gt;NEW&lt;/span&gt;
+  &lt;h3&gt;Wireless Headphones&lt;/h3&gt;
+  &lt;p&gt;Remove "position: relative" from .card and run again: the badge flies to the corner of the page.&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+        </div>
+
+        <div class="info-box warning">
+          <div class="info-box-title">⚠️ The #1 positioning bug</div>
+          <p>An absolutely positioned element "escapes" to the wrong place because its parent isn't positioned.
+          Rule of thumb: <strong>absolute child → <code>position: relative</code> on the parent</strong>.</p>
+        </div>
+
+        <h3 id="inset">Stretching and centering with inset</h3>
+
+        <p>
+          <code>inset</code> is a shorthand for <code>top</code>, <code>right</code>, <code>bottom</code> and
+          <code>left</code> (same order as <code>margin</code>). <code>inset: 0</code> makes an absolute element cover
+          its anchor completely, which is perfect for overlays:
+        </p>
+
+        <div class="code-example">
+          <pre><code class="language-html">&lt;style&gt;
+  .photo {
+    position: relative;
+    width: 260px;
+    height: 160px;
+    background: linear-gradient(135deg, #6366f1, #ec4899);
+    border-radius: 10px;
+    overflow: hidden;
+    font-family: system-ui, sans-serif;
+  }
+  .overlay {
+    position: absolute;
+    inset: 0;                         /* top: 0; right: 0; bottom: 0; left: 0; */
+    display: grid;
+    place-items: center;              /* center the text */
+    background: rgb(0 0 0 / 50%);
+    color: white;
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  .photo:hover .overlay { opacity: 1; }
+&lt;/style&gt;
+
+&lt;div class="photo"&gt;
+  &lt;div class="overlay"&gt;View details&lt;/div&gt;
+&lt;/div&gt;
+&lt;p&gt;Hover the image.&lt;/p&gt;</code></pre>
+        </div>
+
+        <h2 id="fixed">position: fixed</h2>
+
+        <p>
+          Like <code>absolute</code>, but positioned relative to the <strong>viewport</strong>: it stays in the same spot
+          on the screen while the page scrolls.
+        </p>
+
+        <div class="code-example">
+          <pre><code class="language-html">&lt;style&gt;
+  body { font-family: system-ui, sans-serif; height: 1500px; margin: 0; padding: 1rem; }
+
+  .to-top {
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+    padding: 10px 14px;
+    border: none;
+    border-radius: 8px;
+    background: #4f46e5;
+    color: white;
+    cursor: pointer;
+  }
+&lt;/style&gt;
+
+&lt;p&gt;Scroll down inside this preview: the button doesn't move.&lt;/p&gt;
+&lt;button class="to-top" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })"&gt;↑ Top&lt;/button&gt;</code></pre>
+        </div>
+
+        <div class="info-box warning">
+          <div class="info-box-title">⚠️ Two fixed-position traps</div>
+          <ul>
+            <li><strong>Hidden content:</strong> a fixed header covers the top of the page. Add
+            <code>padding-top</code> to <code>body</code> equal to the header's height (and
+            <code>scroll-padding-top</code> to <code>html</code> so anchor links don't hide headings).</li>
+            <li><strong>Not fixed anymore:</strong> if any ancestor has <code>transform</code>, <code>filter</code> or
+            <code>perspective</code>, the "fixed" element is positioned relative to that ancestor instead of the viewport.</li>
+          </ul>
+        </div>
+
+        <h2 id="sticky">position: sticky</h2>
+
+        <p>
+          A hybrid: the element scrolls normally until it reaches the offset you set (for example <code>top: 0</code>),
+          then it <strong>sticks</strong> there, but only while its parent is still on screen.
+        </p>
+
+        <div class="code-example">
+          <pre><code class="language-html">&lt;style&gt;
+  body { font-family: system-ui, sans-serif; margin: 0; }
+
+  .scroller {
+    height: 220px;
+    overflow-y: auto;          /* this box is the scroll container */
+    border: 1px solid #ddd;
+  }
+  h3 {
+    position: sticky;
+    top: 0;                    /* REQUIRED: where it should stick */
+    margin: 0;
+    padding: 8px 12px;
+    background: #e0e7ff;
+  }
+  p { margin: 0; padding: 8px 12px; }
+&lt;/style&gt;
+
+&lt;div class="scroller"&gt;
+  &lt;section&gt;
+    &lt;h3&gt;A&lt;/h3&gt;
+    &lt;p&gt;Alice&lt;/p&gt;&lt;p&gt;Anna&lt;/p&gt;&lt;p&gt;Archil&lt;/p&gt;&lt;p&gt;Ana&lt;/p&gt;&lt;p&gt;Aleko&lt;/p&gt;
+  &lt;/section&gt;
+  &lt;section&gt;
+    &lt;h3&gt;B&lt;/h3&gt;
+    &lt;p&gt;Bacho&lt;/p&gt;&lt;p&gt;Barbare&lt;/p&gt;&lt;p&gt;Beka&lt;/p&gt;&lt;p&gt;Bela&lt;/p&gt;&lt;p&gt;Besik&lt;/p&gt;
+  &lt;/section&gt;
+  &lt;section&gt;
+    &lt;h3&gt;G&lt;/h3&gt;
+    &lt;p&gt;Gela&lt;/p&gt;&lt;p&gt;Giorgi&lt;/p&gt;&lt;p&gt;Guram&lt;/p&gt;&lt;p&gt;Gvantsa&lt;/p&gt;&lt;p&gt;Gocha&lt;/p&gt;
+  &lt;/section&gt;
+&lt;/div&gt;</code></pre>
+        </div>
+
+        <div class="info-box warning">
+          <div class="info-box-title">⚠️ Sticky not sticking? Check these</div>
+          <ul>
+            <li>You set an offset: <code>top</code> (or <code>bottom</code>, <code>left</code>…). Without it, nothing happens.</li>
+            <li>An ancestor has <code>overflow: hidden</code> (or <code>auto</code>) and isn't the box you scroll: the element sticks inside <em>that</em> box instead.</li>
+            <li>The parent is only as tall as the sticky element itself, so there's no room to stick. The element can never leave its parent.</li>
+            <li>In a flex row, the item is stretched to full height: add <code>align-self: flex-start</code>.</li>
+          </ul>
+        </div>
+
+        <h2 id="z-index">z-index: Who's on Top?</h2>
+
+        <p>
+          When elements overlap, later elements in the HTML are drawn on top of earlier ones, and positioned
+          elements are drawn above non-positioned ones. <code>z-index</code> changes that order: a higher number
+          comes to the front.
+        </p>
+
+        <div class="code-example">
+          <pre><code class="language-css">.dropdown {
+  position: absolute;  /* z-index only works on positioned elements... */
+  z-index: 10;         /* ...and on flex/grid items */
+}</code></pre>
+        </div>
+
+        <h3 id="stacking-context">Stacking contexts: why z-index: 9999 doesn't work</h3>
+
+        <p>
+          Some properties create a <strong>stacking context</strong>: a self-contained group. Children can be
+          ordered <em>inside</em> the group, but the whole group is stacked as <strong>one layer</strong> against the
+          rest of the page. A child can never escape its group, whatever its <code>z-index</code>.
+        </p>
+
+        <div class="code-example">
+          <pre><code class="language-html">&lt;style&gt;
+  body { font-family: system-ui, sans-serif; padding: 1rem; }
+  .box { position: relative; width: 200px; padding: 20px; border-radius: 8px; color: white; }
+
+  .header {
+    background: #4f46e5;
+    z-index: 2;                  /* the header group is on layer 2 */
+  }
+  .content {
+    background: #0ea5e9;
+    margin-top: -30px;           /* overlap the header */
+    margin-left: 40px;
+    z-index: 1;                  /* the content group is on layer 1 */
+  }
+  .tooltip {
+    position: absolute;
+    top: -40px;
+    left: 20px;
+    z-index: 9999;               /* huge, but trapped inside .content (layer 1) */
+    background: crimson;
+    padding: 6px 10px;
+    border-radius: 6px;
+  }
+&lt;/style&gt;
+
+&lt;div class="box header"&gt;Header (z-index: 2)&lt;/div&gt;
+&lt;div class="box content"&gt;
+  Content (z-index: 1)
+  &lt;div class="tooltip"&gt;Tooltip z-index: 9999&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+        </div>
+
+        <p>
+          The red tooltip ends up <em>behind</em> the header. To fix it, raise the parent (<code>.content</code>),
+          not the child. What creates a stacking context:
+        </p>
+
+        <ul>
+          <li><code>position</code> (relative, absolute…) <strong>with</strong> a <code>z-index</code> other than <code>auto</code></li>
+          <li><code>position: fixed</code> and <code>position: sticky</code></li>
+          <li><code>opacity</code> less than 1</li>
+          <li><code>transform</code>, <code>filter</code>, <code>backdrop-filter</code></li>
+          <li>a flex or grid item with a <code>z-index</code></li>
+          <li><code>isolation: isolate</code>: creates one on purpose, without any side effects</li>
+        </ul>
+
+        <div class="info-box tip">
+          <div class="info-box-title">💡 Keep z-index values organized</div>
+          <p>Instead of random numbers (<code>99</code>, <code>9999</code>, <code>999999</code>), define a small scale once:</p>
+          <pre><code class="language-css">:root {
+  --z-dropdown: 10;
+  --z-sticky: 20;
+  --z-overlay: 30;
+  --z-modal: 40;
+  --z-toast: 50;
+}</code></pre>
+        </div>
+
+        <h2 id="patterns">Common Patterns</h2>
+
+        <h3>Modal with a backdrop</h3>
+
+        <div class="code-example">
+          <pre><code class="language-html">&lt;style&gt;
+  body { font-family: system-ui, sans-serif; min-height: 260px; }
+
+  .backdrop {
+    position: fixed;
+    inset: 0;                          /* cover the whole screen */
+    display: grid;
+    place-items: center;               /* center the modal */
+    background: rgb(0 0 0 / 55%);
+    z-index: 40;
+  }
+  .modal {
+    width: min(90%, 320px);
+    padding: 1.5rem;
+    background: white;
+    border-radius: 12px;
+  }
+&lt;/style&gt;
+
+&lt;p&gt;Page content behind the modal…&lt;/p&gt;
+&lt;div class="backdrop"&gt;
+  &lt;div class="modal" role="dialog" aria-labelledby="title"&gt;
+    &lt;h3 id="title"&gt;Subscribe&lt;/h3&gt;
+    &lt;p&gt;A fixed backdrop with inset: 0 and a centered box.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+        </div>
+
+        <div class="info-box note">
+          <div class="info-box-title">📝 In real projects, use &lt;dialog&gt;</div>
+          <p>The HTML <code>&lt;dialog&gt;</code> element opened with <code>showModal()</code> is placed on a special
+          <em>top layer</em> above every z-index, traps keyboard focus and closes with Esc. Style its backdrop with
+          <code>dialog::backdrop</code>. See how it handles focus in <a href="accessibility.html">Web Accessibility</a>.</p>
+        </div>
+
+        <h3>Dropdown menu</h3>
+
+        <div class="code-example">
+          <pre><code class="language-html">&lt;style&gt;
+  body { font-family: system-ui, sans-serif; min-height: 200px; }
+  .menu { position: relative; display: inline-block; }   /* anchor */
+  .menu__list {
+    position: absolute;
+    top: 100%;            /* right below the button */
+    left: 0;
+    min-width: 160px;
+    margin: 4px 0 0;
+    padding: 6px;
+    list-style: none;
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    box-shadow: 0 8px 24px rgb(0 0 0 / 12%);
+    z-index: 10;
+    display: none;
+  }
+  .menu:hover .menu__list,
+  .menu:focus-within .menu__list { display: block; }   /* open on hover or keyboard focus */
+  .menu__list a { display: block; padding: 6px 10px; border-radius: 4px; color: inherit; text-decoration: none; }
+  .menu__list a:hover { background: #eef2ff; }
+&lt;/style&gt;
+
+&lt;div class="menu"&gt;
+  &lt;button&gt;Products ▾&lt;/button&gt;
+  &lt;ul class="menu__list"&gt;
+    &lt;li&gt;&lt;a href="#"&gt;Laptops&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="#"&gt;Phones&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="#"&gt;Accessories&lt;/a&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/div&gt;
+&lt;p&gt;This paragraph is not pushed down: the list is out of the flow.&lt;/p&gt;</code></pre>
+        </div>
+
+        <h3>Sticky site header</h3>
+
+        <div class="code-example">
+          <pre><code class="language-css">.site-header {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-sticky);
+  background: white;          /* otherwise the content shows through */
+}
+
+html {
+  scroll-padding-top: 4rem;   /* anchor links stop below the header */
+}</code></pre>
+        </div>
+
+        <h2 id="popover-anchor">🆕 Modern Alternatives: Popover API and Anchor Positioning</h2>
+
+        <p>
+          The dropdown and modal patterns above are the classic way, and you will see them in almost every existing
+          codebase. They need JavaScript to open and close, to close on <kbd>Esc</kbd> or an outside click, and a
+          <code>z-index</code> high enough to stay on top. Two newer features take over most of that work.
+        </p>
+
+        <h3 id="popover">The Popover API (HTML)</h3>
+
+        <p>
+          Add the <code>popover</code> attribute to any element and connect a button to it with
+          <code>popovertarget</code>. With <strong>no JavaScript</strong> the browser then:
+        </p>
+        <ul>
+          <li>opens and closes it when the button is clicked,</li>
+          <li>closes it on <kbd>Esc</kbd> or a click outside (<em>light dismiss</em>),</li>
+          <li>puts it in the <strong>top layer</strong>, above everything, so <code>z-index</code> and
+          <code>overflow: hidden</code> on parents no longer matter,</li>
+          <li>handles focus and the accessibility connection between the button and the popover.</li>
+        </ul>
+
+        <div class="code-example">
+          <div class="example-label">A dropdown menu without JavaScript</div>
+          <pre><code class="language-html">&lt;style&gt;
+  body { font-family: system-ui, sans-serif; min-height: 220px; }
+
+  [popover] {
+    margin: 0;
+    padding: 6px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    box-shadow: 0 10px 25px rgb(0 0 0 / 0.15);
+  }
+  [popover] a { display: block; padding: 6px 12px; border-radius: 6px; color: inherit; text-decoration: none; }
+  [popover] a:hover { background: #eef2ff; }
+
+  /* Classic fallback position: a popover is centered on the screen by default */
+  #menu { inset: auto; top: 70px; left: 20px; }
+&lt;/style&gt;
+
+&lt;button popovertarget="menu"&gt;Account ▾&lt;/button&gt;
+
+&lt;div id="menu" popover&gt;
+  &lt;a href="#"&gt;Profile&lt;/a&gt;
+  &lt;a href="#"&gt;Settings&lt;/a&gt;
+  &lt;a href="#"&gt;Log out&lt;/a&gt;
+&lt;/div&gt;
+
+&lt;p&gt;Click the button, then press Esc or click anywhere else.&lt;/p&gt;</code></pre>
+        </div>
+
+        <p>
+          <code>popover</code> (same as <code>popover="auto"</code>) closes other open popovers and supports light
+          dismiss. <code>popover="manual"</code> only closes from its button or JavaScript (<code>el.hidePopover()</code>),
+          good for toasts. For a real <strong>modal</strong> that blocks the page, use the <code>&lt;dialog&gt;</code>
+          element with <code>showModal()</code> (see <a href="accessibility.html">Accessibility</a>).
+        </p>
+
+        <h3 id="anchor-positioning">Anchor positioning (CSS)</h3>
+
+        <p>
+          In the dropdown above we still had to guess the menu's coordinates. <strong>Classic way:</strong> wrap button
+          and menu in a <code>position: relative</code> parent and place the menu with <code>position: absolute</code>
+          (<a href="#patterns">Common Patterns</a>), or measure the button with JavaScript
+          (<code>getBoundingClientRect()</code>) for menus that must escape the parent. <strong>Modern way:</strong> name
+          the button as an <em>anchor</em> and position the menu relative to it, wherever both are in the HTML.
+        </p>
+
+        <div class="code-example">
+          <div class="example-label">Tooltip-style menu tied to its button</div>
+          <pre><code class="language-html">&lt;style&gt;
+  body { font-family: system-ui, sans-serif; min-height: 240px; padding-top: 40px; }
+
+  .trigger { anchor-name: --account; }          /* 1. name the anchor */
+
+  #account-menu {
+    position-anchor: --account;                  /* 2. attach to it */
+    margin: 0;
+    inset: auto;
+    top: anchor(bottom);                         /* 3. my top = its bottom */
+    left: anchor(left);                          /*    my left = its left */
+    margin-top: 6px;
+    position-try-fallbacks: flip-block;          /* 4. no room below? open above */
+
+    padding: 6px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    box-shadow: 0 10px 25px rgb(0 0 0 / 0.15);
+  }
+  #account-menu a { display: block; padding: 6px 12px; color: inherit; text-decoration: none; }
+&lt;/style&gt;
+
+&lt;p&gt;The button can be anywhere: the menu follows it.&lt;/p&gt;
+&lt;button class="trigger" popovertarget="account-menu" style="margin-left: 120px;"&gt;Account ▾&lt;/button&gt;
+
+&lt;div id="account-menu" popover&gt;
+  &lt;a href="#"&gt;Profile&lt;/a&gt;
+  &lt;a href="#"&gt;Settings&lt;/a&gt;
+&lt;/div&gt;</code></pre>
+        </div>
+
+        <div class="info-box note">
+          <div class="info-box-title">🧭 Browser support</div>
+          <ul>
+            <li><strong>Popover API</strong>: all modern browsers (Chrome/Edge 114+, Safari 17+, Firefox 125+, since 2024).
+            Safe to use today. <a href="https://caniuse.com/mdn-api_htmlelement_popover" target="_blank" rel="noopener">caniuse</a></li>
+            <li><strong>Anchor positioning</strong>: Chrome/Edge 125+ and Safari 26+; Firefox support is still in progress.
+            Check <a href="https://caniuse.com/css-anchor-positioning" target="_blank" rel="noopener">caniuse.com</a> before
+            relying on it. Add it as an <em>enhancement</em>: keep a simple fallback position (like
+            <code>top</code>/<code>left</code> in the first demo) and put the anchor rules inside
+            <code>@supports (anchor-name: --a) { ... }</code>.</li>
+          </ul>
+        </div>
+
+        <h2 id="mistakes">Common Mistakes</h2>
+
+        <ul>
+          <li><strong>Using absolute positioning for page layout.</strong> Content can't grow, and elements overlap on other screen sizes. Use <a href="flexbox.html">Flexbox</a> and <a href="css-grid.html">Grid</a> for layout; positioning is for things that float <em>on top</em>.</li>
+          <li><strong>Forgetting the anchor:</strong> no <code>position: relative</code> on the parent of an absolute element.</li>
+          <li><strong>z-index on a static element:</strong> it has no effect (unless the element is a flex/grid item).</li>
+          <li><strong>Escalating z-index</strong> instead of finding the stacking context that traps the element.</li>
+          <li><strong>Covering content</strong> with fixed headers and banners without reserving space for them.</li>
+        </ul>
+
+        <h2>Summary</h2>
+
+        <div class="info-box note">
+          <div class="info-box-title">📚 What you learned</div>
+          <ul>
+            <li><code>static</code> is the default; offsets only work on positioned elements</li>
+            <li><code>relative</code> keeps its space and is the anchor for absolute children</li>
+            <li><code>absolute</code> leaves the flow and is placed against the nearest positioned ancestor</li>
+            <li><code>fixed</code> is placed against the viewport; <code>sticky</code> sticks while its parent is visible</li>
+            <li><code>inset: 0</code> covers the whole anchor; great for overlays and backdrops</li>
+            <li><code>z-index</code> orders positioned elements, but only inside their stacking context</li>
+            <li>Raise the parent, or use <code>isolation: isolate</code>, instead of <code>z-index: 9999</code></li>
+            <li>🆕 The Popover API opens menus without JavaScript in the top layer; anchor positioning ties an element to another one (<a href="#popover-anchor">Modern Alternatives</a>).</li>
+          </ul>
+        </div>
+
+        <div class="info-box tip">
+          <div class="info-box-title">🛠️ Practice</div>
+          <p>Build a card with a "Sale" badge in the corner and an overlay that appears on hover, then a page with a
+          sticky header. Later, the <a href="../projects/burger-menu/index.html" target="_blank" rel="noopener">Burger Menu</a>
+          project uses fixed positioning and z-index for a slide-in navigation.</p>
+        </div>
+
+        <div class="page-navigation">
+          <a href="box-model.html" class="nav-button">← Box Model</a>
+          <a href="css-pseudo-classes.html" class="nav-button">Pseudo-Classes &amp; Elements →</a>
+        </div>
+
+      </div>
+    </main>
+  </div>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-css.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js"></script>
+
+  <script src="assets/sidebar.js"></script>
+  <script src="assets/script.js"></script>
+</body>
+</html>

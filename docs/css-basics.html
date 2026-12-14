@@ -115,281 +115,277 @@
           Use classes for styling, IDs for JavaScript or unique anchors.</p>
         </div>
 
-        <h3>Combining Selectors</h3>
+        <h3>Combining Selectors (Combinators)</h3>
 
         <div class="code-example">
-          <pre><code><span class="comment">/* Multiple selectors (comma-separated) */</span>
-<span class="tag">h1, h2, h3</span> {
-  <span class="attr">color</span>: <span class="string">navy</span>;
+          <pre><code class="language-css">/* Group: several selectors share one rule (comma) */
+h1, h2, h3 {
+  color: navy;
 }
 
-<span class="comment">/* Descendant selector (space) */</span>
-<span class="tag">div p</span> {
-  <span class="attr">margin</span>: <span class="number">10</span>px;
+/* Descendant (space): any &lt;p&gt; anywhere inside a &lt;div&gt; */
+div p {
+  margin: 10px;
 }
 
-<span class="comment">/* Direct child (>) */</span>
-<span class="tag">div > p</span> {
-  <span class="attr">font-weight</span>: <span class="string">bold</span>;
+/* Child (&gt;): only &lt;p&gt; elements that are DIRECT children of &lt;div&gt; */
+div > p {
+  font-weight: bold;
 }
 
-<span class="comment">/* Element with class */</span>
-<span class="tag">p.highlight</span> {
-  <span class="attr">color</span>: <span class="string">red</span>;
+/* Adjacent sibling (+): the first &lt;p&gt; right after an &lt;h2&gt; */
+h2 + p {
+  font-size: 1.125rem;
+}
+
+/* General sibling (~): every &lt;p&gt; that follows an &lt;h2&gt; (same parent) */
+h2 ~ p {
+  color: #555;
+}
+
+/* Element with a class: &lt;p class="highlight"&gt; only */
+p.highlight {
+  color: red;
 }</code></pre>
         </div>
 
-        <h2>Colors</h2>
+        <h3>Universal and Attribute Selectors</h3>
 
         <div class="code-example">
-          <pre><code><span class="comment">/* Color names */</span>
-<span class="tag">.box</span> {
-  <span class="attr">color</span>: <span class="string">red</span>;
-  <span class="attr">background-color</span>: <span class="string">lightblue</span>;
+          <pre><code class="language-css">/* Universal: every element */
+* {
+  box-sizing: border-box;
 }
 
-<span class="comment">/* Hexadecimal */</span>
-<span class="tag">.box</span> {
-  <span class="attr">color</span>: <span class="string">#ff0000</span>;        <span class="comment">/* Red */</span>
-  <span class="attr">background-color</span>: <span class="string">#00ff00</span>; <span class="comment">/* Green */</span>
+/* Has the attribute at all */
+input[required] {
+  border-left: 3px solid orange;
 }
 
-<span class="comment">/* RGB */</span>
-<span class="tag">.box</span> {
-  <span class="attr">color</span>: <span class="function">rgb</span>(<span class="number">255, 0, 0</span>); <span class="comment">/* Red */</span>
+/* Attribute equals a value */
+input[type="email"] {
+  width: 100%;
 }
 
-<span class="comment">/* RGBA (with transparency) */</span>
-<span class="tag">.box</span> {
-  <span class="attr">background-color</span>: <span class="function">rgba</span>(<span class="number">0, 0, 0, 0.5</span>); <span class="comment">/* 50% transparent black */</span>
+/* Starts with ^= / ends with $= / contains *= */
+a[href^="https"] { color: green; }   /* external links */
+a[href$=".pdf"]  { font-weight: bold; } /* PDF downloads */
+img[alt*="logo"] { height: 40px; }</code></pre>
+        </div>
+
+        <div class="info-box tip">
+          <div class="info-box-title">💡 Comments</div>
+          <p>Everything between <code>/*</code> and <code>*/</code> is a comment and is ignored by the browser.
+          CSS has no <code>//</code> line comments: that syntax only works in <a href="scss-basics.html">SCSS</a>.</p>
+        </div>
+
+        <h2>Colors (preview)</h2>
+
+        <div class="code-example">
+          <pre><code class="language-css">.box {
+  color: tomato;                       /* named color */
+  background-color: #f0f4ff;           /* hex */
+  border-color: rgb(74 144 226);       /* rgb */
+  box-shadow: 0 2px 8px rgb(0 0 0 / 15%); /* rgb with transparency */
 }</code></pre>
         </div>
 
-        <h2>Text Styling</h2>
+        <p>
+          Hex, RGB, HSL, the modern <code>oklch()</code>, transparency and contrast all get their own
+          lesson: <a href="css-colors.html">CSS Colors</a>.
+        </p>
+
+        <h2>Text Styling (preview)</h2>
 
         <div class="code-example">
-          <pre><code><span class="tag">p</span> {
-  <span class="comment">/* Font */</span>
-  <span class="attr">font-family</span>: <span class="string">Arial, sans-serif</span>;
-  <span class="attr">font-size</span>: <span class="number">16</span>px;
-  <span class="attr">font-weight</span>: <span class="string">bold</span>;      <span class="comment">/* or 400, 700, etc. */</span>
-  <span class="attr">font-style</span>: <span class="string">italic</span>;
-
-  <span class="comment">/* Text */</span>
-  <span class="attr">color</span>: <span class="string">#333</span>;
-  <span class="attr">text-align</span>: <span class="string">center</span>;      <span class="comment">/* left, right, center, justify */</span>
-  <span class="attr">text-decoration</span>: <span class="string">underline</span>; <span class="comment">/* none, underline, line-through */</span>
-  <span class="attr">text-transform</span>: <span class="string">uppercase</span>; <span class="comment">/* uppercase, lowercase, capitalize */</span>
-  <span class="attr">line-height</span>: <span class="number">1.5</span>;         <span class="comment">/* Space between lines */</span>
-  <span class="attr">letter-spacing</span>: <span class="number">2</span>px;
+          <pre><code class="language-css">p {
+  font-family: system-ui, sans-serif;
+  font-size: 1rem;
+  font-weight: 700;            /* 400 = normal, 700 = bold */
+  font-style: italic;
+  color: #333;
+  text-align: center;          /* left, right, center, justify */
+  text-decoration: underline;  /* none, underline, line-through */
+  text-transform: uppercase;   /* uppercase, lowercase, capitalize */
+  line-height: 1.5;            /* space between lines (no unit!) */
+  letter-spacing: 0.05em;
 }</code></pre>
         </div>
+
+        <p>
+          Font stacks, web fonts, <code>line-height</code> and readable text are covered in
+          <a href="css-typography.html">Typography &amp; Web Fonts</a>.
+        </p>
 
         <h2>Backgrounds</h2>
 
         <div class="code-example">
-          <pre><code><span class="tag">.box</span> {
-  <span class="comment">/* Solid color */</span>
-  <span class="attr">background-color</span>: <span class="string">#f0f0f0</span>;
+          <pre><code class="language-css">.box {
+  /* Solid color */
+  background-color: #f0f0f0;
 
-  <span class="comment">/* Image */</span>
-  <span class="attr">background-image</span>: <span class="function">url</span>(<span class="string">'image.jpg'</span>);
-  <span class="attr">background-size</span>: <span class="string">cover</span>;        <span class="comment">/* cover, contain, or px/% */</span>
-  <span class="attr">background-position</span>: <span class="string">center</span>;
-  <span class="attr">background-repeat</span>: <span class="string">no-repeat</span>; <span class="comment">/* repeat, no-repeat */</span>
-
-  <span class="comment">/* Gradient */</span>
-  <span class="attr">background</span>: <span class="function">linear-gradient</span>(<span class="number">to right, blue, red</span>);
-}</code></pre>
-        </div>
-
-        <h2>Borders</h2>
-
-        <div class="code-example">
-          <pre><code><span class="tag">.box</span> {
-  <span class="comment">/* Shorthand */</span>
-  <span class="attr">border</span>: <span class="number">2</span>px <span class="string">solid black</span>;
-
-  <span class="comment">/* Individual sides */</span>
-  <span class="attr">border-top</span>: <span class="number">1</span>px <span class="string">dashed red</span>;
-  <span class="attr">border-right</span>: <span class="number">2</span>px <span class="string">solid blue</span>;
-  <span class="attr">border-bottom</span>: <span class="number">3</span>px <span class="string">dotted green</span>;
-  <span class="attr">border-left</span>: <span class="number">4</span>px <span class="string">double purple</span>;
-
-  <span class="comment">/* Rounded corners */</span>
-  <span class="attr">border-radius</span>: <span class="number">10</span>px;
-  <span class="attr">border-radius</span>: <span class="number">50%</span>; <span class="comment">/* Makes circle */</span>
-}</code></pre>
-        </div>
-
-        <h2>Width and Height</h2>
-
-        <div class="code-example">
-          <pre><code><span class="tag">.box</span> {
-  <span class="comment">/* Fixed size */</span>
-  <span class="attr">width</span>: <span class="number">300</span>px;
-  <span class="attr">height</span>: <span class="number">200</span>px;
-
-  <span class="comment">/* Percentage (relative to parent) */</span>
-  <span class="attr">width</span>: <span class="number">50%</span>;
-
-  <span class="comment">/* Constraints */</span>
-  <span class="attr">max-width</span>: <span class="number">1200</span>px;
-  <span class="attr">min-width</span>: <span class="number">300</span>px;
-  <span class="attr">max-height</span>: <span class="number">500</span>px;
-  <span class="attr">min-height</span>: <span class="number">100</span>px;
-}</code></pre>
-        </div>
-
-        <h2>Spacing</h2>
-
-        <h3>Margin (Outside)</h3>
-
-        <div class="code-example">
-          <pre><code><span class="comment">/* All sides */</span>
-<span class="tag">.box</span> {
-  <span class="attr">margin</span>: <span class="number">20</span>px;
+  /* Image */
+  background-image: url('image.jpg');
+  background-size: cover;        /* cover, contain, or px/% */
+  background-position: center;
+  background-repeat: no-repeat;  /* repeat, no-repeat */
 }
 
-<span class="comment">/* Individual sides */</span>
-<span class="tag">.box</span> {
-  <span class="attr">margin-top</span>: <span class="number">10</span>px;
-  <span class="attr">margin-right</span>: <span class="number">20</span>px;
-  <span class="attr">margin-bottom</span>: <span class="number">10</span>px;
-  <span class="attr">margin-left</span>: <span class="number">20</span>px;
-}
-
-<span class="comment">/* Shorthand: top right bottom left (clockwise) */</span>
-<span class="tag">.box</span> {
-  <span class="attr">margin</span>: <span class="number">10px 20px 10px 20px</span>;
-}
-
-<span class="comment">/* Center horizontally */</span>
-<span class="tag">.box</span> {
-  <span class="attr">margin</span>: <span class="number">0 auto</span>;
+.banner {
+  /* Gradient (the shorthand "background" resets all the properties above) */
+  background: linear-gradient(to right, royalblue, tomato);
 }</code></pre>
         </div>
 
-        <h3>Padding (Inside)</h3>
+        <h2>Sizing, Spacing and Borders (preview)</h2>
+
+        <p>
+          Every element is a box: <strong>content</strong>, <strong>padding</strong> (space inside),
+          <strong>border</strong> and <strong>margin</strong> (space outside).
+        </p>
 
         <div class="code-example">
-          <pre><code><span class="tag">.box</span> {
-  <span class="attr">padding</span>: <span class="number">20</span>px;           <span class="comment">/* All sides */</span>
-  <span class="attr">padding</span>: <span class="number">10px 20px</span>;      <span class="comment">/* top/bottom left/right */</span>
-  <span class="attr">padding</span>: <span class="number">10px 20px 30px</span>; <span class="comment">/* top left/right bottom */</span>
-  <span class="attr">padding</span>: <span class="number">10px 20px 30px 40px</span>; <span class="comment">/* top right bottom left */</span>
+          <pre><code class="language-css">.card {
+  width: 100%;
+  max-width: 400px;          /* never wider than 400px */
+  padding: 1rem;             /* space inside the border */
+  margin: 0 auto;            /* centered horizontally */
+  border: 1px solid #ddd;
+  border-radius: 8px;
 }</code></pre>
         </div>
+
+        <p>
+          How these sizes add up, the shorthand rules (<code>margin: 10px 20px</code>), margin collapse and
+          <code>box-sizing</code> are explained in the <a href="box-model.html">Box Model</a> lesson.
+        </p>
 
         <h2>Display Property</h2>
 
         <div class="code-example">
-          <pre><code><span class="comment">/* Block: Takes full width, starts new line */</span>
-<span class="tag">.box</span> {
-  <span class="attr">display</span>: <span class="string">block</span>;
+          <pre><code class="language-css">/* Block: takes the full width, starts on a new line (div, p, h1) */
+.box {
+  display: block;
 }
 
-<span class="comment">/* Inline: Flows with text, can't set width/height */</span>
-<span class="tag">.box</span> {
-  <span class="attr">display</span>: <span class="string">inline</span>;
+/* Inline: flows with text; width, height and vertical margins are ignored (span, a) */
+.box {
+  display: inline;
 }
 
-<span class="comment">/* Inline-block: Flows with text, but can set width/height */</span>
-<span class="tag">.box</span> {
-  <span class="attr">display</span>: <span class="string">inline-block</span>;
+/* Inline-block: flows with text, but width/height/margins work */
+.box {
+  display: inline-block;
 }
 
-<span class="comment">/* None: Completely hidden */</span>
-<span class="tag">.box</span> {
-  <span class="attr">display</span>: <span class="string">none</span>;
+/* None: removed from the page (and hidden from screen readers) */
+.box {
+  display: none;
 }</code></pre>
         </div>
 
-        <h2>Pseudo-classes</h2>
+        <p>
+          Two more values, <code>display: flex</code> and <code>display: grid</code>, turn an element into a
+          layout container. They have their own lessons: <a href="flexbox.html">Flexbox</a> and
+          <a href="css-grid.html">CSS Grid</a>.
+        </p>
+
+        <h2>States with Pseudo-classes (preview)</h2>
 
         <div class="code-example">
-          <pre><code><span class="comment">/* Hover state */</span>
-<span class="tag">a:hover</span> {
-  <span class="attr">color</span>: <span class="string">red</span>;
+          <pre><code class="language-css">a:hover {
+  color: red;          /* while the pointer is over the link */
 }
 
-<span class="comment">/* Active (being clicked) */</span>
-<span class="tag">button:active</span> {
-  <span class="attr">transform</span>: <span class="function">scale</span>(<span class="number">0.95</span>);
+input:focus-visible {
+  outline: 2px solid royalblue;  /* while the field has keyboard focus */
 }
 
-<span class="comment">/* Focus (selected input) */</span>
-<span class="tag">input:focus</span> {
-  <span class="attr">border-color</span>: <span class="string">blue</span>;
-}
-
-<span class="comment">/* First/last child */</span>
-<span class="tag">li:first-child</span> {
-  <span class="attr">font-weight</span>: <span class="string">bold</span>;
-}
-
-<span class="tag">li:last-child</span> {
-  <span class="attr">color</span>: <span class="string">red</span>;
-}
-
-<span class="comment">/* Nth child */</span>
-<span class="tag">tr:nth-child(even)</span> {
-  <span class="attr">background-color</span>: <span class="string">#f0f0f0</span>;
+li:first-child {
+  font-weight: bold;   /* the first item of each list */
 }</code></pre>
         </div>
 
-        <h2>CSS Units</h2>
+        <p>
+          All the useful pseudo-classes (<code>:focus-visible</code>, <code>:nth-child()</code>,
+          <code>:has()</code>…) and pseudo-elements (<code>::before</code>, <code>::after</code>) are in
+          <a href="css-pseudo-classes.html">Pseudo-Classes &amp; Elements</a>.
+        </p>
+
+        <h2 id="cascade">The Cascade: Which Rule Wins?</h2>
+
+        <p>
+          Often several rules set the same property on the same element. The browser picks a winner in this order:
+        </p>
+
+        <ol>
+          <li><strong>Importance</strong>: a declaration marked <code>!important</code> beats normal ones (avoid it).</li>
+          <li><strong>Specificity</strong>: the more specific selector wins.</li>
+          <li><strong>Source order</strong>: if specificity is equal, the rule written <em>last</em> wins.</li>
+        </ol>
+
+        <h3 id="specificity">Specificity</h3>
+
+        <p>Specificity is counted as three numbers: <strong>(IDs, classes, elements)</strong>. Compare them from left to right.</p>
 
         <table>
           <thead>
-            <tr>
-              <th scope="col">Unit</th>
-              <th scope="col">Description</th>
-              <th scope="col">Example</th>
-            </tr>
+            <tr><th>Selector</th><th>Specificity</th><th>Note</th></tr>
           </thead>
           <tbody>
-            <tr>
-              <td><code>px</code></td>
-              <td>Pixels (fixed size)</td>
-              <td><code>font-size: 16px;</code></td>
-            </tr>
-            <tr>
-              <td><code>%</code></td>
-              <td>Percentage of parent</td>
-              <td><code>width: 50%;</code></td>
-            </tr>
-            <tr>
-              <td><code>em</code></td>
-              <td>Relative to parent font</td>
-              <td><code>padding: 1.5em;</code></td>
-            </tr>
-            <tr>
-              <td><code>rem</code></td>
-              <td>Relative to root font</td>
-              <td><code>margin: 2rem;</code></td>
-            </tr>
-            <tr>
-              <td><code>vh/vw</code></td>
-              <td>Viewport height/width</td>
-              <td><code>height: 100vh;</code></td>
-            </tr>
+            <tr><td><code>p</code></td><td>(0, 0, 1)</td><td>element</td></tr>
+            <tr><td><code>.intro</code></td><td>(0, 1, 0)</td><td>classes, attributes and pseudo-classes count here</td></tr>
+            <tr><td><code>p.intro</code></td><td>(0, 1, 1)</td><td></td></tr>
+            <tr><td><code>#header</code></td><td>(1, 0, 0)</td><td>one ID beats any number of classes</td></tr>
+            <tr><td><code>style="..."</code></td><td>beats all selectors</td><td>inline styles (avoid)</td></tr>
           </tbody>
         </table>
 
-        <h2>CSS Specificity</h2>
+        <div class="code-example">
+          <pre><code class="language-html">&lt;style&gt;
+  p        { color: gray; }   /* (0,0,1) */
+  .intro   { color: green; }  /* (0,1,0)  wins over p */
+  p        { color: red; }    /* later, but still only (0,0,1): loses to .intro */
+  .note    { color: purple; } /* same specificity as .intro, written later: wins */
+&lt;/style&gt;
 
-        <p>When multiple rules target the same element, specificity determines which wins:</p>
+&lt;p class="intro"&gt;I am green.&lt;/p&gt;
+&lt;p class="intro note"&gt;I am purple.&lt;/p&gt;
+&lt;p&gt;I am red.&lt;/p&gt;</code></pre>
+        </div>
 
-        <div class="demo-section">
-          <div class="demo-title">Specificity (Low to High)</div>
-          <ol>
-            <li>Element selectors (<code>p</code>)</li>
-            <li>Class selectors (<code>.class</code>)</li>
-            <li>ID selectors (<code>#id</code>)</li>
-            <li>Inline styles (<code>style=""</code>)</li>
-            <li><code>!important</code> (avoid!)</li>
-          </ol>
+        <h3 id="inheritance">Inheritance</h3>
+
+        <p>
+          Some properties are passed down from parent to children automatically. Mostly these are
+          <strong>text</strong> properties: <code>color</code>, <code>font-*</code>, <code>line-height</code>,
+          <code>text-align</code>. <strong>Box</strong> properties such as <code>margin</code>, <code>padding</code>,
+          <code>border</code>, <code>width</code> and <code>background</code> are <em>not</em> inherited.
+        </p>
+
+        <div class="code-example">
+          <pre><code class="language-css">body {
+  font-family: system-ui, sans-serif; /* every element inside inherits this */
+  color: #222;
+}
+
+/* Keywords that work on any property */
+button {
+  font: inherit;        /* take the value from the parent (buttons don't by default) */
+}
+.reset {
+  color: initial;       /* the property's default value from the spec */
+}
+.plain {
+  all: unset;           /* inherited props → inherit, the rest → initial */
+}</code></pre>
+        </div>
+
+        <div class="info-box tip">
+          <div class="info-box-title">💡 Go deeper</div>
+          <p>Strategies for keeping specificity low (BEM, <code>:where()</code>, <code>@layer</code>) are in
+          <a href="css-architecture.html#specificity">CSS Architecture</a>. Use DevTools to debug:
+          the <strong>Styles</strong> panel shows every matching rule, with the losing declarations crossed out.</p>
         </div>
 
         <h2>Summary</h2>
@@ -397,13 +393,12 @@
         <div class="info-box note">
           <div class="info-box-title">📚 What you learned</div>
           <ul>
+            <li>Three ways to add CSS; an external stylesheet is the one to use</li>
             <li>CSS syntax: selector, property, value</li>
-            <li>Types of selectors (element, class, ID)</li>
-            <li>Text styling and colors</li>
-            <li>Borders and backgrounds</li>
-            <li>Box model basics (margin, padding)</li>
-            <li>Display property</li>
-            <li>Pseudo-classes for interactivity</li>
+            <li>Selectors: element, class, ID, universal, attribute and the combinators (space, <code>&gt;</code>, <code>+</code>, <code>~</code>)</li>
+            <li>A first look at colors, text, backgrounds, spacing and <code>display</code></li>
+            <li>The cascade: importance → specificity → source order</li>
+            <li>Which properties are inherited, and the <code>inherit</code> / <code>initial</code> / <code>unset</code> keywords</li>
           </ul>
         </div>
 

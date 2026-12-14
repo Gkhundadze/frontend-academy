@@ -42,7 +42,7 @@
 
         <div class="code-example">
           <div class="example-label">Object Literal (Most Common)</div>
-          <pre><code>// Object literal notation
+          <pre><code class="language-javascript">// Object literal notation
 const person = {
   firstName: 'John',
   lastName: 'Doe',
@@ -62,15 +62,20 @@ const calculator = {
   subtract: function(a, b) {
     return a - b;
   }
-};</code></pre>
+};
+
+console.log(person.firstName, person.hobbies[1]); // John coding
+console.log(emptyObject);                         // {}
+console.log(calculator.add(2, 3));                // 5</code></pre>
         </div>
 
         <div class="code-example">
           <div class="example-label">Other Ways to Create Objects</div>
-          <pre><code>// Using new Object()
+          <pre><code class="language-javascript">// Using new Object()
 const person = new Object();
 person.name = 'Alice';
 person.age = 25;
+console.log(person); // { name: 'Alice', age: 25 }
 
 // Using Object.create()
 const personPrototype = {
@@ -79,7 +84,8 @@ const personPrototype = {
   }
 };
 const john = Object.create(personPrototype);
-john.name = 'John';</code></pre>
+john.name = 'John';
+console.log(john.greet()); // "Hello, I'm John" — greet comes from the prototype</code></pre>
         </div>
 
         <h3>Accessing Object Properties</h3>
@@ -272,10 +278,11 @@ Object.entries(person).forEach(([key, value]) => {
 
         <div class="code-example">
           <div class="example-label">Array Creation</div>
-          <pre><code>// Array literal (most common)
+          <pre><code class="language-javascript">// Array literal (most common)
 const numbers = [1, 2, 3, 4, 5];
 const fruits = ['apple', 'banana', 'orange'];
 const mixed = [1, 'hello', true, null, { name: 'John' }];
+console.log(numbers, fruits.length, mixed[4].name);
 
 // Empty array
 const empty = [];
@@ -283,12 +290,15 @@ const empty = [];
 // Using Array constructor
 const arr1 = new Array(5);        // Creates array with 5 empty slots
 const arr2 = new Array(1, 2, 3);  // Creates [1, 2, 3]
+console.log(arr1.length, arr2);   // 5 [1, 2, 3]
 
 // Array.of() - creates array from arguments
 const arr3 = Array.of(5);         // [5] (not an array with 5 slots)
+console.log(arr3);
 
 // Array.from() - creates array from iterable
-const arr4 = Array.from('hello'); // ['h', 'e', 'l', 'l', 'o']</code></pre>
+const arr4 = Array.from('hello'); // ['h', 'e', 'l', 'l', 'o']
+console.log(arr4);</code></pre>
         </div>
 
         <h3>Accessing Array Elements</h3>

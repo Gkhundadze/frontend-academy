@@ -30,9 +30,9 @@
           <div class="info-box-title">📌 Before you start</div>
           <p>
             Make sure you're comfortable with <a href="react-props-state.html">props, state and
-            lifting state up</a>. The <a href="react-hooks-usecontext.html">useContext Hook</a>
-            page goes deeper into the hook itself; this lesson shows the whole pattern step by
-            step.
+            lifting state up</a>. This lesson shows the whole pattern step by step; the next one,
+            <a href="react-hooks-usecontext.html">Context: Best Practices</a>, covers performance
+            and architecture.
           </p>
         </div>
 
@@ -478,12 +478,14 @@ const LanguageContext = createContext(null);
 
 function LanguageProvider({ children }) {
   // your state and t() function here
+  return children; // TODO: wrap children in &lt;LanguageContext.Provider value={...}&gt;
 }
 
 function App() {
   return (
     &lt;LanguageProvider&gt;
       {/* Header and Content here */}
+      &lt;p&gt;👉 Your Header and Content components will appear here.&lt;/p&gt;
     &lt;/LanguageProvider&gt;
   );
 }</code></pre>
@@ -582,8 +584,8 @@ function App() {
 
 
         <div class="page-navigation">
-          <a href="react-hooks-usecontext.html" class="nav-button">← useContext Hook</a>
-          <a href="tailwind-css.html" class="nav-button">Tailwind CSS →</a>
+          <a href="react-hooks.html" class="nav-button">← React Hooks</a>
+          <a href="react-hooks-usecontext.html" class="nav-button">Context: Best Practices →</a>
         </div>
 
       </div>

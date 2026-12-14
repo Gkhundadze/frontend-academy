@@ -151,9 +151,10 @@
   <span class="attr">height</span>: <span class="number">24</span>px;
 }
 
-<span class="comment">/* ❌ Avoid px for font sizes — blocks user zoom preferences */</span>
+<span class="comment">/* ❌ Avoid px for font sizes: it ignores the font size the user
+   chose in the browser settings (page zoom still works) */</span>
 <span class="tag">body</span> {
-  <span class="attr">font-size</span>: <span class="number">16</span>px; <span class="comment">/* works, but rem is better here */</span>
+  <span class="attr">font-size</span>: <span class="number">16</span>px; <span class="comment">/* works, but 1rem respects the user's setting */</span>
 }</code></pre>
         </div>
 
@@ -192,11 +193,11 @@
   <span class="attr">padding</span>: <span class="number">5%</span>; <span class="comment">/* padding also relative to parent WIDTH */</span>
 }
 
-<span class="comment">/* Two equal columns side by side */</span>
-<span class="tag">.column</span> {
-  <span class="attr">width</span>: <span class="number">50%</span>;
-  <span class="attr">float</span>: <span class="string">left</span>;
-}</code></pre>
+<span class="comment">/* A sidebar that takes a quarter of its parent */</span>
+<span class="tag">.sidebar</span> {
+  <span class="attr">width</span>: <span class="number">25%</span>;
+}
+<span class="comment">/* For columns side by side, use Flexbox or Grid (later lessons) */</span></code></pre>
         </div>
 
         <div class="info-box warning">
@@ -261,10 +262,8 @@
         </p>
 
         <div class="code-example">
-          <pre><code><span class="comment">/* Root font size (browser default is 16px) */</span>
-<span class="tag">html</span> {
-  <span class="attr">font-size</span>: <span class="number">16</span>px; <span class="comment">/* 1rem = 16px everywhere */</span>
-}
+          <pre><code><span class="comment">/* Don't set a px font-size on html: leave the browser default
+   (usually 16px, but the user may have chosen 20px). 1rem = that value. */</span>
 
 <span class="tag">h1</span> { <span class="attr">font-size</span>: <span class="number">2</span>rem; }      <span class="comment">/* 32px */</span>
 <span class="tag">h2</span> { <span class="attr">font-size</span>: <span class="number">1.5</span>rem; }    <span class="comment">/* 24px */</span>
@@ -291,7 +290,7 @@
 
         <div class="code-example">
           <div class="example-label">em vs rem comparison</div>
-          <pre><code><span class="tag">html</span> { <span class="attr">font-size</span>: <span class="number">16</span>px; }
+          <pre><code><span class="comment">/* html keeps the browser default: 16px */</span>
 
 <span class="tag">.parent</span> {
   <span class="attr">font-size</span>: <span class="number">20</span>px;
@@ -309,25 +308,28 @@
         <p>
           <code>1vw</code> = 1% of the <strong>viewport width</strong>.<br>
           <code>1vh</code> = 1% of the <strong>viewport height</strong>.<br>
-          <code>100vw</code> = full width of the browser window.
+          <code>100vw</code> = full width of the browser window <em>including</em> the vertical scrollbar.
         </p>
 
         <div class="code-example">
           <pre><code><span class="comment">/* Full-screen hero section */</span>
 <span class="tag">.hero</span> {
-  <span class="attr">width</span>: <span class="number">100</span>vw;
+  <span class="attr">width</span>: <span class="number">100%</span>;  <span class="comment">/* not 100vw: that adds a horizontal scrollbar on desktop */</span>
   <span class="attr">height</span>: <span class="number">100</span>vh;
   <span class="attr">display</span>: <span class="string">flex</span>;
   <span class="attr">align-items</span>: <span class="string">center</span>;
   <span class="attr">justify-content</span>: <span class="string">center</span>;
 }
 
-<span class="comment">/* Responsive heading that scales with viewport */</span>
+<span class="comment">/* Heading that scales with the viewport.
+   ⚠️ Pure vw text doesn't grow when the user zooms: combine it
+   with rem inside clamp() (see "Practical Patterns" below) */</span>
 <span class="tag">h1</span> {
   <span class="attr">font-size</span>: <span class="number">5</span>vw; <span class="comment">/* on a 1200px screen = 60px */</span>
 }
 
-<span class="comment">/* Sticky sidebar with full viewport height */</span>
+<span class="comment">/* Sticky sidebar with full viewport height
+   (position: sticky is explained in the Positioning lesson) */</span>
 <span class="tag">.sidebar</span> {
   <span class="attr">height</span>: <span class="number">100</span>vh;
   <span class="attr">position</span>: <span class="string">sticky</span>;
@@ -399,25 +401,17 @@
 }</code></pre>
         </div>
 
-        <!-- ex -->
-        <h3>ex — x-height</h3>
-
-        <p>
-          <code>1ex</code> equals the height of the lowercase letter "x" in the current font.
-          Rarely used in practice, but useful for fine-tuning icon alignment with text.
-        </p>
-
-        <div class="code-example">
-          <pre><code><span class="comment">/* Vertically center a small inline icon with text */</span>
-<span class="tag">.icon</span> {
-  <span class="attr">vertical-align</span>: <span class="number">-0.15</span>ex;
-}</code></pre>
+        <div class="info-box note">
+          <div class="info-box-title">📝 Other units you may meet</div>
+          <p><code>ex</code> (height of the letter "x") exists but is rarely used. Newer units work the same
+          way: <code>lh</code> is one line height, and container units such as <code>cqi</code> are relative to a
+          parent container instead of the viewport (see <a href="responsive-design.html#container-queries">Container Queries</a>).</p>
         </div>
 
         <!-- ========================
              QUICK REFERENCE
         ========================= -->
-        <h2>Quick Reference: Which Unit to Use?</h2>
+        <h2 id="quick-reference">Quick Reference: Which Unit to Use?</h2>
 
         <table>
           <thead>
@@ -494,14 +488,10 @@
         <h3>Responsive Typography Scale</h3>
 
         <div class="code-example">
-          <pre><code><span class="comment">/* Set the base size once on html */</span>
-<span class="tag">html</span> {
-  <span class="attr">font-size</span>: <span class="number">16</span>px; <span class="comment">/* 1rem = 16px */</span>
-}
-
-<span class="comment">/* Scale up for large screens */</span>
+          <pre><code><span class="comment">/* Scale up for large screens. Use a percentage, not px,
+   so the user's own font-size setting is still respected */</span>
 <span class="tag">@media</span> (<span class="attr">min-width</span>: <span class="number">1200</span>px) {
-  <span class="tag">html</span> { <span class="attr">font-size</span>: <span class="number">18</span>px; } <span class="comment">/* All rem values grow automatically */</span>
+  <span class="tag">html</span> { <span class="attr">font-size</span>: <span class="number">112.5%</span>; } <span class="comment">/* 18px by default; all rem values grow */</span>
 }
 
 <span class="tag">h1</span> { <span class="attr">font-size</span>: <span class="number">2.5</span>rem; }
@@ -518,15 +508,15 @@
         </p>
 
         <div class="code-example">
-          <pre><code><span class="comment">/* Font grows from 1rem (mobile) to 1.5rem (desktop),
-   scaling smoothly based on viewport width */</span>
-<span class="tag">h1</span> {
-  <span class="attr">font-size</span>: <span class="string">clamp</span>(<span class="number">1.5rem, 4vw, 3rem</span>);
-  <span class="comment">/*            min  preferred  max */</span>
+          <pre><code class="language-css">/* Grows from 1.5rem on phones to 3rem on wide screens.
+   The preferred value mixes rem + vw, so it still grows when the user zooms */
+h1 {
+  font-size: clamp(1.5rem, 1rem + 2.5vw, 3rem);
+  /*               min    preferred     max */
 }
 
-<span class="tag">p</span> {
-  <span class="attr">font-size</span>: <span class="string">clamp</span>(<span class="number">1rem, 1.5vw, 1.25rem</span>);
+p {
+  font-size: clamp(1rem, 0.9rem + 0.4vw, 1.25rem);
 }</code></pre>
         </div>
 
@@ -609,8 +599,8 @@
         </div>
 
         <div class="page-navigation">
-          <a href="box-model.html" class="nav-button">← Box Model</a>
-          <a href="css-pseudo-classes.html" class="nav-button">CSS Pseudo-Classes →</a>
+          <a href="css-colors.html" class="nav-button">← CSS Colors</a>
+          <a href="css-typography.html" class="nav-button">Typography &amp; Web Fonts →</a>
         </div>
 
       </div>

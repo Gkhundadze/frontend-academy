@@ -408,13 +408,14 @@
   <span class="attr">loading</span>=<span class="string">"lazy"</span>
 &gt;
 
-<span class="comment">&lt;!-- Above-the-fold images should load eagerly (default) --&gt;</span>
+<span class="comment">&lt;!-- Above-the-fold images should load eagerly.
+     loading="eager" is the default, so it can be omitted --&gt;</span>
 &lt;<span class="tag">img</span>
   <span class="attr">src</span>=<span class="string">"hero.jpg"</span>
   <span class="attr">alt</span>=<span class="string">"..."</span>
   <span class="attr">width</span>=<span class="string">"1200"</span>
   <span class="attr">height</span>=<span class="string">"600"</span>
-  <span class="attr">loading</span>=<span class="string">"eager"</span>  <span class="comment">&lt;!-- default, can be omitted --&gt;</span>
+  <span class="attr">loading</span>=<span class="string">"eager"</span>
 &gt;</code></pre>
         </div>
 
@@ -611,7 +612,7 @@
   <span class="attr">object-fit</span>: <span class="string">cover</span>;
   <span class="attr">border-radius</span>: <span class="number">8</span>px;
 }</code></pre>
-          <pre><code><span class="comment">&lt;!-- HTML: lazy load everything in the grid --&gt;</span>
+          <pre><code class="no-run"><span class="comment">&lt;!-- HTML: lazy load everything in the grid --&gt;</span>
 &lt;<span class="tag">div</span> <span class="attr">class</span>=<span class="string">"gallery"</span>&gt;
   &lt;<span class="tag">img</span> <span class="attr">src</span>=<span class="string">"photo1.jpg"</span> <span class="attr">alt</span>=<span class="string">"..."</span> <span class="attr">width</span>=<span class="string">"800"</span> <span class="attr">height</span>=<span class="string">"600"</span> <span class="attr">loading</span>=<span class="string">"lazy"</span>&gt;
   &lt;<span class="tag">img</span> <span class="attr">src</span>=<span class="string">"photo2.jpg"</span> <span class="attr">alt</span>=<span class="string">"..."</span> <span class="attr">width</span>=<span class="string">"800"</span> <span class="attr">height</span>=<span class="string">"600"</span> <span class="attr">loading</span>=<span class="string">"lazy"</span>&gt;
@@ -629,10 +630,8 @@
   <span class="attr">width</span>=<span class="string">"64"</span>
   <span class="attr">height</span>=<span class="string">"64"</span>
   <span class="attr">class</span>=<span class="string">"avatar"</span>
-&gt;
-
-<span class="comment">/* CSS */</span>
-<span class="tag">.avatar</span> {
+&gt;</code></pre>
+          <pre><code class="language-css"><span class="tag">.avatar</span> {
   <span class="attr">border-radius</span>: <span class="number">50%</span>;
   <span class="attr">object-fit</span>: <span class="string">cover</span>;
   <span class="attr">object-position</span>: <span class="string">center top</span>; <span class="comment">/* keep face in frame */</span>
@@ -662,7 +661,7 @@
 
         <div class="page-navigation">
           <a href="responsive-design.html" class="nav-button">← Responsive Design</a>
-          <a href="scss-basics.html" class="nav-button">SCSS Basics →</a>
+          <a href="css-transitions-animations.html" class="nav-button">Transitions &amp; Animations →</a>
         </div>
 
       </div>

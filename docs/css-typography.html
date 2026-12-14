@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Typography &amp; Web Fonts - Frontend Course</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-okaidia.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="icon" href="../favicon.ico">
+</head>
+<body>
+  <div class="docs-container">
+
+    <!-- Shared sidebar (rendered by sidebar.js) -->
+    <nav class="sidebar" data-current-title="Typography &amp; Web Fonts"></nav>
+
+    <main class="main-content">
+      <div class="content-wrapper">
+
+        <h1>🔤 Typography &amp; Web Fonts</h1>
+
+        <p>
+          Most of the web is text. Good typography (the right font, size, spacing and line length) makes a page
+          easy to read before anyone notices the colors or the layout. This lesson covers the font properties,
+          how to load custom fonts without slowing the page down, and the rules that make text readable.
+        </p>
+
+        <div class="info-box note">
+          <div class="info-box-title">📌 Before you start</div>
+          <p>Sizes in this lesson use <code>rem</code>, <code>em</code> and <code>ch</code>: see
+          <a href="css-units.html">CSS Units</a> if they're new to you.</p>
+        </div>
+
+        <h2 id="font-family">font-family and Font Stacks</h2>
+
+        <p>
+          <code>font-family</code> takes a <strong>list</strong> of fonts. The browser uses the first one that is
+          available and falls back to the next. Always end with a <strong>generic family</strong>:
+        </p>
+
+        <div class="code-example">
+          <pre><code class="language-css">body {
+  /* Names with spaces need quotes. Always end with a generic family */
+  font-family: "Inter", "Segoe UI", Roboto, sans-serif;
+}
+
+code {
+  font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+}</code></pre>
+        </div>
+
+        <table>
+          <thead>
+            <tr><th scope="col">Generic family</th><th scope="col">Looks like</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>sans-serif</code></td><td style="font-family: sans-serif;">Clean letters without "feet" (UI, body text)</td></tr>
+            <tr><td><code>serif</code></td><td style="font-family: serif;">Letters with small strokes (books, editorial)</td></tr>
+            <tr><td><code>monospace</code></td><td style="font-family: monospace;">Every letter equally wide (code)</td></tr>
+            <tr><td><code>system-ui</code></td><td style="font-family: system-ui;">The operating system's own UI font</td></tr>
+          </tbody>
+        </table>
+
+        <div class="info-box tip">
+          <div class="info-box-title">💡 The system font stack: zero download</div>
+          <p><code>font-family: system-ui, sans-serif;</code> uses the font of the user's device (Segoe UI on Windows,
+          San Francisco on Apple devices, Roboto on Android). It looks native, supports many languages, and costs
+          nothing to load. A great default for apps and dashboards.</p>
+        </div>
+
+        <h2 id="font-properties">Font Properties</h2>
+
+        <div class="code-example">
+          <pre><code class="language-css">.text {
+  font-size: 1.125rem;     /* 18px by default */
+  font-weight: 600;        /* 100–900: 400 = normal, 700 = bold */
+  font-style: italic;      /* normal | italic */
+  line-height: 1.6;        /* space between lines, see below */
+}
+
+/* The shorthand: style weight size/line-height family (size and family are required) */
+.text {
+  font: italic 600 1.125rem/1.6 system-ui, sans-serif;
+}</code></pre>
+        </div>
+
+        <div class="info-box warning">
+          <div class="info-box-title">⚠️ Form controls don't inherit fonts</div>
+          <p>Buttons, inputs and textareas use the browser's own font unless you say otherwise. Add this to every project:</p>
+          <pre><code class="language-css">button, input, select, textarea {
+  font: inherit;
+}</code></pre>
+        </div>
+
+        <h2 id="web-fonts">Loading Web Fonts</h2>
+
+        <h3>Option 1: Google Fonts</h3>
+
+        <p>
+          Pick a font on <a href="https://fonts.google.com/" target="_blank" rel="noopener">fonts.google.com</a>,
+          choose only the weights you need, and copy the <code>&lt;link&gt;</code> tags into your <code>&lt;head&gt;</code>:
+        </p>
+
+        <div class="code-example">
+          <pre><code class="language-html">&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;!-- preconnect: open the connection to the font servers early --&gt;
+  &lt;link rel="preconnect" href="https://fonts.googleapis.com"&gt;
+  &lt;link rel="preconnect" href="https://fonts.gstatic.com" crossorigin&gt;
+  &lt;!-- Only the weights you use (400 and 700), display=swap = show text immediately --&gt;
+  &lt;link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&amp;display=swap" rel="stylesheet"&gt;
+  &lt;style&gt;
+    body { font-family: "Inter", system-ui, sans-serif; padding: 1rem; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Hello, Inter!&lt;/h1&gt;
+  &lt;p&gt;This text is set in Inter, loaded from Google Fonts. &lt;strong&gt;Bold uses the 700 weight.&lt;/strong&gt;&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+        </div>
+
+        <h3>Option 2: Self-hosting with @font-face</h3>
+
+        <p>
+          Download the font files (<code>.woff2</code>, the modern compressed format), put them in your project
+          and declare them yourself. It's faster (no third-party server) and better for privacy:
+        </p>
+
+        <div class="code-example">
+          <pre><code class="language-css">/* One @font-face block per weight/style you use */
+@font-face {
+  font-family: "Inter";                          /* the name you'll use in font-family */
+  src: url("/fonts/inter-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("/fonts/inter-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+body {
+  font-family: "Inter", system-ui, sans-serif;  /* fallbacks while loading */
+}</code></pre>
+        </div>
+
+        <h3 id="font-display">font-display: what to show while the font loads</h3>
+
+        <table>
+          <thead>
+            <tr><th scope="col">Value</th><th scope="col">Behavior</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>swap</code></td><td>Show the fallback font immediately, swap when the web font arrives. Text is never invisible. Best default.</td></tr>
+            <tr><td><code>optional</code></td><td>Use the web font only if it loads almost instantly, otherwise keep the fallback. No layout jump.</td></tr>
+            <tr><td><code>block</code></td><td>Hide text for up to ~3s while waiting (the "invisible text" problem). Avoid for body text.</td></tr>
+          </tbody>
+        </table>
+
+        <div class="info-box tip">
+          <div class="info-box-title">💡 Variable fonts</div>
+          <p>A <strong>variable font</strong> contains every weight in a single file. Declare it once with a range,
+          <code>font-weight: 100 900;</code>, and use any value in between (<code>font-weight: 550</code>).
+          Fewer files, smoother design. Many Google Fonts are variable.</p>
+        </div>
+
+        <div class="info-box warning">
+          <div class="info-box-title">⚠️ Fonts cost performance</div>
+          <p>Every weight and style is a separate download. Two families with two weights each is plenty.
+          Check the font supports the languages you need: many fonts have no Georgian (ქართული) glyphs, and the
+          browser silently falls back to another font for those letters. More in
+          <a href="performance-optimization.html">Performance Optimization</a>.</p>
+        </div>
+
+        <h2 id="line-height">line-height: Space Between Lines</h2>
+
+        <p>
+          Use a <strong>unitless</strong> number. It's multiplied by each element's own font size, so it scales
+          correctly for headings and small text alike:
+        </p>
+
+        <div class="code-example">
+          <pre><code class="language-css">body {
+  line-height: 1.6;    /* ✅ unitless: 1.6 × the element's font size */
+}
+
+h1, h2, h3 {
+  line-height: 1.2;    /* big text needs less line height */
+}
+
+/* ❌ With a unit, the computed px value is inherited as-is:
+   a 40px heading inside would still get 24px lines and overlap */
+.article {
+  font-size: 16px;
+  line-height: 24px;
+}</code></pre>
+        </div>
+
+        <h2 id="readability">Readable Text</h2>
+
+        <h3>Line length</h3>
+
+        <p>
+          Lines that are too long make the eye lose its place; too short and the reader jumps all the time.
+          Aim for <strong>45–75 characters</strong> per line. The <code>ch</code> unit makes this easy:
+        </p>
+
+        <div class="code-example">
+          <pre><code class="language-css">article p {
+  max-width: 65ch;    /* about 65 characters wide */
+}</code></pre>
+        </div>
+
+        <h3>A type scale</h3>
+
+        <p>
+          Instead of random sizes, pick a <strong>scale</strong>: each step is the previous one multiplied by the same
+          ratio (here 1.25). Store it in custom properties:
+        </p>
+
+        <div class="code-example">
+          <pre><code class="language-html">&lt;style&gt;
+  :root {
+    --step-0: 1rem;        /* body text */
+    --step-1: 1.25rem;     /* × 1.25 */
+    --step-2: 1.563rem;
+    --step-3: 1.953rem;
+    --step-4: clamp(2rem, 1.5rem + 2vw, 2.441rem);  /* fluid h1 */
+  }
+  body { font-family: system-ui, sans-serif; line-height: 1.6; padding: 1rem; }
+  h1 { font-size: var(--step-4); line-height: 1.1; }
+  h2 { font-size: var(--step-3); line-height: 1.2; }
+  h3 { font-size: var(--step-2); line-height: 1.3; }
+  p  { font-size: var(--step-0); max-width: 65ch; }
+  .lead { font-size: var(--step-1); color: #555; }
+&lt;/style&gt;
+
+&lt;h1&gt;Readable typography&lt;/h1&gt;
+&lt;p class="lead"&gt;A short introduction in a slightly larger size.&lt;/p&gt;
+&lt;h2&gt;A section heading&lt;/h2&gt;
+&lt;p&gt;Body text at 1rem with a line height of 1.6 and a maximum width of 65 characters, which keeps the lines comfortable to read on any screen.&lt;/p&gt;
+&lt;h3&gt;A smaller heading&lt;/h3&gt;
+&lt;p&gt;Each heading size comes from the same ratio, so the page feels consistent.&lt;/p&gt;</code></pre>
+        </div>
+
+        <h2 id="text-properties">Useful Text Properties</h2>
+
+        <div class="code-example">
+          <pre><code class="language-css">h1 {
+  letter-spacing: -0.02em;     /* large headings look better slightly tighter */
+  text-wrap: balance;          /* even line lengths in multi-line headings */
+}
+
+p {
+  text-wrap: pretty;           /* avoids a single orphan word on the last line */
+  overflow-wrap: break-word;   /* long URLs break instead of overflowing */
+  hyphens: auto;               /* hyphenation (needs the right lang attribute on &lt;html&gt;) */
+}
+
+.label {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;      /* uppercase text needs MORE spacing */
+  font-size: 0.75rem;
+}
+
+a {
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;  /* nicer underlines */
+}
+
+.price {
+  font-variant-numeric: tabular-nums;  /* digits of equal width: columns line up */
+}</code></pre>
+        </div>
+
+        <div class="info-box note">
+          <div class="info-box-title">📝 Truncating text</div>
+          <p>One line with "…": <code>white-space: nowrap; overflow: hidden; text-overflow: ellipsis;</code>
+          (see <a href="box-model.html#overflow">Overflow</a>). Several lines: <code>line-clamp: 3</code>
+          (in most browsers still written as <code>-webkit-line-clamp: 3</code> together with <code>display: -webkit-box</code>
+          and <code>-webkit-box-orient: vertical</code>).</p>
+        </div>
+
+        <h2 id="accessibility">Typography and Accessibility</h2>
+
+        <ul>
+          <li>Body text at least <code>1rem</code> (16px by default); never set a <code>px</code> font size on <code>html</code>.</li>
+          <li>Enough contrast between text and background: 4.5:1 for normal text (see <a href="css-colors.html#contrast">CSS Colors</a>).</li>
+          <li>Don't justify body text (<code>text-align: justify</code>): it creates uneven "rivers" of white space.</li>
+          <li>Avoid long passages in all caps or italics: they're harder to read.</li>
+          <li>Use real headings (<code>&lt;h1&gt;</code>–<code>&lt;h6&gt;</code>) for structure, not just bold text (see <a href="semantic-html.html">Semantic HTML</a>).</li>
+        </ul>
+
+        <h2>Summary</h2>
+
+        <div class="info-box note">
+          <div class="info-box-title">📚 What you learned</div>
+          <ul>
+            <li>A font stack lists fonts in order and always ends with a generic family</li>
+            <li><code>system-ui</code> gives a native look with zero download</li>
+            <li>Load web fonts with Google Fonts or self-hosted <code>@font-face</code> + <code>.woff2</code></li>
+            <li><code>font-display: swap</code> keeps text visible while fonts load; load only the weights you use</li>
+            <li><code>line-height</code> without a unit; 1.5–1.7 for body text, ~1.2 for headings</li>
+            <li>Keep lines around 65 characters with <code>max-width: 65ch</code></li>
+            <li>Use a type scale, <code>clamp()</code> for fluid headings, and <code>text-wrap: balance</code></li>
+            <li><code>font: inherit</code> on form controls</li>
+          </ul>
+        </div>
+
+        <div class="page-navigation">
+          <a href="css-units.html" class="nav-button">← CSS Units</a>
+          <a href="box-model.html" class="nav-button">Box Model →</a>
+        </div>
+
+      </div>
+    </main>
+  </div>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-css.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js"></script>
+
+  <script src="assets/sidebar.js"></script>
+  <script src="assets/script.js"></script>
+</body>
+</html>

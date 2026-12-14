@@ -270,6 +270,12 @@ button:focus-visible {
 }</code></pre>
         </div>
 
+        <p>
+          How <code>:focus</code> and <code>:focus-visible</code> differ, with a live demo you can try with the
+          mouse and with Tab: <a href="css-pseudo-classes.html#focus-visible">Pseudo-Classes → :focus-visible</a>.
+          The <code>outline</code> property itself is explained in <a href="box-model.html#outline">Box Model → outline</a>.
+        </p>
+
         <h3><code>tabindex</code></h3>
         <table>
           <thead>
@@ -489,6 +495,11 @@ button:focus-visible {
           <li><strong>3 : 1</strong> for large text (24px, or 18.66px bold) and for UI parts like input borders and focus rings</li>
         </ul>
 
+        <p>
+          Examples of passing and failing color pairs, and how to check them in DevTools:
+          <a href="css-colors.html#contrast">CSS Colors → Contrast</a>.
+        </p>
+
         <div class="info-box warning">
           <div class="info-box-title">⚠️ Never use color alone</div>
           <p>
@@ -516,8 +527,15 @@ button:focus-visible {
         </div>
 
         <p>
+          This global "switch everything off" rule is a safety net. A better approach for each animation, and
+          the other preference queries (such as <code>prefers-color-scheme</code>), are covered in
+          <a href="css-transitions-animations.html#reduced-motion">Transitions &amp; Animations → Reduced Motion</a> and
+          <a href="responsive-design.html#user-preferences">Responsive Design → User Preferences</a>.
+        </p>
+
+        <p>
           Also: don't disable zoom (<code>user-scalable=no</code>), size text in <code>rem</code>
-          so it follows the user's font setting, and make touch targets at least
+          so it follows the user's font setting (see <a href="css-typography.html#accessibility">Typography and Accessibility</a>), and make touch targets at least
           <strong>24×24px</strong> (44×44px is better).
         </p>
 

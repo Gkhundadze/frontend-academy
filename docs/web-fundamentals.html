@@ -137,13 +137,16 @@
         </p>
 
         <div class="code-example">
-          <div class="example-label">JavaScript Example</div>
-          <pre><code><span class="comment">// This JavaScript shows an alert when a button is clicked</span>
-<span class="comment">// We'll learn this in detail later in the course</span>
+          <div class="example-label">HTML</div>
+          <pre><code class="language-html">&lt;button&gt;Click me&lt;/button&gt;</code></pre>
 
-<span class="keyword">const</span> button = document.<span class="function">querySelector</span>(<span class="string">'button'</span>);
-button.<span class="function">addEventListener</span>(<span class="string">'click'</span>, <span class="keyword">function</span>() {
-  <span class="function">alert</span>(<span class="string">'Button clicked!'</span>);
+          <div class="example-label">JavaScript Example</div>
+          <pre><code class="language-javascript">// This JavaScript shows an alert when a button is clicked
+// We'll learn this in detail later in the course
+
+const button = document.querySelector('button');
+button.addEventListener('click', function() {
+  alert('Button clicked!');
 });</code></pre>
         </div>
 
@@ -271,7 +274,7 @@ protocol    domain       port      path           query         fragment</code><
         <p>Full path from the root or complete URL:</p>
 
         <div class="code-example">
-          <pre><code class="language-html">&lt;!-- From domain root --&gt;
+          <pre><code class="language-html no-run">&lt;!-- From domain root --&gt;
 &lt;img src="/images/logo.png"&gt;
 
 &lt;!-- Complete URL --&gt;

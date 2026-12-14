@@ -415,7 +415,7 @@
         <!-- ========================
              oklch
         ========================= -->
-        <h2>oklch — The Modern Standard</h2>
+        <h2 id="oklch">oklch — The Modern Standard</h2>
 
         <p>
           <code>oklch</code> is the newest CSS color format and is increasingly considered
@@ -578,9 +578,10 @@
         </div>
 
         <div class="info-box warning">
-          <div class="info-box-title">⚠️ opacity is inherited by children</div>
+          <div class="info-box-title">⚠️ opacity applies to the whole element</div>
           <p>
-            If you set <code>opacity: 0.5</code> on a card, all its child elements —
+            <code>opacity</code> isn't inherited, but it fades the element <em>as a group</em>: if you set
+            <code>opacity: 0.5</code> on a card, all its child elements —
             text, images, buttons — also become 50% transparent. Use <strong>alpha on the
             background color</strong> instead when you only want the background to be see-through.
           </p>
@@ -589,7 +590,7 @@
         <!-- ========================
              CSS CUSTOM PROPERTIES
         ========================= -->
-        <h2>CSS Custom Properties for Color Systems</h2>
+        <h2 id="color-variables">CSS Custom Properties for Color Systems</h2>
 
         <p>
           Custom properties (CSS variables) are the most powerful way to manage colors
@@ -646,10 +647,159 @@
 }</code></pre>
         </div>
 
+        <div class="info-box tip">
+          <div class="info-box-title">🌗 Try it in a project</div>
+          <p>The <a href="../projects/dark-mode/index.html" target="_blank" rel="noopener">Dark Mode Toggle</a> project
+          switches exactly these kinds of variables with a button and remembers the choice.
+          How to organize variables for a whole site is covered in
+          <a href="css-architecture.html#css-variables">CSS Architecture</a>.</p>
+        </div>
+
+        <h2 id="modern-colors">🆕 Modern Color Functions</h2>
+
+        <p>
+          The color system above works everywhere and is still the foundation. Modern CSS adds three functions that
+          remove a lot of repetition from it. Each one below is shown next to the <strong>classic way</strong> it replaces.
+        </p>
+
+        <h3 id="color-mix">color-mix(): blend two colors</h3>
+
+        <p>
+          <strong>Classic way:</strong> define every shade by hand (<code>--color-brand-100</code>, <code>-500</code>,
+          <code>-600</code>…) or generate them with Sass (<code>color.adjust($brand, $lightness: -10%)</code>, see
+          <a href="scss-basics.html">SCSS</a>). <strong>Modern way:</strong> let the browser mix the shade from one base
+          color, and it keeps working when the base variable changes at runtime.
+        </p>
+
+        <div class="code-example">
+          <div class="example-label">color-mix(in &lt;color space&gt;, color1 amount, color2)</div>
+          <pre><code class="language-html">&lt;style&gt;
+  :root { --brand: #4f46e5; }
+
+  .swatches { display: flex; flex-wrap: wrap; gap: 8px; font: 13px system-ui, sans-serif; }
+  .swatches div { width: 110px; padding: 28px 8px 8px; border-radius: 8px; color: white; }
+
+  /* Classic: every shade is a separate hard-coded value */
+  .classic-hover { background: #4338ca; }
+
+  /* Modern: shades derived from ONE variable */
+  .hover   { background: color-mix(in oklch, var(--brand) 85%, black); }  /* 15% darker */
+  .base    { background: var(--brand); }
+  .swatches .tint { background: color-mix(in oklch, var(--brand) 20%, white); color: #1e1b4b; } /* light tint */
+  .swatches .overlay { background: color-mix(in srgb, var(--brand) 50%, transparent); color: #1e1b4b; } /* 50% transparent */
+&lt;/style&gt;
+
+&lt;div class="swatches"&gt;
+  &lt;div class="classic-hover"&gt;classic #4338ca&lt;/div&gt;
+  &lt;div class="hover"&gt;85% + black&lt;/div&gt;
+  &lt;div class="base"&gt;--brand&lt;/div&gt;
+  &lt;div class="tint"&gt;20% + white&lt;/div&gt;
+  &lt;div class="overlay"&gt;50% transparent&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+        </div>
+
+        <p>
+          Try it: change <code>--brand</code> to <code>#e11d48</code> and run again: all derived shades follow. With
+          hard-coded shades you'd have to update every value yourself.
+        </p>
+
+        <h3 id="relative-colors">Relative colors: change one channel</h3>
+
+        <p>
+          <strong>Relative color syntax</strong> takes an existing color apart into its channels, so you can change just
+          one of them. <code>oklch(from var(--brand) l c h)</code> means "the same color"; replace a channel to adjust it.
+          (Why <code>oklch</code>? See <a href="#oklch">oklch — The Modern Standard</a> above: its lightness steps
+          look even to the eye.)
+        </p>
+
+        <div class="code-example">
+          <div class="example-label">oklch(from &lt;color&gt; l c h / alpha)</div>
+          <pre><code class="language-html">&lt;style&gt;
+  :root { --brand: oklch(55% 0.2 270); }
+
+  .row { display: flex; flex-wrap: wrap; gap: 8px; font: 13px system-ui, sans-serif; }
+  .row div { width: 110px; padding: 28px 8px 8px; border-radius: 8px; color: white; }
+
+  .darker   { background: oklch(from var(--brand) calc(l - 0.15) c h); }   /* lightness − 15% */
+  .base     { background: var(--brand); }
+  .muted    { background: oklch(from var(--brand) l calc(c * 0.4) h); }    /* less saturated */
+  .shifted  { background: oklch(from var(--brand) l c calc(h + 60)); }     /* rotate the hue */
+  .row .see-thru { background: oklch(from var(--brand) l c h / 40%); color: #1e1b4b; } /* alpha 40% */
+&lt;/style&gt;
+
+&lt;div class="row"&gt;
+  &lt;div class="darker"&gt;darker&lt;/div&gt;
+  &lt;div class="base"&gt;--brand&lt;/div&gt;
+  &lt;div class="muted"&gt;muted&lt;/div&gt;
+  &lt;div class="shifted"&gt;hue + 60&lt;/div&gt;
+  &lt;div class="see-thru"&gt;alpha 40%&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+        </div>
+
+        <h3 id="light-dark">light-dark(): both themes in one line</h3>
+
+        <p>
+          <strong>Classic way:</strong> the <code>@media (prefers-color-scheme: dark)</code> block in the color system
+          above, which repeats every token a second time. <strong>Modern way:</strong> set
+          <code>color-scheme: light dark</code> once, then write each color as
+          <code>light-dark(&lt;light value&gt;, &lt;dark value&gt;)</code>. The browser picks the right one, and also
+          switches its own UI (scrollbars, form controls) to match.
+        </p>
+
+        <div class="code-example">
+          <div class="example-label">One declaration per token, both themes</div>
+          <pre><code class="language-html">&lt;style&gt;
+  :root {
+    color-scheme: light dark;   /* follow the operating system… */
+
+    --color-bg:      light-dark(#ffffff, #0f172a);
+    --color-surface: light-dark(#f1f5f9, #1e293b);
+    --color-text:    light-dark(#0f172a, #e2e8f0);
+    --color-border:  light-dark(#cbd5e1, #334155);
+  }
+
+  /* …or force a theme with a class (what a toggle button would do) */
+  .theme-light { color-scheme: light; }
+  .theme-dark  { color-scheme: dark; }
+
+  body { font-family: system-ui, sans-serif; display: flex; gap: 12px; flex-wrap: wrap; }
+  .card {
+    width: 220px;
+    padding: 16px;
+    border-radius: 10px;
+    background: var(--color-surface);
+    color: var(--color-text);
+    border: 1px solid var(--color-border);
+  }
+&lt;/style&gt;
+
+&lt;div class="card theme-light"&gt;&lt;strong&gt;Forced light&lt;/strong&gt;&lt;p&gt;Same tokens…&lt;/p&gt;&lt;input placeholder="native input"&gt;&lt;/div&gt;
+&lt;div class="card theme-dark"&gt;&lt;strong&gt;Forced dark&lt;/strong&gt;&lt;p&gt;…other theme.&lt;/p&gt;&lt;input placeholder="native input"&gt;&lt;/div&gt;</code></pre>
+        </div>
+
+        <div class="info-box note">
+          <div class="info-box-title">🧭 Browser support and when to use which</div>
+          <ul>
+            <li><code>color-mix()</code>: all modern browsers (Chrome/Edge 111+, Safari 16.2+, Firefox 113+, since 2023).
+            <a href="https://caniuse.com/mdn-css_types_color_color-mix" target="_blank" rel="noopener">caniuse</a></li>
+            <li>Relative colors (<code>oklch(from …)</code>): all modern browsers (Chrome/Edge 119+, Safari 18+, Firefox 128+, since 2024).
+            <a href="https://caniuse.com/css-relative-colors" target="_blank" rel="noopener">caniuse</a></li>
+            <li><code>light-dark()</code>: all modern browsers (Chrome/Edge 123+, Safari 17.5+, Firefox 120+, since 2024).
+            <a href="https://caniuse.com/mdn-css_types_color_light-dark" target="_blank" rel="noopener">caniuse</a></li>
+            <li>Older browsers ignore the whole declaration, so put a plain fallback color on the line before it:
+            <code>background: #4338ca; background: color-mix(…);</code></li>
+            <li><code>light-dark()</code> only accepts <strong>colors</strong>. For other values that differ per theme
+            (shadows, images), the classic <code>@media (prefers-color-scheme)</code> or a <code>[data-theme]</code>
+            selector is still the tool.</li>
+            <li>Both approaches can live together: keep the classic tokens as the structure and use the new functions
+            to derive shades.</li>
+          </ul>
+        </div>
+
         <!-- ========================
              ACCESSIBILITY
         ========================= -->
-        <h2>Color and Accessibility</h2>
+        <h2 id="contrast">Color and Accessibility</h2>
 
         <p>
           Around 8% of men and 0.5% of women have some form of color vision deficiency.
@@ -665,7 +815,7 @@
 
         <table>
           <thead>
-            <tr><th scope="col">Level</th><th scope="col">Normal text</th><th scope="col">Large text (18px+ bold)</th></tr>
+            <tr><th scope="col">Level</th><th scope="col">Normal text</th><th scope="col">Large text (24px+, or 18.66px+ bold)</th></tr>
           </thead>
           <tbody>
             <tr><td>AA (minimum)</td><td>4.5:1</td><td>3:1</td></tr>
@@ -674,14 +824,14 @@
         </table>
 
         <div class="contrast-row">
-          <div class="contrast-box" style="background:#ffffff;color:#767676;border:1px solid #ddd;">
-            ❌ Fail — #767676 on white<br><small>Ratio: 4.48:1</small>
+          <div class="contrast-box" style="background:#ffffff;color:#777777;border:1px solid #ddd;">
+            ❌ Fail — #777777 on white<br><small>Ratio: 4.48:1 (just under 4.5)</small>
           </div>
           <div class="contrast-box" style="background:#ffffff;color:#595959;">
-            ✅ AA Pass — #595959 on white<br><small>Ratio: 7.0:1</small>
+            ✅ AAA Pass — #595959 on white<br><small>Ratio: 7.0:1</small>
           </div>
           <div class="contrast-box" style="background:#4a90e2;color:#ffffff;">
-            ✅ Pass — white on blue<br><small>Ratio: 3.5:1 (large text)</small>
+            ⚠️ Large text only — white on blue<br><small>Ratio: 3.2:1</small>
           </div>
         </div>
 
@@ -689,7 +839,7 @@
           <pre><code><span class="comment">/* ❌ Low contrast — hard to read for many users */</span>
 <span class="tag">p</span> {
   <span class="attr">color</span>: <span class="string">hsl(0, 0%, 55%)</span>;       <span class="comment">/* light gray on white */</span>
-  <span class="attr">background</span>: <span class="string">hsl(0, 0%, 100%)</span>;  <span class="comment">/* contrast: ~3.5:1 — fails AA */</span>
+  <span class="attr">background</span>: <span class="string">hsl(0, 0%, 100%)</span>;  <span class="comment">/* contrast: ~3.4:1 — fails AA */</span>
 }
 
 <span class="comment">/* ✅ Sufficient contrast */</span>
@@ -711,6 +861,7 @@
             <li><strong>Browser DevTools</strong> — hover over a color in the inspector to see contrast ratio</li>
             <li><strong>oklch lightness as a guide</strong> — L above 0.6 on white starts failing AA for body text</li>
           </ul>
+          <p>More on contrast, color blindness and testing in <a href="accessibility.html">Web Accessibility</a>.</p>
         </div>
 
         <!-- ========================
@@ -833,12 +984,13 @@
             <li><strong>opacity vs alpha</strong> — <code>opacity</code> affects children too; alpha on a color property does not</li>
             <li><strong>CSS custom properties</strong> — define your palette once, theme everywhere including dark mode</li>
             <li><strong>Contrast ratio</strong> — 4.5:1 minimum for body text (WCAG AA); test with DevTools</li>
+            <li>🆕 <code>color-mix()</code> and relative colors derive shades from one variable; <code>light-dark()</code> writes both themes in one declaration (<a href="#modern-colors">Modern Color Functions</a>).</li>
           </ul>
         </div>
 
         <div class="page-navigation">
           <a href="css-basics.html" class="nav-button">← CSS Basics</a>
-          <a href="box-model.html" class="nav-button">Box Model →</a>
+          <a href="css-units.html" class="nav-button">CSS Units →</a>
         </div>
 
       </div>

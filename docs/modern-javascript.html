@@ -38,14 +38,16 @@ console.log(green); // 128</code></pre>
         </div>
         <div class="code-example">
           <div class="example-label">Spread Operator</div>
-          <pre><code>// Copying Arrays
+          <pre><code class="language-javascript">// Copying Arrays
 const arr1 = [1, 2];
 const arr2 = [...arr1, 3, 4]; // [1, 2, 3, 4]
+console.log(arr2);
 
 // Copying and Updating Objects
 const person = { name: 'Sarah', age: 28 };
 const updatedPerson = { ...person, age: 29, location: 'NY' };
-// { name: 'Sarah', age: 29, location: 'NY' }</code></pre>
+console.log(updatedPerson); // { name: 'Sarah', age: 29, location: 'NY' }
+console.log(person.age);    // 28 — the original is unchanged</code></pre>
         </div>
 
         <h2>3. ES Modules (Import/Export)</h2>
@@ -83,13 +85,15 @@ const quantity = 4;
 
 // Modern ES6 way (using backticks)
 const message = `You bought ${quantity} ${item} for a total of $${price * quantity}.`;
+console.log(message);
 
 // Multi-line strings
 const html = `
   &lt;div class="card"&gt;
     &lt;h2&gt;${item}&lt;/h2&gt;
   &lt;/div&gt;
-`;</code></pre>
+`;
+console.log(html);</code></pre>
         </div>
 
         <h2>5. Optional Chaining (?.)</h2>
@@ -104,15 +108,17 @@ const html = `
 };
 
 // Old way: Checking at every step to prevent "Cannot read properties of undefined"
-const zipCodeOld = user && user.address && user.address.zipCode;
+const zipCodeOld = user &amp;&amp; user.address &amp;&amp; user.address.zipCode;
 
 // Modern ES6+ way: Optional Chaining
 const zipCodeNew = user?.address?.zipCode; // Returns undefined (does not throw an error)
 const city = user?.address?.city; // "New York"
+console.log(zipCodeOld, zipCodeNew, city); // undefined undefined New York
 
 // Works with array indexing and functions too!
 const firstItem = user.hobbies?.[0];
-user.getAvatar?.(); // Only calls getAvatar() if it exists</code></pre>
+console.log(firstItem); // undefined (no hobbies array)
+user.getAvatar?.(); // Only calls getAvatar() if it exists — nothing happens here</code></pre>
         </div>
 
         <h2>6. Nullish Coalescing Operator (??)</h2>
@@ -128,7 +134,9 @@ const volumeOr = volume || 50; // Results in 50 (Incorrect, we wanted 0)
 const volumeNullish = volume ?? 50; // Results in 0 (Correct!)
 
 const undefinedValue = undefined;
-const defaultValue = undefinedValue ?? "Default String"; // "Default String"</code></pre>
+const defaultValue = undefinedValue ?? "Default String"; // "Default String"
+
+console.log(volumeOr, volumeNullish, defaultValue); // 50 0 Default String</code></pre>
         </div>
 
         <h2>7. Object Property Shorthand</h2>
@@ -151,7 +159,10 @@ const configNew = {
   username,
   theme,
   accessLevel
-};</code></pre>
+};
+
+console.log(configOld);
+console.log(configNew); // exactly the same object shape</code></pre>
         </div>
 
         <h2>8. Arrow Functions Deep Dive</h2>

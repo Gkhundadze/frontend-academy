@@ -30,7 +30,7 @@
         </p>
 
         <div class="code-example">
-          <pre><code class="language-html">&lt;!-- Basic form structure --&gt;
+          <pre><code class="language-html no-run">&lt;!-- Basic form structure --&gt;
 &lt;form action="/submit" method="POST"&gt;
   &lt;!-- Form inputs go here --&gt;
 &lt;/form&gt;</code></pre>
@@ -224,6 +224,60 @@ Default text here...
 &lt;/textarea&gt;</code></pre>
         </div>
 
+        <h3 id="field-sizing">🆕 A textarea that grows with its content</h3>
+
+        <p>
+          A textarea has a fixed height from <code>rows</code>; longer text gets a scrollbar. <strong>Classic way:</strong>
+          a few lines of JavaScript that set <code>style.height = scrollHeight + 'px'</code> on every
+          <code>input</code> event. <strong>Modern way:</strong> one CSS property, <code>field-sizing: content</code>.
+        </p>
+
+        <div class="code-example">
+          <div class="example-label">Classic (JavaScript) vs modern (CSS): type several lines in each</div>
+          <pre><code class="language-html">&lt;style&gt;
+  textarea { display: block; width: 100%; max-width: 360px; margin: 4px 0 16px; font: inherit; }
+
+  /* Modern: grows with the text, between 2 lines and 10 lines */
+  .modern {
+    field-sizing: content;
+    min-block-size: 2lh;
+    max-block-size: 10lh;
+  }
+&lt;/style&gt;
+
+&lt;label&gt;Classic: JavaScript resize
+  &lt;textarea class="classic" rows="2"&gt;&lt;/textarea&gt;
+&lt;/label&gt;
+
+&lt;label&gt;Modern: field-sizing: content
+  &lt;textarea class="modern"&gt;&lt;/textarea&gt;
+&lt;/label&gt;
+
+&lt;script&gt;
+  const classic = document.querySelector('.classic');
+  classic.addEventListener('input', () =&gt; {
+    classic.style.height = 'auto';                       // shrink first…
+    classic.style.height = classic.scrollHeight + 'px';  // …then fit the content
+  });
+&lt;/script&gt;</code></pre>
+        </div>
+
+        <p>
+          <code>field-sizing: content</code> also works on <code>&lt;input&gt;</code> and <code>&lt;select&gt;</code>
+          (they become as wide as their value). The <code>lh</code> unit (one line height) is explained in
+          <a href="css-units.html">CSS Units</a>.
+        </p>
+
+        <div class="info-box note">
+          <div class="info-box-title">🧭 Browser support</div>
+          <ul>
+            <li><code>field-sizing</code>: Chrome/Edge 123+; Safari and Firefox support is still limited.</li>
+            <li>In other browsers the textarea keeps its normal size, so you can add it today. Keep the JavaScript version if every visitor must get the auto-grow behavior.</li>
+            <li><code>:user-invalid</code> / <code>:user-valid</code> (above): all modern browsers (Firefox 88+, Safari 16.5+, Chrome/Edge 119+).</li>
+            <li>Current status: <a href="https://caniuse.com/mdn-css_properties_field-sizing" target="_blank" rel="noopener">caniuse.com</a></li>
+          </ul>
+        </div>
+
         <h2>Select Dropdown</h2>
 
         <div class="code-example">
@@ -315,6 +369,52 @@ Default text here...
 &lt;!-- Email validation (built-in) --&gt;
 &lt;input type="email" required&gt;</code></pre>
         </div>
+
+        <h3>Styling valid and invalid fields</h3>
+
+        <p>
+          The browser knows whether each field passes these rules, and CSS can react to it with
+          <strong>pseudo-classes</strong>. <code>:user-invalid</code> is the modern choice: unlike
+          <code>:invalid</code>, it waits until the user has interacted with the field, so an empty form doesn't
+          start out red.
+        </p>
+
+        <div class="code-example">
+          <div class="example-label">Validation styles: type a short name, then click outside</div>
+          <pre><code class="language-html">&lt;style&gt;
+  label { display: block; margin-bottom: 12px; }
+  input { display: block; margin-top: 4px; }
+
+  /* Old way: red immediately, before the user typed anything */
+  .old:invalid { border-color: #e11d48; }
+
+  /* Modern way: only after the user has edited the field and left it */
+  .modern:user-invalid { border-color: #e11d48; background: #fff1f2; }
+  .modern:user-valid { border-color: #16a34a; }
+
+  .hint { display: none; color: #be123c; font-size: 0.875rem; }
+  .modern:user-invalid + .hint { display: block; }
+&lt;/style&gt;
+
+&lt;form&gt;
+  &lt;label&gt;:invalid (already red)
+    &lt;input class="old" required minlength="3" placeholder="Name"&gt;
+  &lt;/label&gt;
+
+  &lt;label&gt;:user-invalid (waits for the user)
+    &lt;input class="modern" required minlength="3" placeholder="Name"&gt;
+    &lt;span class="hint"&gt;At least 3 characters&lt;/span&gt;
+  &lt;/label&gt;
+&lt;/form&gt;</code></pre>
+        </div>
+
+        <p>
+          All the form-state pseudo-classes (<code>:checked</code>, <code>:disabled</code>, <code>:required</code>,
+          <code>:valid</code>, <code>:invalid</code>, <code>:placeholder-shown</code>) are covered in
+          <a href="css-pseudo-classes.html#form-states">Pseudo-Classes → Form States</a>. Accessible error messages
+          (connecting the message to the field for screen readers) are in
+          <a href="accessibility.html">Accessibility</a>.
+        </p>
 
         <h2>Complete Form Example</h2>
 
