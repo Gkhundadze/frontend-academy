@@ -142,8 +142,58 @@
               <td>Footer content</td>
               <td>Copyright, links, contact info</td>
             </tr>
+            <tr>
+              <td><code>&lt;search&gt;</code> 🆕</td>
+              <td>Search or filter controls</td>
+              <td>Site search form, product filters</td>
+            </tr>
+            <tr>
+              <td><code>&lt;address&gt;</code></td>
+              <td>Contact information for the page or article author</td>
+              <td>Email, phone, postal address in the footer</td>
+            </tr>
           </tbody>
         </table>
+
+        <div class="info-box note">
+          <div class="info-box-title">📝 &lt;section&gt; needs a heading</div>
+          <p>A <code>&lt;section&gt;</code> is a part of the page <em>with its own topic</em>, so it should almost always start
+          with a heading (<code>h2</code>–<code>h6</code>). If you can't think of a heading, you probably need a plain
+          <code>&lt;div&gt;</code> instead.</p>
+        </div>
+
+        <h3 id="search">🆕 The &lt;search&gt; element</h3>
+
+        <p>
+          <strong>Classic way:</strong> <code>&lt;form role="search"&gt;</code> told screen readers "this is a search area".
+          <strong>Modern way:</strong> the dedicated <code>&lt;search&gt;</code> element does the same without ARIA.
+        </p>
+
+        <div class="code-example">
+          <pre><code class="language-html">&lt;header&gt;
+  &lt;a href="/"&gt;MyShop&lt;/a&gt;
+
+  &lt;!-- Classic: &lt;form role="search" action="/search"&gt; ... &lt;/form&gt; --&gt;
+
+  &lt;!-- Modern --&gt;
+  &lt;search&gt;
+    &lt;form action="/search"&gt;
+      &lt;label for="q"&gt;Search products&lt;/label&gt;
+      &lt;input id="q" name="q" type="search"&gt;
+      &lt;button&gt;Search&lt;/button&gt;
+    &lt;/form&gt;
+  &lt;/search&gt;
+&lt;/header&gt;</code></pre>
+        </div>
+
+        <div class="info-box note">
+          <div class="info-box-title">🧭 Browser support</div>
+          <ul>
+            <li><code>&lt;search&gt;</code>: all modern browsers (Chrome/Edge 118+, Safari 17+, Firefox 118+, since 2023).</li>
+            <li>In older browsers it behaves like a <code>&lt;div&gt;</code>: the form still works, only the landmark is missing.</li>
+            <li>Current status: <a href="https://caniuse.com/mdn-html_elements_search" target="_blank" rel="noopener">caniuse.com</a></li>
+          </ul>
+        </div>
 
         <h3>Complete Page Structure Example</h3>
 
@@ -343,25 +393,48 @@ function greet(name) {
 
         <h2>Accessibility Features</h2>
 
-        <h3>ARIA Landmarks (When Needed)</h3>
+        <h3 id="landmarks">Landmarks: built in, no ARIA needed</h3>
 
         <p>
-          Modern semantic HTML usually provides sufficient accessibility. However, you can add
-          ARIA roles for older browsers or screen readers:
+          Screen readers offer a list of <strong>landmarks</strong> so users can jump straight to the navigation or the
+          main content. Semantic elements are landmarks <em>automatically</em>: each one already has an implicit ARIA role.
         </p>
 
+        <table>
+          <thead>
+            <tr><th scope="col">Element</th><th scope="col">Implicit role</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>&lt;header&gt;</code> (top level)</td><td><code>banner</code></td></tr>
+            <tr><td><code>&lt;nav&gt;</code></td><td><code>navigation</code></td></tr>
+            <tr><td><code>&lt;main&gt;</code></td><td><code>main</code></td></tr>
+            <tr><td><code>&lt;aside&gt;</code></td><td><code>complementary</code></td></tr>
+            <tr><td><code>&lt;footer&gt;</code> (top level)</td><td><code>contentinfo</code></td></tr>
+            <tr><td><code>&lt;search&gt;</code></td><td><code>search</code></td></tr>
+          </tbody>
+        </table>
+
         <div class="code-example">
-          <pre><code class="language-html">&lt;!-- Semantic HTML already has implicit roles --&gt;
+          <pre><code class="language-html no-run">&lt;!-- ❌ Redundant: these roles are already there. Old tutorials still show this. --&gt;
 &lt;header role="banner"&gt;...&lt;/header&gt;
 &lt;nav role="navigation"&gt;...&lt;/nav&gt;
 &lt;main role="main"&gt;...&lt;/main&gt;
-&lt;footer role="contentinfo"&gt;...&lt;/footer&gt;</code></pre>
+
+&lt;!-- ✅ The element is enough --&gt;
+&lt;header&gt;...&lt;/header&gt;
+&lt;nav&gt;...&lt;/nav&gt;
+&lt;main&gt;...&lt;/main&gt;
+
+&lt;!-- ✅ Useful ARIA: a LABEL when there are two landmarks of the same kind --&gt;
+&lt;nav aria-label="Main"&gt;...&lt;/nav&gt;
+&lt;nav aria-label="Breadcrumb"&gt;...&lt;/nav&gt;</code></pre>
         </div>
 
         <div class="info-box tip">
           <div class="info-box-title">💡 Best Practice</div>
           <p>Use semantic HTML first. Only add ARIA attributes when semantic HTML isn't sufficient.
-          Remember: "No ARIA is better than bad ARIA."</p>
+          Remember: "No ARIA is better than bad ARIA." When ARIA <em>is</em> needed (live regions, custom widgets)
+          is explained in <a href="accessibility.html">Web Accessibility</a>.</p>
         </div>
 
         <h3>Skip Navigation Links</h3>
@@ -371,19 +444,39 @@ function greet(name) {
         </p>
 
         <div class="code-example">
-          <pre><code class="language-html">&lt;body&gt;
-  &lt;!-- Skip link (hidden visually, shown on keyboard focus) --&gt;
-  &lt;a href="#main-content" class="skip-link"&gt;Skip to main content&lt;/a&gt;
+          <div class="example-label">Click inside the preview, then press Tab</div>
+          <pre><code class="language-html">&lt;style&gt;
+  /* Off-screen until it receives keyboard focus */
+  .skip-link {
+    position: absolute;
+    left: 8px;
+    top: -60px;
+    padding: 8px 12px;
+    background: #4f46e5;
+    color: white;
+    border-radius: 6px;
+  }
+  .skip-link:focus { top: 8px; }
+&lt;/style&gt;
 
-  &lt;header&gt;
-    &lt;nav&gt;...lots of links...&lt;/nav&gt;
-  &lt;/header&gt;
+&lt;a href="#main-content" class="skip-link"&gt;Skip to main content&lt;/a&gt;
 
-  &lt;main id="main-content"&gt;
-    &lt;!-- Main content starts here --&gt;
-  &lt;/main&gt;
-&lt;/body&gt;</code></pre>
+&lt;header&gt;
+  &lt;nav aria-label="Main"&gt;
+    &lt;a href="#"&gt;Home&lt;/a&gt; | &lt;a href="#"&gt;Products&lt;/a&gt; | &lt;a href="#"&gt;Blog&lt;/a&gt; | &lt;a href="#"&gt;Contact&lt;/a&gt;
+  &lt;/nav&gt;
+&lt;/header&gt;
+
+&lt;main id="main-content" tabindex="-1"&gt;
+  &lt;h1&gt;Main content&lt;/h1&gt;
+  &lt;p&gt;Keyboard users land here after pressing Enter on the skip link.&lt;/p&gt;
+&lt;/main&gt;</code></pre>
         </div>
+
+        <p>
+          The <code>position</code> trick is explained in <a href="css-positioning.html#absolute">Positioning</a>.
+          The full keyboard and screen reader guide is <a href="accessibility.html">Web Accessibility</a>.
+        </p>
 
         <h2>Common Mistakes to Avoid</h2>
 
@@ -401,7 +494,7 @@ function greet(name) {
         </div>
 
         <div class="info-box warning">
-          <div class="info-box-title">❌ Multiple Main or H1 Elements</div>
+          <div class="info-box-title">❌ More than one visible &lt;main&gt;</div>
           <pre><code class="language-html">&lt;!-- BAD: Multiple main tags --&gt;
 &lt;main&gt;...&lt;/main&gt;
 &lt;main&gt;...&lt;/main&gt;
@@ -411,12 +504,30 @@ function greet(name) {
         </div>
 
         <div class="info-box warning">
-          <div class="info-box-title">❌ Using Tags for Styling Only</div>
-          <pre><code class="language-html">&lt;!-- BAD: Using &lt;strong&gt; just to make text bold --&gt;
-&lt;strong&gt;This text needs to be bold&lt;/strong&gt;
+          <div class="info-box-title">❌ Choosing Elements by How They Look</div>
+          <pre><code class="language-html no-run">&lt;!-- BAD: h4 because "it's smaller", blockquote just to indent --&gt;
+&lt;h4&gt;Our Services&lt;/h4&gt;
+&lt;blockquote&gt;Some indented text&lt;/blockquote&gt;
 
-&lt;!-- GOOD: Use CSS for styling --&gt;
-&lt;span class="bold-text"&gt;This text needs to be bold&lt;/span&gt;</code></pre>
+&lt;!-- GOOD: pick the element by MEANING, then style it with CSS --&gt;
+&lt;h2 class="section-title"&gt;Our Services&lt;/h2&gt;
+&lt;p class="indented"&gt;Some indented text&lt;/p&gt;
+
+&lt;!-- strong = important. b = only "look at this", no importance --&gt;
+&lt;p&gt;&lt;strong&gt;Warning:&lt;/strong&gt; this cannot be undone.&lt;/p&gt;
+&lt;p&gt;&lt;b&gt;Ingredients:&lt;/b&gt; flour, sugar, eggs.&lt;/p&gt;</code></pre>
+          <p>See <a href="html-basics.html#b-vs-strong">HTML Basics → b vs strong</a>.</p>
+        </div>
+
+        <div class="info-box warning">
+          <div class="info-box-title">❌ A &lt;div&gt; or &lt;span&gt; That Acts Like a Button</div>
+          <pre><code class="language-html no-run">&lt;!-- BAD: not focusable with Tab, Enter does nothing, screen readers don't announce a button --&gt;
+&lt;div class="btn" onclick="save()"&gt;Save&lt;/div&gt;
+
+&lt;!-- GOOD: keyboard, focus and announcement for free --&gt;
+&lt;button type="button" onclick="save()"&gt;Save&lt;/button&gt;
+
+&lt;!-- Rule: does it go somewhere? → &lt;a href&gt;. Does it do something? → &lt;button&gt; --&gt;</code></pre>
         </div>
 
         <h2>Quick Reference: When to Use What</h2>
@@ -458,6 +569,22 @@ function greet(name) {
               <td><code>&lt;footer&gt;</code></td>
             </tr>
             <tr>
+              <td>Search or filters</td>
+              <td><code>&lt;search&gt;</code></td>
+            </tr>
+            <tr>
+              <td>Contact information</td>
+              <td><code>&lt;address&gt;</code></td>
+            </tr>
+            <tr>
+              <td>A date or time</td>
+              <td><code>&lt;time datetime="…"&gt;</code></td>
+            </tr>
+            <tr>
+              <td>Clickable action</td>
+              <td><code>&lt;button&gt;</code> (going somewhere: <code>&lt;a href&gt;</code>)</td>
+            </tr>
+            <tr>
               <td>No semantic meaning</td>
               <td><code>&lt;div&gt;</code> or <code>&lt;span&gt;</code></td>
             </tr>
@@ -474,13 +601,15 @@ function greet(name) {
             <li>The difference between article and section</li>
             <li>Text-level semantic tags: strong, em, mark, time, code</li>
             <li>How to use figure and figcaption</li>
+            <li>Landmarks are built into semantic elements (no redundant ARIA roles); 🆕 <code>&lt;search&gt;</code></li>
+            <li>Use <code>&lt;button&gt;</code> for actions and <code>&lt;a href&gt;</code> for navigation</li>
             <li>Common mistakes to avoid</li>
           </ul>
         </div>
 
         <div class="page-navigation">
-          <a href="html-basics.html" class="nav-button">← HTML Basics</a>
-          <a href="html-forms.html" class="nav-button">HTML Forms →</a>
+          <a href="html-tables.html" class="nav-button">← Tables</a>
+          <a href="html-head-seo.html" class="nav-button">Head, Meta &amp; SEO →</a>
         </div>
 
       </div>

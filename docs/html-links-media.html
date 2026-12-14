@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Links, Images &amp; Media - Frontend Course</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-okaidia.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="icon" href="../favicon.ico">
+</head>
+<body>
+  <div class="docs-container">
+
+    <nav class="sidebar" data-current-title="Links, Images &amp; Media"></nav>
+
+    <main class="main-content">
+      <div class="content-wrapper">
+
+        <h1>🔗 Links, Images &amp; Media</h1>
+
+        <p>
+          Links connect the web together, and images, video and audio make it come alive. This lesson goes deeper into
+          the elements you met briefly in <a href="html-basics.html#links-images">HTML Basics</a>: how to write good
+          links, images that load fast and are accessible, and how to add video, audio and embedded content like maps.
+        </p>
+
+        <!-- ========================= LINKS ========================= -->
+        <h2 id="links">Links: the <code>&lt;a&gt;</code> Element</h2>
+
+        <p>
+          A link is an <code>&lt;a&gt;</code> (anchor) element with an <code>href</code> ("hypertext reference"): the address
+          to go to. The text between the tags is what the user clicks.
+        </p>
+
+        <div class="code-example">
+          <pre><code class="language-html">&lt;!-- To another page in your project (relative path) --&gt;
+&lt;a href="about.html"&gt;About us&lt;/a&gt;
+
+&lt;!-- To another website (absolute URL) --&gt;
+&lt;p&gt;Read the &lt;a href="https://developer.mozilla.org/"&gt;MDN Web Docs&lt;/a&gt;.&lt;/p&gt;
+
+&lt;!-- Email and phone: open the mail app / the dialer on phones --&gt;
+&lt;p&gt;&lt;a href="mailto:hello@example.com?subject=Question"&gt;Email us&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a href="tel:+995555123456"&gt;+995 555 12 34 56&lt;/a&gt;&lt;/p&gt;</code></pre>
+        </div>
+
+        <p>How relative and absolute paths work is explained in <a href="web-fundamentals.html">Web Fundamentals → File Paths</a>.</p>
+
+        <h3 id="fragment-links">Links to a part of the page</h3>
+
+        <p>
+          Give any element an <code>id</code>, then link to it with <code>#</code> + the id. The browser scrolls to it. This is
+          how tables of contents and "Back to top" links work (and the links in this course's lessons).
+        </p>
+
+        <div class="code-example">
+          <div class="example-label">Click the links: the preview scrolls</div>
+          <pre><code class="language-html">&lt;style&gt;
+  html { scroll-behavior: smooth; }   /* optional: animate the jump */
+  section { min-height: 300px; padding: 8px; border-top: 2px solid #e2e8f0; }
+&lt;/style&gt;
+
+&lt;nav aria-label="Table of contents"&gt;
+  &lt;a href="#intro"&gt;Intro&lt;/a&gt; · &lt;a href="#pricing"&gt;Pricing&lt;/a&gt; · &lt;a href="#faq"&gt;FAQ&lt;/a&gt;
+&lt;/nav&gt;
+
+&lt;section id="intro"&gt;&lt;h2&gt;Intro&lt;/h2&gt;&lt;/section&gt;
+&lt;section id="pricing"&gt;&lt;h2&gt;Pricing&lt;/h2&gt;&lt;/section&gt;
+&lt;section id="faq"&gt;&lt;h2&gt;FAQ&lt;/h2&gt;&lt;a href="#intro"&gt;↑ Back to top&lt;/a&gt;&lt;/section&gt;</code></pre>
+        </div>
+
+        <p>
+          You can also link to a part of <em>another</em> page: <code>&lt;a href="faq.html#shipping"&gt;</code>. And
+          <code>scroll-margin-top</code> in CSS stops a <a href="css-positioning.html#fixed">fixed header</a> from covering the target.
+        </p>
+
+        <h3 id="new-tab">Opening in a new tab: <code>target="_blank"</code></h3>
+
+        <div class="code-example">
+          <pre><code class="language-html no-run">&lt;a href="https://github.com" target="_blank" rel="noopener noreferrer"&gt;
+  GitHub (opens in a new tab)
+&lt;/a&gt;</code></pre>
+        </div>
+
+        <ul>
+          <li><code>rel="noopener"</code> stops the new page from controlling yours through <code>window.opener</code> (a security problem
+          called "tabnabbing"). Modern browsers add it automatically for <code>_blank</code>, but writing it is still good practice.</li>
+          <li><code>noreferrer</code> also hides which page the visitor came from.</li>
+          <li><strong>Use new tabs sparingly.</strong> Users can always open a new tab themselves; forcing it breaks the Back
+          button. It makes sense for external links in the middle of a task (e.g. "terms" while filling in a form). Tell the user
+          it opens in a new tab.</li>
+        </ul>
+
+        <h3 id="download">Download links</h3>
+
+        <div class="code-example">
+          <pre><code class="language-html no-run">&lt;!-- download = save the file instead of opening it (same-origin files only) --&gt;
+&lt;a href="files/price-list.pdf" download&gt;Download the price list (PDF, 240 KB)&lt;/a&gt;
+
+&lt;!-- you can suggest a file name --&gt;
+&lt;a href="files/report-2026-final-v3.pdf" download="report-2026.pdf"&gt;Download the report&lt;/a&gt;</code></pre>
+        </div>
+
+        <h3 id="link-text">Writing good link text</h3>
+
+        <div class="code-example">
+          <pre><code class="language-html no-run">&lt;!-- ❌ "Click here" means nothing out of context.
+     Screen reader users often browse a LIST of all links on the page. --&gt;
+&lt;p&gt;To see our prices, &lt;a href="/pricing"&gt;click here&lt;/a&gt;.&lt;/p&gt;
+
+&lt;!-- ✅ The link text says where it goes --&gt;
+&lt;p&gt;See &lt;a href="/pricing"&gt;our prices&lt;/a&gt;.&lt;/p&gt;
+
+&lt;!-- ✅ Tell users about files and new tabs --&gt;
+&lt;a href="/menu.pdf"&gt;Lunch menu (PDF, 1 MB)&lt;/a&gt;</code></pre>
+        </div>
+
+        <div class="info-box important">
+          <div class="info-box-title">⚠️ Link or button?</div>
+          <p><strong>Goes somewhere</strong> (another page, a part of the page, a file) → <code>&lt;a href&gt;</code>.
+          <strong>Does something</strong> (submit, open a menu, add to cart) → <code>&lt;button&gt;</code>.
+          A link without <code>href</code>, or a <code>&lt;div&gt;</code> with a click handler, can't be reached with the keyboard.</p>
+        </div>
+
+        <!-- ========================= IMAGES ========================= -->
+        <h2 id="images">Images: the <code>&lt;img&gt;</code> Element</h2>
+
+        <div class="code-example">
+          <pre><code class="language-html">&lt;img
+  src="https://picsum.photos/id/1039/480/300"
+  alt="A waterfall in a green forest"
+  width="480"
+  height="300"
+  loading="lazy"
+&gt;</code></pre>
+        </div>
+
+        <table>
+          <thead>
+            <tr><th scope="col">Attribute</th><th scope="col">Why</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>src</code></td><td>The image file (required)</td></tr>
+            <tr><td><code>alt</code></td><td>Text for screen readers, search engines, and when the image fails to load (required)</td></tr>
+            <tr><td><code>width</code> / <code>height</code></td><td>The image's real size in pixels. The browser reserves the space <em>before</em> it loads, so the page doesn't jump (layout shift)</td></tr>
+            <tr><td><code>loading="lazy"</code></td><td>Load only when the user scrolls near it. Not for the first image at the top of the page</td></tr>
+            <tr><td><code>fetchpriority="high"</code></td><td>Load this one first: use it on the big "hero" image at the top</td></tr>
+          </tbody>
+        </table>
+
+        <div class="info-box tip">
+          <div class="info-box-title">💡 width/height + CSS</div>
+          <p>The attributes set the <em>proportions</em>; CSS can still make the image responsive with
+          <code>img { max-width: 100%; height: auto; }</code>. The aspect ratio stays correct and no space jumps.</p>
+        </div>
+
+        <h3 id="alt-text">Writing good alt text</h3>
+
+        <table>
+          <thead>
+            <tr><th scope="col">Image</th><th scope="col">alt</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Photo with information</td><td>Describe what matters in this context: <code>alt="Two developers pair-programming at one laptop"</code></td></tr>
+            <tr><td>Image inside a link or button</td><td>Describe the <em>action</em>: a logo linking home → <code>alt="MyShop home"</code></td></tr>
+            <tr><td>Purely decorative</td><td>Empty: <code>alt=""</code> (the screen reader skips it). Never leave <code>alt</code> out completely</td></tr>
+            <tr><td>Chart or diagram</td><td>Short summary in <code>alt</code>, the full data in the text or a <code>&lt;figcaption&gt;</code></td></tr>
+          </tbody>
+        </table>
+
+        <p>Don't start with "Image of…" (the screen reader already says it's an image) and don't repeat the text right next to it.</p>
+
+        <div class="code-example">
+          <div class="example-label">What users see when an image fails: alt text vs nothing</div>
+          <pre><code class="language-html">&lt;p&gt;With alt:&lt;/p&gt;
+&lt;img src="missing-photo.jpg" alt="Sunset over the Black Sea in Batumi" width="300" height="120"&gt;
+
+&lt;p&gt;Without alt:&lt;/p&gt;
+&lt;img src="missing-photo.jpg" width="300" height="120"&gt;</code></pre>
+        </div>
+
+        <h3 id="formats">Image formats</h3>
+
+        <table>
+          <thead>
+            <tr><th scope="col">Format</th><th scope="col">Best for</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>AVIF</strong> / <strong>WebP</strong></td><td>Photos and most images on the modern web: much smaller than JPEG/PNG</td></tr>
+            <tr><td><strong>JPEG</strong></td><td>Photos (fallback for very old browsers)</td></tr>
+            <tr><td><strong>PNG</strong></td><td>Screenshots and graphics that need transparency (larger files)</td></tr>
+            <tr><td><strong>SVG</strong></td><td>Logos and icons: vector, sharp at every size, tiny, can be styled with CSS</td></tr>
+            <tr><td><strong>GIF</strong></td><td>Avoid for animations: a muted looping <code>&lt;video&gt;</code> is many times smaller</td></tr>
+          </tbody>
+        </table>
+
+        <p>
+          Serving different sizes and formats to different screens (<code>srcset</code>, <code>sizes</code>,
+          <code>&lt;picture&gt;</code>) is covered in <a href="responsive-images.html">Responsive Images</a>. Images with a caption
+          use <code>&lt;figure&gt;</code> and <code>&lt;figcaption&gt;</code> (see <a href="semantic-html.html">Semantic HTML</a>).
+        </p>
+
+        <!-- ========================= VIDEO ========================= -->
+        <h2 id="video">Video</h2>
+
+        <div class="code-example">
+          <pre><code class="language-html">&lt;video
+  controls
+  width="400"
+  preload="metadata"
+  poster="https://picsum.photos/id/306/400/225"
+&gt;
+  &lt;!-- The browser plays the first source it supports --&gt;
+  &lt;source src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.webm" type="video/webm"&gt;
+  &lt;source src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4" type="video/mp4"&gt;
+
+  &lt;!-- Fallback for browsers that can't play video --&gt;
+  &lt;p&gt;Your browser can't play this video. &lt;a href="flower.mp4"&gt;Download it&lt;/a&gt;.&lt;/p&gt;
+&lt;/video&gt;</code></pre>
+        </div>
+
+        <table>
+          <thead>
+            <tr><th scope="col">Attribute</th><th scope="col">What it does</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>controls</code></td><td>Shows play, volume, fullscreen. Almost always include it</td></tr>
+            <tr><td><code>poster</code></td><td>Image shown before the video plays</td></tr>
+            <tr><td><code>preload</code></td><td><code>none</code> / <code>metadata</code> (just length and size) / <code>auto</code></td></tr>
+            <tr><td><code>autoplay muted loop playsinline</code></td><td>A silent background video. Browsers only allow autoplay when the video is <code>muted</code>; <code>playsinline</code> stops iPhones from going fullscreen</td></tr>
+          </tbody>
+        </table>
+
+        <h3 id="captions">Captions and subtitles</h3>
+
+        <div class="code-example">
+          <pre><code class="language-html no-run">&lt;video controls src="lesson.mp4"&gt;
+  &lt;track kind="captions" src="lesson.en.vtt" srclang="en" label="English" default&gt;
+  &lt;track kind="subtitles" src="lesson.ka.vtt" srclang="ka" label="ქართული"&gt;
+&lt;/video&gt;</code></pre>
+        </div>
+
+        <p>
+          A <code>.vtt</code> (WebVTT) file is plain text with time codes and lines. Captions are essential for deaf users and
+          useful for everyone watching without sound.
+        </p>
+
+        <h2 id="audio">Audio</h2>
+
+        <div class="code-example">
+          <pre><code class="language-html">&lt;figure&gt;
+  &lt;figcaption&gt;Listen to the T-Rex:&lt;/figcaption&gt;
+  &lt;audio controls src="https://interactive-examples.mdn.mozilla.net/media/cc0-audio/t-rex-roar.mp3"&gt;
+    &lt;a href="https://interactive-examples.mdn.mozilla.net/media/cc0-audio/t-rex-roar.mp3"&gt;Download the audio&lt;/a&gt;
+  &lt;/audio&gt;
+&lt;/figure&gt;</code></pre>
+        </div>
+
+        <p>
+          <code>&lt;audio&gt;</code> takes the same attributes and <code>&lt;source&gt;</code> children as <code>&lt;video&gt;</code>.
+          Never autoplay sound: it's annoying and confusing for screen reader users, whose reader is suddenly drowned out.
+        </p>
+
+        <!-- ========================= IFRAME ========================= -->
+        <h2 id="iframe">Embedding Other Pages: <code>&lt;iframe&gt;</code></h2>
+
+        <p>
+          An <code>&lt;iframe&gt;</code> shows another web page inside yours: maps, YouTube videos, forms, payment widgets.
+          (The previews of the Run button in this course are iframes too.)
+        </p>
+
+        <div class="code-example">
+          <div class="example-label">An OpenStreetMap map of Tbilisi</div>
+          <pre><code class="language-html">&lt;iframe
+  src="https://www.openstreetmap.org/export/embed.html?bbox=44.76%2C41.68%2C44.84%2C41.73&amp;layer=mapnik"
+  title="Map of central Tbilisi"
+  width="480"
+  height="300"
+  loading="lazy"
+  style="border: 1px solid #cbd5e1; border-radius: 8px;"
+&gt;&lt;/iframe&gt;</code></pre>
+        </div>
+
+        <div class="code-example">
+          <div class="example-label">A responsive YouTube embed (replace VIDEO_ID)</div>
+          <pre><code class="language-html no-run">&lt;iframe
+  src="https://www.youtube-nocookie.com/embed/VIDEO_ID"
+  title="How to build a landing page (video)"
+  loading="lazy"
+  allow="accelerometer; encrypted-media; picture-in-picture"
+  allowfullscreen
+  style="width: 100%; aspect-ratio: 16 / 9; border: 0;"
+&gt;&lt;/iframe&gt;</code></pre>
+        </div>
+
+        <ul>
+          <li><strong><code>title</code> is required for accessibility:</strong> screen readers announce it, so describe the content.</li>
+          <li><code>loading="lazy"</code> works on iframes too, and embeds are heavy: use it for everything below the top of the page.</li>
+          <li><code>aspect-ratio: 16 / 9</code> with <code>width: 100%</code> makes a video embed responsive (see <a href="css-units.html">CSS Units</a>).</li>
+          <li><code>youtube-nocookie.com</code> is YouTube's privacy-enhanced mode.</li>
+          <li><code>sandbox</code> restricts what an untrusted embedded page may do (scripts, forms, pop-ups).</li>
+          <li>Many sites forbid being embedded (banks, Google Search…) and show an empty frame. That's their choice, not a bug in your code.</li>
+        </ul>
+
+        <!-- ========================= SVG ========================= -->
+        <h2 id="svg">Inline SVG Icons</h2>
+
+        <p>
+          SVG can be loaded like any image (<code>&lt;img src="logo.svg"&gt;</code>) or written directly into the HTML. Inline SVG
+          can be colored with CSS: <code>fill="currentColor"</code> makes the icon take the text color.
+        </p>
+
+        <div class="code-example">
+          <pre><code class="language-html">&lt;style&gt;
+  button { display: inline-flex; align-items: center; gap: 6px; }
+  .danger { background: #e11d48; }
+&lt;/style&gt;
+
+&lt;button&gt;
+  &lt;svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"&gt;
+    &lt;path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6c-2.5 4.5-9.5 9-9.5 9z"/&gt;
+  &lt;/svg&gt;
+  Like
+&lt;/button&gt;
+
+&lt;button class="danger"&gt;
+  &lt;svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"&gt;
+    &lt;path d="M6 7h12l-1 14H7L6 7zm3-4h6l1 2h4v2H4V5h4l1-2z"/&gt;
+  &lt;/svg&gt;
+  Delete
+&lt;/button&gt;</code></pre>
+        </div>
+
+        <p>
+          <code>aria-hidden="true"</code> hides a decorative icon from screen readers: the button text already says what it does.
+          An icon-only button needs a label instead: <code>&lt;button aria-label="Delete"&gt;</code> (see
+          <a href="accessibility.html">Web Accessibility</a>).
+        </p>
+
+        <h2>Common Mistakes</h2>
+        <ul>
+          <li>"Click here" and "read more" as link text.</li>
+          <li>A missing <code>alt</code> attribute (use <code>alt=""</code> for decorative images, never nothing).</li>
+          <li>No <code>width</code>/<code>height</code> on images, so the page jumps while it loads.</li>
+          <li><code>loading="lazy"</code> on the main image at the top of the page (it then loads <em>later</em>).</li>
+          <li>Huge files: a 4000px photo shown at 400px. Resize and compress before uploading.</li>
+          <li>Autoplaying video with sound, or a video without captions.</li>
+          <li>An <code>&lt;iframe&gt;</code> without <code>title</code>.</li>
+        </ul>
+
+        <h2>Practice Exercise</h2>
+        <div class="info-box note">
+          <div class="info-box-title">🎯 A travel page</div>
+          <ol>
+            <li>A table of contents at the top with links to three sections (<code>#id</code> links) and "Back to top" links.</li>
+            <li>In each section: one image with good <code>alt</code>, <code>width</code>, <code>height</code> and <code>loading="lazy"</code>.</li>
+            <li>A map of the place in an <code>&lt;iframe&gt;</code> with a <code>title</code>.</li>
+            <li>A link to the official tourism website that opens in a new tab and says so.</li>
+            <li>Bonus: a short muted, looping background video.</li>
+          </ol>
+        </div>
+
+        <h2>Summary</h2>
+        <ul>
+          <li><code>&lt;a href&gt;</code> links to pages, page parts (<code>#id</code>), email, phone and downloads; write link text that makes sense on its own.</li>
+          <li><code>target="_blank"</code> only when needed, with <code>rel="noopener"</code>.</li>
+          <li>Images need <code>alt</code> (empty if decorative), <code>width</code>/<code>height</code>, and usually <code>loading="lazy"</code>.</li>
+          <li>Prefer AVIF/WebP for photos and SVG for icons and logos.</li>
+          <li><code>&lt;video&gt;</code> and <code>&lt;audio&gt;</code> with <code>controls</code>, several <code>&lt;source&gt;</code>s and captions via <code>&lt;track&gt;</code>.</li>
+          <li><code>&lt;iframe&gt;</code> embeds other pages: always add a <code>title</code> and <code>loading="lazy"</code>.</li>
+        </ul>
+
+        <div class="page-navigation">
+          <a href="html-basics.html" class="nav-button">← HTML Basics</a>
+          <a href="html-tables.html" class="nav-button">Tables →</a>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <script src="assets/sidebar.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-css.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
+  <script src="assets/script.js"></script>
+</body>
+</html>

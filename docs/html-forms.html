@@ -59,6 +59,58 @@
           </tbody>
         </table>
 
+        <h3 id="get-post">GET or POST?</h3>
+
+        <table>
+          <thead>
+            <tr><th scope="col"></th><th scope="col"><code>method="get"</code> (default)</th><th scope="col"><code>method="post"</code></th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Where the data goes</td><td>In the URL: <code>/search?q=shoes&amp;size=42</code></td><td>In the request body, not visible in the URL</td></tr>
+            <tr><td>Use for</td><td>Searching and filtering: the result can be bookmarked and shared</td><td>Logging in, signing up, sending messages, anything that changes data</td></tr>
+            <tr><td>Never for</td><td>Passwords or private data (URLs are saved in history and logs)</td><td>Pages people should be able to bookmark</td></tr>
+          </tbody>
+        </table>
+
+        <h3 id="name-attribute">The <code>name</code> attribute: what actually gets sent</h3>
+
+        <p>
+          Only fields with a <code>name</code> are sent. The browser sends <strong>name=value</strong> pairs; a field
+          without <code>name</code> is silently skipped. (The <code>id</code> is for the <code>&lt;label&gt;</code>, the
+          <code>name</code> is for the server.) The demo below shows exactly what this form would send:
+        </p>
+
+        <div class="code-example">
+          <div class="example-label">Fill in the form and submit: see the data the server would receive</div>
+          <pre><code class="language-html">&lt;form id="demo" action="/search" method="get"&gt;
+  &lt;p&gt;&lt;label&gt;Search &lt;input name="q" value="running shoes"&gt;&lt;/label&gt;&lt;/p&gt;
+  &lt;p&gt;
+    &lt;label&gt;Size
+      &lt;select name="size"&gt;&lt;option&gt;41&lt;/option&gt;&lt;option selected&gt;42&lt;/option&gt;&lt;/select&gt;
+    &lt;/label&gt;
+  &lt;/p&gt;
+  &lt;p&gt;&lt;label&gt;&lt;input type="checkbox" name="sale" value="yes" checked&gt; On sale only&lt;/label&gt;&lt;/p&gt;
+  &lt;p&gt;&lt;label&gt;No name attribute &lt;input value="I am never sent"&gt;&lt;/label&gt;&lt;/p&gt;
+  &lt;button&gt;Submit&lt;/button&gt;
+&lt;/form&gt;
+
+&lt;pre id="result"&gt;&lt;/pre&gt;
+
+&lt;script&gt;
+  // Only for this demo: show the request instead of leaving the page
+  document.getElementById('demo').addEventListener('submit', (e) =&gt; {
+    e.preventDefault();
+    const query = new URLSearchParams(new FormData(e.target)).toString();
+    document.getElementById('result').textContent = 'GET /search?' + query;
+  });
+&lt;/script&gt;</code></pre>
+        </div>
+
+        <p>
+          Handling form data with JavaScript (<code>FormData</code>, <code>preventDefault()</code>) is covered in
+          <a href="event-handling.html">Event Handling</a> and <a href="fetch-api.html">Fetch API</a>.
+        </p>
+
         <h2>Text Inputs</h2>
 
         <p>The <code>&lt;input&gt;</code> element creates various input fields:</p>
@@ -75,24 +127,6 @@
 &lt;!-- Password input (hides characters) --&gt;
 &lt;label for="password"&gt;Password:&lt;/label&gt;
 &lt;input type="password" id="password" name="password" required&gt;</code></pre>
-        </div>
-
-        <div class="demo-section">
-          <div class="demo-title">Live Example</div>
-          <form style="max-width: 400px;">
-            <div style="margin-bottom: 1rem;">
-              <label for="demo-username">Username:</label><br>
-              <input type="text" id="demo-username" style="width: 100%; padding: 0.5rem; margin-top: 0.25rem;">
-            </div>
-            <div style="margin-bottom: 1rem;">
-              <label for="demo-email">Email:</label><br>
-              <input type="email" id="demo-email" style="width: 100%; padding: 0.5rem; margin-top: 0.25rem;">
-            </div>
-            <div style="margin-bottom: 1rem;">
-              <label for="demo-password">Password:</label><br>
-              <input type="password" id="demo-password" style="width: 100%; padding: 0.5rem; margin-top: 0.25rem;">
-            </div>
-          </form>
         </div>
 
         <h2>Input Types</h2>
@@ -151,8 +185,94 @@
               <td>Single choice</td>
               <td>◉ Option A ○ Option B</td>
             </tr>
+            <tr>
+              <td><code>search</code></td>
+              <td>Search field (often with a clear ✕ button)</td>
+              <td>Site search</td>
+            </tr>
+            <tr>
+              <td><code>range</code></td>
+              <td>Slider between <code>min</code> and <code>max</code></td>
+              <td>Volume, price filter</td>
+            </tr>
+            <tr>
+              <td><code>color</code></td>
+              <td>Color picker</td>
+              <td>Theme color</td>
+            </tr>
+            <tr>
+              <td><code>file</code></td>
+              <td>File upload (<code>accept</code>, <code>multiple</code>)</td>
+              <td>Profile photo, documents</td>
+            </tr>
+            <tr>
+              <td><code>time</code> / <code>datetime-local</code></td>
+              <td>Time / date + time picker</td>
+              <td>Appointment</td>
+            </tr>
+            <tr>
+              <td><code>hidden</code></td>
+              <td>Sent with the form, not shown</td>
+              <td>Product ID</td>
+            </tr>
           </tbody>
         </table>
+
+        <div class="code-example">
+          <div class="example-label">Try the input types: each browser draws its own controls</div>
+          <pre><code class="language-html">&lt;style&gt;
+  label { display: grid; grid-template-columns: 130px 1fr; align-items: center; gap: 8px; margin-bottom: 8px; max-width: 420px; }
+  input[type="color"] { width: 64px; height: 36px; padding: 2px; }
+&lt;/style&gt;
+
+&lt;label&gt;number &lt;input type="number" min="1" max="10" value="3"&gt;&lt;/label&gt;
+&lt;label&gt;date &lt;input type="date"&gt;&lt;/label&gt;
+&lt;label&gt;time &lt;input type="time"&gt;&lt;/label&gt;
+&lt;label&gt;datetime-local &lt;input type="datetime-local"&gt;&lt;/label&gt;
+&lt;label&gt;range &lt;input type="range" min="0" max="100" value="40"&gt;&lt;/label&gt;
+&lt;label&gt;color &lt;input type="color" value="#4f46e5"&gt;&lt;/label&gt;
+&lt;label&gt;search &lt;input type="search" placeholder="Type, then clear with ✕"&gt;&lt;/label&gt;
+&lt;label&gt;file &lt;input type="file" accept="image/*"&gt;&lt;/label&gt;</code></pre>
+        </div>
+
+        <h3 id="mobile-helpers">Helping users fill in forms faster</h3>
+
+        <p>A few attributes make forms much easier to use, especially on phones:</p>
+
+        <table>
+          <thead>
+            <tr><th scope="col">Attribute</th><th scope="col">What it does</th><th scope="col">Example</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>autocomplete</code></td><td>Lets the browser fill in saved data (and password managers work correctly)</td><td><code>autocomplete="email"</code>, <code>"new-password"</code>, <code>"street-address"</code></td></tr>
+            <tr><td><code>inputmode</code></td><td>Which on-screen keyboard to show, without changing validation</td><td><code>inputmode="numeric"</code> for a PIN or card code</td></tr>
+            <tr><td><code>enterkeyhint</code></td><td>The label of the Enter key on mobile keyboards</td><td><code>"search"</code>, <code>"send"</code>, <code>"next"</code></td></tr>
+            <tr><td><code>&lt;datalist&gt;</code></td><td>Suggestions for a text input; the user can still type anything</td><td>City names, browsers</td></tr>
+          </tbody>
+        </table>
+
+        <div class="code-example">
+          <pre><code class="language-html">&lt;p&gt;
+  &lt;label for="email"&gt;Email&lt;/label&gt;
+  &lt;input id="email" name="email" type="email" autocomplete="email"&gt;
+&lt;/p&gt;
+
+&lt;p&gt;
+  &lt;label for="code"&gt;6-digit code&lt;/label&gt;
+  &lt;input id="code" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6"&gt;
+&lt;/p&gt;
+
+&lt;p&gt;
+  &lt;label for="city"&gt;City (start typing)&lt;/label&gt;
+  &lt;input id="city" name="city" list="cities" enterkeyhint="next"&gt;
+  &lt;datalist id="cities"&gt;
+    &lt;option value="Tbilisi"&gt;&lt;/option&gt;
+    &lt;option value="Batumi"&gt;&lt;/option&gt;
+    &lt;option value="Kutaisi"&gt;&lt;/option&gt;
+    &lt;option value="Rustavi"&gt;&lt;/option&gt;
+  &lt;/datalist&gt;
+&lt;/p&gt;</code></pre>
+        </div>
 
         <h2>Labels</h2>
 
@@ -211,6 +331,30 @@
   &lt;input type="radio" name="size" value="large"&gt;
   Large
 &lt;/label&gt;</code></pre>
+        </div>
+
+        <h3 id="switch">🆕 A native switch</h3>
+
+        <p>
+          <strong>Classic way:</strong> a toggle switch is a checkbox hidden with CSS plus a styled <code>&lt;span&gt;</code>
+          that draws the track and knob. <strong>Modern way:</strong> add the <code>switch</code> attribute to a checkbox and the
+          browser draws a real switch. It is still a checkbox: same <code>checked</code>, same form data.
+        </p>
+
+        <div class="code-example">
+          <pre><code class="language-html">&lt;label&gt;
+  &lt;input type="checkbox" switch checked&gt;
+  Email notifications
+&lt;/label&gt;</code></pre>
+        </div>
+
+        <div class="info-box note">
+          <div class="info-box-title">🧭 Browser support</div>
+          <ul>
+            <li><code>switch</code>: Safari 17.4+ only so far; other browsers show a normal checkbox, which works exactly the same.</li>
+            <li>That makes it safe to add today. If every user must see a switch, keep the classic CSS version.</li>
+            <li>Current status: <a href="https://caniuse.com/mdn-html_elements_input_type_checkbox_switch" target="_blank" rel="noopener">caniuse.com</a></li>
+          </ul>
         </div>
 
         <h2>Textarea</h2>
@@ -302,6 +446,52 @@ Default text here...
 &lt;/select&gt;</code></pre>
         </div>
 
+        <h3 id="custom-select">🆕 A select you can style</h3>
+
+        <p>
+          <strong>Classic way:</strong> the open list of a <code>&lt;select&gt;</code> can't be styled, so designers' dropdowns
+          were rebuilt from scratch with <code>&lt;div&gt;</code>s and JavaScript (and often lost keyboard and screen reader
+          support). <strong>Modern way:</strong> opt in with <code>appearance: base-select</code> and style every part, even put
+          images in the options, while keeping a real <code>&lt;select&gt;</code>.
+        </p>
+
+        <div class="code-example">
+          <pre><code class="language-html">&lt;style&gt;
+  select, ::picker(select) {
+    appearance: base-select;   /* opt in to the new, fully stylable select */
+  }
+  select {
+    padding: 8px 12px;
+    border: 2px solid #4f46e5;
+    border-radius: 8px;
+    font: inherit;
+  }
+  ::picker(select) {
+    border: none;
+    border-radius: 8px;
+    box-shadow: 0 10px 25px rgb(0 0 0 / 0.15);
+  }
+  option { padding: 8px 12px; }
+  option:checked { background: #eef2ff; }
+&lt;/style&gt;
+
+&lt;label for="pet"&gt;Favorite pet&lt;/label&gt;
+&lt;select id="pet" name="pet"&gt;
+  &lt;option&gt;🐶 Dog&lt;/option&gt;
+  &lt;option&gt;🐱 Cat&lt;/option&gt;
+  &lt;option&gt;🐟 Fish&lt;/option&gt;
+&lt;/select&gt;</code></pre>
+        </div>
+
+        <div class="info-box note">
+          <div class="info-box-title">🧭 Browser support</div>
+          <ul>
+            <li>Customizable select (<code>appearance: base-select</code>): Chrome/Edge 135+ so far.</li>
+            <li>Other browsers ignore it and show the normal select, which still works, so it's a safe enhancement.</li>
+            <li>Current status: <a href="https://caniuse.com/mdn-css_properties_appearance_base-select" target="_blank" rel="noopener">caniuse.com</a></li>
+          </ul>
+        </div>
+
         <h2>Buttons</h2>
 
         <div class="code-example">
@@ -317,6 +507,53 @@ Default text here...
 &lt;!-- Alternative submit button --&gt;
 &lt;input type="submit" value="Submit"&gt;</code></pre>
         </div>
+
+        <h2 id="states">disabled vs readonly</h2>
+
+        <div class="code-example">
+          <pre><code class="language-html">&lt;form&gt;
+  &lt;p&gt;&lt;label&gt;readonly: can't edit, but can focus, copy, and it IS sent
+    &lt;input name="order" value="ORD-1042" readonly&gt;&lt;/label&gt;&lt;/p&gt;
+
+  &lt;p&gt;&lt;label&gt;disabled: grayed out, skipped by Tab, and NOT sent
+    &lt;input name="coupon" value="SUMMER" disabled&gt;&lt;/label&gt;&lt;/p&gt;
+
+  &lt;!-- fieldset disabled turns off every field inside it --&gt;
+  &lt;fieldset disabled&gt;
+    &lt;legend&gt;Shipping (available after login)&lt;/legend&gt;
+    &lt;input name="address" placeholder="Address"&gt;
+    &lt;button type="button"&gt;Check&lt;/button&gt;
+  &lt;/fieldset&gt;
+&lt;/form&gt;</code></pre>
+        </div>
+
+        <h2 id="output-progress-meter">Showing Values: output, progress, meter</h2>
+
+        <table>
+          <thead>
+            <tr><th scope="col">Element</th><th scope="col">Shows</th><th scope="col">Example</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>&lt;output&gt;</code></td><td>A result calculated from the form</td><td>Total price</td></tr>
+            <tr><td><code>&lt;progress&gt;</code></td><td>How far a task has got</td><td>Upload 60%, step 2 of 4</td></tr>
+            <tr><td><code>&lt;meter&gt;</code></td><td>A measurement within a known range</td><td>Disk usage, password strength</td></tr>
+          </tbody>
+        </table>
+
+        <div class="code-example">
+          <pre><code class="language-html">&lt;form oninput="total.value = (qty.valueAsNumber * 12).toFixed(2)"&gt;
+  &lt;label&gt;Tickets &lt;input id="qty" type="number" min="1" max="10" value="2"&gt;&lt;/label&gt;
+  × $12 = $&lt;output name="total" for="qty"&gt;24.00&lt;/output&gt;
+&lt;/form&gt;
+
+&lt;p&gt;&lt;label&gt;Upload &lt;progress value="60" max="100"&gt;60%&lt;/progress&gt;&lt;/label&gt;&lt;/p&gt;
+&lt;p&gt;&lt;label&gt;Loading &lt;progress&gt;&lt;/progress&gt;&lt;/label&gt; (no value = still working)&lt;/p&gt;
+
+&lt;p&gt;&lt;label&gt;Disk &lt;meter value="0.85" low="0.6" high="0.8" optimum="0.2"&gt;85%&lt;/meter&gt;&lt;/label&gt; 85% used&lt;/p&gt;
+&lt;p&gt;&lt;label&gt;Battery &lt;meter value="0.3" low="0.2" high="0.8" optimum="1"&gt;30%&lt;/meter&gt;&lt;/label&gt; 30%&lt;/p&gt;</code></pre>
+        </div>
+
+        <p>The color of <code>&lt;meter&gt;</code> changes automatically depending on <code>low</code>, <code>high</code> and <code>optimum</code>.</p>
 
         <h2>Form Validation</h2>
 
@@ -416,6 +653,47 @@ Default text here...
           <a href="accessibility.html">Accessibility</a>.
         </p>
 
+        <h3 id="accessible-errors">Error messages screen readers can hear</h3>
+
+        <p>
+          A red border is invisible to a screen reader. Connect the message to the field with
+          <code>aria-describedby</code> and mark the field with <code>aria-invalid</code>: the reader then announces
+          "Email, invalid entry, Enter an email like name@example.com".
+        </p>
+
+        <div class="code-example">
+          <pre><code class="language-html">&lt;style&gt;
+  .error { color: #be123c; font-size: 0.875rem; }
+  [aria-invalid="true"] { border-color: #e11d48; }
+&lt;/style&gt;
+
+&lt;form novalidate id="signup"&gt;
+  &lt;label for="mail"&gt;Email&lt;/label&gt;
+  &lt;input id="mail" name="email" type="email" required aria-describedby="mail-error"&gt;
+  &lt;p id="mail-error" class="error" hidden&gt;Enter an email like name@example.com&lt;/p&gt;
+  &lt;button&gt;Sign up&lt;/button&gt;
+&lt;/form&gt;
+
+&lt;script&gt;
+  const form = document.getElementById('signup');
+  const input = document.getElementById('mail');
+  const error = document.getElementById('mail-error');
+
+  form.addEventListener('submit', (e) =&gt; {
+    e.preventDefault();
+    const ok = input.checkValidity();
+    input.setAttribute('aria-invalid', String(!ok));
+    error.hidden = ok;
+    if (!ok) input.focus();
+  });
+&lt;/script&gt;</code></pre>
+        </div>
+
+        <p>
+          <code>novalidate</code> turns off the browser's own error bubbles so you can show your own messages; the
+          validation rules (<code>required</code>, <code>type="email"</code>) still work through <code>checkValidity()</code>.
+        </p>
+
         <h2>Complete Form Example</h2>
 
         <div class="code-example">
@@ -483,12 +761,17 @@ Default text here...
             <li>Textareas and select dropdowns</li>
             <li>HTML5 validation attributes</li>
             <li>Complete form structure with fieldsets</li>
+            <li>GET vs POST, and why every field needs a <code>name</code></li>
+            <li>More input types, <code>autocomplete</code>, <code>inputmode</code> and <code>&lt;datalist&gt;</code></li>
+            <li><code>disabled</code> vs <code>readonly</code>; <code>&lt;output&gt;</code>, <code>&lt;progress&gt;</code>, <code>&lt;meter&gt;</code></li>
+            <li>Accessible error messages with <code>aria-describedby</code> and <code>aria-invalid</code></li>
+            <li>🆕 <code>field-sizing</code>, <code>:user-invalid</code>, the <code>switch</code> checkbox and the customizable select</li>
           </ul>
         </div>
 
         <div class="page-navigation">
-          <a href="semantic-html.html" class="nav-button">← Semantic HTML</a>
-          <a href="css-basics.html" class="nav-button">CSS Basics →</a>
+          <a href="html-head-seo.html" class="nav-button">← Head, Meta &amp; SEO</a>
+          <a href="html-interactive.html" class="nav-button">Interactive Elements →</a>
         </div>
 
       </div>
