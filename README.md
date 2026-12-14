@@ -5,13 +5,14 @@ A complete, hands-on learning path for modern frontend web development. This cou
 ## 📚 Course Overview
 
 This comprehensive course covers:
-- **HTML**: Structure and semantics
-- **CSS**: Styling, layout, responsive design and animation
+- **HTML**: Structure, semantics, media, tables, SEO, forms and modern interactive elements
+- **CSS**: Styling, layout, responsive design and animation, including modern CSS
 - **JavaScript**: Programming basics to advanced concepts
 - **React**: Modern component-based applications
 - **Professional Skills**: Git, deployment, collaboration
 
 **Duration**: 20 weeks
+**Lessons**: 53 lessons in 6 parts
 **Projects**: 7 hands-on practice projects (4 with full source code, 3 build-it-yourself briefs), more coming
 **Format**: Web-based documentation with code examples
 
@@ -25,6 +26,8 @@ frontend-academy/
 │   │   ├── style.css        # Documentation styling
 │   │   ├── sidebar.js       # Shared sidebar navigation (single source of truth)
 │   │   └── script.js        # Code editor, Run sandbox, dark mode, mobile menu
+│   │
+│   │   # Part 1: HTML
 │   ├── web-fundamentals.html
 │   ├── html-basics.html
 │   ├── html-links-media.html
@@ -33,20 +36,30 @@ frontend-academy/
 │   ├── html-head-seo.html
 │   ├── html-forms.html
 │   ├── html-interactive.html
+│   │
+│   │   # Part 2: CSS
 │   ├── css-basics.html
+│   ├── css-colors.html
+│   ├── css-units.html
+│   ├── css-typography.html
 │   ├── box-model.html
+│   ├── css-positioning.html
+│   ├── css-pseudo-classes.html
 │   ├── flexbox.html
 │   ├── css-grid.html
 │   ├── responsive-design.html
+│   ├── responsive-images.html
+│   ├── css-transitions-animations.html
 │   ├── scss-basics.html
+│   ├── css-architecture.html
+│   │
+│   │   # Parts 3-6: JavaScript, React, Design, Professional Skills
 │   ├── javascript-basics.html
 │   ├── dom-manipulation.html
-│   ├── event-handling.html
-│   ├── async-javascript.html
 │   ├── react-introduction.html
-│   ├── react-components.html
-│   ├── react-hooks.html
-│   └── ... (more lessons)
+│   ├── accessibility.html
+│   ├── deployment.html
+│   └── ... (see the sidebar for the full list)
 ├── projects/                  # Practice projects
 │   ├── landing-page/         # Responsive product landing page
 │   ├── dark-mode/
@@ -157,6 +170,19 @@ Every topic includes:
 - Live demos (where applicable)
 - Common mistakes to avoid
 
+### ▶️ Runnable Code Examples
+
+- Most HTML, JavaScript and React examples have a **Run** button with a live preview
+- Click **Edit** to change the code and run it again, right in the lesson
+- Console output is shown under the example
+
+### 🆕 Modern HTML & CSS
+
+New platform features are taught next to the classic way, so you can read older code and write modern code:
+- **HTML**: `<dialog>`, popover, invoker commands (`command`/`commandfor`), exclusive accordions, `inert`, `<search>`, customizable `<select>`
+- **CSS**: container queries, `:has()`, native nesting, `@layer`, `@scope`, subgrid, `color-mix()`, `light-dark()`, anchor positioning, `@starting-style`, scroll-driven animations, View Transitions
+- Every modern feature has a **🧭 Browser support** note with a caniuse.com link
+
 ### 🛠️ Practice Projects
 
 Each project includes:
@@ -173,7 +199,8 @@ Each project includes:
 - Responsive layout (works on mobile)
 - Sidebar navigation
 - Copy-to-clipboard for code
-- Dark mode friendly (where implemented)
+- Light and dark theme
+- The sidebar remembers its scroll position between lessons
 
 ### 👨‍🎓 Teaching-Focused Comments
 
