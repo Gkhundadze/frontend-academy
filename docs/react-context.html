@@ -19,34 +19,571 @@
 
         <h1>🌐 Context API</h1>
 
+        <p>
+          Props pass data one level down. But what if a value is needed by <em>many</em>
+          components, deep in the tree, like the logged-in user, the color theme or the
+          language? <strong>Context</strong> lets a parent component share data with every
+          component below it, <strong>without passing props through each level</strong>.
+        </p>
+
         <div class="info-box note">
-          <div class="info-box-title">📌 Coming Soon</div>
-          <p>Share state across the component tree without prop drilling.</p>
+          <div class="info-box-title">📌 Before you start</div>
           <p>
-            This lesson is part of the planned curriculum and will be added in an upcoming update.
-            In the meantime, jump to any other lesson from the sidebar — or head back to the
-            <a href="../index.html">course dashboard</a>.
+            Make sure you're comfortable with <a href="react-props-state.html">props, state and
+            lifting state up</a>. The <a href="react-hooks-usecontext.html">useContext Hook</a>
+            page goes deeper into the hook itself; this lesson shows the whole pattern step by
+            step.
           </p>
         </div>
 
-        <h2>What this lesson will cover</h2>
+        <h2>The problem: prop drilling</h2>
+        <p>
+          Imagine the logged-in user's name is stored in <code>App</code>, but only the
+          <code>Avatar</code> deep inside the header needs it. With props, every component in
+          between must accept and pass it along, even though they don't use it:
+        </p>
+
+        <div class="code-example">
+          <div class="example-label">😩 Prop drilling</div>
+          <pre><code class="language-jsx">function App() {
+  const user = { name: 'Nino', avatar: '🦊' };
+  return &lt;Layout user={user} /&gt;;
+}
+
+function Layout({ user }) {        // doesn't use user, just passes it on
+  return &lt;Header user={user} /&gt;;
+}
+
+function Header({ user }) {        // doesn't use it either
+  return (
+    &lt;header style={{ display: 'flex', justifyContent: 'space-between', borderBottom: '1px solid #e2e8f0' }}&gt;
+      &lt;strong&gt;My App&lt;/strong&gt;
+      &lt;UserMenu user={user} /&gt;
+    &lt;/header&gt;
+  );
+}
+
+function UserMenu({ user }) {      // still just passing…
+  return &lt;Avatar user={user} /&gt;;
+}
+
+function Avatar({ user }) {        // finally used here!
+  return &lt;span&gt;{user.avatar} {user.name}&lt;/span&gt;;
+}</code></pre>
+        </div>
+
+        <p>
+          This is called <strong>prop drilling</strong>. It works, but it's tedious, and if you
+          rename the prop you have to change five components. Context solves it like a radio
+          broadcast: the top component <em>broadcasts</em> a value, and any component below can
+          <em>tune in</em>, no matter how deep.
+        </p>
+
+        <div class="code-example">
+          <div class="example-label">Props vs context</div>
+          <pre><code class="language-none">Props (prop drilling)            Context
+─────────────────────            ───────────────────────────
+App  ── user ─┐                  App  📡 broadcasts user
+Layout ◄──────┘── user ─┐        │ Layout
+Header ◄────────────────┘─ ┐     │   Header
+UserMenu ◄─────────────────┘┐    │     UserMenu
+Avatar ◄────────────────────┘    └──── Avatar 📻 tunes in</code></pre>
+        </div>
+
+        <h2>Context in three steps</h2>
+
+        <h3>Step 1: Create the context</h3>
+
+        <div class="code-example">
+          <pre><code class="language-jsx">import { createContext } from 'react';
+
+const UserContext = createContext(null); // null = default value (used when there's no provider)</code></pre>
+        </div>
+
+        <h3>Step 2: Provide a value</h3>
+        <p>Wrap part of your tree in the context, and give it a <code>value</code>. Every component inside can read it:</p>
+
+        <div class="code-example">
+          <pre><code class="language-jsx no-run">function App() {
+  const user = { name: 'Nino', avatar: '🦊' };
+
+  return (
+    &lt;UserContext value={user}&gt;
+      &lt;Layout /&gt;
+    &lt;/UserContext&gt;
+  );
+}</code></pre>
+        </div>
+
+        <div class="info-box note">
+          <div class="info-box-title">📌 <code>&lt;UserContext&gt;</code> or <code>&lt;UserContext.Provider&gt;</code>?</div>
+          <p>
+            Since React 19 you can use the context directly as a component, as above. In older
+            code and tutorials you'll see <code>&lt;UserContext.Provider value={user}&gt;</code>.
+            Both do the same thing.
+          </p>
+        </div>
+
+        <h3>Step 3: Read it with <code>useContext</code></h3>
+
+        <div class="code-example">
+          <pre><code class="language-jsx">import { useContext } from 'react';
+
+function Avatar() {
+  const user = useContext(UserContext);
+  return &lt;span&gt;{user.avatar} {user.name}&lt;/span&gt;;
+}</code></pre>
+        </div>
+
+        <p>Here's the whole thing together. Notice that <code>Layout</code>, <code>Header</code> and <code>UserMenu</code> no longer mention <code>user</code> at all:</p>
+
+        <div class="code-example">
+          <div class="example-label">✅ No more prop drilling</div>
+          <pre><code class="language-jsx">import { createContext, useContext } from 'react';
+
+// 1. Create
+const UserContext = createContext(null);
+
+function App() {
+  const user = { name: 'Nino', avatar: '🦊' };
+  // 2. Provide
+  return (
+    &lt;UserContext value={user}&gt;
+      &lt;Layout /&gt;
+    &lt;/UserContext&gt;
+  );
+}
+
+function Layout() {
+  return &lt;Header /&gt;;
+}
+
+function Header() {
+  return (
+    &lt;header style={{ display: 'flex', justifyContent: 'space-between', borderBottom: '1px solid #e2e8f0', paddingBottom: 8 }}&gt;
+      &lt;strong&gt;My App&lt;/strong&gt;
+      &lt;UserMenu /&gt;
+    &lt;/header&gt;
+  );
+}
+
+function UserMenu() {
+  return &lt;Avatar /&gt;;
+}
+
+function Avatar() {
+  // 3. Use
+  const user = useContext(UserContext);
+  return &lt;span&gt;{user.avatar} {user.name}&lt;/span&gt;;
+}</code></pre>
+        </div>
+
+        <h2>Context + state: values that change</h2>
+        <p>
+          Context becomes really useful when you combine it with state. Put the state in the
+          provider component and share both the value <strong>and</strong> a function to change
+          it. When the state changes, every component that reads the context re-renders with the
+          new value.
+        </p>
+
+        <div class="code-example">
+          <div class="example-label">A theme switcher</div>
+          <pre><code class="language-jsx">import { createContext, useContext, useState } from 'react';
+
+const ThemeContext = createContext('light');
+
+function App() {
+  const [theme, setTheme] = useState('light');
+
+  return (
+    &lt;ThemeContext value={{ theme, setTheme }}&gt;
+      &lt;Page /&gt;
+    &lt;/ThemeContext&gt;
+  );
+}
+
+function Page() {
+  const { theme } = useContext(ThemeContext);
+  const isDark = theme === 'dark';
+
+  return (
+    &lt;div style={{
+      background: isDark ? '#0f172a' : '#f8fafc',
+      color: isDark ? '#f8fafc' : '#0f172a',
+      padding: 20,
+      borderRadius: 12,
+    }}&gt;
+      &lt;Toolbar /&gt;
+      &lt;p&gt;The whole page follows the theme. No props were passed! ✨&lt;/p&gt;
+    &lt;/div&gt;
+  );
+}
+
+function Toolbar() {
+  return (
+    &lt;div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}&gt;
+      &lt;strong&gt;📘 Docs&lt;/strong&gt;
+      &lt;ThemeToggle /&gt;
+    &lt;/div&gt;
+  );
+}
+
+function ThemeToggle() {
+  const { theme, setTheme } = useContext(ThemeContext);
+  return (
+    &lt;button onClick={() =&gt; setTheme(theme === 'light' ? 'dark' : 'light')}&gt;
+      {theme === 'light' ? '🌙 Dark mode' : '☀️ Light mode'}
+    &lt;/button&gt;
+  );
+}</code></pre>
+        </div>
+
+        <p>
+          <code>ThemeToggle</code> changes the theme and <code>Page</code> reacts, even though
+          neither knows the other exists. They only share the context.
+        </p>
+
+        <h2>The professional pattern: a provider component + a custom hook</h2>
+        <p>
+          In real apps, each context usually gets its own small file with three things: the
+          context, a <strong>provider component</strong> that owns the state and logic, and a
+          <strong>custom hook</strong> for reading it. Here's a shopping cart built that way:
+        </p>
+
+        <div class="code-example">
+          <div class="example-label">A shopping cart with context</div>
+          <pre><code class="language-jsx">import { createContext, useContext, useState } from 'react';
+
+// ─── cart-context.jsx ────────────────────────────────────────
+const CartContext = createContext(null);
+
+function CartProvider({ children }) {
+  const [items, setItems] = useState([]);
+
+  function addItem(product) {
+    setItems(current =&gt; {
+      const existing = current.find(i =&gt; i.id === product.id);
+      if (existing) {
+        return current.map(i =&gt; i.id === product.id ? { ...i, qty: i.qty + 1 } : i);
+      }
+      return [...current, { ...product, qty: 1 }];
+    });
+  }
+
+  function removeItem(id) {
+    setItems(current =&gt; current.filter(i =&gt; i.id !== id));
+  }
+
+  const count = items.reduce((sum, i) =&gt; sum + i.qty, 0);
+  const total = items.reduce((sum, i) =&gt; sum + i.qty * i.price, 0);
+
+  return (
+    &lt;CartContext value={{ items, count, total, addItem, removeItem }}&gt;
+      {children}
+    &lt;/CartContext&gt;
+  );
+}
+
+// The custom hook: nicer to use, and it catches a common mistake
+function useCart() {
+  const cart = useContext(CartContext);
+  if (cart === null) {
+    throw new Error('useCart must be used inside &lt;CartProvider&gt;');
+  }
+  return cart;
+}
+
+// ─── components ──────────────────────────────────────────────
+const products = [
+  { id: 1, name: '☕ Coffee', price: 4 },
+  { id: 2, name: '🥐 Croissant', price: 3 },
+  { id: 3, name: '🧃 Juice', price: 5 },
+];
+
+function CartBadge() {
+  const { count } = useCart();
+  return &lt;span&gt;🛒 {count}&lt;/span&gt;;
+}
+
+function ProductList() {
+  const { addItem } = useCart();
+  return (
+    &lt;ul style={{ paddingLeft: 0, listStyle: 'none' }}&gt;
+      {products.map(p =&gt; (
+        &lt;li key={p.id} style={{ marginBottom: 6 }}&gt;
+          {p.name} · ${p.price}{' '}
+          &lt;button onClick={() =&gt; addItem(p)}&gt;Add&lt;/button&gt;
+        &lt;/li&gt;
+      ))}
+    &lt;/ul&gt;
+  );
+}
+
+function CartSummary() {
+  const { items, total, removeItem } = useCart();
+  if (items.length === 0) return &lt;p&gt;&lt;em&gt;Your cart is empty.&lt;/em&gt;&lt;/p&gt;;
+  return (
+    &lt;div style={{ borderTop: '1px solid #e2e8f0', paddingTop: 8 }}&gt;
+      {items.map(i =&gt; (
+        &lt;div key={i.id}&gt;
+          {i.name} × {i.qty}{' '}
+          &lt;button onClick={() =&gt; removeItem(i.id)} aria-label={`Remove ${i.name}`}&gt;✕&lt;/button&gt;
+        &lt;/div&gt;
+      ))}
+      &lt;p&gt;&lt;strong&gt;Total: ${total}&lt;/strong&gt;&lt;/p&gt;
+    &lt;/div&gt;
+  );
+}
+
+// ─── App.jsx ─────────────────────────────────────────────────
+function App() {
+  return (
+    &lt;CartProvider&gt;
+      &lt;header style={{ display: 'flex', justifyContent: 'space-between' }}&gt;
+        &lt;strong&gt;☕ Corner Café&lt;/strong&gt;
+        &lt;CartBadge /&gt;
+      &lt;/header&gt;
+      &lt;ProductList /&gt;
+      &lt;CartSummary /&gt;
+    &lt;/CartProvider&gt;
+  );
+}</code></pre>
+        </div>
+
+        <p>Why this pattern is worth it:</p>
         <ul>
-          <li>Core concepts and terminology</li>
-          <li>Practical, runnable code examples</li>
-          <li>Common pitfalls and how to avoid them</li>
-          <li>Links to further reading on MDN and official docs</li>
+          <li>Components just call <code>useCart()</code>. They don't import or know about <code>CartContext</code>.</li>
+          <li>All cart logic (adding, removing, totals) lives in one place.</li>
+          <li>If someone forgets the provider, they get a clear error message instead of a confusing <code>undefined</code> crash.</li>
         </ul>
 
+        <p>In a real project, the files would look like this:</p>
+
+        <div class="code-example">
+          <div class="example-label">src/main.jsx</div>
+          <pre><code class="language-jsx">import { createRoot } from 'react-dom/client';
+import { CartProvider } from './context/cart-context.jsx';
+import App from './App.jsx';
+
+createRoot(document.getElementById('root')).render(
+  &lt;CartProvider&gt;
+    &lt;App /&gt;
+  &lt;/CartProvider&gt;
+);</code></pre>
+        </div>
+
+        <h2>The default value</h2>
+        <p>
+          The value passed to <code>createContext(defaultValue)</code> is only used when a
+          component reads the context and there is <strong>no provider above it</strong>. Try
+          it:
+        </p>
+
+        <div class="code-example">
+          <div class="example-label">Default value vs provided value</div>
+          <pre><code class="language-jsx">import { createContext, useContext } from 'react';
+
+const LanguageContext = createContext('en');
+
+function Greeting() {
+  const lang = useContext(LanguageContext);
+  return &lt;p&gt;{lang === 'ka' ? 'გამარჯობა! 🇬🇪' : 'Hello! 🇬🇧'} &lt;small&gt;(lang = {lang})&lt;/small&gt;&lt;/p&gt;;
+}
+
+function App() {
+  return (
+    &lt;&gt;
+      &lt;Greeting /&gt;                      {/* no provider above: uses the default 'en' */}
+      &lt;LanguageContext value="ka"&gt;
+        &lt;Greeting /&gt;                    {/* provider above: uses 'ka' */}
+      &lt;/LanguageContext&gt;
+    &lt;/&gt;
+  );
+}</code></pre>
+        </div>
+
+        <p>
+          This also shows that a component reads the <strong>nearest</strong> provider above it.
+          You can even nest providers of the same context to override a value for one part of
+          the page.
+        </p>
+
+        <h2>When to use context (and when not)</h2>
+
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">✅ Good fit for context</th>
+              <th scope="col">❌ Probably just use props</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Theme (light/dark)</td><td>Data used by only one or two children</td></tr>
+            <tr><td>Logged-in user / authentication</td><td>Passing a value down just 1–2 levels</td></tr>
+            <tr><td>Language / translations</td><td>Values that change many times per second (e.g. mouse position)</td></tr>
+            <tr><td>Shopping cart, notifications</td><td>Avoiding props "because it's shorter"</td></tr>
+          </tbody>
+        </table>
+
         <div class="info-box tip">
-          <div class="info-box-title">💡 While you wait</div>
+          <div class="info-box-title">💡 Try props first</div>
           <p>
-            The best way to learn any topic is to experiment. Open a code editor,
-            try the concept out, break things on purpose, and read the error messages.
+            Passing props a couple of levels is perfectly fine, and it makes data flow easy to
+            follow. Reach for context when the same data is needed in many places at different
+            depths. Another trick before context: pass components as <code>children</code>, so
+            the middle components don't need the data at all.
           </p>
         </div>
 
+        <h2>Common mistakes</h2>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Mistake</th>
+              <th scope="col">Symptom</th>
+              <th scope="col">Fix</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Component is outside the provider</td><td>Gets the default value (often <code>null</code>), so it crashes or doesn't update</td><td>Move the provider higher, e.g. around <code>&lt;App /&gt;</code> in <code>main.jsx</code></td></tr>
+            <tr><td><code>useContext(UserContext.Provider)</code></td><td>Doesn't work</td><td>Pass the context itself: <code>useContext(UserContext)</code></td></tr>
+            <tr><td>Creating the context inside a component</td><td>A new context on every render; consumers never match</td><td>Call <code>createContext</code> at the top level of a file</td></tr>
+            <tr><td>Forgetting <code>value</code></td><td>Consumers get <code>undefined</code></td><td><code>&lt;MyContext value={...}&gt;</code></td></tr>
+            <tr><td>Putting everything in one giant context</td><td>Every change re-renders every consumer</td><td>Split into separate contexts (theme, user, cart…)</td></tr>
+          </tbody>
+        </table>
+
+        <h2>🏋️ Exercise: a language switcher</h2>
+        <div class="info-box tip">
+          <div class="info-box-title">Your task</div>
+          <p>Build a tiny bilingual (English / Georgian) page with context:</p>
+          <ol>
+            <li>Create a <code>LanguageProvider</code> that holds <code>lang</code> state (<code>'en'</code> or <code>'ka'</code>) and shares <code>lang</code>, <code>setLang</code> and a <code>t(key)</code> function that returns the text for the current language.</li>
+            <li>Create a <code>useLanguage()</code> custom hook that throws a helpful error outside the provider.</li>
+            <li>Build a <code>Header</code> with two buttons, 🇬🇧 EN and 🇬🇪 KA, and a <code>Content</code> component that shows a title and a paragraph using <code>t()</code>.</li>
+            <li>Bonus: highlight the active language button.</li>
+          </ol>
+        </div>
+
+        <div class="code-example">
+          <div class="example-label">Starter</div>
+          <pre><code class="language-jsx">import { createContext, useContext, useState } from 'react';
+
+const translations = {
+  en: { title: 'Welcome!', text: 'This page speaks two languages.' },
+  ka: { title: 'მოგესალმებით!', text: 'ეს გვერდი ორ ენაზე საუბრობს.' },
+};
+
+const LanguageContext = createContext(null);
+
+function LanguageProvider({ children }) {
+  // your state and t() function here
+}
+
+function App() {
+  return (
+    &lt;LanguageProvider&gt;
+      {/* Header and Content here */}
+    &lt;/LanguageProvider&gt;
+  );
+}</code></pre>
+        </div>
+
+        <details>
+          <summary>Show a possible solution</summary>
+
+        <div class="code-example">
+          <div class="example-label">Solution</div>
+          <pre><code class="language-jsx">import { createContext, useContext, useState } from 'react';
+
+const translations = {
+  en: { title: 'Welcome!', text: 'This page speaks two languages.' },
+  ka: { title: 'მოგესალმებით!', text: 'ეს გვერდი ორ ენაზე საუბრობს.' },
+};
+
+const LanguageContext = createContext(null);
+
+function LanguageProvider({ children }) {
+  const [lang, setLang] = useState('en');
+  const t = (key) =&gt; translations[lang][key];
+
+  return (
+    &lt;LanguageContext value={{ lang, setLang, t }}&gt;
+      {children}
+    &lt;/LanguageContext&gt;
+  );
+}
+
+function useLanguage() {
+  const ctx = useContext(LanguageContext);
+  if (!ctx) throw new Error('useLanguage must be used inside &lt;LanguageProvider&gt;');
+  return ctx;
+}
+
+function Header() {
+  const { lang, setLang } = useLanguage();
+  const style = (code) =&gt; ({ marginRight: 6, opacity: lang === code ? 1 : 0.5 });
+
+  return (
+    &lt;header&gt;
+      &lt;button style={style('en')} onClick={() =&gt; setLang('en')}&gt;🇬🇧 EN&lt;/button&gt;
+      &lt;button style={style('ka')} onClick={() =&gt; setLang('ka')}&gt;🇬🇪 KA&lt;/button&gt;
+    &lt;/header&gt;
+  );
+}
+
+function Content() {
+  const { t } = useLanguage();
+  return (
+    &lt;main&gt;
+      &lt;h2&gt;{t('title')}&lt;/h2&gt;
+      &lt;p&gt;{t('text')}&lt;/p&gt;
+    &lt;/main&gt;
+  );
+}
+
+function App() {
+  return (
+    &lt;LanguageProvider&gt;
+      &lt;Header /&gt;
+      &lt;Content /&gt;
+    &lt;/LanguageProvider&gt;
+  );
+}</code></pre>
+        </div>
+        </details>
+
+        <h2>Summary</h2>
+        <ul>
+          <li>Context shares data with a whole subtree without prop drilling.</li>
+          <li>Three steps: <code>createContext()</code> → <code>&lt;MyContext value={...}&gt;</code> → <code>useContext(MyContext)</code>.</li>
+          <li>Combine with state and share a setter to let any component change the value.</li>
+          <li>Pro pattern: a <code>Provider</code> component that owns the state + a <code>useSomething()</code> hook that reads it.</li>
+          <li>Components read the <strong>nearest</strong> provider; the default value is used only when there is none.</li>
+          <li>Use context for truly global data (theme, user, language, cart); use props for everything else.</li>
+        </ul>
+
+        <div class="info-box important">
+          <div class="info-box-title">🎓 You've finished the React fundamentals!</div>
+          <p>
+            You can now build real React apps: components, props, state, events, lists, forms,
+            effects and context. Put it all together in the
+            <a href="../projects/react-tic-tac-toe/index.html">Tic Tac Toe project</a>, then
+            continue with <a href="tailwind-css.html">Tailwind CSS</a> to style your apps faster.
+          </p>
+        </div>
+
+        <h2>Further reading</h2>
+        <ul>
+          <li><a href="https://react.dev/learn/passing-data-deeply-with-context" target="_blank" rel="noopener">react.dev: Passing Data Deeply with Context</a></li>
+          <li><a href="https://react.dev/reference/react/useContext" target="_blank" rel="noopener">react.dev: useContext reference</a></li>
+          <li><a href="https://react.dev/learn/scaling-up-with-reducer-and-context" target="_blank" rel="noopener">react.dev: Scaling Up with Reducer and Context</a></li>
+        </ul>
+
+
         <div class="page-navigation">
-          <a href="../index.html" class="nav-button">← Back to Dashboard</a>
+          <a href="react-hooks-usecontext.html" class="nav-button">← useContext Hook</a>
+          <a href="tailwind-css.html" class="nav-button">Tailwind CSS →</a>
         </div>
 
       </div>
@@ -60,7 +597,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-css.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-jsx.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-json.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
   <script src="assets/script.js"></script>
 </body>
 </html>

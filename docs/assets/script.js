@@ -225,7 +225,8 @@ function initCodeEditor() {
     const language = languageClass
       ? languageClass[1]
       : detectLanguage(codeText);
-    const runnable = isRunnable(language, codeText);
+    // class="no-run" hides the Run button for fragments that can't run alone
+    const runnable = !codeBlock.classList.contains("no-run") && isRunnable(language, codeText);
 
     // Get line count
     const lines = codeText.trim().split("\n");
@@ -472,7 +473,14 @@ function initEditorEvents() {
       const textarea = wrapper.querySelector("textarea");
       const rawCode = textarea ? textarea.value : codeElement.textContent; 
 
-      if (language === "html" || language === "markup") {
+      if (language === "jsx") {
+        // React: render the component in the preview, keep the console
+        // visible too (console.log and React's own warnings show up there)
+        if (outputLabelEl) outputLabelEl.textContent = "⚛️ React Preview";
+        targetConsoleBody.style.display = "block";
+        previewBody.style.display = "block";
+        executeCode("", targetConsoleBody, buildReactPreview(rawCode), previewBody, true);
+      } else if (language === "html" || language === "markup") {
         if (outputLabelEl) outputLabelEl.textContent = "🖥️ HTML Preview";
         targetConsoleBody.style.display = "none"; // Hide console for pure HTML preview
         previewBody.style.display = "block";
@@ -970,6 +978,21 @@ function executeCode(codeText, targetConsole, htmlContent = "", previewBody = nu
 
   const formatArgs = (args) => {
     if (args.length === 0) return "";
+    // printf-style placeholders, as in console.log('%s items', 3).
+    // React uses these for its warnings ("…unique "key" prop.%s%s See…").
+    if (typeof args[0] === "string" && /%[sdifoOc]/.test(args[0]) && args.length > 1) {
+      const rest = args.slice(1);
+      const head = args[0].replace(/%([sdifoOc])/g, (match, type) => {
+        if (rest.length === 0) return match;
+        const value = rest.shift();
+        if (type === "c") return ""; // CSS styling: not supported here
+        if (type === "d" || type === "i") return String(parseInt(value, 10));
+        if (type === "f") return String(parseFloat(value));
+        return typeof value === "string" ? value : formatConsoleValue(value, false);
+      });
+      args = [head, ...rest];
+      if (args.length === 1) return head;
+    }
     if (args.length === 1) return formatConsoleValue(args[0], true);
     return args.map((a) => formatConsoleValue(a, false)).join(" ");
   };
@@ -1325,12 +1348,22 @@ function executeCode(codeText, targetConsole, htmlContent = "", previewBody = nu
     // Auto-resize iframe to fit content after render
     const resizeIframe = () => {
       if (doc && doc.body && showPreview && iframe.isConnected) {
-        const height = Math.max(doc.body.scrollHeight, doc.documentElement.scrollHeight);
-        iframe.style.height = (height + 40) + "px";
+        // Measure the body, not <html>: <html> is at least as tall as the
+        // iframe itself, so measuring it would grow the preview on every pass.
+        const height = (doc.body.scrollHeight + 20) + "px";
+        if (iframe.style.height !== height) iframe.style.height = height;
       }
     };
     setTimeout(resizeIframe, 100);
     setTimeout(resizeIframe, 500); // second pass for dynamic content
+    // Content that appears later (React loading from a CDN, state updates,
+    // fetched data) keeps resizing the preview as it changes.
+    const FrameResizeObserver = iframe.contentWindow && iframe.contentWindow.ResizeObserver;
+    if (showPreview && FrameResizeObserver && doc.body) {
+      // Resize on the next frame: resizing inside the callback itself would
+      // trigger a "ResizeObserver loop" error in the preview's console.
+      new FrameResizeObserver(() => requestAnimationFrame(resizeIframe)).observe(doc.body);
+    }
   } catch (err) {
     appendLine(err.message, "error");
   }
@@ -1371,6 +1404,7 @@ function isModuleCode(code) {
  */
 function isRunnable(language, code) {
   if (language === "html" || language === "markup") return true;
+  if (language === "jsx") return isRunnableReact(code);
   if (language === "javascript" || language === "js") {
     // Nothing to run if the block is only comments (e.g. DevTools instructions)
     const withoutComments = code.replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
@@ -1378,6 +1412,92 @@ function isRunnable(language, code) {
     return !isModuleCode(code) && parsesAsScript(code);
   }
   return false;
+}
+
+/* ===========================
+   REACT (JSX) PREVIEW
+   =========================== */
+
+// Pinned versions so every lesson example behaves the same way.
+// The development builds are used on purpose: they print React's helpful
+// warnings (missing keys, invalid hook calls…) to the inline console.
+const REACT_VERSION = "19.3.1";
+const REACT_IMPORT_MAP = {
+  imports: {
+    "react": `https://esm.sh/react@${REACT_VERSION}?dev`,
+    "react/jsx-runtime": `https://esm.sh/react@${REACT_VERSION}/jsx-runtime?dev`,
+    "react-dom": `https://esm.sh/react-dom@${REACT_VERSION}?dev`,
+    "react-dom/client": `https://esm.sh/react-dom@${REACT_VERSION}/client?dev`,
+  },
+};
+const BABEL_URL = "https://cdn.jsdelivr.net/npm/@babel/standalone@7/babel.min.js";
+
+/**
+ * A JSX block gets a Run button only when it is a complete little app:
+ * it defines an `App` component or mounts something itself with createRoot.
+ * Short fragments (e.g. a single JSX expression) are for reading only, and so
+ * are project files that import other local files ('./App.jsx', './index.css'),
+ * which don't exist in the sandbox.
+ * @param {string} code
+ * @returns {boolean}
+ */
+function isRunnableReact(code) {
+  if (/^\s*import\b[^;]*?['"]\.{1,2}\//m.test(code)) return false;
+  return /\bcreateRoot\s*\(/.test(code) || /\b(?:function|const|let)\s+App\b/.test(code);
+}
+
+/**
+ * Build the preview document body for a JSX snippet.
+ * Babel (in the browser) turns JSX into plain JavaScript, then the result runs
+ * as an ES module so `import { useState } from 'react'` works exactly like in
+ * a real Vite project. If the snippet defines `App` but never mounts it, we
+ * mount it into #root for the reader.
+ * @param {string} code
+ * @returns {string} HTML for the iframe body
+ */
+function buildReactPreview(code) {
+  let source = code;
+  if (!/\bcreateRoot\s*\(/.test(source) && /\b(?:function|const|let)\s+App\b/.test(source)) {
+    source +=
+      "\n\nimport { createRoot as __createRoot } from 'react-dom/client';\n" +
+      "__createRoot(document.getElementById('root')).render(<App />);\n";
+  }
+
+  // "<" is escaped so a "</script>" inside the user's code can't end the tag
+  const json = (value) => JSON.stringify(value).replace(/</g, "\\u003c");
+
+  return `
+    <div id="root"></div>
+    <script type="importmap">${json(REACT_IMPORT_MAP)}</script>
+    <script src="${BABEL_URL}"></script>
+    <script type="application/json" id="__jsx-source">${json(source)}</script>
+    <script>
+      // Deferred so the console bridge is installed before anything runs
+      setTimeout(function () {
+        if (typeof Babel === 'undefined') {
+          window.__reportError(new Error('Could not load the JSX compiler. React examples need an internet connection.'));
+          return;
+        }
+        var src = JSON.parse(document.getElementById('__jsx-source').textContent);
+        var compiled;
+        try {
+          compiled = Babel.transform(src, {
+            filename: 'App.jsx',
+            presets: [['react', { runtime: 'automatic' }]]
+          }).code;
+        } catch (e) {
+          window.__reportError({ name: 'SyntaxError', message: e.message });
+          return;
+        }
+        var script = document.createElement('script');
+        script.type = 'module';
+        script.textContent = compiled;
+        script.onerror = function () {
+          window.__reportError(new Error('Could not load React. React examples need an internet connection.'));
+        };
+        document.body.appendChild(script);
+      }, 0);
+    </script>`;
 }
 
 /**

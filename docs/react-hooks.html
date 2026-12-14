@@ -19,34 +19,627 @@
 
         <h1>🪝 React Hooks</h1>
 
-        <div class="info-box note">
-          <div class="info-box-title">📌 Coming Soon</div>
-          <p>useState, useEffect, useRef — the essential hooks every React dev uses daily.</p>
+        <p>
+          <strong>Hooks</strong> are special functions that let your components "hook into"
+          React features: remembering values, running code after render, accessing DOM elements
+          and more. You already know one: <code>useState</code>. In this lesson you'll learn the
+          rules every hook follows, plus the two you'll use most after <code>useState</code>:
+          <code>useEffect</code> and <code>useRef</code>. At the end, you'll write your own hook.
+        </p>
+
+        <h2>The rules of hooks</h2>
+        <p>
+          Every hook's name starts with <code>use</code>. Hooks are easy to use, but they have
+          two strict rules:
+        </p>
+
+        <div class="info-box important">
+          <div class="info-box-title">❗ Rule 1: Only call hooks at the top level of a component</div>
           <p>
-            This lesson is part of the planned curriculum and will be added in an upcoming update.
-            In the meantime, jump to any other lesson from the sidebar — or head back to the
-            <a href="../index.html">course dashboard</a>.
+            Not inside <code>if</code> statements, loops, or nested functions. React identifies
+            each hook by its <strong>order</strong> of calls, so the order must be the same on
+            every render.
           </p>
         </div>
 
-        <h2>What this lesson will cover</h2>
-        <ul>
-          <li>Core concepts and terminology</li>
-          <li>Practical, runnable code examples</li>
-          <li>Common pitfalls and how to avoid them</li>
-          <li>Links to further reading on MDN and official docs</li>
-        </ul>
+        <div class="info-box important">
+          <div class="info-box-title">❗ Rule 2: Only call hooks from React functions</div>
+          <p>
+            Call them from components or from your own custom hooks, never from regular
+            JavaScript functions.
+          </p>
+        </div>
+
+        <div class="code-example">
+          <div class="example-label">✅ Right vs ❌ wrong</div>
+          <pre><code class="language-jsx">function Profile({ user }) {
+  // ✅ top level, always in the same order
+  const [isOpen, setIsOpen] = useState(false);
+  const [likes, setLikes] = useState(0);
+
+  // ❌ inside a condition: on some renders this hook is skipped
+  if (user.isAdmin) {
+    const [secret, setSecret] = useState('');
+  }
+
+  // ❌ inside a regular nested function
+  function handleClick() {
+    const [clicked, setClicked] = useState(false);
+  }
+
+  // ...
+}</code></pre>
+        </div>
 
         <div class="info-box tip">
-          <div class="info-box-title">💡 While you wait</div>
+          <div class="info-box-title">💡 Let the tools check for you</div>
           <p>
-            The best way to learn any topic is to experiment. Open a code editor,
-            try the concept out, break things on purpose, and read the error messages.
+            Vite's React template includes the <strong>ESLint</strong> plugin
+            <code>eslint-plugin-react-hooks</code>, which underlines rule-breaking hooks in your
+            editor. Keep it enabled.
           </p>
         </div>
 
+        <h2><code>useEffect</code>: doing things after render</h2>
+        <p>
+          A component's main job is to return JSX. But sometimes it also needs to talk to the
+          world <em>outside</em> React: fetch data from a server, start a timer, change the page
+          title, listen to window events. These are called <strong>side effects</strong>, and
+          they belong in <code>useEffect</code>.
+        </p>
+
+        <div class="code-example">
+          <div class="example-label">The shape of useEffect</div>
+          <pre><code class="language-jsx">useEffect(() =&gt; {
+  // 1. Code to run after React has updated the page
+
+  return () =&gt; {
+    // 2. (optional) Cleanup: undo what you did
+  };
+}, [dependencies]); // 3. When should it run again?</code></pre>
+        </div>
+
+        <h3>A first example: the page title</h3>
+
+        <div class="code-example">
+          <div class="example-label">Syncing document.title with state</div>
+          <pre><code class="language-jsx">import { useState, useEffect } from 'react';
+
+function App() {
+  const [count, setCount] = useState(0);
+
+  useEffect(() =&gt; {
+    document.title = `You clicked ${count} times`;
+    console.log('Effect ran, count =', count);
+  }, [count]); // run again only when count changes
+
+  return (
+    &lt;div&gt;
+      &lt;p&gt;Clicked {count} times (check the console)&lt;/p&gt;
+      &lt;button onClick={() =&gt; setCount(count + 1)}&gt;Click&lt;/button&gt;
+    &lt;/div&gt;
+  );
+}</code></pre>
+        </div>
+
+        <h3>The dependency array</h3>
+        <p>
+          The second argument tells React <strong>when</strong> to run the effect. This is the
+          part beginners find confusing, so here's the full picture:
+        </p>
+
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">You write</th>
+              <th scope="col">The effect runs…</th>
+              <th scope="col">Typical use</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>useEffect(fn, [])</code></td><td>Once, after the first render</td><td>Fetch initial data, set up a listener</td></tr>
+            <tr><td><code>useEffect(fn, [a, b])</code></td><td>After the first render, and again whenever <code>a</code> or <code>b</code> changes</td><td>Re-fetch when a search term changes</td></tr>
+            <tr><td><code>useEffect(fn)</code></td><td>After <strong>every</strong> render</td><td>Rarely what you want</td></tr>
+          </tbody>
+        </table>
+
+        <p>
+          The rule: list <strong>every</strong> prop or state value that the effect uses. The
+          ESLint plugin will remind you if you forget one.
+        </p>
+
+        <h3>Cleanup: timers and listeners</h3>
+        <p>
+          If your effect starts something that keeps running (an interval, an event listener, a
+          connection), return a <strong>cleanup function</strong> that stops it. React calls it
+          when the component is removed from the page, and before re-running the effect.
+        </p>
+
+        <div class="code-example">
+          <div class="example-label">A clock with cleanup</div>
+          <pre><code class="language-jsx">import { useState, useEffect } from 'react';
+
+function Clock() {
+  const [time, setTime] = useState(new Date());
+
+  useEffect(() =&gt; {
+    console.log('⏱️ Clock started');
+    const id = setInterval(() =&gt; setTime(new Date()), 1000);
+
+    return () =&gt; {
+      clearInterval(id);
+      console.log('🛑 Clock stopped (cleanup ran)');
+    };
+  }, []);
+
+  return &lt;p style={{ fontSize: 32, margin: 0 }}&gt;{time.toLocaleTimeString()}&lt;/p&gt;;
+}
+
+function App() {
+  const [showClock, setShowClock] = useState(true);
+
+  return (
+    &lt;div&gt;
+      &lt;button onClick={() =&gt; setShowClock(!showClock)}&gt;
+        {showClock ? 'Hide' : 'Show'} clock
+      &lt;/button&gt;
+      {showClock &amp;&amp; &lt;Clock /&gt;}
+    &lt;/div&gt;
+  );
+}</code></pre>
+        </div>
+
+        <p>
+          Hide and show the clock and watch the console. Without the cleanup, every "Show" would
+          start a new interval, and the old ones would keep running forever in the background:
+          a <em>memory leak</em>.
+        </p>
+
+        <h3>Listening to the window</h3>
+
+        <div class="code-example">
+          <div class="example-label">Tracking the window width</div>
+          <pre><code class="language-jsx">import { useState, useEffect } from 'react';
+
+function App() {
+  const [width, setWidth] = useState(window.innerWidth);
+
+  useEffect(() =&gt; {
+    function handleResize() {
+      setWidth(window.innerWidth);
+    }
+    window.addEventListener('resize', handleResize);
+    return () =&gt; window.removeEventListener('resize', handleResize);
+  }, []);
+
+  return (
+    &lt;p&gt;
+      Preview width: &lt;strong&gt;{width}px&lt;/strong&gt;{' '}
+      {width &lt; 600 ? '📱 small' : '🖥️ large'}
+      &lt;br /&gt;&lt;small&gt;Resize your browser window to see it change.&lt;/small&gt;
+    &lt;/p&gt;
+  );
+}</code></pre>
+        </div>
+
+        <h3>Fetching data</h3>
+        <p>
+          Loading data from an API is the most common effect. A good component handles three
+          situations: <strong>loading</strong>, <strong>error</strong> and <strong>success</strong>.
+        </p>
+
+        <div class="code-example">
+          <div class="example-label">Loading users from an API</div>
+          <pre><code class="language-jsx">import { useState, useEffect } from 'react';
+
+function App() {
+  const [users, setUsers] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+
+  useEffect(() =&gt; {
+    async function loadUsers() {
+      try {
+        const response = await fetch('https://jsonplaceholder.typicode.com/users');
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const data = await response.json();
+        setUsers(data);
+      } catch (err) {
+        setError(err.message);
+      } finally {
+        setLoading(false);
+      }
+    }
+    loadUsers();
+  }, []); // [] = load once, when the component appears
+
+  if (loading) return &lt;p&gt;⏳ Loading…&lt;/p&gt;;
+  if (error) return &lt;p style={{ color: '#DC2626' }}&gt;❌ Something went wrong: {error}&lt;/p&gt;;
+
+  return (
+    &lt;ul&gt;
+      {users.map(user =&gt; (
+        &lt;li key={user.id}&gt;{user.name} · &lt;small&gt;{user.email}&lt;/small&gt;&lt;/li&gt;
+      ))}
+    &lt;/ul&gt;
+  );
+}</code></pre>
+        </div>
+
+        <div class="info-box note">
+          <div class="info-box-title">📌 Why the inner <code>async</code> function?</div>
+          <p>
+            The function you pass to <code>useEffect</code> must not be <code>async</code>
+            itself, because an async function returns a promise, and React expects either
+            nothing or a cleanup function. So we define an async function inside and call it.
+          </p>
+        </div>
+
+        <h3>Re-fetching when something changes</h3>
+        <p>
+          When the effect depends on a value, like a selected user ID, put it in the dependency
+          array. The <code>ignore</code> flag in the cleanup prevents a slow old response from
+          overwriting a newer one if you click quickly:
+        </p>
+
+        <div class="code-example">
+          <div class="example-label">Fetch again when the ID changes</div>
+          <pre><code class="language-jsx">import { useState, useEffect } from 'react';
+
+function App() {
+  const [userId, setUserId] = useState(1);
+  const [user, setUser] = useState(null);
+
+  useEffect(() =&gt; {
+    let ignore = false;
+    setUser(null);
+
+    fetch(`https://jsonplaceholder.typicode.com/users/${userId}`)
+      .then(res =&gt; res.json())
+      .then(data =&gt; {
+        if (!ignore) setUser(data);
+      });
+
+    return () =&gt; { ignore = true; }; // this request is outdated now
+  }, [userId]);
+
+  return (
+    &lt;div&gt;
+      {[1, 2, 3, 4, 5].map(id =&gt; (
+        &lt;button key={id} onClick={() =&gt; setUserId(id)} style={{ marginRight: 6, opacity: id === userId ? 1 : 0.6 }}&gt;
+          User {id}
+        &lt;/button&gt;
+      ))}
+      {user ? (
+        &lt;p&gt;👤 &lt;strong&gt;{user.name}&lt;/strong&gt; works at {user.company.name}&lt;/p&gt;
+      ) : (
+        &lt;p&gt;⏳ Loading…&lt;/p&gt;
+      )}
+    &lt;/div&gt;
+  );
+}</code></pre>
+        </div>
+
+        <div class="info-box warning">
+          <div class="info-box-title">⚠️ Effects run twice in development</div>
+          <p>
+            In a Vite project with <code>&lt;StrictMode&gt;</code>, React mounts every component,
+            cleans it up and mounts it again, so each effect runs twice in development (never in
+            production). This is on purpose: if your cleanup is correct, you won't notice any
+            difference. If something breaks, your cleanup is missing.
+          </p>
+        </div>
+
+        <h3>You might not need an effect</h3>
+        <p>
+          Beginners often reach for <code>useEffect</code> too quickly. If you're calculating a
+          value from props or state, <strong>just calculate it during render</strong>:
+        </p>
+
+        <div class="code-example">
+          <div class="example-label">Don&#x27;t use an effect for derived values</div>
+          <pre><code class="language-jsx">// ❌ Extra state + effect: slower, more code, an extra render
+const [fullName, setFullName] = useState('');
+useEffect(() =&gt; {
+  setFullName(firstName + ' ' + lastName);
+}, [firstName, lastName]);
+
+// ✅ Just a variable
+const fullName = firstName + ' ' + lastName;</code></pre>
+        </div>
+
+        <p>
+          And if something should happen <em>because the user clicked</em>, put it in the click
+          handler, not in an effect. Effects are for <strong>syncing with things outside
+          React</strong>.
+        </p>
+
+        <h2><code>useRef</code>: a box React doesn't watch</h2>
+        <p>
+          <code>useRef</code> gives you an object with one property, <code>.current</code>, that
+          keeps its value between renders. Unlike state, <strong>changing it does not cause a
+          re-render</strong>. It has two main uses.
+        </p>
+
+        <h3>Use 1: accessing a DOM element</h3>
+        <p>Sometimes you need the real DOM element, for example to focus an input or scroll to something:</p>
+
+        <div class="code-example">
+          <div class="example-label">Focusing an input</div>
+          <pre><code class="language-jsx">import { useRef } from 'react';
+
+function App() {
+  const inputRef = useRef(null);
+
+  return (
+    &lt;div&gt;
+      &lt;input ref={inputRef} placeholder="I'll get focus" /&gt;{' '}
+      &lt;button onClick={() =&gt; inputRef.current.focus()}&gt;Focus the input&lt;/button&gt;
+    &lt;/div&gt;
+  );
+}</code></pre>
+        </div>
+
+        <p>
+          Passing <code>ref={inputRef}</code> tells React: "put this DOM element into
+          <code>inputRef.current</code>". It's React's version of <code>document.querySelector</code>,
+          but scoped to your component.
+        </p>
+
+        <h3>Use 2: remembering a value without re-rendering</h3>
+        <p>
+          A stopwatch needs to remember its interval ID so it can stop it later. The ID is never
+          shown on screen, so it doesn't belong in state:
+        </p>
+
+        <div class="code-example">
+          <div class="example-label">A stopwatch</div>
+          <pre><code class="language-jsx">import { useState, useRef, useEffect } from 'react';
+
+function App() {
+  const [seconds, setSeconds] = useState(0);
+  const [running, setRunning] = useState(false);
+  const intervalRef = useRef(null);
+
+  function start() {
+    if (running) return;
+    setRunning(true);
+    intervalRef.current = setInterval(() =&gt; {
+      setSeconds(s =&gt; s + 0.1);
+    }, 100);
+  }
+
+  function stop() {
+    clearInterval(intervalRef.current);
+    setRunning(false);
+  }
+
+  function reset() {
+    stop();
+    setSeconds(0);
+  }
+
+  // Stop the interval if the component is removed
+  useEffect(() =&gt; () =&gt; clearInterval(intervalRef.current), []);
+
+  return (
+    &lt;div&gt;
+      &lt;p style={{ fontSize: 40, margin: 0, fontVariantNumeric: 'tabular-nums' }}&gt;
+        {seconds.toFixed(1)}s
+      &lt;/p&gt;
+      &lt;button onClick={start} disabled={running}&gt;Start&lt;/button&gt;{' '}
+      &lt;button onClick={stop} disabled={!running}&gt;Stop&lt;/button&gt;{' '}
+      &lt;button onClick={reset}&gt;Reset&lt;/button&gt;
+    &lt;/div&gt;
+  );
+}</code></pre>
+        </div>
+
+        <table>
+          <thead>
+            <tr>
+              <th scope="col"></th>
+              <th scope="col"><code>useState</code></th>
+              <th scope="col"><code>useRef</code></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Remembers between renders</td><td>✅</td><td>✅</td></tr>
+            <tr><td>Changing it re-renders</td><td>✅ Yes</td><td>❌ No</td></tr>
+            <tr><td>How to change</td><td><code>setValue(x)</code></td><td><code>ref.current = x</code></td></tr>
+            <tr><td>Use for</td><td>Anything shown on screen</td><td>DOM elements, timer IDs, previous values</td></tr>
+          </tbody>
+        </table>
+
+        <div class="info-box warning">
+          <div class="info-box-title">⚠️ Don't read or write <code>ref.current</code> during rendering</div>
+          <p>
+            Use refs inside event handlers and effects. If a value should appear on screen, it
+            should be state.
+          </p>
+        </div>
+
+        <h2>Custom hooks: reuse your logic</h2>
+        <p>
+          The window-width code above is useful in many components. Instead of copying it, move
+          it into a <strong>custom hook</strong>: a function whose name starts with
+          <code>use</code> and that calls other hooks.
+        </p>
+
+        <div class="code-example">
+          <div class="example-label">useLocalStorage: state that survives a page reload</div>
+          <pre><code class="language-jsx">import { useState, useEffect } from 'react';
+
+// A custom hook: works like useState, but saves the value in localStorage
+function useLocalStorage(key, initialValue) {
+  const [value, setValue] = useState(() =&gt; {
+    const saved = localStorage.getItem(key);
+    return saved !== null ? JSON.parse(saved) : initialValue;
+  });
+
+  useEffect(() =&gt; {
+    localStorage.setItem(key, JSON.stringify(value));
+  }, [key, value]);
+
+  return [value, setValue];
+}
+
+function App() {
+  const [name, setName] = useLocalStorage('demo-name', '');
+  const [theme, setTheme] = useLocalStorage('demo-theme', 'light');
+
+  return (
+    &lt;div style={{ background: theme === 'dark' ? '#0f172a' : '#f8fafc', color: theme === 'dark' ? 'white' : 'black', padding: 16, borderRadius: 8 }}&gt;
+      &lt;input value={name} onChange={(e) =&gt; setName(e.target.value)} placeholder="Your name" /&gt;{' '}
+      &lt;button onClick={() =&gt; setTheme(theme === 'dark' ? 'light' : 'dark')}&gt;Toggle theme&lt;/button&gt;
+      &lt;p&gt;Hi {name || '…'}! Type something, then press &lt;em&gt;Run&lt;/em&gt; again: it's remembered.&lt;/p&gt;
+    &lt;/div&gt;
+  );
+}</code></pre>
+        </div>
+
+        <p>A few things to notice:</p>
+        <ul>
+          <li><code>App</code> uses <code>useLocalStorage</code> exactly like <code>useState</code>. The details are hidden inside.</li>
+          <li>Each call has its <strong>own</strong> state. Hooks share <em>logic</em>, not data.</li>
+          <li><code>useState(() =&gt; ...)</code> with a function means "compute the initial value only once", useful when it's expensive (like reading localStorage).</li>
+        </ul>
+
+        <h2>Other hooks you'll meet</h2>
+        <p>You now know the hooks that cover most everyday code. Here are others you'll meet later; no need to learn them yet:</p>
+
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Hook</th>
+              <th scope="col">What it's for</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>useContext</code></td><td>Read shared data without passing props through every level. Next lessons: <a href="react-hooks-usecontext.html">useContext</a> and <a href="react-context.html">Context API</a></td></tr>
+            <tr><td><code>useReducer</code></td><td>Like <code>useState</code>, for complex state with many kinds of updates</td></tr>
+            <tr><td><code>useMemo</code></td><td>Remember the result of an expensive calculation between renders</td></tr>
+            <tr><td><code>useCallback</code></td><td>Remember a function between renders (a performance tool)</td></tr>
+            <tr><td><code>useId</code></td><td>Generate unique IDs, e.g. for connecting labels and inputs</td></tr>
+          </tbody>
+        </table>
+
+        <h2>🏋️ Exercise: a countdown timer</h2>
+        <div class="info-box tip">
+          <div class="info-box-title">Your task</div>
+          <ol>
+            <li>A number input where the user sets the seconds (default 10).</li>
+            <li>A "Start" button that counts down to 0, once per second, using <code>useEffect</code> with <code>setInterval</code> or <code>setTimeout</code>.</li>
+            <li>When it reaches 0, stop and show "⏰ Time's up!".</li>
+            <li>Update <code>document.title</code> with the remaining seconds.</li>
+            <li>A "Pause" button. Make sure no interval keeps running when paused (cleanup!).</li>
+          </ol>
+          <p>Hint: keep <code>secondsLeft</code> and <code>isRunning</code> in state, and list both in the effect's dependency array.</p>
+        </div>
+
+        <div class="code-example">
+          <div class="example-label">Starter</div>
+          <pre><code class="language-jsx">import { useState, useEffect } from 'react';
+
+function App() {
+  const [secondsLeft, setSecondsLeft] = useState(10);
+  const [isRunning, setIsRunning] = useState(false);
+
+  useEffect(() =&gt; {
+    // tick only while running, and clean up the timer
+  }, [isRunning, secondsLeft]);
+
+  return (
+    &lt;div&gt;
+      &lt;p style={{ fontSize: 40 }}&gt;{secondsLeft}&lt;/p&gt;
+      {/* input + buttons here */}
+    &lt;/div&gt;
+  );
+}</code></pre>
+        </div>
+
+        <details>
+          <summary>Show a possible solution</summary>
+
+        <div class="code-example">
+          <div class="example-label">Solution</div>
+          <pre><code class="language-jsx">import { useState, useEffect } from 'react';
+
+function App() {
+  const [startValue, setStartValue] = useState(10);
+  const [secondsLeft, setSecondsLeft] = useState(10);
+  const [isRunning, setIsRunning] = useState(false);
+
+  useEffect(() =&gt; {
+    if (!isRunning) return; // paused: nothing to do, nothing to clean up
+    if (secondsLeft === 0) {
+      setIsRunning(false);   // finished
+      return;
+    }
+
+    // Wait one second, then remove one second. Changing secondsLeft
+    // re-runs this effect, which schedules the next tick.
+    const id = setTimeout(() =&gt; setSecondsLeft(secondsLeft - 1), 1000);
+    return () =&gt; clearTimeout(id); // pausing cancels the pending tick
+  }, [isRunning, secondsLeft]);
+
+  useEffect(() =&gt; {
+    document.title = secondsLeft &gt; 0 ? `⏳ ${secondsLeft}s` : "⏰ Time's up!";
+  }, [secondsLeft]);
+
+  function handleStart() {
+    if (secondsLeft === 0) setSecondsLeft(startValue);
+    setIsRunning(true);
+  }
+
+  return (
+    &lt;div&gt;
+      &lt;label&gt;
+        Seconds:{' '}
+        &lt;input
+          type="number" min="1" value={startValue} disabled={isRunning} style={{ width: 70 }}
+          onChange={(e) =&gt; {
+            const n = Number(e.target.value);
+            setStartValue(n);
+            setSecondsLeft(n);
+          }}
+        /&gt;
+      &lt;/label&gt;
+      &lt;p style={{ fontSize: 40, margin: '8px 0' }}&gt;
+        {secondsLeft === 0 ? "⏰ Time's up!" : secondsLeft}
+      &lt;/p&gt;
+      {isRunning
+        ? &lt;button onClick={() =&gt; setIsRunning(false)}&gt;Pause&lt;/button&gt;
+        : &lt;button onClick={handleStart}&gt;Start&lt;/button&gt;}
+    &lt;/div&gt;
+  );
+}</code></pre>
+        </div>
+        </details>
+
+        <h2>Summary</h2>
+        <ul>
+          <li>Hooks start with <code>use</code>; call them only at the top level of components or custom hooks.</li>
+          <li><code>useEffect(fn, deps)</code> runs side effects after render: fetching, timers, listeners, <code>document.title</code>.</li>
+          <li><code>[]</code> = once; <code>[a, b]</code> = when <code>a</code> or <code>b</code> changes. List everything the effect uses.</li>
+          <li>Return a cleanup function to stop timers and remove listeners.</li>
+          <li>Don't use effects for values you can calculate during render.</li>
+          <li><code>useRef</code> holds DOM elements or values that shouldn't trigger a re-render.</li>
+          <li>Custom hooks (<code>useSomething</code>) let you reuse stateful logic between components.</li>
+        </ul>
+
+        <h2>Further reading</h2>
+        <ul>
+          <li><a href="https://react.dev/reference/react/hooks" target="_blank" rel="noopener">react.dev: Built-in React Hooks</a></li>
+          <li><a href="https://react.dev/learn/synchronizing-with-effects" target="_blank" rel="noopener">react.dev: Synchronizing with Effects</a></li>
+          <li><a href="https://react.dev/learn/you-might-not-need-an-effect" target="_blank" rel="noopener">react.dev: You Might Not Need an Effect</a></li>
+          <li><a href="https://react.dev/learn/reusing-logic-with-custom-hooks" target="_blank" rel="noopener">react.dev: Reusing Logic with Custom Hooks</a></li>
+        </ul>
+
+
         <div class="page-navigation">
-          <a href="../index.html" class="nav-button">← Back to Dashboard</a>
+          <a href="react-forms.html" class="nav-button">← Forms in React</a>
+          <a href="react-hooks-usecontext.html" class="nav-button">useContext Hook →</a>
         </div>
 
       </div>
@@ -60,7 +653,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-css.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-jsx.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-json.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
   <script src="assets/script.js"></script>
 </body>
 </html>
