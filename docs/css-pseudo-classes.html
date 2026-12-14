@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CSS Pseudo-Classes - Frontend Course</title>
+  <title>Pseudo-Classes &amp; Pseudo-Elements - Frontend Course</title>
   <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-okaidia.min.css" rel="stylesheet" />
   <link rel="stylesheet" href="assets/style.css">
   <link rel="icon" href="../favicon.ico">
@@ -529,12 +529,12 @@
 <body>
   <div class="docs-container">
 
-    <nav class="sidebar" data-current-title="CSS Pseudo-Classes"></nav>
+    <nav class="sidebar" data-current-title="Pseudo-Classes &amp; Elements"></nav>
 
     <main class="main-content">
       <div class="content-wrapper">
 
-        <h1>🎯 CSS Pseudo-Classes</h1>
+        <h1>🎯 Pseudo-Classes &amp; Pseudo-Elements</h1>
 
         <p>
           Pseudo-classes let you style elements based on their <strong>state</strong>,
@@ -682,8 +682,8 @@ nav a:hover {
             <div class="info-box-title">📝 :active vs :hover order</div>
             <p>
               When writing both, put <code>:hover</code> before <code>:active</code>.
-              <code>:active</code> is more specific in time, so it should come last
-              to win the cascade.
+              Both selectors have the same specificity, so the one written <em>last</em> wins.
+              A pressed button is also hovered, so <code>:active</code> must come last to show.
             </p>
           </div>
         </div>
@@ -724,7 +724,7 @@ nav a:hover {
 
         <!-- :focus-visible -->
         <div class="pseudo-row">
-          <h3><span class="pseudo-tag">:focus-visible</span> Keyboard focus only</h3>
+          <h3 id="focus-visible"><span class="pseudo-tag">:focus-visible</span> Keyboard focus only</h3>
           <p>
             Like <code>:focus</code>, but it only applies when the browser determines
             the user is navigating by keyboard (Tab, arrow keys). Mouse clicks on buttons
@@ -770,7 +770,7 @@ nav a:hover {
         <!-- ============================================================
              SECTION 2 — FORM & INPUT STATE
         ============================================================= -->
-        <h2>2. Form & Input State Pseudo-Classes</h2>
+        <h2 id="form-states">2. Form & Input State Pseudo-Classes</h2>
         <p class="section-intro">
           CSS can read the state of form elements directly — no JavaScript needed
           for basic visual feedback on validation, required fields, and disabled states.
@@ -879,7 +879,7 @@ input:enabled:hover {
 
         <!-- :required / :valid / :invalid -->
         <div class="pseudo-row">
-          <h3>
+          <h3 id="validation">
             <span class="pseudo-tag">:required</span>
             <span class="pseudo-tag">:valid</span>
             <span class="pseudo-tag">:invalid</span>
@@ -1100,8 +1100,8 @@ input:not(:disabled):hover {
   border-color: #4a90e2;
 }
 
-/* Multiple exclusions (modern CSS) */
-p:not(.intro):not(.note) {
+/* Multiple exclusions: :not() accepts a list */
+p:not(.intro, .note) {
   color: #555;
 }</code></pre>
           </div>
@@ -1311,9 +1311,95 @@ h2:has(+ p) {
 
 
         <!-- ============================================================
-             SECTION 6 — COMMON MISTAKES
+             SECTION 6 — PSEUDO-ELEMENTS
         ============================================================= -->
-        <h2>6. Common Mistakes</h2>
+        <h2 id="pseudo-elements">6. Pseudo-Elements: ::before, ::after and friends</h2>
+
+        <p>
+          A pseudo-element styles a <em>part</em> of an element, or adds decorative content that isn't in the HTML.
+          The most used pair is <code>::before</code> and <code>::after</code>: they create an extra box as the
+          first / last child of the element. They only appear when the <code>content</code> property is set
+          (even to an empty string).
+        </p>
+
+        <div class="code-example">
+          <pre><code class="language-html">&lt;style&gt;
+  body { font-family: system-ui, sans-serif; padding: 1rem; }
+
+  /* 1. Add text or an icon before/after the content */
+  .required::after {
+    content: " *";
+    color: crimson;
+  }
+
+  /* 2. A purely decorative shape: an underline that grows on hover */
+  .fancy-link {
+    position: relative;          /* the ::after is positioned against this */
+    color: #4a3aff;
+    text-decoration: none;
+  }
+  .fancy-link::after {
+    content: "";                 /* empty, but required! */
+    position: absolute;
+    left: 0;
+    bottom: -3px;
+    width: 100%;
+    height: 2px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.25s ease;
+  }
+  .fancy-link:hover::after,
+  .fancy-link:focus-visible::after {
+    transform: scaleX(1);
+  }
+
+  /* 3. Style parts of an element */
+  li::marker        { color: #4a3aff; }          /* the bullet */
+  p::first-letter   { font-size: 2em; font-weight: bold; }
+  ::selection       { background: gold; }        /* selected text */
+  input::placeholder { color: #999; font-style: italic; }
+&lt;/style&gt;
+
+&lt;label class="required"&gt;Email&lt;/label&gt;
+&lt;p&gt;Hover this &lt;a href="#" class="fancy-link"&gt;fancy link&lt;/a&gt; to see the ::after line grow.&lt;/p&gt;
+&lt;ul&gt;&lt;li&gt;Purple bullet&lt;/li&gt;&lt;li&gt;Another one&lt;/li&gt;&lt;/ul&gt;
+&lt;input placeholder="Placeholder text"&gt;</code></pre>
+        </div>
+
+        <table>
+          <thead>
+            <tr><th>Pseudo-element</th><th>Targets</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>::before</code> / <code>::after</code></td><td>Generated box at the start / end of the element (needs <code>content</code>)</td></tr>
+            <tr><td><code>::marker</code></td><td>The bullet or number of a list item</td></tr>
+            <tr><td><code>::placeholder</code></td><td>Placeholder text of an input</td></tr>
+            <tr><td><code>::selection</code></td><td>Text the user has selected</td></tr>
+            <tr><td><code>::first-letter</code> / <code>::first-line</code></td><td>First letter / line of a block of text (drop caps)</td></tr>
+            <tr><td><code>::backdrop</code></td><td>The layer behind a <code>&lt;dialog&gt;</code> opened with <code>showModal()</code></td></tr>
+          </tbody>
+        </table>
+
+        <div class="info-box warning">
+          <div class="info-box-title">⚠️ Decoration only</div>
+          <p>Text in <code>content</code> can't be selected or copied and may be skipped by assistive technology.
+          Never put important information there: use it for icons, quotes, counters and shapes.
+          <code>::before</code>/<code>::after</code> also don't work on elements that can't have children, such as
+          <code>&lt;img&gt;</code> and <code>&lt;input&gt;</code>.</p>
+        </div>
+
+        <p>
+          The underline example uses <code>position: absolute</code> (see <a href="css-positioning.html">Positioning</a>)
+          and a <code>transition</code> (see <a href="css-transitions-animations.html">Transitions &amp; Animations</a>).
+        </p>
+
+
+        <!-- ============================================================
+             SECTION 7 — COMMON MISTAKES
+        ============================================================= -->
+        <h2>7. Common Mistakes</h2>
 
         <div class="mistake-grid">
           <div class="mistake-card">
@@ -1341,10 +1427,10 @@ h2:has(+ p) {
             <h4>:nth-child() counting wrong</h4>
             <p>
               <code>:nth-child()</code> counts <em>all</em> children of the parent,
-              not just ones matching the tag. If a <code>ul</code> has an
-              <code>h3</code> as its first child, then
-              <code>li:nth-child(1)</code> won't match anything —
-              the first <code>li</code> is actually child 2.
+              not just ones matching the tag. If an <code>article</code> starts with an
+              <code>h3</code> followed by paragraphs, then
+              <code>p:nth-child(1)</code> won't match anything —
+              the first <code>p</code> is actually child 2.
               Switch to <code>:nth-of-type()</code> in mixed-element parents.
             </p>
           </div>
@@ -1365,9 +1451,9 @@ h2:has(+ p) {
             <p>
               Empty required inputs are technically <code>:invalid</code> as soon
               as the page loads. This means your error styles will show before the
-              user has typed anything. Always use
-              <code>:invalid:not(:placeholder-shown)</code> or
-              <code>:invalid:not(:focus)</code> to wait for user interaction.
+              user has typed anything. Use <code>:user-invalid</code> / <code>:user-valid</code>,
+              which only match after the user has interacted with the field, or the older
+              <code>:invalid:not(:placeholder-shown)</code> trick.
             </p>
           </div>
 
@@ -1403,11 +1489,13 @@ h2:has(+ p) {
             <li><strong>LVHA rule</strong> — link, visited, hover, active — always in this order</li>
             <li><strong>:is() / :where()</strong> — group selectors; <code>:where()</code> has zero specificity for easy overrides</li>
             <li><strong>:has()</strong> — the parent selector; style containers based on their children's state</li>
+            <li><strong>::before / ::after</strong> — decorative generated boxes; they need <code>content</code></li>
+            <li><strong>::marker, ::placeholder, ::selection</strong> — style parts of an element</li>
           </ul>
         </div>
 
         <div class="page-navigation">
-          <a href="css-units.html" class="nav-button">← CSS Units</a>
+          <a href="css-positioning.html" class="nav-button">← Positioning &amp; z-index</a>
           <a href="flexbox.html" class="nav-button">Flexbox →</a>
         </div>
 

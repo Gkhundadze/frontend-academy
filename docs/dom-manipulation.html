@@ -68,26 +68,46 @@ console.<span class="function">log</span>(element); <span class="comment">// &lt
         <h3>querySelector</h3>
 
         <div class="code-example">
-          <pre><code><span class="comment">// Selects first matching element (like CSS selector)</span>
-<span class="keyword">const</span> byClass     = document.<span class="function">querySelector</span>(<span class="string">'.classname'</span>);
-<span class="keyword">const</span> byId        = document.<span class="function">querySelector</span>(<span class="string">'#id'</span>);
-<span class="keyword">const</span> firstDiv    = document.<span class="function">querySelector</span>(<span class="string">'div'</span>);
-<span class="keyword">const</span> activeDiv   = document.<span class="function">querySelector</span>(<span class="string">'div.active'</span>);
-<span class="keyword">const</span> byAttribute = document.<span class="function">querySelector</span>(<span class="string">'[data-id="123"]'</span>);
+          <div class="example-label">HTML</div>
+          <pre><code class="language-html">&lt;div id="id" class="classname"&gt;First div&lt;/div&gt;
+&lt;div class="active"&gt;Active div&lt;/div&gt;
+&lt;button data-id="123"&gt;Button with data-id&lt;/button&gt;</code></pre>
 
-<span class="comment">// Returns null when nothing matches</span>
-console.<span class="function">log</span>(byClass); <span class="comment">// null (no element with class="classname" here)</span></code></pre>
+          <div class="example-label">JavaScript</div>
+          <pre><code class="language-javascript">// Selects first matching element (like CSS selector)
+const byClass     = document.querySelector('.classname');
+const byId        = document.querySelector('#id');
+const firstDiv    = document.querySelector('div');
+const activeDiv   = document.querySelector('div.active');
+const byAttribute = document.querySelector('[data-id="123"]');
+
+console.log(byClass.textContent);     // "First div"
+console.log(activeDiv.textContent);   // "Active div"
+console.log(byAttribute.textContent); // "Button with data-id"
+
+// Returns null when nothing matches
+const missing = document.querySelector('.does-not-exist');
+console.log(missing); // null</code></pre>
         </div>
 
         <h3>querySelectorAll</h3>
 
         <div class="code-example">
-          <pre><code><span class="comment">// Returns ALL matching elements as a NodeList</span>
-<span class="keyword">const</span> elements = document.<span class="function">querySelectorAll</span>(<span class="string">'.item'</span>);
+          <div class="example-label">HTML</div>
+          <pre><code class="language-html">&lt;ul&gt;
+  &lt;li class="item"&gt;Apples&lt;/li&gt;
+  &lt;li class="item"&gt;Bread&lt;/li&gt;
+  &lt;li class="item"&gt;Milk&lt;/li&gt;
+&lt;/ul&gt;</code></pre>
 
-<span class="comment">// Loop through elements</span>
-elements.<span class="function">forEach</span>(element => {
-  console.<span class="function">log</span>(element);
+          <div class="example-label">JavaScript</div>
+          <pre><code class="language-javascript">// Returns ALL matching elements as a NodeList
+const elements = document.querySelectorAll('.item');
+console.log(elements.length); // 3
+
+// Loop through elements
+elements.forEach(element =&gt; {
+  console.log(element.textContent);
 });</code></pre>
         </div>
 
@@ -100,41 +120,69 @@ elements.<span class="function">forEach</span>(element => {
         <h3>Other Selection Methods</h3>
 
         <div class="code-example">
-          <pre><code><span class="comment">// Legacy methods (still useful)</span>
-document.<span class="function">getElementsByClassName</span>(<span class="string">'item'</span>); <span class="comment">// HTMLCollection (live)</span>
-document.<span class="function">getElementsByTagName</span>(<span class="string">'div'</span>);    <span class="comment">// HTMLCollection (live)</span></code></pre>
+          <div class="example-label">HTML</div>
+          <pre><code class="language-html">&lt;div class="item"&gt;First&lt;/div&gt;
+&lt;div class="item"&gt;Second&lt;/div&gt;</code></pre>
+
+          <div class="example-label">JavaScript</div>
+          <pre><code class="language-javascript">// Legacy methods (still useful)
+const byClass = document.getElementsByClassName('item'); // HTMLCollection (live)
+const byTag = document.getElementsByTagName('div');      // HTMLCollection (live)
+console.log(byClass.length, byTag.length); // 2 2
+
+// "Live" means the collection updates by itself when the DOM changes
+const extra = document.createElement('div');
+extra.className = 'item';
+extra.textContent = 'Third';
+document.body.append(extra);
+console.log(byClass.length); // 3 — no need to select again
+
+// querySelectorAll returns a STATIC NodeList (a snapshot)
+const snapshot = document.querySelectorAll('.item');
+document.body.append(extra.cloneNode(true));
+console.log(snapshot.length, byClass.length); // 3 4</code></pre>
         </div>
 
         <h2>Reading Content</h2>
 
         <div class="code-example">
-          <pre><code><span class="keyword">const</span> element = document.<span class="function">querySelector</span>(<span class="string">'#myDiv'</span>);
+          <div class="example-label">HTML</div>
+          <pre><code class="language-html">&lt;div id="myDiv"&gt;Hello &lt;strong&gt;World&lt;/strong&gt;&lt;/div&gt;
+&lt;input value="Initial value"&gt;</code></pre>
 
-<span class="comment">// Get text content (no HTML)</span>
-console.<span class="function">log</span>(element.textContent);
+          <div class="example-label">JavaScript</div>
+          <pre><code class="language-javascript">const element = document.querySelector('#myDiv');
 
-<span class="comment">// Get HTML content (including tags)</span>
-console.<span class="function">log</span>(element.innerHTML);
+// Get text content (no HTML)
+console.log(element.textContent); // "Hello World"
 
-<span class="comment">// Get/set value of input</span>
-<span class="keyword">const</span> input = document.<span class="function">querySelector</span>(<span class="string">'input'</span>);
-console.<span class="function">log</span>(input.value);</code></pre>
+// Get HTML content (including tags)
+console.log(element.innerHTML); // "Hello &lt;strong&gt;World&lt;/strong&gt;"
+
+// Get/set value of input
+const input = document.querySelector('input');
+console.log(input.value); // "Initial value"</code></pre>
         </div>
 
         <h2>Changing Content</h2>
 
         <div class="code-example">
-          <pre><code><span class="keyword">const</span> element = document.<span class="function">querySelector</span>(<span class="string">'#myDiv'</span>);
+          <div class="example-label">HTML</div>
+          <pre><code class="language-html">&lt;div id="myDiv"&gt;Old text&lt;/div&gt;
+&lt;input value="Old value"&gt;</code></pre>
 
-<span class="comment">// Change text (safe, escapes HTML)</span>
-element.textContent = <span class="string">'New text'</span>;
+          <div class="example-label">JavaScript</div>
+          <pre><code class="language-javascript">const element = document.querySelector('#myDiv');
 
-<span class="comment">// Change HTML (can insert HTML tags)</span>
-element.innerHTML = <span class="string">'&lt;strong&gt;Bold text&lt;/strong&gt;'</span>;
+// Change text (safe, escapes HTML)
+element.textContent = 'New text';
 
-<span class="comment">// Change input value</span>
-<span class="keyword">const</span> input = document.<span class="function">querySelector</span>(<span class="string">'input'</span>);
-input.value = <span class="string">'New value'</span>;</code></pre>
+// Change HTML (can insert HTML tags)
+element.innerHTML = '&lt;strong&gt;Bold text&lt;/strong&gt;';
+
+// Change input value
+const input = document.querySelector('input');
+input.value = 'New value';</code></pre>
         </div>
 
         <div class="info-box warning">
@@ -146,28 +194,35 @@ input.value = <span class="string">'New value'</span>;</code></pre>
         <h2>Modifying Attributes</h2>
 
         <div class="code-example">
-          <pre><code><span class="keyword">const</span> img = document.<span class="function">querySelector</span>(<span class="string">'img'</span>);
+          <div class="example-label">HTML</div>
+          <pre><code class="language-html">&lt;img src="https://picsum.photos/id/10/240/140" alt="Forest" title="A forest" width="240" height="140"&gt;
+&lt;p&gt;&lt;a href="#"&gt;A link&lt;/a&gt;&lt;/p&gt;</code></pre>
 
-<span class="comment">// Get attribute</span>
-<span class="keyword">const</span> src = img.<span class="function">getAttribute</span>(<span class="string">'src'</span>);
+          <div class="example-label">JavaScript</div>
+          <pre><code class="language-javascript">const img = document.querySelector('img');
 
-<span class="comment">// Set attribute</span>
-img.<span class="function">setAttribute</span>(<span class="string">'src'</span>, <span class="string">'new-image.jpg'</span>);
-img.<span class="function">setAttribute</span>(<span class="string">'alt'</span>, <span class="string">'New description'</span>);
+// Get attribute
+const src = img.getAttribute('src');
+console.log('Old src:', src);
 
-<span class="comment">// Remove attribute</span>
-img.<span class="function">removeAttribute</span>(<span class="string">'title'</span>);
+// Set attribute
+img.setAttribute('src', 'https://picsum.photos/id/29/240/140');
+img.setAttribute('alt', 'Mountains');
 
-<span class="comment">// Check if attribute exists</span>
-<span class="keyword">if</span> (img.<span class="function">hasAttribute</span>(<span class="string">'alt'</span>)) {
-  console.<span class="function">log</span>(<span class="string">'Has alt text'</span>);
+// Remove attribute
+img.removeAttribute('title');
+console.log('Has title?', img.hasAttribute('title')); // false
+
+// Check if attribute exists
+if (img.hasAttribute('alt')) {
+  console.log('Has alt text:', img.alt);
 }
 
-<span class="comment">// Direct property access (common attributes)</span>
-img.src = <span class="string">'image.jpg'</span>;
-img.alt = <span class="string">'Description'</span>;
-<span class="keyword">const</span> link = document.<span class="function">querySelector</span>(<span class="string">'a'</span>);
-link.href = <span class="string">'https://example.com'</span>;</code></pre>
+// Direct property access (common attributes)
+const link = document.querySelector('a');
+link.href = 'https://example.com';
+link.textContent = 'Now points to example.com';
+console.log(link.href);</code></pre>
         </div>
 
         <h2>Modifying Styles</h2>
@@ -175,39 +230,57 @@ link.href = <span class="string">'https://example.com'</span>;</code></pre>
         <h3>Inline Styles</h3>
 
         <div class="code-example">
-          <pre><code><span class="keyword">const</span> element = document.<span class="function">querySelector</span>(<span class="string">'.box'</span>);
+          <div class="example-label">HTML</div>
+          <pre><code class="language-html">&lt;div class="box"&gt;Styled from JavaScript&lt;/div&gt;</code></pre>
 
-<span class="comment">// Set individual style properties</span>
-element.style.color = <span class="string">'red'</span>;
-element.style.backgroundColor = <span class="string">'blue'</span>; <span class="comment">// Note: camelCase</span>
-element.style.fontSize = <span class="string">'20px'</span>;
-element.style.border = <span class="string">'2px solid black'</span>;
+          <div class="example-label">JavaScript</div>
+          <pre><code class="language-javascript">const element = document.querySelector('.box');
 
-<span class="comment">// Set multiple styles</span>
-element.style.cssText = <span class="string">'color: red; font-size: 20px; border: 2px solid black;'</span>;</code></pre>
+// Set individual style properties
+element.style.color = 'white';
+element.style.backgroundColor = 'royalblue'; // Note: camelCase
+element.style.fontSize = '20px';
+element.style.padding = '16px';
+
+// Read an inline style back
+console.log(element.style.backgroundColor); // "royalblue"
+
+// Set multiple styles at once (REPLACES all inline styles!)
+// element.style.cssText = 'color: red; font-size: 20px; border: 2px solid black;';</code></pre>
         </div>
 
         <h3>CSS Classes (Better!)</h3>
 
         <div class="code-example">
-          <pre><code><span class="keyword">const</span> element = document.<span class="function">querySelector</span>(<span class="string">'.box'</span>);
+          <div class="example-label">HTML</div>
+          <pre><code class="language-html">&lt;style&gt;
+  .box { padding: 16px; border-radius: 8px; background: #e2e8f0; }
+  .active { outline: 3px solid #6366f1; }
+  .dark-mode { background: #1e293b; color: white; }
+&lt;/style&gt;
 
-<span class="comment">// Add class</span>
-element.classList.<span class="function">add</span>(<span class="string">'active'</span>);
+&lt;div class="box hidden"&gt;A box&lt;/div&gt;</code></pre>
 
-<span class="comment">// Remove class</span>
-element.classList.<span class="function">remove</span>(<span class="string">'hidden'</span>);
+          <div class="example-label">JavaScript</div>
+          <pre><code class="language-javascript">const element = document.querySelector('.box');
 
-<span class="comment">// Toggle class (add if absent, remove if present)</span>
-element.classList.<span class="function">toggle</span>(<span class="string">'dark-mode'</span>);
+// Add class
+element.classList.add('active');
 
-<span class="comment">// Check if class exists</span>
-<span class="keyword">if</span> (element.classList.<span class="function">contains</span>(<span class="string">'active'</span>)) {
-  console.<span class="function">log</span>(<span class="string">'Element is active'</span>);
+// Remove class
+element.classList.remove('hidden');
+
+// Toggle class (add if absent, remove if present)
+element.classList.toggle('dark-mode');
+
+// Check if class exists
+if (element.classList.contains('active')) {
+  console.log('Element is active');
 }
 
-<span class="comment">// Add multiple classes</span>
-element.classList.<span class="function">add</span>(<span class="string">'class1'</span>, <span class="string">'class2'</span>, <span class="string">'class3'</span>);</code></pre>
+// Add multiple classes
+element.classList.add('class1', 'class2', 'class3');
+console.log(element.className); // "box active dark-mode class1 class2 class3"</code></pre>
         </div>
 
         <div class="info-box tip">
@@ -216,21 +289,67 @@ element.classList.<span class="function">add</span>(<span class="string">'class1
           then add/remove classes with JavaScript. This keeps styling separate from logic.</p>
         </div>
 
+        <h3 id="classlist-transitions">classList + CSS Transitions</h3>
+
+        <p>The most common UI pattern: CSS describes <em>both</em> states and the
+        <code>transition</code> between them; JavaScript only toggles a class. The browser animates the change.</p>
+
+        <div class="code-example">
+          <div class="example-label">HTML</div>
+          <pre><code class="language-html">&lt;style&gt;
+  .panel {
+    max-width: 320px;
+    padding: 16px;
+    border-radius: 8px;
+    background: #eef2ff;
+    opacity: 0;
+    transform: translateY(-10px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+  }
+  .panel.is-open {
+    opacity: 1;
+    transform: translateY(0);
+  }
+&lt;/style&gt;
+
+&lt;button id="toggle"&gt;Toggle panel&lt;/button&gt;
+&lt;div class="panel"&gt;Hello! I fade and slide in.&lt;/div&gt;</code></pre>
+
+          <div class="example-label">JavaScript</div>
+          <pre><code class="language-javascript">const button = document.querySelector('#toggle');
+const panel = document.querySelector('.panel');
+
+button.addEventListener('click', () =&gt; {
+  const isOpen = panel.classList.toggle('is-open'); // toggle() returns the new state
+  console.log('Panel open:', isOpen);
+});</code></pre>
+        </div>
+
+        <div class="info-box note">
+          <div class="info-box-title">📝 Learn More</div>
+          <p>How <code>transition</code>, timing functions and <code>@keyframes</code> work is covered in
+          <a href="css-transitions-animations.html#transitions">Transitions &amp; Animations</a>.
+          For a full real-world example of toggling a class, see the
+          <a href="../projects/dark-mode/index.html" target="_blank" rel="noopener">Dark Mode Toggle</a> and
+          <a href="../projects/burger-menu/index.html" target="_blank" rel="noopener">Burger Menu</a> projects.</p>
+        </div>
+
         <h2>Creating Elements</h2>
 
         <div class="code-example">
-          <pre><code><span class="comment">// Create element</span>
-<span class="keyword">const</span> div = document.<span class="function">createElement</span>(<span class="string">'div'</span>);
+          <pre><code class="language-javascript">// Create element
+const div = document.createElement('div');
 
-<span class="comment">// Add content</span>
-div.textContent = <span class="string">'Hello, World!'</span>;
+// Add content
+div.textContent = 'Hello, World!';
 
-<span class="comment">// Add classes/attributes</span>
-div.classList.<span class="function">add</span>(<span class="string">'box'</span>);
-div.<span class="function">setAttribute</span>(<span class="string">'data-id'</span>, <span class="string">'123'</span>);
+// Add classes/attributes
+div.classList.add('box');
+div.setAttribute('data-id', '123');
 
-<span class="comment">// Add to page</span>
-document.body.<span class="function">appendChild</span>(div);</code></pre>
+// Add to page
+document.body.appendChild(div);
+console.log(div.outerHTML); // &lt;div class="box" data-id="123"&gt;Hello, World!&lt;/div&gt;</code></pre>
         </div>
 
         <h2>Adding/Removing Elements</h2>
@@ -238,71 +357,121 @@ document.body.<span class="function">appendChild</span>(div);</code></pre>
         <h3>appendChild</h3>
 
         <div class="code-example">
-          <pre><code><span class="keyword">const</span> parent = document.<span class="function">querySelector</span>(<span class="string">'.container'</span>);
-<span class="keyword">const</span> child = document.<span class="function">createElement</span>(<span class="string">'div'</span>);
+          <div class="example-label">HTML</div>
+          <pre><code class="language-html">&lt;div class="container"&gt;
+  &lt;div&gt;Existing child&lt;/div&gt;
+&lt;/div&gt;</code></pre>
 
-<span class="comment">// Add to end of parent</span>
-parent.<span class="function">appendChild</span>(child);</code></pre>
+          <div class="example-label">JavaScript</div>
+          <pre><code class="language-javascript">const parent = document.querySelector('.container');
+const child = document.createElement('div');
+child.textContent = 'Appended child';
+
+// Add to end of parent
+parent.appendChild(child);
+console.log(parent.children.length); // 2</code></pre>
         </div>
 
         <h3>insertBefore</h3>
 
         <div class="code-example">
-          <pre><code><span class="keyword">const</span> parent = document.<span class="function">querySelector</span>(<span class="string">'.container'</span>);
-<span class="keyword">const</span> newChild = document.<span class="function">createElement</span>(<span class="string">'div'</span>);
-newChild.textContent = <span class="string">'New child'</span>;
-<span class="keyword">const</span> existingChild = parent.<span class="function">querySelector</span>(<span class="string">'.existing'</span>); <span class="comment">// must be INSIDE parent</span>
+          <div class="example-label">HTML</div>
+          <pre><code class="language-html">&lt;div class="container"&gt;
+  &lt;div class="existing"&gt;Existing child&lt;/div&gt;
+&lt;/div&gt;</code></pre>
 
-<span class="comment">// Insert before existing child</span>
-parent.<span class="function">insertBefore</span>(newChild, existingChild);</code></pre>
+          <div class="example-label">JavaScript</div>
+          <pre><code class="language-javascript">const parent = document.querySelector('.container');
+const newChild = document.createElement('div');
+newChild.textContent = 'New child';
+const existingChild = parent.querySelector('.existing'); // must be INSIDE parent
+
+// Insert before existing child
+parent.insertBefore(newChild, existingChild);</code></pre>
         </div>
 
         <h3>Modern Methods</h3>
 
         <div class="code-example">
-          <pre><code><span class="keyword">const</span> element = document.<span class="function">querySelector</span>(<span class="string">'.box'</span>);
-<span class="keyword">const</span> newElement = document.<span class="function">createElement</span>(<span class="string">'div'</span>);
+          <div class="example-label">HTML</div>
+          <pre><code class="language-html">&lt;div class="box" style="padding: 8px; border: 2px solid #6366f1;"&gt;
+  The .box element
+&lt;/div&gt;</code></pre>
 
-<span class="comment">// Insert at different positions</span>
-element.<span class="function">before</span>(newElement);  <span class="comment">// Before element</span>
-element.<span class="function">after</span>(newElement);   <span class="comment">// After element</span>
-element.<span class="function">prepend</span>(newElement); <span class="comment">// First child</span>
-element.<span class="function">append</span>(newElement);  <span class="comment">// Last child</span></code></pre>
+          <div class="example-label">JavaScript</div>
+          <pre><code class="language-javascript">const element = document.querySelector('.box');
+
+// Each method takes elements OR plain strings
+element.before('⬆️ before()');   // Before element
+element.after('⬇️ after()');     // After element
+element.prepend('▶️ prepend() '); // First child (inside)
+element.append(' append() ◀️');  // Last child (inside)
+
+// ⚠️ One element can only be in ONE place:
+// inserting the same node again MOVES it, it doesn't copy it
+const badge = document.createElement('strong');
+badge.textContent = ' [badge]';
+element.before(badge);
+element.append(badge); // moved inside — it's no longer before the box</code></pre>
         </div>
 
         <h3>Removing Elements</h3>
 
         <div class="code-example">
-          <pre><code><span class="keyword">const</span> element = document.<span class="function">querySelector</span>(<span class="string">'.box'</span>);
+          <div class="example-label">HTML</div>
+          <pre><code class="language-html">&lt;div class="box"&gt;I will be removed with remove()&lt;/div&gt;
+&lt;div&gt;
+  &lt;div class="old-box"&gt;I will be removed with removeChild()&lt;/div&gt;
+&lt;/div&gt;
+&lt;p&gt;Only this paragraph stays.&lt;/p&gt;</code></pre>
 
-<span class="comment">// Modern way (remove itself)</span>
-element.<span class="function">remove</span>();
+          <div class="example-label">JavaScript</div>
+          <pre><code class="language-javascript">const element = document.querySelector('.box');
 
-<span class="comment">// Old way (remove from parent) — shown on a second element,</span>
-<span class="comment">// because after remove() the first one has no parent anymore</span>
-<span class="keyword">const</span> oldBox = document.<span class="function">querySelector</span>(<span class="string">'.old-box'</span>);
-oldBox.parentElement.<span class="function">removeChild</span>(oldBox);</code></pre>
+// Modern way (remove itself)
+element.remove();
+
+// Old way (remove from parent) — shown on a second element,
+// because after remove() the first one has no parent anymore
+const oldBox = document.querySelector('.old-box');
+oldBox.parentElement.removeChild(oldBox);
+
+console.log(document.querySelector('.box'), document.querySelector('.old-box')); // null null</code></pre>
         </div>
 
         <h2>Traversing the DOM</h2>
 
         <div class="code-example">
-          <pre><code><span class="keyword">const</span> element = document.<span class="function">querySelector</span>(<span class="string">'.child'</span>);
+          <div class="example-label">HTML</div>
+          <pre><code class="language-html">&lt;section class="container"&gt;
+  &lt;ul&gt;
+    &lt;li&gt;First&lt;/li&gt;
+    &lt;li class="child"&gt;Second (.child)&lt;/li&gt;
+    &lt;li&gt;Third&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/section&gt;</code></pre>
 
-<span class="comment">// Parent</span>
-<span class="keyword">const</span> parent = element.parentElement;
+          <div class="example-label">JavaScript</div>
+          <pre><code class="language-javascript">const element = document.querySelector('.child');
 
-<span class="comment">// Children</span>
-<span class="keyword">const</span> children = parent.children;         <span class="comment">// HTMLCollection</span>
-<span class="keyword">const</span> firstChild = parent.firstElementChild;
-<span class="keyword">const</span> lastChild = parent.lastElementChild;
+// Parent
+const parent = element.parentElement;
+console.log('parent:', parent.tagName); // UL
 
-<span class="comment">// Siblings</span>
-<span class="keyword">const</span> next = element.nextElementSibling;
-<span class="keyword">const</span> previous = element.previousElementSibling;
+// Children
+const children = parent.children;         // HTMLCollection
+const firstChild = parent.firstElementChild;
+const lastChild = parent.lastElementChild;
+console.log('children:', children.length, '| first:', firstChild.textContent, '| last:', lastChild.textContent);
 
-<span class="comment">// Find closest ancestor matching selector</span>
-<span class="keyword">const</span> container = element.<span class="function">closest</span>(<span class="string">'.container'</span>);</code></pre>
+// Siblings
+const next = element.nextElementSibling;
+const previous = element.previousElementSibling;
+console.log('previous:', previous.textContent, '| next:', next.textContent);
+
+// Find closest ancestor matching selector
+const container = element.closest('.container');
+console.log('closest .container:', container.tagName); // SECTION</code></pre>
         </div>
 
         <h2>Practical Example</h2>

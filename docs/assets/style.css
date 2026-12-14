@@ -431,6 +431,16 @@ body {
   margin: 0 0 2px;
 }
 
+/* Sub-heading inside a Part, e.g. "Styling React" */
+.nav-list .nav-subheading {
+  margin: var(--space-3) 0 var(--space-1);
+  padding: 0 var(--space-3);
+  color: var(--text-muted);
+  font-size: var(--font-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
 .nav-list a {
   display: block;
   padding: 6px var(--space-3);
@@ -1079,6 +1089,12 @@ code *::selection {
 
 .log-log {
   color: var(--code-text);
+}
+
+/* Hints from the runner itself ("no output", "click the preview") */
+.log-info {
+  color: var(--code-comment, #94a3b8);
+  font-style: italic;
 }
 
 .log-error,

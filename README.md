@@ -5,7 +5,8 @@ A complete, hands-on learning path for modern frontend web development. This cou
 ## 📚 Course Overview
 
 This comprehensive course covers:
-- **HTML & CSS**: Structure and styling fundamentals
+- **HTML**: Structure and semantics
+- **CSS**: Styling, layout, responsive design and animation
 - **JavaScript**: Programming basics to advanced concepts
 - **React**: Modern component-based applications
 - **Professional Skills**: Git, deployment, collaboration
@@ -90,19 +91,24 @@ Then open: `http://localhost:8000`
 
 ## 📖 Course Curriculum
 
-### Part 1: HTML & CSS (Weeks 1-5)
+### Part 1: HTML (Weeks 1-2)
 
-Learn the fundamentals of web structure and styling:
+Learn the structure of the web:
 
 - **Week 1**: Web fundamentals, HTML basics, semantic HTML
 - **Week 2**: Forms, inputs, validation
-- **Week 3**: CSS fundamentals, selectors, box model, Flexbox
-- **Week 4**: Responsive design, media queries, CSS Grid
-- **Week 5**: SCSS basics, variables, nesting
+
+### Part 2: CSS (Weeks 3-5)
+
+Style, lay out and animate pages:
+
+- **Week 3**: CSS fundamentals, colors, units, typography, box model, positioning
+- **Week 4**: Pseudo-classes & pseudo-elements, Flexbox, CSS Grid, responsive design, responsive images
+- **Week 5**: Transitions & animations, SCSS, CSS architecture
 
 **Project**: Responsive Landing Page
 
-### Part 2: JavaScript (Weeks 6-11)
+### Part 3: JavaScript (Weeks 6-11)
 
 Master programming and interactivity:
 
@@ -115,7 +121,7 @@ Master programming and interactivity:
 
 **Projects**: Dark Mode Toggle, Burger Menu, Snake Game, Memory Game, Quiz App
 
-### Part 3: React (Weeks 12-18)
+### Part 4: React (Weeks 12-18)
 
 Build modern single-page applications:
 
@@ -123,13 +129,13 @@ Build modern single-page applications:
 - **Week 13**: Props, state, event handling
 - **Week 14**: Rendering lists, keys, conditional rendering
 - **Week 15**: Forms, controlled components, useState
-- **Week 16**: Tailwind CSS integration
-- **Week 17**: Context API, avoiding props drilling
+- **Week 16**: Hooks, Context API, avoiding props drilling, Context best practices
+- **Week 17**: Styling React: CSS files, inline styles, CSS Modules, Tailwind CSS
 - **Week 18**: Final React project
 
 **Projects**: Tic Tac Toe (Movie App and Mini E-commerce coming soon)
 
-### Part 4: Professional Skills (Weeks 19-20)
+### Part 5: Design & Professional Skills (Weeks 19-20)
 
 Industry best practices:
 

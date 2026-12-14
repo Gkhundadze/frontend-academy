@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Transitions &amp; Animations - Frontend Course</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-okaidia.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="icon" href="../favicon.ico">
+</head>
+<body>
+  <div class="docs-container">
+
+    <!-- Shared sidebar (rendered by sidebar.js) -->
+    <nav class="sidebar" data-current-title="Transitions &amp; Animations"></nav>
+
+    <main class="main-content">
+      <div class="content-wrapper">
+
+        <h1>✨ Transitions &amp; Animations</h1>
+
+        <p>
+          Motion helps users understand what changed: a button reacts when pressed, a menu slides in, a card lifts
+          on hover. CSS gives you three tools: <strong>transforms</strong> move, scale and rotate elements,
+          <strong>transitions</strong> animate a change from one state to another, and <strong>keyframe
+          animations</strong> run more complex sequences on their own.
+        </p>
+
+        <div class="info-box note">
+          <div class="info-box-title">📌 Before you start</div>
+          <p>Transitions usually react to state changes such as <code>:hover</code> and <code>:focus-visible</code>
+          (see <a href="css-pseudo-classes.html">Pseudo-Classes &amp; Elements</a>). Every example with a
+          <strong>Run</strong> button can be edited and run again.</p>
+        </div>
+
+        <h2 id="transform">Transforms</h2>
+
+        <p>
+          <code>transform</code> changes how an element is <em>drawn</em> without affecting the layout: the
+          surrounding elements don't move.
+        </p>
+
+        <div class="code-example">
+          <pre><code class="language-html">&lt;style&gt;
+  body { font-family: system-ui, sans-serif; display: flex; gap: 24px; padding: 30px; flex-wrap: wrap; }
+  .box {
+    width: 90px; height: 90px;
+    display: grid; place-items: center;
+    background: #c7d2fe; border-radius: 8px; font-size: 0.8rem; text-align: center;
+  }
+  .translate { transform: translate(20px, -10px); }  /* move right 20px, up 10px */
+  .scale     { transform: scale(1.2); }              /* 120% size */
+  .rotate    { transform: rotate(15deg); }
+  .skew      { transform: skewX(-10deg); }
+  .combo     { transform: translateY(-10px) rotate(-8deg) scale(0.9); }  /* applied right to left */
+&lt;/style&gt;
+
+&lt;div class="box translate"&gt;translate&lt;/div&gt;
+&lt;div class="box scale"&gt;scale&lt;/div&gt;
+&lt;div class="box rotate"&gt;rotate&lt;/div&gt;
+&lt;div class="box skew"&gt;skewX&lt;/div&gt;
+&lt;div class="box combo"&gt;combined&lt;/div&gt;</code></pre>
+        </div>
+
+        <div class="info-box tip">
+          <div class="info-box-title">💡 transform-origin and the individual properties</div>
+          <p><code>transform-origin</code> sets the point it rotates and scales around (default: the center), e.g.
+          <code>transform-origin: top left;</code>. Modern CSS also has separate <code>translate</code>,
+          <code>rotate</code> and <code>scale</code> properties, so one can change without overwriting the others:
+          <code>.card:hover { scale: 1.05; }</code> keeps an existing <code>rotate: 3deg</code>.</p>
+        </div>
+
+        <h2 id="transitions">Transitions</h2>
+
+        <p>
+          Without a transition, a change (for example on <code>:hover</code>) happens instantly. A transition
+          animates between the old and the new value. Put it on the <strong>base</strong> state, so it runs in both
+          directions:
+        </p>
+
+        <div class="code-example">
+          <pre><code class="language-html">&lt;style&gt;
+  .btn {
+    padding: 12px 22px;
+    border: none;
+    border-radius: 8px;
+    background: #4f46e5;
+    color: white;
+    font: 600 1rem system-ui, sans-serif;
+    cursor: pointer;
+    /* property  duration  timing-function */
+    transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .btn:hover {
+    background: #4338ca;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgb(79 70 229 / 35%);
+  }
+  .btn:active {
+    transform: translateY(0);
+    box-shadow: none;
+  }
+&lt;/style&gt;
+
+&lt;button class="btn"&gt;Hover and click me&lt;/button&gt;</code></pre>
+        </div>
+
+        <table>
+          <thead>
+            <tr><th scope="col">Property</th><th scope="col">What it sets</th><th scope="col">Example</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>transition-property</code></td><td>Which properties animate</td><td><code>opacity</code>, <code>transform</code>, <code>all</code></td></tr>
+            <tr><td><code>transition-duration</code></td><td>How long</td><td><code>0.2s</code>, <code>300ms</code></td></tr>
+            <tr><td><code>transition-timing-function</code></td><td>The speed curve</td><td><code>ease</code>, <code>ease-out</code>, <code>linear</code></td></tr>
+            <tr><td><code>transition-delay</code></td><td>Wait before starting</td><td><code>0.1s</code></td></tr>
+          </tbody>
+        </table>
+
+        <div class="info-box warning">
+          <div class="info-box-title">⚠️ Avoid <code>transition: all</code></div>
+          <p>It animates every property that changes, including ones you didn't intend (and layout properties that are
+          slow to animate). List the properties you mean.</p>
+        </div>
+
+        <h3 id="timing">Timing functions</h3>
+
+        <div class="code-example">
+          <pre><code class="language-html">&lt;style&gt;
+  body { font-family: system-ui, sans-serif; padding: 1rem; }
+  .track { margin: 8px 0; background: #f1f5f9; border-radius: 6px; }
+  .dot {
+    width: 110px; padding: 6px; border-radius: 6px;
+    background: #6366f1; color: white; font-size: 0.8rem;
+    transition: transform 1.2s;
+  }
+  .demo:hover .dot { transform: translateX(220px); }
+  .linear   { transition-timing-function: linear; }
+  .ease     { transition-timing-function: ease; }
+  .ease-in  { transition-timing-function: ease-in; }
+  .ease-out { transition-timing-function: ease-out; }
+  .bounce   { transition-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1); }
+&lt;/style&gt;
+
+&lt;div class="demo"&gt;
+  &lt;p&gt;&lt;strong&gt;Hover this area&lt;/strong&gt; and compare the curves:&lt;/p&gt;
+  &lt;div class="track"&gt;&lt;div class="dot linear"&gt;linear&lt;/div&gt;&lt;/div&gt;
+  &lt;div class="track"&gt;&lt;div class="dot ease"&gt;ease (default)&lt;/div&gt;&lt;/div&gt;
+  &lt;div class="track"&gt;&lt;div class="dot ease-in"&gt;ease-in&lt;/div&gt;&lt;/div&gt;
+  &lt;div class="track"&gt;&lt;div class="dot ease-out"&gt;ease-out&lt;/div&gt;&lt;/div&gt;
+  &lt;div class="track"&gt;&lt;div class="dot bounce"&gt;cubic-bezier&lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+        </div>
+
+        <ul>
+          <li><code>ease-out</code> (fast start, soft stop) feels responsive: good for things that <em>appear</em> or react to the user.</li>
+          <li><code>ease-in</code> (slow start) suits things that <em>leave</em> the screen.</li>
+          <li><code>linear</code> looks mechanical, except for spinners and progress.</li>
+        </ul>
+
+        <div class="info-box tip">
+          <div class="info-box-title">💡 How long?</div>
+          <p>Small UI feedback (hover, press): <strong>100–200ms</strong>. Elements entering or moving across the
+          screen (menus, modals): <strong>200–400ms</strong>. Longer than half a second feels slow.</p>
+        </div>
+
+        <h2 id="performance">What to Animate (Performance)</h2>
+
+        <p>
+          Animating <code>width</code>, <code>height</code>, <code>top</code> or <code>margin</code> forces the browser
+          to recalculate the layout on every frame, which can stutter. <code>transform</code> and <code>opacity</code>
+          are handled by the GPU and stay smooth at 60fps:
+        </p>
+
+        <div class="code-example">
+          <pre><code class="language-css">/* ❌ Animates layout: janky on slow devices */
+.panel        { left: -300px; transition: left 0.3s; }
+.panel.open   { left: 0; }
+
+/* ✅ Same effect with transform: smooth */
+.panel        { transform: translateX(-100%); transition: transform 0.3s ease-out; }
+.panel.open   { transform: translateX(0); }</code></pre>
+        </div>
+
+        <h2 id="keyframes">Keyframe Animations</h2>
+
+        <p>
+          Transitions need a trigger and only go from A to B. With <code>@keyframes</code> you define a sequence of
+          steps that can start by itself, repeat and alternate:
+        </p>
+
+        <div class="code-example">
+          <pre><code class="language-html">&lt;style&gt;
+  body { font-family: system-ui, sans-serif; display: flex; gap: 40px; align-items: center; padding: 30px; }
+
+  /* 1. Define the steps */
+  @keyframes spin {
+    to { transform: rotate(360deg); }      /* "from" is the current state */
+  }
+  @keyframes pulse {
+    0%, 100% { transform: scale(1);   opacity: 1; }
+    50%      { transform: scale(1.15); opacity: 0.6; }
+  }
+
+  /* 2. Apply them: name  duration  timing  iterations */
+  .spinner {
+    width: 40px; height: 40px;
+    border: 4px solid #e0e7ff;
+    border-top-color: #4f46e5;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+  }
+  .heart {
+    font-size: 2.5rem;
+    animation: pulse 1.2s ease-in-out infinite;
+  }
+&lt;/style&gt;
+
+&lt;div class="spinner" role="status" aria-label="Loading"&gt;&lt;/div&gt;
+&lt;div class="heart" aria-hidden="true"&gt;❤️&lt;/div&gt;</code></pre>
+        </div>
+
+        <table>
+          <thead>
+            <tr><th scope="col">Property</th><th scope="col">Meaning</th><th scope="col">Example</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>animation-name</code></td><td>Which <code>@keyframes</code> to run</td><td><code>spin</code></td></tr>
+            <tr><td><code>animation-duration</code></td><td>Length of one cycle</td><td><code>0.8s</code></td></tr>
+            <tr><td><code>animation-timing-function</code></td><td>Speed curve</td><td><code>linear</code></td></tr>
+            <tr><td><code>animation-delay</code></td><td>Wait before starting</td><td><code>0.2s</code></td></tr>
+            <tr><td><code>animation-iteration-count</code></td><td>How many times</td><td><code>3</code>, <code>infinite</code></td></tr>
+            <tr><td><code>animation-direction</code></td><td>Play backwards / back and forth</td><td><code>alternate</code></td></tr>
+            <tr><td><code>animation-fill-mode</code></td><td>Keep the first/last frame before/after running</td><td><code>both</code>, <code>forwards</code></td></tr>
+            <tr><td><code>animation-play-state</code></td><td>Pause and resume</td><td><code>paused</code></td></tr>
+          </tbody>
+        </table>
+
+        <h3 id="entrance">Entrance animation with fill-mode and delays</h3>
+
+        <div class="code-example">
+          <pre><code class="language-html">&lt;style&gt;
+  body { font-family: system-ui, sans-serif; padding: 1rem; }
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .card {
+    padding: 14px; margin-bottom: 10px; border-radius: 8px; background: #eef2ff;
+    /* both = hidden BEFORE it starts (during the delay) and stays visible after */
+    animation: fade-up 0.5s ease-out both;
+  }
+  .card:nth-child(2) { animation-delay: 0.15s; }
+  .card:nth-child(3) { animation-delay: 0.3s; }
+&lt;/style&gt;
+
+&lt;div class="card"&gt;First card&lt;/div&gt;
+&lt;div class="card"&gt;Second card&lt;/div&gt;
+&lt;div class="card"&gt;Third card (click Run again to replay)&lt;/div&gt;</code></pre>
+        </div>
+
+        <h3 id="skeleton">Loading skeleton</h3>
+
+        <div class="code-example">
+          <pre><code class="language-html">&lt;style&gt;
+  @keyframes shimmer {
+    to { background-position: -200% 0; }
+  }
+  .skeleton {
+    height: 16px;
+    margin: 10px 0;
+    border-radius: 4px;
+    background: linear-gradient(90deg, #e5e7eb 25%, #f3f4f6 50%, #e5e7eb 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.4s linear infinite;
+  }
+  .skeleton.short { width: 60%; }
+&lt;/style&gt;
+
+&lt;div class="skeleton"&gt;&lt;/div&gt;
+&lt;div class="skeleton"&gt;&lt;/div&gt;
+&lt;div class="skeleton short"&gt;&lt;/div&gt;</code></pre>
+        </div>
+
+        <h2 id="transition-vs-animation">Transition or Animation?</h2>
+
+        <table>
+          <thead>
+            <tr><th scope="col"></th><th scope="col">Transition</th><th scope="col">Keyframe animation</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Starts</td><td>When a property value changes (hover, a class added by JS)</td><td>As soon as it's applied, or after a delay</td></tr>
+            <tr><td>Steps</td><td>Two: from the old value to the new one</td><td>As many as you want (0%, 30%, 100%…)</td></tr>
+            <tr><td>Repeats</td><td>No</td><td>Yes (<code>infinite</code>)</td></tr>
+            <tr><td>Use for</td><td>Hover/focus effects, opening menus, toggles</td><td>Spinners, attention effects, entrance sequences</td></tr>
+          </tbody>
+        </table>
+
+        <p>
+          With JavaScript you usually just toggle a class (<code>element.classList.toggle('open')</code>) and let a CSS
+          transition do the animation. You'll do exactly that in the
+          <a href="../projects/burger-menu/index.html" target="_blank" rel="noopener">Burger Menu</a> project
+          (see the live demo in <a href="dom-manipulation.html#classlist-transitions">DOM Manipulation → classList + CSS Transitions</a>).
+        </p>
+
+        <h2 id="modern-animation">🆕 Modern Animation Features</h2>
+
+        <p>
+          Everything above works in every browser and remains the basis. The features below solve problems that used
+          to need JavaScript or hacks. Each is shown next to the classic approach it replaces.
+        </p>
+
+        <h3 id="starting-style">Animating in from <code>display: none</code>: <code>@starting-style</code></h3>
+
+        <p>
+          A transition needs a "before" and an "after" value. When an element appears (it's added to the page, or it
+          changes from <code>display: none</code>), there is no "before", so it just pops in.
+          <strong>Classic workaround:</strong> JavaScript first removes <code>display: none</code>, waits a frame
+          (<code>requestAnimationFrame</code> or <code>setTimeout</code>), then adds the class that triggers the
+          transition, and on close waits for <code>transitionend</code> before hiding again.
+        </p>
+        <p>
+          <strong>Modern way:</strong> <code>@starting-style</code> defines the "before" values for the first frame, and
+          <code>transition-behavior: allow-discrete</code> lets <code>display</code> itself take part in the transition,
+          so the element stays visible until the fade-out has finished.
+        </p>
+
+        <div class="code-example">
+          <div class="example-label">Fade + slide in and out, toggling display (only one line of JS: the toggle)</div>
+          <pre><code class="language-html">&lt;style&gt;
+  .panel {
+    display: none;
+    margin-top: 12px;
+    padding: 16px;
+    max-width: 320px;
+    border-radius: 10px;
+    background: #eef2ff;
+    font-family: system-ui, sans-serif;
+
+    opacity: 0;
+    translate: 0 -10px;
+    transition: opacity 0.3s, translate 0.3s, display 0.3s;
+    transition-behavior: allow-discrete;   /* let display wait for the fade-out */
+  }
+
+  .panel.open {
+    display: block;
+    opacity: 1;
+    translate: 0 0;
+  }
+
+  /* The values for the very first frame after display: none → block */
+  @starting-style {
+    .panel.open {
+      opacity: 0;
+      translate: 0 -10px;
+    }
+  }
+&lt;/style&gt;
+
+&lt;button onclick="document.querySelector('.panel').classList.toggle('open')"&gt;Toggle panel&lt;/button&gt;
+&lt;div class="panel"&gt;Hello! I fade and slide in, and out again.&lt;/div&gt;</code></pre>
+        </div>
+
+        <p>
+          This combines perfectly with the <a href="css-positioning.html#popover">Popover API</a> and
+          <code>&lt;dialog&gt;</code>: style <code>[popover]:popover-open</code> as the "after" state and add
+          <code>overlay</code> to the transition list so the element stays in the top layer while it fades out.
+        </p>
+
+        <div class="info-box note">
+          <div class="info-box-title">🧭 Browser support</div>
+          <ul>
+            <li><code>@starting-style</code> and <code>transition-behavior: allow-discrete</code>: all modern browsers (Chrome/Edge 117+, Safari 17.5+, Firefox 129+, since 2024).</li>
+            <li>In older browsers the element still appears and disappears correctly, just without the animation.</li>
+            <li>Current status: <a href="https://caniuse.com/mdn-css_at-rules_starting-style" target="_blank" rel="noopener">caniuse.com</a></li>
+          </ul>
+        </div>
+
+        <h3 id="interpolate-size">Animating to <code>height: auto</code></h3>
+
+        <p>
+          You can't transition between <code>0</code> and <code>auto</code>: the height just jumps. <strong>Classic
+          workaround:</strong> transition <code>max-height</code> to a "big enough" value (e.g. <code>500px</code>). The
+          timing is wrong (the animation uses the whole 500px even for a short panel) and long content gets cut off.
+          Or measure <code>scrollHeight</code> with JavaScript.
+        </p>
+        <p>
+          <strong>Modern way:</strong> <code>interpolate-size: allow-keywords</code> on <code>:root</code> lets the browser
+          animate to and from keywords like <code>auto</code>.
+        </p>
+
+        <div class="code-example">
+          <div class="example-label">Classic max-height hack vs. interpolate-size</div>
+          <pre><code class="language-html">&lt;style&gt;
+  :root { interpolate-size: allow-keywords; }   /* modern: one line, whole site */
+
+  body { font-family: system-ui, sans-serif; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+  .box { border: 1px solid #cbd5e1; border-radius: 10px; padding: 12px; }
+  .content { overflow: hidden; }
+  .content p { margin: 8px 0 0; }
+
+  /* ❌ Classic: max-height guess */
+  .classic .content { max-height: 0; transition: max-height 0.5s ease; }
+  .classic.open .content { max-height: 500px; }
+
+  /* ✅ Modern: real height auto */
+  .modern .content { height: 0; transition: height 0.5s ease; }
+  .modern.open .content { height: auto; }
+&lt;/style&gt;
+
+&lt;div class="box classic"&gt;
+  &lt;button onclick="this.parentElement.classList.toggle('open')"&gt;Classic: max-height&lt;/button&gt;
+  &lt;div class="content"&gt;&lt;p&gt;Short text. Notice the closing delay: the transition runs over all 500px, most of them empty.&lt;/p&gt;&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class="box modern"&gt;
+  &lt;button onclick="this.parentElement.classList.toggle('open')"&gt;Modern: height auto&lt;/button&gt;
+  &lt;div class="content"&gt;&lt;p&gt;Short text. Opens and closes with the exact height, no guessing.&lt;/p&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+        </div>
+
+        <div class="info-box note">
+          <div class="info-box-title">🧭 Browser support</div>
+          <ul>
+            <li><code>interpolate-size</code>: Chrome/Edge 129+ only so far; Safari and Firefox don't support it yet.</li>
+            <li>In other browsers the panel simply opens without animation, which is perfectly fine (progressive enhancement). For accordions also look at <code>&lt;details&gt;</code>/<code>&lt;summary&gt;</code>, which open and close without JavaScript.</li>
+            <li>Current status: <a href="https://caniuse.com/mdn-css_properties_interpolate-size" target="_blank" rel="noopener">caniuse.com</a></li>
+          </ul>
+        </div>
+
+        <h3 id="property">Animating custom properties: <code>@property</code></h3>
+
+        <p>
+          A normal CSS variable is just text to the browser, so it can't be animated: a gradient angle stored in
+          <code>--angle</code> jumps from one value to the next. <code>@property</code> <strong>registers</strong> the
+          variable with a type (<code>&lt;angle&gt;</code>, <code>&lt;color&gt;</code>, <code>&lt;length&gt;</code>,
+          <code>&lt;percentage&gt;</code>…), and typed values can be animated. The classic alternative was animating with
+          JavaScript, or an extra element that is rotated with <code>transform</code>.
+        </p>
+
+        <div class="code-example">
+          <div class="example-label">A rotating gradient border and an animated progress ring</div>
+          <pre><code class="language-html">&lt;style&gt;
+  @property --angle {
+    syntax: '&lt;angle&gt;';
+    inherits: false;
+    initial-value: 0deg;
+  }
+
+  @property --progress {
+    syntax: '&lt;percentage&gt;';
+    inherits: false;
+    initial-value: 0%;
+  }
+
+  body { font-family: system-ui, sans-serif; display: flex; gap: 32px; align-items: center; }
+
+  .glow {
+    padding: 3px;
+    border-radius: 12px;
+    background: conic-gradient(from var(--angle), #6366f1, #ec4899, #f59e0b, #6366f1);
+    animation: spin 3s linear infinite;
+  }
+  .glow div { padding: 20px 28px; border-radius: 10px; background: white; }
+
+  .ring {
+    width: 90px;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background:
+      radial-gradient(closest-side, white 78%, transparent 80%),
+      conic-gradient(#4f46e5 var(--progress), #e2e8f0 0);
+    transition: --progress 1s ease;     /* animating a variable! */
+  }
+  .ring:hover { --progress: 75%; }
+
+  @keyframes spin { to { --angle: 360deg; } }
+&lt;/style&gt;
+
+&lt;div class="glow"&gt;&lt;div&gt;Animated border&lt;/div&gt;&lt;/div&gt;
+&lt;div class="ring"&gt;hover me&lt;/div&gt;</code></pre>
+        </div>
+
+        <div class="info-box note">
+          <div class="info-box-title">🧭 Browser support</div>
+          <ul>
+            <li><code>@property</code>: all modern browsers (Chrome/Edge 85+, Safari 16.4+, Firefox 128+, since 2024).</li>
+            <li>Without it the variable still works, it just jumps to the new value instead of animating.</li>
+            <li>Current status: <a href="https://caniuse.com/mdn-css_at-rules_property" target="_blank" rel="noopener">caniuse.com</a></li>
+          </ul>
+        </div>
+
+        <h3 id="scroll-driven">Scroll-driven animations</h3>
+
+        <p>
+          <strong>Classic way:</strong> listen to the <code>scroll</code> event in JavaScript, calculate how far the user
+          has scrolled and update styles, ideally <a href="performance-optimization.html">throttled</a>, or use
+          <code>IntersectionObserver</code> to reveal elements. <strong>Modern way:</strong> connect a normal
+          <code>@keyframes</code> animation to the scroll position with <code>animation-timeline</code>. It runs off the
+          main thread, so it stays smooth even when JavaScript is busy.
+        </p>
+
+        <div class="code-example">
+          <div class="example-label">Reading progress bar + reveal on scroll (scroll inside the preview)</div>
+          <pre><code class="language-html">&lt;style&gt;
+  body { font-family: system-ui, sans-serif; margin: 0; }
+
+  /* 1. Progress bar driven by the page's scroll position */
+  .progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 6px;
+    width: 100%;
+    background: #4f46e5;
+    transform-origin: left;
+    animation: grow linear;
+    animation-timeline: scroll();        /* nearest scroll container = the page */
+  }
+  @keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+  /* 2. Each card fades in while it enters the viewport */
+  .card {
+    margin: 24px;
+    padding: 24px;
+    border-radius: 12px;
+    background: #eef2ff;
+    animation: reveal linear both;
+    animation-timeline: view();          /* the element's own visibility */
+    animation-range: entry 0% cover 30%;
+  }
+  @keyframes reveal { from { opacity: 0; translate: 0 40px; } }
+
+  .spacer { height: 400px; padding: 24px; color: #64748b; }
+&lt;/style&gt;
+
+&lt;div class="progress"&gt;&lt;/div&gt;
+&lt;div class="spacer"&gt;Scroll down ↓ (watch the bar at the top)&lt;/div&gt;
+&lt;div class="card"&gt;Card 1 fades in&lt;/div&gt;
+&lt;div class="card"&gt;Card 2 fades in&lt;/div&gt;
+&lt;div class="card"&gt;Card 3 fades in&lt;/div&gt;
+&lt;div class="spacer"&gt;The end&lt;/div&gt;</code></pre>
+        </div>
+
+        <div class="info-box note">
+          <div class="info-box-title">🧭 Browser support</div>
+          <ul>
+            <li>Scroll-driven animations: Chrome/Edge 115+ and Safari 26+; Firefox only behind a flag so far.</li>
+            <li>Wrap them in <code>@supports (animation-timeline: scroll()) { ... }</code> so other browsers show the content
+            without the effect, and respect <a href="#reduced-motion">reduced motion</a>.</li>
+            <li>Current status: <a href="https://caniuse.com/mdn-css_properties_animation-timeline" target="_blank" rel="noopener">caniuse.com</a></li>
+          </ul>
+        </div>
+
+        <h3 id="view-transitions">View Transitions</h3>
+
+        <p>
+          Animating between two <em>states of a page</em> (a list item opening into a detail view, a grid re-sorting,
+          a theme switch) used to need a big animation library or manual measuring with the FLIP technique. The
+          <strong>View Transitions API</strong> takes a screenshot of the old state, lets you update the DOM, then
+          animates from the old to the new picture. By default you get a cross-fade; elements with the same
+          <code>view-transition-name</code> morph from their old position and size to the new one.
+        </p>
+
+        <div class="code-example">
+          <div class="example-label">Shuffle a list: each item glides to its new place</div>
+          <pre><code class="language-html">&lt;style&gt;
+  body { font-family: system-ui, sans-serif; }
+  ul { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; list-style: none; max-width: 360px; }
+  li { padding: 10px 14px; border-radius: 8px; background: #c7d2fe; }
+  li.big { width: 100%; background: #a5b4fc; }
+
+  /* Make the morph a little slower so it's easy to see */
+  ::view-transition-group(*) { animation-duration: 0.5s; }
+&lt;/style&gt;
+
+&lt;button id="shuffle"&gt;Shuffle&lt;/button&gt;
+&lt;ul id="list"&gt;
+  &lt;li&gt;HTML&lt;/li&gt;&lt;li&gt;CSS&lt;/li&gt;&lt;li class="big"&gt;JavaScript&lt;/li&gt;&lt;li&gt;React&lt;/li&gt;&lt;li&gt;Git&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;script&gt;
+  const list = document.getElementById('list');
+
+  // Every item needs its own unique name to be animated separately
+  [...list.children].forEach((li, i) =&gt; li.style.viewTransitionName = 'item-' + i);
+
+  function shuffle() {
+    const items = [...list.children].sort(() =&gt; Math.random() - 0.5);
+    list.append(...items);
+  }
+
+  document.getElementById('shuffle').addEventListener('click', () =&gt; {
+    if (!document.startViewTransition) {   // classic fallback: just update
+      shuffle();
+      return;
+    }
+    document.startViewTransition(shuffle); // modern: snapshot → update → animate
+  });
+&lt;/script&gt;</code></pre>
+        </div>
+
+        <p>
+          For multi-page sites (like this course) there's a CSS-only version: add
+          <code>@view-transition { navigation: auto; }</code> to the CSS of both pages, and navigating between them
+          cross-fades instead of flashing white.
+        </p>
+
+        <div class="info-box note">
+          <div class="info-box-title">🧭 Browser support</div>
+          <ul>
+            <li>Same-document view transitions (<code>document.startViewTransition()</code>): Chrome/Edge 111+, Safari 18+, Firefox 144+.</li>
+            <li>Cross-document view transitions (<code>@view-transition</code>): Chrome/Edge 126+ and Safari 18.2+; not in Firefox yet.</li>
+            <li>Browsers without support skip the animation and just update the page, so it's always safe to add (keep the <code>if (!document.startViewTransition)</code> check in JavaScript).</li>
+            <li>Current status: <a href="https://caniuse.com/view-transitions" target="_blank" rel="noopener">caniuse.com</a></li>
+          </ul>
+        </div>
+
+        <h2 id="reduced-motion">Respect Reduced Motion</h2>
+
+        <p>
+          Large or constant motion can cause dizziness and nausea for people with vestibular disorders. Operating systems
+          have a "reduce motion" setting, and CSS can read it:
+        </p>
+
+        <div class="code-example">
+          <pre><code class="language-css">/* Option 1: switch off motion for users who asked for it */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Option 2 (often nicer): only ADD motion for users who are fine with it */
+@media (prefers-reduced-motion: no-preference) {
+  .card { animation: fade-up 0.5s ease-out both; }
+}</code></pre>
+        </div>
+
+        <div class="info-box tip">
+          <div class="info-box-title">💡 Reduce, don't remove meaning</div>
+          <p>A subtle fade or color change is usually fine for everyone; big movements, parallax and anything that
+          loops forever are what should go. More in <a href="accessibility.html">Web Accessibility</a>.</p>
+        </div>
+
+        <h2 id="mistakes">Common Mistakes</h2>
+
+        <ul>
+          <li><strong>Transition on the <code>:hover</code> rule only:</strong> the effect animates in but snaps back instantly. Put <code>transition</code> on the base rule.</li>
+          <li><strong>Animating <code>display</code> or <code>height: auto</code>:</strong> classic transitions can't animate them. Animate <code>opacity</code>/<code>transform</code>, or use <code>grid-template-rows: 0fr → 1fr</code> for accordions.</li>
+          <li><strong>Animating layout properties</strong> (<code>width</code>, <code>left</code>, <code>margin</code>) instead of <code>transform</code>.</li>
+          <li><strong>Too slow or too much:</strong> motion should support the content, not show off.</li>
+          <li><strong>Ignoring <code>prefers-reduced-motion</code>.</strong></li>
+        </ul>
+
+        <h2>Summary</h2>
+
+        <div class="info-box note">
+          <div class="info-box-title">📚 What you learned</div>
+          <ul>
+            <li><code>transform</code> (translate, scale, rotate) changes how an element is drawn, not the layout</li>
+            <li><code>transition</code> animates a change between two states; put it on the base rule and list the properties</li>
+            <li>Timing functions shape the motion; <code>ease-out</code> feels responsive, 100–300ms is typical</li>
+            <li>Animate <code>transform</code> and <code>opacity</code> for smooth 60fps motion</li>
+            <li><code>@keyframes</code> + <code>animation</code> run multi-step, repeating sequences</li>
+            <li><code>animation-fill-mode: both</code> keeps the first/last frame around delays</li>
+            <li>Always respect <code>prefers-reduced-motion</code></li>
+            <li>🆕 <code>@starting-style</code>, <code>interpolate-size</code>, <code>@property</code>, scroll-driven animations and View Transitions replace many JavaScript animation tricks (<a href="#modern-animation">Modern Animation Features</a>).</li>
+          </ul>
+        </div>
+
+        <div class="page-navigation">
+          <a href="responsive-images.html" class="nav-button">← Responsive Images</a>
+          <a href="scss-basics.html" class="nav-button">SCSS Basics →</a>
+        </div>
+
+      </div>
+    </main>
+  </div>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-css.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js"></script>
+
+  <script src="assets/sidebar.js"></script>
+  <script src="assets/script.js"></script>
+</body>
+</html>

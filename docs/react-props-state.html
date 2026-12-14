@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Props & State - Frontend Course</title>
+  <title>Props &amp; State - Frontend Course</title>
   <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-okaidia.min.css" rel="stylesheet" />
   <link rel="stylesheet" href="assets/style.css">
   <link rel="icon" href="../favicon.ico">
@@ -12,41 +12,614 @@
   <div class="docs-container">
 
     <!-- Shared sidebar (rendered by sidebar.js) -->
-    <nav class="sidebar" data-current-title="Props & State"></nav>
+    <nav class="sidebar" data-current-title="Props &amp; State"></nav>
 
     <main class="main-content">
       <div class="content-wrapper">
 
-        <h1>📦 Props & State</h1>
+        <h1>📦 Props &amp; State</h1>
 
-        <div class="info-box note">
-          <div class="info-box-title">📌 Coming Soon</div>
-          <p>How components receive data (props) and manage their own internal data (state).</p>
-          <p>
-            This lesson is part of the planned curriculum and will be added in an upcoming update.
-            In the meantime, jump to any other lesson from the sidebar — or head back to the
-            <a href="../index.html">course dashboard</a>.
-          </p>
-        </div>
-
-        <h2>What this lesson will cover</h2>
+        <p>
+          Components need data. React gives them two kinds:
+        </p>
         <ul>
-          <li>Core concepts and terminology</li>
-          <li>Practical, runnable code examples</li>
-          <li>Common pitfalls and how to avoid them</li>
-          <li>Links to further reading on MDN and official docs</li>
+          <li><strong>Props</strong>: data a component <em>receives</em> from its parent, like arguments passed to a function.</li>
+          <li><strong>State</strong>: data a component <em>remembers</em> and can change itself, like a counter value or whether a menu is open.</li>
         </ul>
 
-        <div class="info-box tip">
-          <div class="info-box-title">💡 While you wait</div>
+        <h2>Part 1: Props</h2>
+
+        <h3>Passing props</h3>
+        <p>
+          You pass props the same way you write HTML attributes. Remember the
+          <code>ArticleCard</code> from the last lesson that always showed the same text? Let's
+          fix it:
+        </p>
+
+        <div class="code-example">
+          <div class="example-label">Passing different data to the same component</div>
+          <pre><code class="language-jsx">function ArticleCard(props) {
+  return (
+    &lt;article style={{ borderBottom: '1px solid #e2e8f0', padding: '8px 0' }}&gt;
+      &lt;h3 style={{ margin: 0 }}&gt;{props.title}&lt;/h3&gt;
+      &lt;p style={{ margin: 0, color: '#64748b' }}&gt;by {props.author}&lt;/p&gt;
+    &lt;/article&gt;
+  );
+}
+
+function App() {
+  return (
+    &lt;&gt;
+      &lt;ArticleCard title="Learning React in 2026" author="Nino" /&gt;
+      &lt;ArticleCard title="Why I love CSS Grid" author="Luka" /&gt;
+      &lt;ArticleCard title="My first npm package" author="Mariam" /&gt;
+    &lt;/&gt;
+  );
+}</code></pre>
+        </div>
+
+        <p>
+          React collects all the attributes into one object and passes it as the first argument
+          of your function. For the first card, <code>props</code> is:
+        </p>
+
+        <div class="code-example">
+          <pre><code class="language-jsx">{ title: 'Learning React in 2026', author: 'Nino' }</code></pre>
+        </div>
+
+        <h3>Destructuring props (the way most people write it)</h3>
+        <p>
+          Writing <code>props.</code> everywhere gets repetitive. With
+          <a href="modern-javascript.html">destructuring</a> you unpack the values right in the
+          parameter list. Both versions below are identical:
+        </p>
+
+        <div class="code-example">
+          <div class="example-label">Two equivalent ways</div>
+          <pre><code class="language-jsx">// With the props object
+function ArticleCard(props) {
+  return &lt;h3&gt;{props.title} by {props.author}&lt;/h3&gt;;
+}
+
+// With destructuring ✨
+function ArticleCard({ title, author }) {
+  return &lt;h3&gt;{title} by {author}&lt;/h3&gt;;
+}</code></pre>
+        </div>
+
+        <h3>Any value can be a prop</h3>
+        <p>
+          Strings can use quotes. <strong>Everything else</strong> (numbers, booleans, arrays,
+          objects, functions) goes in curly braces:
+        </p>
+
+        <div class="code-example">
+          <div class="example-label">Different kinds of props</div>
+          <pre><code class="language-jsx">function Product({ name, price, inStock, tags, seller }) {
+  return (
+    &lt;div style={{ border: '1px solid #e2e8f0', borderRadius: 8, padding: 12, marginBottom: 8 }}&gt;
+      &lt;h3 style={{ margin: 0 }}&gt;{name}&lt;/h3&gt;
+      &lt;p style={{ margin: '4px 0' }}&gt;${price.toFixed(2)} · {inStock ? '✅ In stock' : '❌ Sold out'}&lt;/p&gt;
+      &lt;p style={{ margin: '4px 0' }}&gt;Tags: {tags.join(', ')}&lt;/p&gt;
+      &lt;small&gt;Sold by {seller.name} ({seller.rating}⭐)&lt;/small&gt;
+    &lt;/div&gt;
+  );
+}
+
+function App() {
+  return (
+    &lt;Product
+      name="Wireless headphones"
+      price={59.9}
+      inStock={true}
+      tags={['audio', 'bluetooth']}
+      seller={{ name: 'TechStore', rating: 4.8 }}
+    /&gt;
+  );
+}</code></pre>
+        </div>
+
+        <div class="info-box warning">
+          <div class="info-box-title">⚠️ <code>price="59.9"</code> vs <code>price={59.9}</code></div>
           <p>
-            The best way to learn any topic is to experiment. Open a code editor,
-            try the concept out, break things on purpose, and read the error messages.
+            With quotes, the prop is the <em>string</em> <code>"59.9"</code>, and
+            <code>price.toFixed()</code> would crash because strings don't have that method. Use
+            curly braces for numbers.
           </p>
         </div>
 
+        <h3>Default values</h3>
+        <p>Use JavaScript's default parameters for props that are optional:</p>
+
+        <div class="code-example">
+          <div class="example-label">Default prop values</div>
+          <pre><code class="language-jsx">function Button({ label, color = '#4F46E5', size = 'medium' }) {
+  const padding = size === 'large' ? '14px 28px' : '8px 16px';
+  return (
+    &lt;button style={{ background: color, padding, marginRight: 8 }}&gt;
+      {label}
+    &lt;/button&gt;
+  );
+}
+
+function App() {
+  return (
+    &lt;&gt;
+      &lt;Button label="Default" /&gt;
+      &lt;Button label="Danger" color="#DC2626" /&gt;
+      &lt;Button label="Big" size="large" /&gt;
+    &lt;/&gt;
+  );
+}</code></pre>
+        </div>
+
+        <h3>The special <code>children</code> prop</h3>
+        <p>
+          Whatever you put <em>between</em> a component's opening and closing tags arrives as
+          <code>children</code>. This is perfect for "wrapper" components like cards, modals or
+          layouts:
+        </p>
+
+        <div class="code-example">
+          <div class="example-label">children</div>
+          <pre><code class="language-jsx">function Card({ title, children }) {
+  return (
+    &lt;section style={{ border: '2px solid #4F46E5', borderRadius: 12, padding: 16, marginBottom: 12 }}&gt;
+      &lt;h3 style={{ marginTop: 0, color: '#4F46E5' }}&gt;{title}&lt;/h3&gt;
+      {children}
+    &lt;/section&gt;
+  );
+}
+
+function App() {
+  return (
+    &lt;&gt;
+      &lt;Card title="About me"&gt;
+        &lt;p&gt;I'm learning React and it's going great.&lt;/p&gt;
+      &lt;/Card&gt;
+
+      &lt;Card title="Skills"&gt;
+        &lt;ul&gt;
+          &lt;li&gt;HTML &amp;amp; CSS&lt;/li&gt;
+          &lt;li&gt;JavaScript&lt;/li&gt;
+          &lt;li&gt;React (in progress 🚀)&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/Card&gt;
+    &lt;/&gt;
+  );
+}</code></pre>
+        </div>
+
+        <h3>Props are read-only</h3>
+        <p>
+          A component must <strong>never change its own props</strong>. Props belong to the parent,
+          just like a function shouldn't modify the arguments it was given:
+        </p>
+
+        <div class="code-example">
+          <div class="example-label">❌ Don&#x27;t do this</div>
+          <pre><code class="language-jsx">function Price({ amount }) {
+  amount = amount * 1.18; // ❌ changing a prop
+  return &lt;p&gt;{amount}&lt;/p&gt;;
+}</code></pre>
+        </div>
+
+        <div class="code-example">
+          <div class="example-label">✅ Compute a new value instead</div>
+          <pre><code class="language-jsx">function Price({ amount }) {
+  const withTax = amount * 1.18; // ✅ a new variable
+  return &lt;p&gt;{withTax.toFixed(2)}&lt;/p&gt;;
+}</code></pre>
+        </div>
+
+        <p>
+          So if props can't change… how does anything on the page ever change? That's what
+          <strong>state</strong> is for.
+        </p>
+
+        <h2>Part 2: State</h2>
+
+        <h3>Why a normal variable isn't enough</h3>
+        <p>Let's try to build a counter with a regular variable. Run it and click the button:</p>
+
+        <div class="code-example">
+          <div class="example-label">❌ A broken counter</div>
+          <pre><code class="language-jsx">function App() {
+  let count = 0;
+
+  function handleClick() {
+    count = count + 1;
+    console.log('count is now', count);
+  }
+
+  return (
+    &lt;div&gt;
+      &lt;p&gt;Count: {count}&lt;/p&gt;
+      &lt;button onClick={handleClick}&gt;+1&lt;/button&gt;
+    &lt;/div&gt;
+  );
+}</code></pre>
+        </div>
+
+        <p>
+          The console shows the variable going up, but the page still says <strong>0</strong>.
+          Two problems:
+        </p>
+        <ol>
+          <li>Changing a normal variable <strong>doesn't tell React</strong> that anything happened, so it doesn't re-render.</li>
+          <li>Even if React did re-render, it would call <code>App()</code> again, and <code>let count = 0</code> would reset it.</li>
+        </ol>
+        <p>We need a variable that React <em>remembers</em> between renders and that <em>triggers</em> a re-render when it changes. That's exactly what <code>useState</code> gives us.</p>
+
+        <h3><code>useState</code></h3>
+
+        <div class="code-example">
+          <div class="example-label">✅ A working counter</div>
+          <pre><code class="language-jsx">import { useState } from 'react';
+
+function App() {
+  const [count, setCount] = useState(0);
+
+  return (
+    &lt;div&gt;
+      &lt;p&gt;Count: {count}&lt;/p&gt;
+      &lt;button onClick={() =&gt; setCount(count + 1)}&gt;+1&lt;/button&gt;
+      &lt;button onClick={() =&gt; setCount(count - 1)}&gt;-1&lt;/button&gt;
+      &lt;button onClick={() =&gt; setCount(0)}&gt;Reset&lt;/button&gt;
+    &lt;/div&gt;
+  );
+}</code></pre>
+        </div>
+
+        <p>Let's take the key line apart:</p>
+
+        <div class="code-example">
+          <pre><code class="language-jsx">const [count, setCount] = useState(0);
+//     ▲       ▲                  ▲
+//     │       │                  └─ initial value (used only on the first render)
+//     │       └─ function to change it: tells React "update and re-render!"
+//     └─ the current value</code></pre>
+        </div>
+
+        <p>
+          <code>useState</code> returns an array with exactly two items, and we use array
+          destructuring to name them. The convention is <code>[something, setSomething]</code>.
+        </p>
+
+        <p>What happens when you click <em>+1</em>:</p>
+        <ol>
+          <li><code>setCount(1)</code> is called.</li>
+          <li>React stores the new value and schedules a re-render.</li>
+          <li>React calls <code>App()</code> again. This time <code>useState</code> returns <code>1</code>.</li>
+          <li>The new JSX says "Count: 1", so React updates that text in the page.</li>
+        </ol>
+
+        <div class="info-box important">
+          <div class="info-box-title">❗ Never change state directly</div>
+          <p>
+            <code>count = 5</code> or <code>count++</code> won't work: React doesn't notice. Always
+            use the setter: <code>setCount(5)</code>.
+          </p>
+        </div>
+
+        <h3>Each component instance has its own state</h3>
+
+        <div class="code-example">
+          <div class="example-label">Independent counters</div>
+          <pre><code class="language-jsx">import { useState } from 'react';
+
+function LikeButton() {
+  const [likes, setLikes] = useState(0);
+  return (
+    &lt;button onClick={() =&gt; setLikes(likes + 1)} style={{ marginRight: 8 }}&gt;
+      ❤️ {likes}
+    &lt;/button&gt;
+  );
+}
+
+function App() {
+  return (
+    &lt;&gt;
+      &lt;LikeButton /&gt;
+      &lt;LikeButton /&gt;
+      &lt;LikeButton /&gt;
+    &lt;/&gt;
+  );
+}</code></pre>
+        </div>
+
+        <p>Click the buttons: each one counts on its own. State is private to each copy of a component.</p>
+
+        <h3>State can hold any type</h3>
+
+        <div class="code-example">
+          <div class="example-label">Boolean and string state</div>
+          <pre><code class="language-jsx">import { useState } from 'react';
+
+function App() {
+  const [isDark, setIsDark] = useState(false);
+  const [mood, setMood] = useState('😊');
+
+  return (
+    &lt;div style={{
+      background: isDark ? '#0f172a' : '#f8fafc',
+      color: isDark ? 'white' : 'black',
+      padding: 20,
+      borderRadius: 12,
+    }}&gt;
+      &lt;p&gt;Theme: {isDark ? 'Dark 🌙' : 'Light ☀️'}&lt;/p&gt;
+      &lt;button onClick={() =&gt; setIsDark(!isDark)}&gt;Toggle theme&lt;/button&gt;
+
+      &lt;p style={{ fontSize: 40 }}&gt;{mood}&lt;/p&gt;
+      &lt;button onClick={() =&gt; setMood('😊')}&gt;Happy&lt;/button&gt;{' '}
+      &lt;button onClick={() =&gt; setMood('😴')}&gt;Sleepy&lt;/button&gt;{' '}
+      &lt;button onClick={() =&gt; setMood('🤯')}&gt;Mind blown&lt;/button&gt;
+    &lt;/div&gt;
+  );
+}</code></pre>
+        </div>
+
+        <p>
+          <code>setIsDark(!isDark)</code> is the standard "toggle" pattern. (The <code>{' '}</code>
+          just adds a space between buttons.)
+        </p>
+
+        <h3>Objects and arrays in state: make a copy</h3>
+        <p>
+          When state is an object or array, don't modify it. Create a <strong>new</strong> one,
+          usually with the spread operator <code>...</code>. React compares the old and new value,
+          and if it's the same object, it assumes nothing changed.
+        </p>
+
+        <div class="code-example">
+          <div class="example-label">Updating an object</div>
+          <pre><code class="language-jsx">import { useState } from 'react';
+
+function App() {
+  const [user, setUser] = useState({ name: 'Nino', level: 1 });
+
+  function levelUp() {
+    // ❌ user.level++  (mutates the existing object, React won't notice)
+    // ✅ copy every property, then overwrite the one that changes:
+    setUser({ ...user, level: user.level + 1 });
+  }
+
+  return (
+    &lt;div&gt;
+      &lt;p&gt;{user.name} is level {user.level}&lt;/p&gt;
+      &lt;button onClick={levelUp}&gt;Level up ⬆️&lt;/button&gt;
+    &lt;/div&gt;
+  );
+}</code></pre>
+        </div>
+
+        <p>
+          The same idea applies to arrays: <code>[...items, newItem]</code> to add,
+          <code>items.filter(...)</code> to remove. You'll practice this in
+          <a href="react-lists.html">Lists &amp; Keys</a>.
+        </p>
+
+        <h3>The updater function</h3>
+        <p>Here's a puzzle. What does this button add each time you click it?</p>
+
+        <div class="code-example">
+          <div class="example-label">Puzzle: +3?</div>
+          <pre><code class="language-jsx">import { useState } from 'react';
+
+function App() {
+  const [count, setCount] = useState(0);
+
+  function addThree() {
+    setCount(count + 1);
+    setCount(count + 1);
+    setCount(count + 1);
+  }
+
+  return (
+    &lt;div&gt;
+      &lt;p&gt;Count: {count}&lt;/p&gt;
+      &lt;button onClick={addThree}&gt;+3?&lt;/button&gt;
+    &lt;/div&gt;
+  );
+}</code></pre>
+        </div>
+
+        <p>
+          It adds only <strong>1</strong>! Inside this click, <code>count</code> is a fixed value
+          (say, 0), so all three lines say <code>setCount(0 + 1)</code>. When the next value
+          depends on the previous one, pass a <strong>function</strong> instead. React will give
+          it the latest value:
+        </p>
+
+        <div class="code-example">
+          <div class="example-label">The fix: setCount(c =&gt; c + 1)</div>
+          <pre><code class="language-jsx">import { useState } from 'react';
+
+function App() {
+  const [count, setCount] = useState(0);
+
+  function addThree() {
+    setCount(c =&gt; c + 1); // 0 → 1
+    setCount(c =&gt; c + 1); // 1 → 2
+    setCount(c =&gt; c + 1); // 2 → 3
+  }
+
+  return (
+    &lt;div&gt;
+      &lt;p&gt;Count: {count}&lt;/p&gt;
+      &lt;button onClick={addThree}&gt;+3 ✅&lt;/button&gt;
+    &lt;/div&gt;
+  );
+}</code></pre>
+        </div>
+
+        <h2>Part 3: Props and state together</h2>
+
+        <h3>Props vs state</h3>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col"></th>
+              <th scope="col">Props</th>
+              <th scope="col">State</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Where it comes from</td><td>The parent component</td><td>The component itself</td></tr>
+            <tr><td>Can the component change it?</td><td>❌ No, read-only</td><td>✅ Yes, with the setter</td></tr>
+            <tr><td>Analogy</td><td>Function arguments</td><td>The component's memory</td></tr>
+            <tr><td>Example</td><td>A product's name and price</td><td>Is the "details" panel open?</td></tr>
+          </tbody>
+        </table>
+
+        <h3>Lifting state up</h3>
+        <p>
+          Sometimes two components need the <strong>same</strong> data. For example, a cart badge
+          in the header and an "Add to cart" button further down. State lives in one component,
+          so the answer is: put the state in their closest <strong>common parent</strong> and pass
+          it down as props. Children can change it through a <strong>function passed as a
+          prop</strong>:
+        </p>
+
+        <div class="code-example">
+          <div class="example-label">Sharing state through the parent</div>
+          <pre><code class="language-jsx">import { useState } from 'react';
+
+function Header({ cartCount }) {
+  return (
+    &lt;header style={{ display: 'flex', justifyContent: 'space-between', borderBottom: '1px solid #e2e8f0', paddingBottom: 8 }}&gt;
+      &lt;strong&gt;🛍️ Shop&lt;/strong&gt;
+      &lt;span&gt;🛒 Cart ({cartCount})&lt;/span&gt;
+    &lt;/header&gt;
+  );
+}
+
+function ProductCard({ name, onAdd }) {
+  return (
+    &lt;div style={{ padding: '8px 0' }}&gt;
+      {name} &lt;button onClick={onAdd}&gt;Add to cart&lt;/button&gt;
+    &lt;/div&gt;
+  );
+}
+
+function App() {
+  // The state lives in the parent…
+  const [cartCount, setCartCount] = useState(0);
+  const addToCart = () =&gt; setCartCount(c =&gt; c + 1);
+
+  // …and flows down as props
+  return (
+    &lt;&gt;
+      &lt;Header cartCount={cartCount} /&gt;
+      &lt;ProductCard name="T-shirt" onAdd={addToCart} /&gt;
+      &lt;ProductCard name="Sneakers" onAdd={addToCart} /&gt;
+    &lt;/&gt;
+  );
+}</code></pre>
+        </div>
+
+        <div class="info-box tip">
+          <div class="info-box-title">💡 Data flows down, events flow up</div>
+          <p>
+            This is the heart of React: data travels <strong>down</strong> the tree as props;
+            children report events <strong>up</strong> by calling functions the parent gave them.
+            By convention those props are named <code>onSomething</code>
+            (<code>onAdd</code>, <code>onDelete</code>, <code>onChange</code>).
+          </p>
+        </div>
+
+        <h2>🏋️ Exercise: a star rating</h2>
+        <div class="info-box tip">
+          <div class="info-box-title">Your task</div>
+          <ol>
+            <li>Create a <code>StarRating</code> component with a <code>rating</code> state (starts at 0).</li>
+            <li>Show 5 buttons labeled 1 to 5. Clicking one sets the rating.</li>
+            <li>Below, show the rating as stars, e.g. <code>⭐⭐⭐</code> for 3 (hint: <code>'⭐'.repeat(rating)</code>).</li>
+            <li>Bonus: accept a <code>label</code> prop and render two ratings: "Food" and "Service".</li>
+          </ol>
+        </div>
+
+        <div class="code-example">
+          <div class="example-label">Starter</div>
+          <pre><code class="language-jsx">import { useState } from 'react';
+
+function StarRating({ label }) {
+  // 1. add state here
+
+  return (
+    &lt;div&gt;
+      &lt;p&gt;{label}&lt;/p&gt;
+      {/* 2. buttons 1–5 */}
+      {/* 3. stars */}
+    &lt;/div&gt;
+  );
+}
+
+function App() {
+  return &lt;StarRating label="Food" /&gt;;
+}</code></pre>
+        </div>
+
+        <details>
+          <summary>Show a possible solution</summary>
+
+        <div class="code-example">
+          <div class="example-label">Solution</div>
+          <pre><code class="language-jsx">import { useState } from 'react';
+
+function StarRating({ label }) {
+  const [rating, setRating] = useState(0);
+
+  return (
+    &lt;div style={{ marginBottom: 16 }}&gt;
+      &lt;p style={{ margin: '0 0 4px' }}&gt;&lt;strong&gt;{label}&lt;/strong&gt;&lt;/p&gt;
+      &lt;button onClick={() =&gt; setRating(1)}&gt;1&lt;/button&gt;{' '}
+      &lt;button onClick={() =&gt; setRating(2)}&gt;2&lt;/button&gt;{' '}
+      &lt;button onClick={() =&gt; setRating(3)}&gt;3&lt;/button&gt;{' '}
+      &lt;button onClick={() =&gt; setRating(4)}&gt;4&lt;/button&gt;{' '}
+      &lt;button onClick={() =&gt; setRating(5)}&gt;5&lt;/button&gt;
+      &lt;p style={{ margin: '4px 0' }}&gt;{rating === 0 ? 'Not rated yet' : '⭐'.repeat(rating)}&lt;/p&gt;
+    &lt;/div&gt;
+  );
+}
+
+function App() {
+  return (
+    &lt;&gt;
+      &lt;StarRating label="Food" /&gt;
+      &lt;StarRating label="Service" /&gt;
+    &lt;/&gt;
+  );
+}</code></pre>
+        </div>
+          <p>
+            Five almost identical buttons is a bit repetitive. In
+            <a href="react-lists.html">Lists &amp; Keys</a> you'll learn to generate them with
+            <code>map()</code>.
+          </p>
+        </details>
+
+        <h2>Summary</h2>
+        <ul>
+          <li><strong>Props</strong> pass data from parent to child. They're read-only. Destructure them: <code>function Card({ title })</code>.</li>
+          <li>Strings use quotes; every other prop value uses <code>{ }</code>. <code>children</code> is whatever's between the tags.</li>
+          <li><strong>State</strong> is a component's memory: <code>const [value, setValue] = useState(initial)</code>.</li>
+          <li>Only the setter triggers a re-render. Never mutate state; copy objects and arrays with <code>...</code>.</li>
+          <li>Use <code>setX(prev =&gt; ...)</code> when the new value depends on the old one.</li>
+          <li>To share state, lift it to the common parent and pass it (and functions to change it) down as props.</li>
+        </ul>
+
+        <h2>Further reading</h2>
+        <ul>
+          <li><a href="https://react.dev/learn/passing-props-to-a-component" target="_blank" rel="noopener">react.dev: Passing Props to a Component</a></li>
+          <li><a href="https://react.dev/learn/state-a-components-memory" target="_blank" rel="noopener">react.dev: State, a Component's Memory</a></li>
+          <li><a href="https://react.dev/learn/sharing-state-between-components" target="_blank" rel="noopener">react.dev: Sharing State Between Components</a></li>
+        </ul>
+
+
         <div class="page-navigation">
-          <a href="../index.html" class="nav-button">← Back to Dashboard</a>
+          <a href="react-components.html" class="nav-button">← Components &amp; JSX</a>
+          <a href="react-events.html" class="nav-button">Event Handling →</a>
         </div>
 
       </div>
@@ -60,7 +633,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-css.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-jsx.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-json.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
   <script src="assets/script.js"></script>
 </body>
 </html>

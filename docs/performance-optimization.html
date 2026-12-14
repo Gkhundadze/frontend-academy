@@ -362,6 +362,11 @@
 <span class="tag">.menu</span> { <span class="attr">transition</span>: <span class="string">transform 0.3s</span>; }</code></pre>
         </div>
 
+        <p>
+          Which properties are cheap to animate and why, with live examples:
+          <a href="css-transitions-animations.html#performance">Transitions &amp; Animations → What to Animate</a>.
+        </p>
+
         <h3>will-change — promote an element to its own layer</h3>
 
         <div class="code-example">
@@ -427,25 +432,31 @@
         </p>
 
         <div class="code-example">
-          <pre><code><span class="comment">// Debounce: wait until the user stops typing for 300ms</span>
-<span class="comment">// (setup for this example)</span>
-<span class="keyword">const</span> input = document.querySelector(<span class="string">'#search-input'</span>);
-<span class="keyword">const</span> searchAPI = (e) => console.log(<span class="string">'Searching for:'</span>, e.target.value);
+          <div class="example-label">HTML</div>
+          <pre><code class="language-html">&lt;input id="search-input" placeholder="Type quickly, then stop..."&gt;</code></pre>
 
-<span class="keyword">function</span> <span class="string">debounce</span>(fn, delay) {
-  <span class="keyword">let</span> timer;
-  <span class="keyword">return</span> <span class="keyword">function</span>(...args) {
+          <div class="example-label">JavaScript</div>
+          <pre><code class="language-javascript">// Debounce: wait until the user stops typing for 300ms
+const input = document.querySelector('#search-input');
+
+function debounce(fn, delay) {
+  let timer;
+  return function(...args) {
     clearTimeout(timer);
-    timer = setTimeout(() => fn.apply(<span class="keyword">this</span>, args), delay);
+    timer = setTimeout(() =&gt; fn.apply(this, args), delay);
   };
 }
 
-<span class="comment">// Without debounce: search fires on every keystroke</span>
-input.addEventListener(<span class="string">'input'</span>, searchAPI); <span class="comment">// ❌ too many requests</span>
+// Without debounce: fires on every keystroke
+input.addEventListener('input', (e) =&gt; {
+  console.log('❌ every keystroke:', e.target.value); // too many requests
+});
 
-<span class="comment">// With debounce: search fires 300ms after the user stops typing</span>
-<span class="keyword">const</span> debouncedSearch = debounce(searchAPI, <span class="number">300</span>);
-input.addEventListener(<span class="string">'input'</span>, debouncedSearch); <span class="comment">// ✅</span></code></pre>
+// With debounce: fires 300ms after the user stops typing
+const debouncedSearch = debounce((e) =&gt; {
+  console.log('✅ debounced search for:', e.target.value);
+}, 300);
+input.addEventListener('input', debouncedSearch);</code></pre>
         </div>
 
         <h3>Throttle — cap the rate a function can fire</h3>
@@ -457,28 +468,34 @@ input.addEventListener(<span class="string">'input'</span>, debouncedSearch); <s
         </p>
 
         <div class="code-example">
-          <pre><code><span class="comment">// Throttle: run at most once every 100ms</span>
-<span class="comment">// (setup for this example)</span>
-<span class="keyword">const</span> updateProgressBar = () => console.log(<span class="string">'Scrolled to'</span>, window.scrollY);
-
-<span class="keyword">function</span> <span class="string">throttle</span>(fn, limit) {
-  <span class="keyword">let</span> lastCall = <span class="number">0</span>;
-  <span class="keyword">return</span> <span class="keyword">function</span>(...args) {
-    <span class="keyword">const</span> now = Date.now();
-    <span class="keyword">if</span> (now - lastCall >= limit) {
+          <pre><code class="language-javascript">// Throttle: run at most once every 100ms
+function throttle(fn, limit) {
+  let lastCall = 0;
+  return function(...args) {
+    const now = Date.now();
+    if (now - lastCall &gt;= limit) {
       lastCall = now;
-      fn.apply(<span class="keyword">this</span>, args);
+      fn.apply(this, args);
     }
   };
 }
 
-<span class="comment">// Update progress bar on scroll — throttled to 10 times/sec max</span>
-<span class="keyword">const</span> throttledScroll = throttle(updateProgressBar, <span class="number">100</span>);
-window.addEventListener(<span class="string">'scroll'</span>, throttledScroll);
+// Real use: window.addEventListener('scroll', throttle(updateProgressBar, 100));
 
-<span class="comment">// Rule of thumb:
+// Demo: simulate a scroll event firing every 10ms for half a second (50 events)
+let calls = 0;
+const updateProgressBar = () =&gt; console.log('update #' + (++calls));
+const throttledScroll = throttle(updateProgressBar, 100);
+
+const timer = setInterval(throttledScroll, 10);
+setTimeout(() =&gt; {
+  clearInterval(timer);
+  console.log(`50 events fired, but the update ran only ${calls} times`);
+}, 500);
+
+// Rule of thumb:
 // Debounce → "after it stops" (search, resize, form validation)
-// Throttle → "while it's happening, but slower" (scroll, mousemove)</span></code></pre>
+// Throttle → "while it's happening, but slower" (scroll, mousemove)</code></pre>
         </div>
 
         <h3>Avoid layout thrashing</h3>
@@ -490,41 +507,67 @@ window.addEventListener(<span class="string">'scroll'</span>, throttledScroll);
         </p>
 
         <div class="code-example">
-          <pre><code><span class="comment">// ❌ Layout thrashing — read/write/read/write alternating</span>
-<span class="keyword">const</span> elements = [...document.querySelectorAll(<span class="string">'.box'</span>)]; <span class="comment">// setup</span>
+          <div class="example-label">HTML</div>
+          <pre><code class="language-html">&lt;style&gt;
+  .box { width: 80px; height: 40px; margin: 6px 0; background: #c7d2fe; border-radius: 6px; }
+&lt;/style&gt;
+&lt;div class="box"&gt;&lt;/div&gt;
+&lt;div class="box"&gt;&lt;/div&gt;
+&lt;div class="box"&gt;&lt;/div&gt;</code></pre>
 
-elements.forEach(el => {
-  <span class="keyword">const</span> width = el.offsetWidth;   <span class="comment">// READ  → forces layout</span>
-  el.style.width = width + <span class="number">10</span> + <span class="string">'px'</span>; <span class="comment">// WRITE → invalidates layout</span>
-  <span class="keyword">const</span> height = el.offsetHeight; <span class="comment">// READ  → forces layout again!</span>
-  el.style.height = height + <span class="number">10</span> + <span class="string">'px'</span>;
-});
+          <div class="example-label">JavaScript</div>
+          <pre><code class="language-javascript">const elements = [...document.querySelectorAll('.box')];
 
-<span class="comment">// ✅ Batch reads first, then writes</span>
-<span class="keyword">const</span> measurements = elements.map(el => ({
-  width:  el.offsetWidth,   <span class="comment">// READ all</span>
-  height: el.offsetHeight
-}));
+// ❌ Layout thrashing — read/write/read/write alternating
+let start = performance.now();
+for (let round = 0; round &lt; 200; round++) {
+  elements.forEach(el =&gt; {
+    const width = el.offsetWidth;          // READ  → forces layout
+    el.style.width = (width % 300) + 1 + 'px'; // WRITE → invalidates layout
+  });
+}
+console.log('Interleaved:', (performance.now() - start).toFixed(1), 'ms');
 
-elements.forEach((el, i) => {
-  el.style.width  = measurements[i].width  + <span class="number">10</span> + <span class="string">'px'</span>; <span class="comment">// WRITE all</span>
-  el.style.height = measurements[i].height + <span class="number">10</span> + <span class="string">'px'</span>;
-});</code></pre>
+// ✅ Batch reads first, then writes
+start = performance.now();
+for (let round = 0; round &lt; 200; round++) {
+  const widths = elements.map(el =&gt; el.offsetWidth);       // READ all
+  elements.forEach((el, i) =&gt; {
+    el.style.width = (widths[i] % 300) + 1 + 'px';         // WRITE all
+  });
+}
+console.log('Batched:    ', (performance.now() - start).toFixed(1), 'ms');
+// With only 3 boxes the difference is small — on real pages with
+// hundreds of elements, interleaving can cost whole frames.</code></pre>
         </div>
 
         <h3>requestAnimationFrame for visual updates</h3>
 
         <div class="code-example">
-          <pre><code><span class="comment">// ❌ setTimeout for animation — doesn't sync with the screen refresh</span>
-<span class="keyword">const</span> element = document.querySelector(<span class="string">'.box'</span>); <span class="comment">// setup</span>
+          <div class="example-label">HTML</div>
+          <pre><code class="language-html">&lt;style&gt;
+  .track { overflow: hidden; padding: 8px 0; border-bottom: 1px solid #e2e8f0; }
+  .box { width: 40px; height: 40px; background: #6366f1; border-radius: 8px; }
+&lt;/style&gt;
+&lt;div class="track"&gt;&lt;div class="box"&gt;&lt;/div&gt;&lt;/div&gt;</code></pre>
 
-setTimeout(animate, <span class="number">16</span>); <span class="comment">// might fire at the wrong moment</span>
+          <div class="example-label">JavaScript</div>
+          <pre><code class="language-javascript">const element = document.querySelector('.box');
 
-<span class="comment">// ✅ requestAnimationFrame — syncs with the browser's repaint cycle
-//    runs at 60fps (or whatever the screen supports), pauses when tab is hidden</span>
-<span class="keyword">function</span> animate(timestamp) {
-  <span class="comment">// update positions using timestamp for smooth, time-based motion</span>
-  element.style.transform = <span class="string">`translateX(${timestamp * 0.1 % 400}px)`</span>;
+// ❌ setTimeout for animation — doesn't sync with the screen refresh,
+//    keeps running in background tabs and can stutter:
+// function animateOld() {
+//   x += 2;
+//   element.style.transform = `translateX(${x}px)`;
+//   setTimeout(animateOld, 16);
+// }
+
+// ✅ requestAnimationFrame — syncs with the browser's repaint cycle,
+//    runs at the screen's refresh rate and pauses when the tab is hidden
+function animate(timestamp) {
+  // time-based motion: same speed on 60Hz and 120Hz screens
+  const x = (timestamp * 0.1) % 250;
+  element.style.transform = `translateX(${x}px)`;
   requestAnimationFrame(animate);
 }
 requestAnimationFrame(animate);</code></pre>
@@ -533,43 +576,60 @@ requestAnimationFrame(animate);</code></pre>
         <h3>Memoization — cache expensive results</h3>
 
         <div class="code-example">
-          <pre><code><span class="comment">// ❌ Recalculates every time, even with the same input</span>
-<span class="keyword">function</span> <span class="string">expensiveCalc</span>(n) {
-  <span class="comment">/* complex logic */</span>
-  <span class="keyword">return</span> n * n; <span class="comment">// stand-in for an expensive calculation</span>
+          <pre><code class="language-javascript">// ❌ Recalculates every time, even with the same input
+function expensiveCalc(n) {
+  console.log('  calculating for', n, '...');
+  return n * n; // stand-in for an expensive calculation
 }
 
-<span class="comment">// ✅ Returns cached result for repeated inputs</span>
-<span class="keyword">function</span> <span class="string">memoize</span>(fn) {
-  <span class="keyword">const</span> cache = <span class="keyword">new</span> Map();
-  <span class="keyword">return</span> <span class="keyword">function</span>(n) {
-    <span class="keyword">if</span> (cache.has(n)) <span class="keyword">return</span> cache.get(n);
-    <span class="keyword">const</span> result = fn(n);
+// ✅ Returns cached result for repeated inputs
+function memoize(fn) {
+  const cache = new Map();
+  return function(n) {
+    if (cache.has(n)) return cache.get(n);
+    const result = fn(n);
     cache.set(n, result);
-    <span class="keyword">return</span> result;
+    return result;
   };
 }
 
-<span class="keyword">const</span> fastCalc = memoize(expensiveCalc);
-fastCalc(<span class="number">42</span>); <span class="comment">// calculated</span>
-fastCalc(<span class="number">42</span>); <span class="comment">// returned from cache instantly</span></code></pre>
+const fastCalc = memoize(expensiveCalc);
+console.log(fastCalc(42)); // calculated
+console.log(fastCalc(42)); // returned from cache instantly (no "calculating" line)
+console.log(fastCalc(7));  // new input → calculated</code></pre>
         </div>
 
         <h3>Event delegation — one listener instead of many</h3>
 
         <div class="code-example">
-          <pre><code><span class="comment">// ❌ One listener per item — slow for large lists, breaks on dynamic items</span>
-<span class="keyword">const</span> handleClick = (e) => console.log(<span class="string">'Clicked:'</span>, e.target.textContent); <span class="comment">// setup</span>
+          <div class="example-label">HTML</div>
+          <pre><code class="language-html">&lt;ul class="list"&gt;
+  &lt;li class="item"&gt;Item 1&lt;/li&gt;
+  &lt;li class="item"&gt;Item 2&lt;/li&gt;
+  &lt;li class="item"&gt;Item 3&lt;/li&gt;
+&lt;/ul&gt;
+&lt;button id="add"&gt;Add item&lt;/button&gt;</code></pre>
 
-document.querySelectorAll(<span class="string">'.item'</span>).forEach(item => {
-  item.addEventListener(<span class="string">'click'</span>, handleClick);
+          <div class="example-label">JavaScript</div>
+          <pre><code class="language-javascript">const list = document.querySelector('.list');
+
+// ❌ One listener per item — slow for large lists, breaks on dynamic items
+// document.querySelectorAll('.item').forEach(item =&gt; {
+//   item.addEventListener('click', handleClick);
+// });
+
+// ✅ One listener on the parent — handles all current AND future children
+list.addEventListener('click', (e) =&gt; {
+  const item = e.target.closest('.item');
+  if (item) console.log('Clicked:', item.textContent);
 });
 
-<span class="comment">// ✅ One listener on the parent — handles all current AND future children</span>
-document.querySelector(<span class="string">'.list'</span>).addEventListener(<span class="string">'click'</span>, (e) => {
-  <span class="keyword">if</span> (e.target.closest(<span class="string">'.item'</span>)) {
-    handleClick(e);
-  }
+// Items added later work automatically
+document.querySelector('#add').addEventListener('click', () =&gt; {
+  const li = document.createElement('li');
+  li.className = 'item';
+  li.textContent = `Item ${list.children.length + 1} (new)`;
+  list.append(li);
 });</code></pre>
         </div>
 
@@ -665,7 +725,9 @@ debounce(fn, <span class="number">300</span>);
 
         <p>
           Web fonts are a common performance culprit — they block text rendering
-          until downloaded.
+          until downloaded. How <code>@font-face</code>, Google Fonts and the <code>font-display</code>
+          values work is explained in <a href="css-typography.html#web-fonts">Typography → Loading Web Fonts</a>
+          and <a href="css-typography.html#font-display">font-display</a>.
         </p>
 
         <div class="code-example">
@@ -681,8 +743,8 @@ debounce(fn, <span class="number">300</span>);
 }
 
 <span class="comment">/* 3. Only load the weights and styles you actually use */</span>
-<span class="comment">/* ❌ Loads all 9 weights */</span>
-@<span class="tag">import url</span>(<span class="string">'https://fonts.googleapis.com/css2?family=Inter'</span>);
+<span class="comment">/* ❌ Loads the whole weight range (100–900) */</span>
+@<span class="tag">import url</span>(<span class="string">'https://fonts.googleapis.com/css2?family=Inter:wght@100..900'</span>);
 
 <span class="comment">/* ✅ Loads only weight 400 and 700 */</span>
 @<span class="tag">import url</span>(<span class="string">'https://fonts.googleapis.com/css2?family=Inter:wght@400;700'</span>);
@@ -701,7 +763,7 @@ debounce(fn, <span class="number">300</span>);
         ========================= -->
         <h2>Images — Quick Checklist</h2>
 
-        <p>See the <a href="responsive-images.html">Responsive Images</a> page for full detail. Key points:</p>
+        <p>See the <a href="responsive-images.html">Responsive Images</a> page for full detail (<code>srcset</code>, <code>sizes</code>, <code>&lt;picture&gt;</code>, lazy loading). Key points:</p>
 
         <div class="info-box note">
           <div class="info-box-title">📋 Image performance checklist</div>

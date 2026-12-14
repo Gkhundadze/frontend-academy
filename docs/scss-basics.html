@@ -48,294 +48,328 @@
         <h3>Installation</h3>
 
         <div class="code-example">
-          <div class="example-label">Using npm</div>
-          <pre><code><span class="comment"># Install Sass globally</span>
-npm install -g sass
+          <div class="example-label">Using npm (inside your project folder)</div>
+          <pre><code class="language-bash no-run"># Install Dart Sass, the official compiler, as a dev dependency
+npm install --save-dev sass
 
-<span class="comment"># Watch and compile SCSS to CSS</span>
-sass --watch style.scss:style.css
+# Watch and compile SCSS to CSS
+npx sass --watch scss/main.scss css/style.css
 
-<span class="comment"># Watch entire folder</span>
-sass --watch scss:css</code></pre>
+# Or compile a whole folder
+npx sass --watch scss:css</code></pre>
         </div>
 
-        <div class="code-example">
-          <div class="example-label">VS Code Extension</div>
-          <p>Install "Live Sass Compiler" extension - compiles automatically on save.</p>
+        <div class="info-box tip">
+          <div class="info-box-title">💡 Using Vite?</div>
+          <p>With <a href="https://vite.dev/" target="_blank" rel="noopener">Vite</a> you don't run the compiler yourself:
+          install <code>sass</code>, then import a <code>.scss</code> file from your JavaScript
+          (<code>import './style.scss'</code>) and Vite compiles it automatically. Avoid the old
+          "Live Sass Compiler" extension by Ritwick Dey: it's abandoned and uses an outdated compiler.</p>
         </div>
 
         <h2>Variables</h2>
 
-        <p>
-          Store reusable values (colors, fonts, sizes) in variables.
-        </p>
+        <p>Store reusable values (colors, fonts, sizes) in variables.</p>
 
         <div class="code-example">
           <div class="example-label">SCSS</div>
-          <pre><code><span class="comment">// Define variables with $</span>
-<span class="keyword">$primary-color</span>: <span class="string">#4a90e2</span>;
-<span class="keyword">$secondary-color</span>: <span class="string">#50c878</span>;
-<span class="keyword">$font-stack</span>: <span class="string">Arial, sans-serif</span>;
-<span class="keyword">$base-padding</span>: <span class="number">20</span>px;
+          <pre><code class="language-scss">@use 'sass:math';
 
-<span class="comment">// Use variables</span>
-<span class="tag">body</span> {
-  <span class="attr">font-family</span>: <span class="keyword">$font-stack</span>;
-  <span class="attr">color</span>: <span class="keyword">$primary-color</span>;
-  <span class="attr">padding</span>: <span class="keyword">$base-padding</span>;
+// Define variables with $
+$primary-color: #4a90e2;
+$secondary-color: #50c878;
+$font-stack: system-ui, sans-serif;
+$base-padding: 20px;
+
+// Use variables
+body {
+  font-family: $font-stack;
+  color: $primary-color;
+  padding: $base-padding;
 }
 
-<span class="tag">.button</span> {
-  <span class="attr">background-color</span>: <span class="keyword">$primary-color</span>;
-  <span class="attr">padding</span>: <span class="keyword">$base-padding</span> / <span class="number">2</span>; <span class="comment">// Math operations!</span>
+.button {
+  background-color: $primary-color;
+  padding: math.div($base-padding, 2); // division needs math.div()
 }</code></pre>
 
           <div class="example-label">Compiled CSS</div>
-          <pre><code><span class="tag">body</span> {
-  <span class="attr">font-family</span>: <span class="string">Arial, sans-serif</span>;
-  <span class="attr">color</span>: <span class="string">#4a90e2</span>;
-  <span class="attr">padding</span>: <span class="number">20</span>px;
+          <pre><code class="language-css">body {
+  font-family: system-ui, sans-serif;
+  color: #4a90e2;
+  padding: 20px;
 }
 
-<span class="tag">.button</span> {
-  <span class="attr">background-color</span>: <span class="string">#4a90e2</span>;
-  <span class="attr">padding</span>: <span class="number">10</span>px;
+.button {
+  background-color: #4a90e2;
+  padding: 10px;
 }</code></pre>
         </div>
 
-        <div class="info-box tip">
-          <div class="info-box-title">💡 Variable Benefits</div>
-          <ul>
-            <li>Change one value, update everywhere</li>
-            <li>Maintain consistent design system</li>
-            <li>Self-documenting code</li>
-            <li>Easy theme switching</li>
-          </ul>
+        <div class="info-box note">
+          <div class="info-box-title">📝 Sass variables vs CSS variables</div>
+          <p><code>$primary-color</code> exists only while compiling: in the final CSS it's replaced by the value.
+          A <a href="css-architecture.html#css-variables">CSS custom property</a> (<code>--primary-color</code>)
+          lives in the browser, so it can change at runtime (dark mode, per component, from JavaScript).
+          Use Sass variables for build-time constants such as breakpoints, and CSS variables for anything that can be themed.</p>
         </div>
 
         <h2>Nesting</h2>
 
-        <p>
-          Nest selectors inside one another to mirror HTML structure.
-        </p>
+        <p>Nest selectors inside one another to mirror HTML structure.</p>
 
         <div class="code-example">
           <div class="example-label">SCSS (Nested)</div>
-          <pre><code><span class="tag">.nav</span> {
-  <span class="attr">background</span>: <span class="string">#333</span>;
-  <span class="attr">padding</span>: <span class="number">10</span>px;
+          <pre><code class="language-scss">.nav {
+  background: #333;
+  padding: 10px;
 
-  <span class="comment">// Nested selector</span>
-  <span class="tag">ul</span> {
-    <span class="attr">list-style</span>: <span class="string">none</span>;
-    <span class="attr">margin</span>: <span class="number">0</span>;
-    <span class="attr">padding</span>: <span class="number">0</span>;
+  // Nested selector
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
   }
 
-  <span class="tag">li</span> {
-    <span class="attr">display</span>: <span class="string">inline-block</span>;
+  li {
+    display: inline-block;
   }
 
-  <span class="tag">a</span> {
-    <span class="attr">color</span>: <span class="string">white</span>;
-    <span class="attr">text-decoration</span>: <span class="string">none</span>;
+  a {
+    color: white;
+    text-decoration: none;
 
-    <span class="comment">// & refers to parent selector (.nav a)</span>
-    <span class="keyword">&:hover</span> {
-      <span class="attr">color</span>: <span class="string">#4a90e2</span>;
+    // & refers to the parent selector (.nav a)
+    &:hover {
+      color: #4a90e2;
     }
   }
 }</code></pre>
 
           <div class="example-label">Compiled CSS</div>
-          <pre><code><span class="tag">.nav</span> {
-  <span class="attr">background</span>: <span class="string">#333</span>;
-  <span class="attr">padding</span>: <span class="number">10</span>px;
+          <pre><code class="language-css">.nav {
+  background: #333;
+  padding: 10px;
 }
-
-<span class="tag">.nav ul</span> {
-  <span class="attr">list-style</span>: <span class="string">none</span>;
-  <span class="attr">margin</span>: <span class="number">0</span>;
-  <span class="attr">padding</span>: <span class="number">0</span>;
+.nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
 }
-
-<span class="tag">.nav li</span> {
-  <span class="attr">display</span>: <span class="string">inline-block</span>;
+.nav li {
+  display: inline-block;
 }
-
-<span class="tag">.nav a</span> {
-  <span class="attr">color</span>: <span class="string">white</span>;
-  <span class="attr">text-decoration</span>: <span class="string">none</span>;
+.nav a {
+  color: white;
+  text-decoration: none;
 }
-
-<span class="tag">.nav a:hover</span> {
-  <span class="attr">color</span>: <span class="string">#4a90e2</span>;
+.nav a:hover {
+  color: #4a90e2;
 }</code></pre>
         </div>
 
-        <h3>Parent Selector (&)</h3>
+        <div class="info-box note">
+          <div class="info-box-title">🆕 Plain CSS can nest too</div>
+          <p>
+            Nesting was the main reason many people used Sass. Today all modern browsers support
+            <strong>native CSS nesting</strong> with the same syntax, without compiling. The one big difference:
+            Sass can glue text to <code>&amp;</code> (<code>&amp;__title</code> → <code>.card__title</code>), native CSS can't.
+            See <a href="css-architecture.html#native-nesting">CSS Architecture → Native CSS nesting</a> for a live demo.
+          </p>
+        </div>
+
+        <h3>Parent Selector (&amp;)</h3>
 
         <div class="code-example">
-          <pre><code><span class="tag">.button</span> {
-  <span class="attr">background</span>: <span class="string">blue</span>;
+          <pre><code class="language-scss">.button {
+  background: blue;
 
-  <span class="comment">// Pseudo-classes</span>
-  <span class="keyword">&:hover</span> {
-    <span class="attr">background</span>: <span class="string">darkblue</span>;
+  // Pseudo-classes
+  &:hover {
+    background: darkblue;
   }
 
-  <span class="keyword">&:active</span> {
-    <span class="attr">transform</span>: <span class="function">scale</span>(<span class="number">0.95</span>);
+  &:active {
+    transform: scale(0.95);
   }
 
-  <span class="comment">// Modifier classes</span>
-  <span class="keyword">&--large</span> {
-    <span class="attr">padding</span>: <span class="number">20</span>px <span class="number">40</span>px;
+  // BEM modifier classes: compile to .button--large and .button--small
+  &--large {
+    padding: 20px 40px;
   }
 
-  <span class="keyword">&--small</span> {
-    <span class="attr">padding</span>: <span class="number">5</span>px <span class="number">10</span>px;
+  &--small {
+    padding: 5px 10px;
   }
 }</code></pre>
         </div>
 
         <div class="info-box warning">
           <div class="info-box-title">⚠️ Don't Over-Nest</div>
-          <p>Avoid nesting more than 3-4 levels deep. It makes CSS too specific and hard to override.</p>
+          <p>Avoid nesting more than 3 levels deep. Every level adds specificity and makes the CSS harder to override
+          (see <a href="css-basics.html#specificity">Specificity</a>).</p>
         </div>
 
-        <h2>Partials and @import</h2>
+        <h2 id="modules">Partials, @use and @forward</h2>
 
-        <p>
-          Split CSS into smaller, modular files (partials) and import them.
-        </p>
+        <p>Split your styles into small files (partials) and load them with <code>@use</code>.</p>
 
         <div class="code-example">
           <div class="example-label">File Structure</div>
-          <pre><code>scss/
-├── _variables.scss    (starts with _)
+          <pre><code class="language-none">scss/
+├── _variables.scss    (starts with _ : a partial)
 ├── _mixins.scss
 ├── _buttons.scss
 ├── _navigation.scss
-└── main.scss          (imports all partials)</code></pre>
+└── main.scss          (loads all partials)</code></pre>
         </div>
 
         <div class="code-example">
           <div class="example-label">_variables.scss</div>
-          <pre><code><span class="keyword">$primary-color</span>: <span class="string">#4a90e2</span>;
-<span class="keyword">$font-stack</span>: <span class="string">Arial, sans-serif</span>;</code></pre>
+          <pre><code class="language-scss">$primary-color: #4a90e2;
+$font-stack: system-ui, sans-serif;</code></pre>
+
+          <div class="example-label">_buttons.scss</div>
+          <pre><code class="language-scss">// Every file loads what it needs. Members get a namespace: the file name
+@use 'variables';
+
+.btn {
+  background: variables.$primary-color;
+  font-family: variables.$font-stack;
+}</code></pre>
 
           <div class="example-label">main.scss</div>
-          <pre><code><span class="comment">// Import partials (no _ or .scss needed)</span>
-<span class="keyword">@import</span> <span class="string">'variables'</span>;
-<span class="keyword">@import</span> <span class="string">'mixins'</span>;
-<span class="keyword">@import</span> <span class="string">'buttons'</span>;
-<span class="keyword">@import</span> <span class="string">'navigation'</span>;</code></pre>
+          <pre><code class="language-scss">// No _ and no .scss needed
+@use 'buttons';
+@use 'navigation';</code></pre>
         </div>
 
-        <div class="info-box note">
-          <div class="info-box-title">📝 Note</div>
-          <p>Files starting with <code>_</code> are partials and won't be compiled to separate CSS files.
-          Only the main file that imports them will be compiled.</p>
+        <div class="info-box warning">
+          <div class="info-box-title">⚠️ @import is deprecated</div>
+          <p>Older tutorials use <code>@import 'variables';</code>. It is deprecated in Dart Sass and will be removed
+          in Dart Sass 3.0. Use <code>@use</code> instead. The differences:</p>
+          <ul>
+            <li>A file loaded with <code>@use</code> is included only <strong>once</strong>, however many files use it.</li>
+            <li>Its variables and mixins get a <strong>namespace</strong> (<code>variables.$primary-color</code>), so names from different files can't clash.
+            To skip the namespace, write <code>@use 'variables' as *;</code>.</li>
+            <li>Nothing is global: each partial must <code>@use</code> the files it needs itself.</li>
+          </ul>
+        </div>
+
+        <p>
+          <code>@forward</code> re-exports a partial, so one "index" file can bundle several others:
+        </p>
+
+        <div class="code-example">
+          <div class="example-label">abstracts/_index.scss</div>
+          <pre><code class="language-scss">@forward 'variables';
+@forward 'mixins';</code></pre>
+
+          <div class="example-label">_buttons.scss</div>
+          <pre><code class="language-scss">// Loads abstracts/_index.scss: variables and mixins in one line
+@use 'abstracts' as *;
+
+.btn {
+  background: $primary-color;
+}</code></pre>
         </div>
 
         <h2>Mixins</h2>
 
-        <p>
-          Reusable chunks of CSS that can accept parameters.
-        </p>
+        <p>Reusable chunks of CSS that can accept parameters.</p>
 
         <div class="code-example">
           <div class="example-label">Define Mixin</div>
-          <pre><code><span class="comment">// Mixin without parameters</span>
-<span class="keyword">@mixin</span> <span class="function">reset-list</span> {
-  <span class="attr">margin</span>: <span class="number">0</span>;
-  <span class="attr">padding</span>: <span class="number">0</span>;
-  <span class="attr">list-style</span>: <span class="string">none</span>;
+          <pre><code class="language-scss">// Mixin without parameters
+@mixin reset-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-<span class="comment">// Mixin with parameters</span>
-<span class="keyword">@mixin</span> <span class="function">button-style</span>(<span class="keyword">$bg-color</span>, <span class="keyword">$text-color</span>) {
-  <span class="attr">background-color</span>: <span class="keyword">$bg-color</span>;
-  <span class="attr">color</span>: <span class="keyword">$text-color</span>;
-  <span class="attr">padding</span>: <span class="number">10</span>px <span class="number">20</span>px;
-  <span class="attr">border</span>: <span class="string">none</span>;
-  <span class="attr">border-radius</span>: <span class="number">4</span>px;
-  <span class="attr">cursor</span>: <span class="string">pointer</span>;
+// Mixin with parameters ($text-color has a default value)
+@mixin button-style($bg-color, $text-color: white) {
+  background-color: $bg-color;
+  color: $text-color;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
 
-  <span class="keyword">&:hover</span> {
-    <span class="attr">opacity</span>: <span class="number">0.8</span>;
+  &:hover {
+    opacity: 0.8;
   }
 }
 
-<span class="comment">// Use mixin with @include</span>
-<span class="tag">ul</span> {
-  <span class="keyword">@include</span> <span class="function">reset-list</span>;
+// Use a mixin with @include
+ul {
+  @include reset-list;
 }
 
-<span class="tag">.btn-primary</span> {
-  <span class="keyword">@include</span> <span class="function">button-style</span>(<span class="string">#4a90e2</span>, <span class="string">white</span>);
+.btn-primary {
+  @include button-style(#4a90e2);
 }
 
-<span class="tag">.btn-danger</span> {
-  <span class="keyword">@include</span> <span class="function">button-style</span>(<span class="string">#e74c3c</span>, <span class="string">white</span>);
+.btn-danger {
+  @include button-style(#e74c3c, white);
 }</code></pre>
         </div>
 
         <h3>Common Mixin Examples</h3>
 
         <div class="code-example">
-          <pre><code><span class="comment">// Flexbox centering</span>
-<span class="keyword">@mixin</span> <span class="function">flex-center</span> {
-  <span class="attr">display</span>: <span class="string">flex</span>;
-  <span class="attr">justify-content</span>: <span class="string">center</span>;
-  <span class="attr">align-items</span>: <span class="string">center</span>;
+          <pre><code class="language-scss">// Flexbox centering
+@mixin flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
-<span class="comment">// Responsive breakpoint</span>
-<span class="keyword">@mixin</span> <span class="function">tablet</span> {
-  <span class="keyword">@media</span> (<span class="attr">min-width</span>: <span class="number">768</span>px) {
-    <span class="keyword">@content</span>; <span class="comment">// Insert content here</span>
+// Responsive breakpoint
+@mixin tablet {
+  @media (min-width: 768px) {
+    @content; // the block passed to @include goes here
   }
 }
 
-<span class="comment">// Usage</span>
-<span class="tag">.container</span> {
-  <span class="attr">padding</span>: <span class="number">10</span>px;
+// Usage
+.container {
+  padding: 10px;
 
-  <span class="keyword">@include</span> <span class="function">tablet</span> {
-    <span class="attr">padding</span>: <span class="number">20</span>px;
+  @include tablet {
+    padding: 20px;
   }
 }</code></pre>
         </div>
 
         <h2>Functions</h2>
 
-        <p>
-          Functions return values (unlike mixins which output CSS).
-        </p>
+        <p>Functions return a value (mixins output CSS rules). Built-in functions live in modules such as
+        <code>sass:math</code> and <code>sass:color</code>, which you load with <code>@use</code>.</p>
 
         <div class="code-example">
-          <pre><code><span class="comment">// Define function</span>
-<span class="keyword">@function</span> <span class="function">calculate-rem</span>(<span class="keyword">$size</span>) {
-  <span class="keyword">@return</span> <span class="keyword">$size</span> / <span class="number">16</span>px * <span class="number">1</span>rem;
+          <pre><code class="language-scss">@use 'sass:math';
+@use 'sass:color';
+
+// Your own function
+@function rem($px) {
+  @return math.div($px, 16px) * 1rem;
 }
 
-<span class="comment">// Built-in color functions</span>
-<span class="keyword">$base-color</span>: <span class="string">#4a90e2</span>;
+h1 {
+  font-size: rem(32px); // 2rem
+}
 
-<span class="tag">.box</span> {
-  <span class="attr">background</span>: <span class="keyword">$base-color</span>;
-  <span class="attr">border</span>: <span class="number">1</span>px <span class="string">solid</span> <span class="function">darken</span>(<span class="keyword">$base-color</span>, <span class="number">10%</span>);
+// Built-in color functions
+$base-color: #4a90e2;
 
-  <span class="keyword">&:hover</span> {
-    <span class="attr">background</span>: <span class="function">lighten</span>(<span class="keyword">$base-color</span>, <span class="number">10%</span>);
+.box {
+  background: $base-color;
+  border: 1px solid color.adjust($base-color, $lightness: -10%); // darker
+
+  &:hover {
+    background: color.adjust($base-color, $lightness: 10%);       // lighter
   }
-}
-
-<span class="comment">// Usage</span>
-<span class="tag">h1</span> {
-  <span class="attr">font-size</span>: <span class="function">calculate-rem</span>(<span class="number">32</span>px); <span class="comment">// 2rem</span>
 }</code></pre>
         </div>
 
@@ -350,82 +384,92 @@ sass --watch scss:css</code></pre>
           </thead>
           <tbody>
             <tr>
-              <td><code>darken($color, $amount)</code></td>
-              <td>Makes color darker</td>
+              <td><code>color.adjust($c, $lightness: -10%)</code></td>
+              <td>Lighter / darker (replaces the old <code>darken()</code> / <code>lighten()</code>)</td>
             </tr>
             <tr>
-              <td><code>lighten($color, $amount)</code></td>
-              <td>Makes color lighter</td>
+              <td><code>color.scale($c, $lightness: 30%)</code></td>
+              <td>Change a channel <em>proportionally</em> (smoother results)</td>
             </tr>
             <tr>
-              <td><code>mix($color1, $color2)</code></td>
-              <td>Mixes two colors</td>
+              <td><code>color.mix($c1, $c2, 50%)</code></td>
+              <td>Mix two colors</td>
             </tr>
             <tr>
-              <td><code>rgba($color, $alpha)</code></td>
-              <td>Adds transparency</td>
+              <td><code>color.change($c, $alpha: 0.5)</code></td>
+              <td>Same color with transparency</td>
             </tr>
             <tr>
-              <td><code>percentage($number)</code></td>
-              <td>Converts to percentage</td>
+              <td><code>math.div($a, $b)</code></td>
+              <td>Division (<code>/</code> is no longer division in Sass)</td>
             </tr>
             <tr>
-              <td><code>round($number)</code></td>
-              <td>Rounds number</td>
+              <td><code>math.round($n)</code>, <code>math.percentage($n)</code></td>
+              <td>Round a number / convert 0.5 to 50%</td>
             </tr>
           </tbody>
         </table>
 
+        <div class="info-box note">
+          <div class="info-box-title">📝 Old code you'll see online</div>
+          <p><code>darken($c, 10%)</code>, <code>lighten()</code> and <code>$a / $b</code> still compile but print
+          deprecation warnings. In plain CSS you can now do similar things without Sass using
+          <code>color-mix()</code> and <code>calc()</code>.</p>
+        </div>
+
         <h2>Operators</h2>
 
-        <p>
-          SCSS supports mathematical operations.
-        </p>
+        <p>SCSS supports mathematical operations.</p>
 
         <div class="code-example">
-          <pre><code><span class="keyword">$base-size</span>: <span class="number">16</span>px;
+          <pre><code class="language-scss">@use 'sass:math';
 
-<span class="tag">.container</span> {
-  <span class="attr">width</span>: <span class="number">100%</span> / <span class="number">3</span>;           <span class="comment">// 33.333%</span>
-  <span class="attr">padding</span>: <span class="keyword">$base-size</span> * <span class="number">2</span>;     <span class="comment">// 32px</span>
-  <span class="attr">margin</span>: <span class="keyword">$base-size</span> / <span class="number">2</span>;      <span class="comment">// 8px</span>
-  <span class="attr">font-size</span>: <span class="keyword">$base-size</span> + <span class="number">4</span>px; <span class="comment">// 20px</span>
+$base-size: 16px;
+
+.container {
+  width: math.div(100%, 3);    // 33.3333%
+  padding: $base-size * 2;     // 32px
+  margin: math.div($base-size, 2); // 8px
+  font-size: $base-size + 4px; // 20px
 }</code></pre>
+        </div>
+
+        <div class="info-box tip">
+          <div class="info-box-title">💡 Or let the browser do the math</div>
+          <p>Sass math only works with values known at compile time. To mix units (<code>100% - 2rem</code>) or
+          CSS variables, use CSS <code>calc()</code>: <code>width: calc(100% - 2rem);</code></p>
         </div>
 
         <h2>@extend</h2>
 
-        <p>
-          Share styles between selectors.
-        </p>
+        <p>Share styles between selectors.</p>
 
         <div class="code-example">
-          <pre><code><span class="comment">// Base button styles</span>
-<span class="tag">.button</span> {
-  <span class="attr">padding</span>: <span class="number">10</span>px <span class="number">20</span>px;
-  <span class="attr">border</span>: <span class="string">none</span>;
-  <span class="attr">border-radius</span>: <span class="number">4</span>px;
-  <span class="attr">cursor</span>: <span class="string">pointer</span>;
+          <pre><code class="language-scss">// A placeholder selector (%) is never output on its own
+%button-base {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
 }
 
-<span class="comment">// Extend base styles</span>
-<span class="tag">.button-primary</span> {
-  <span class="keyword">@extend</span> <span class="tag">.button</span>;
-  <span class="attr">background</span>: <span class="string">blue</span>;
-  <span class="attr">color</span>: <span class="string">white</span>;
+.button-primary {
+  @extend %button-base;
+  background: blue;
+  color: white;
 }
 
-<span class="tag">.button-danger</span> {
-  <span class="keyword">@extend</span> <span class="tag">.button</span>;
-  <span class="attr">background</span>: <span class="string">red</span>;
-  <span class="attr">color</span>: <span class="string">white</span>;
+.button-danger {
+  @extend %button-base;
+  background: red;
+  color: white;
 }</code></pre>
         </div>
 
         <div class="info-box tip">
           <div class="info-box-title">💡 Mixin vs Extend</div>
-          <p><strong>Mixins</strong>: Copy code to each selector (more CSS, more flexible)</p>
-          <p><strong>@extend</strong>: Groups selectors (less CSS, less flexible)</p>
+          <p><strong>Mixins:</strong> Copy code to each selector (more CSS, more flexible, can take arguments)</p>
+          <p><strong>@extend:</strong> Groups selectors together (less CSS, but can create surprising selector chains)</p>
           <p>Generally prefer mixins for clarity and control.</p>
         </div>
 
@@ -433,73 +477,98 @@ sass --watch scss:css</code></pre>
 
         <div class="code-example">
           <div class="example-label">_variables.scss</div>
-          <pre><code><span class="comment">// Colors</span>
-<span class="keyword">$primary</span>: <span class="string">#4a90e2</span>;
-<span class="keyword">$secondary</span>: <span class="string">#50c878</span>;
-<span class="keyword">$danger</span>: <span class="string">#e74c3c</span>;
-<span class="keyword">$text-color</span>: <span class="string">#333</span>;
+          <pre><code class="language-scss">// Colors
+$primary: #4a90e2;
+$secondary: #50c878;
+$danger: #e74c3c;
+$text-color: #333;
 
-<span class="comment">// Spacing</span>
-<span class="keyword">$spacing-unit</span>: <span class="number">8</span>px;
+// Spacing
+$spacing-unit: 8px;
 
-<span class="comment">// Breakpoints</span>
-<span class="keyword">$tablet</span>: <span class="number">768</span>px;
-<span class="keyword">$desktop</span>: <span class="number">1200</span>px;</code></pre>
+// Breakpoints
+$tablet: 768px;
+$desktop: 1200px;</code></pre>
 
           <div class="example-label">_mixins.scss</div>
-          <pre><code><span class="keyword">@mixin</span> <span class="function">respond-to</span>(<span class="keyword">$breakpoint</span>) {
-  <span class="keyword">@media</span> (<span class="attr">min-width</span>: <span class="keyword">$breakpoint</span>) {
-    <span class="keyword">@content</span>;
+          <pre><code class="language-scss">@use 'sass:color';
+@use 'variables' as *;   // the mixins need $spacing-unit
+
+@mixin respond-to($breakpoint) {
+  @media (min-width: $breakpoint) {
+    @content;
   }
 }
 
-<span class="keyword">@mixin</span> <span class="function">button</span>(<span class="keyword">$bg</span>, <span class="keyword">$color</span>: <span class="string">white</span>) {
-  <span class="attr">background-color</span>: <span class="keyword">$bg</span>;
-  <span class="attr">color</span>: <span class="keyword">$color</span>;
-  <span class="attr">padding</span>: <span class="keyword">$spacing-unit</span> <span class="keyword">$spacing-unit</span> * <span class="number">2</span>;
-  <span class="attr">border</span>: <span class="string">none</span>;
-  <span class="attr">border-radius</span>: <span class="number">4</span>px;
+@mixin button($bg, $color: white) {
+  background-color: $bg;
+  color: $color;
+  padding: $spacing-unit $spacing-unit * 2;
+  border: none;
+  border-radius: 4px;
 
-  <span class="keyword">&:hover</span> {
-    <span class="attr">background-color</span>: <span class="function">darken</span>(<span class="keyword">$bg</span>, <span class="number">10%</span>);
+  &:hover {
+    background-color: color.adjust($bg, $lightness: -10%);
   }
 }</code></pre>
 
           <div class="example-label">main.scss</div>
-          <pre><code><span class="keyword">@import</span> <span class="string">'variables'</span>;
-<span class="keyword">@import</span> <span class="string">'mixins'</span>;
+          <pre><code class="language-scss">@use 'variables' as *;
+@use 'mixins' as *;
 
-<span class="tag">.btn-primary</span> {
-  <span class="keyword">@include</span> <span class="function">button</span>(<span class="keyword">$primary</span>);
+.btn-primary {
+  @include button($primary);
 }
 
-<span class="tag">.btn-danger</span> {
-  <span class="keyword">@include</span> <span class="function">button</span>(<span class="keyword">$danger</span>);
+.btn-danger {
+  @include button($danger);
 }
 
-<span class="tag">.container</span> {
-  <span class="attr">padding</span>: <span class="keyword">$spacing-unit</span> * <span class="number">2</span>;
+.container {
+  padding: $spacing-unit * 2;
 
-  <span class="keyword">@include</span> <span class="function">respond-to</span>(<span class="keyword">$tablet</span>) {
-    <span class="attr">padding</span>: <span class="keyword">$spacing-unit</span> * <span class="number">4</span>;
+  @include respond-to($tablet) {
+    padding: $spacing-unit * 4;
   }
 }</code></pre>
         </div>
+
+        <h2 id="sass-vs-modern-css">Do You Still Need Sass?</h2>
+
+        <p>Modern CSS has taken over several features that used to require Sass:</p>
+
+        <table>
+          <thead>
+            <tr><th>Feature</th><th>Sass</th><th>Plain CSS today</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Variables</td><td><code>$color</code></td><td><code>--color</code> + <code>var()</code> (and they change at runtime)</td></tr>
+            <tr><td>Nesting</td><td>✅</td><td>✅ native nesting with <code>&amp;</code> in all modern browsers</td></tr>
+            <tr><td>Math</td><td><code>math.div()</code></td><td><code>calc()</code>, <code>clamp()</code>, <code>min()</code>, <code>max()</code></td></tr>
+            <tr><td>Color functions</td><td><code>color.adjust()</code></td><td><code>color-mix()</code>, relative colors</td></tr>
+            <tr><td>Splitting files</td><td><code>@use</code> (one output file)</td><td>several <code>&lt;link&gt;</code>s or a bundler like Vite</td></tr>
+            <tr><td>Mixins, loops, functions</td><td>✅</td><td>❌ still Sass only</td></tr>
+          </tbody>
+        </table>
+
+        <p>
+          Sass is still widely used, especially in existing projects and design systems, so it's worth knowing.
+          New small projects can often go without it.
+        </p>
 
         <h2>Best Practices</h2>
 
         <div class="info-box tip">
           <div class="info-box-title">💡 SCSS Best Practices</div>
           <ul>
+            <li>✅ Use <code>@use</code> / <code>@forward</code>, never <code>@import</code></li>
             <li>✅ Use variables for colors, sizes, and reusable values</li>
-            <li>✅ Keep nesting shallow (max 3-4 levels)</li>
+            <li>✅ Keep nesting shallow (max 3 levels)</li>
             <li>✅ Organize with partials (_variables, _mixins, etc.)</li>
-            <li>✅ Use mixins for repeated patterns</li>
-            <li>✅ Prefer mixins over @extend</li>
-            <li>✅ Use meaningful variable names ($primary-color, not $blue)</li>
+            <li>✅ Use mixins for repeated patterns; prefer them over <code>@extend</code></li>
+            <li>✅ Use meaningful variable names (<code>$primary-color</code>, not <code>$blue</code>)</li>
             <li>✅ Comment complex logic</li>
             <li>❌ Don't nest media queries too deep</li>
-            <li>❌ Don't over-use @extend (can bloat CSS)</li>
           </ul>
         </div>
 
@@ -508,19 +577,24 @@ sass --watch scss:css</code></pre>
         <div class="info-box note">
           <div class="info-box-title">📚 What you learned</div>
           <ul>
-            <li>SCSS is a CSS preprocessor with extra features</li>
-            <li>Variables store reusable values</li>
-            <li>Nesting mirrors HTML structure</li>
-            <li>Partials organize code into modules</li>
-            <li>Mixins create reusable code blocks</li>
-            <li>Functions return calculated values</li>
-            <li>Built-in functions manipulate colors and numbers</li>
-            <li>@extend shares styles between selectors</li>
+            <li>SCSS is a CSS preprocessor: it compiles to plain CSS</li>
+            <li>Variables store reusable values at compile time</li>
+            <li>Nesting mirrors HTML structure; <code>&amp;</code> refers to the parent selector</li>
+            <li>Partials are loaded with <code>@use</code> (namespaced) and bundled with <code>@forward</code>; <code>@import</code> is deprecated</li>
+            <li>Mixins create reusable code blocks; functions return values</li>
+            <li>Built-in modules: <code>sass:math</code> (<code>math.div</code>), <code>sass:color</code> (<code>color.adjust</code>)</li>
+            <li>Many Sass features now exist in plain CSS</li>
           </ul>
         </div>
 
+        <div class="info-box tip">
+          <div class="info-box-title">➡️ Next</div>
+          <p>Tools don't organize your styles for you. <a href="css-architecture.html">CSS Architecture</a> shows how to
+          name, structure and scale CSS, with or without Sass.</p>
+        </div>
+
         <div class="page-navigation">
-          <a href="responsive-images.html" class="nav-button">← Responsive Images</a>
+          <a href="css-transitions-animations.html" class="nav-button">← Transitions &amp; Animations</a>
           <a href="css-architecture.html" class="nav-button">CSS Architecture →</a>
         </div>
 

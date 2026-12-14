@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Components & JSX - Frontend Course</title>
+  <title>Components &amp; JSX - Frontend Course</title>
   <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-okaidia.min.css" rel="stylesheet" />
   <link rel="stylesheet" href="assets/style.css">
   <link rel="icon" href="../favicon.ico">
@@ -12,41 +12,509 @@
   <div class="docs-container">
 
     <!-- Shared sidebar (rendered by sidebar.js) -->
-    <nav class="sidebar" data-current-title="Components & JSX"></nav>
+    <nav class="sidebar" data-current-title="Components &amp; JSX"></nav>
 
     <main class="main-content">
       <div class="content-wrapper">
 
-        <h1>🧩 Components & JSX</h1>
+        <h1>🧩 Components &amp; JSX</h1>
 
-        <div class="info-box note">
-          <div class="info-box-title">📌 Coming Soon</div>
-          <p>Learn how React components work and how JSX turns markup into JavaScript.</p>
+        <p>
+          A <strong>component</strong> is a reusable piece of UI. In React, a component is simply
+          a <strong>JavaScript function that returns markup</strong>. That markup is written in
+          <strong>JSX</strong>, a syntax that looks like HTML but lives inside JavaScript.
+        </p>
+
+        <h2>Your first component</h2>
+
+        <div class="code-example">
+          <div class="example-label">A component is a function</div>
+          <pre><code class="language-jsx">function Greeting() {
+  return &lt;h2&gt;Hello from my first component! 👋&lt;/h2&gt;;
+}
+
+function App() {
+  return (
+    &lt;div&gt;
+      &lt;Greeting /&gt;
+      &lt;Greeting /&gt;
+    &lt;/div&gt;
+  );
+}</code></pre>
+        </div>
+
+        <p>Three things to notice:</p>
+        <ol>
+          <li><code>Greeting</code> is a normal function that <code>return</code>s JSX.</li>
+          <li>We <em>use</em> it like an HTML tag: <code>&lt;Greeting /&gt;</code>.</li>
+          <li>We can use it as many times as we want.</li>
+        </ol>
+
+        <div class="info-box warning">
+          <div class="info-box-title">⚠️ Component names must start with a capital letter</div>
           <p>
-            This lesson is part of the planned curriculum and will be added in an upcoming update.
-            In the meantime, jump to any other lesson from the sidebar — or head back to the
-            <a href="../index.html">course dashboard</a>.
+            React uses the first letter to tell them apart: <code>&lt;div&gt;</code> (lowercase) is
+            an HTML tag, <code>&lt;Greeting&gt;</code> (uppercase) is your component. If you name it
+            <code>greeting</code>, React looks for an HTML element called "greeting", which doesn't
+            exist, and nothing useful appears.
           </p>
         </div>
 
-        <h2>What this lesson will cover</h2>
-        <ul>
-          <li>Core concepts and terminology</li>
-          <li>Practical, runnable code examples</li>
-          <li>Common pitfalls and how to avoid them</li>
-          <li>Links to further reading on MDN and official docs</li>
-        </ul>
+        <h2>What is JSX really?</h2>
+        <p>
+          Browsers don't understand JSX. Before your code runs, a tool (Vite, or Babel in these
+          lessons) turns every JSX tag into a regular function call:
+        </p>
+
+        <div class="code-example">
+          <div class="example-label">What you write</div>
+          <pre><code class="language-jsx">const element = &lt;h1 className="title"&gt;Hello&lt;/h1&gt;;</code></pre>
+        </div>
+
+        <div class="code-example">
+          <div class="example-label">What the browser actually runs (simplified)</div>
+          <pre><code class="language-jsx">const element = jsx('h1', { className: 'title', children: 'Hello' });</code></pre>
+        </div>
+
+        <p>
+          You'll never write the second form yourself, but knowing it helps everything else make
+          sense: <strong>JSX is JavaScript</strong>, so it follows JavaScript's rules, not HTML's.
+          That's why the next few rules exist.
+        </p>
+
+        <h2>The rules of JSX</h2>
+
+        <h3>Rule 1: Return a single parent element</h3>
+        <p>A function can only return one value, so a component must return one root element:</p>
+
+        <div class="code-example">
+          <div class="example-label">❌ Error: two elements side by side</div>
+          <pre><code class="language-jsx">function Profile() {
+  return (
+    &lt;h2&gt;Nino&lt;/h2&gt;
+    &lt;p&gt;Frontend developer&lt;/p&gt;
+  );
+}</code></pre>
+        </div>
+
+        <p>
+          Wrap them in a <code>&lt;div&gt;</code>, or, if you don't want an extra element in the
+          page, in a <strong>Fragment</strong>: an empty tag <code>&lt;&gt;...&lt;/&gt;</code>
+          that groups elements without adding anything to the DOM.
+        </p>
+
+        <div class="code-example">
+          <div class="example-label">✅ Wrapped in a Fragment</div>
+          <pre><code class="language-jsx">function Profile() {
+  return (
+    &lt;&gt;
+      &lt;h2&gt;Nino&lt;/h2&gt;
+      &lt;p&gt;Frontend developer&lt;/p&gt;
+    &lt;/&gt;
+  );
+}
+
+function App() {
+  return &lt;Profile /&gt;;
+}</code></pre>
+        </div>
 
         <div class="info-box tip">
-          <div class="info-box-title">💡 While you wait</div>
+          <div class="info-box-title">💡 Why the parentheses?</div>
           <p>
-            The best way to learn any topic is to experiment. Open a code editor,
-            try the concept out, break things on purpose, and read the error messages.
+            When JSX spans several lines, wrap it in <code>( )</code> after <code>return</code>.
+            Without them, JavaScript would see <code>return</code> alone on its line and return
+            <code>undefined</code>.
           </p>
         </div>
 
+        <h3>Rule 2: Close every tag</h3>
+        <p>
+          In HTML, <code>&lt;img&gt;</code>, <code>&lt;br&gt;</code> and <code>&lt;input&gt;</code>
+          don't need closing. In JSX, <strong>every</strong> tag must be closed, so self-close them
+          with <code>/&gt;</code>:
+        </p>
+
+        <div class="code-example">
+          <div class="example-label">Self-closing tags</div>
+          <pre><code class="language-jsx">&lt;img src="cat.jpg" alt="A sleepy cat" /&gt;
+&lt;br /&gt;
+&lt;input type="text" /&gt;</code></pre>
+        </div>
+
+        <h3>Rule 3: Use camelCase attribute names</h3>
+        <p>
+          Since JSX becomes JavaScript objects, attribute names follow JavaScript naming. Two of
+          them change completely, because <code>class</code> and <code>for</code> are reserved
+          words in JavaScript:
+        </p>
+
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">HTML</th>
+              <th scope="col">JSX</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>class="card"</code></td><td><code>className="card"</code></td></tr>
+            <tr><td><code>for="email"</code></td><td><code>htmlFor="email"</code></td></tr>
+            <tr><td><code>onclick="..."</code></td><td><code>onClick={...}</code></td></tr>
+            <tr><td><code>tabindex="0"</code></td><td><code>tabIndex={0}</code></td></tr>
+            <tr><td><code>style="color: red"</code></td><td><code>style={{ color: 'red' }}</code></td></tr>
+          </tbody>
+        </table>
+
+        <p>
+          <code>aria-*</code> and <code>data-*</code> attributes are the exception: they keep
+          their dashes (<code>aria-label</code>, <code>data-id</code>).
+        </p>
+
+        <h3>Rule 4: The <code>style</code> attribute takes an object</h3>
+
+        <div class="code-example">
+          <div class="example-label">Inline styles</div>
+          <pre><code class="language-jsx">function Badge() {
+  return (
+    &lt;span
+      style={{
+        backgroundColor: '#4F46E5', // background-color → backgroundColor
+        color: 'white',
+        padding: '4px 10px',
+        borderRadius: 999,          // numbers mean pixels
+        fontWeight: 600,
+      }}
+    &gt;
+      NEW
+    &lt;/span&gt;
+  );
+}
+
+function App() {
+  return &lt;p&gt;Check out our menu &lt;Badge /&gt;&lt;/p&gt;;
+}</code></pre>
+        </div>
+
+        <p>
+          The double braces aren't special syntax: the outer <code>{ }</code> means "here comes
+          JavaScript", the inner <code>{ }</code> is a normal object. In real projects you'll
+          mostly use <code>className</code> and a CSS file instead; inline styles are handy for
+          small or dynamic values.
+        </p>
+
+        <h2>JavaScript inside JSX: curly braces</h2>
+        <p>
+          Curly braces <code>{ }</code> open a "window" back into JavaScript. Anything that
+          produces a value (an <em>expression</em>) can go inside:
+        </p>
+
+        <div class="code-example">
+          <div class="example-label">Expressions in curly braces</div>
+          <pre><code class="language-jsx">function App() {
+  const name = 'Giorgi';
+  const age = 24;
+  const hobbies = ['football', 'chess', 'coding'];
+  const avatarUrl = 'https://i.pravatar.cc/80?img=12';
+
+  return (
+    &lt;div&gt;
+      &lt;img src={avatarUrl} alt={name} style={{ borderRadius: '50%' }} /&gt;
+      &lt;h2&gt;{name.toUpperCase()}&lt;/h2&gt;
+      &lt;p&gt;Next year I'll be {age + 1}.&lt;/p&gt;
+      &lt;p&gt;I have {hobbies.length} hobbies. My favorite is {hobbies[0]}.&lt;/p&gt;
+      &lt;p&gt;Today is {new Date().toLocaleDateString()}.&lt;/p&gt;
+    &lt;/div&gt;
+  );
+}</code></pre>
+        </div>
+
+        <p>
+          Curly braces work for text content <em>and</em> for attribute values
+          (<code>src={avatarUrl}</code>). Don't put quotes around them:
+          <code>src="{avatarUrl}"</code> would literally be the text <em>{avatarUrl}</em>.
+        </p>
+
+        <div class="info-box warning">
+          <div class="info-box-title">⚠️ Expressions yes, statements no</div>
+          <p>
+            <code>if</code>, <code>for</code> and variable declarations are <em>statements</em>:
+            they don't produce a value, so they can't go inside <code>{ }</code>. Put them
+            <strong>before</strong> the <code>return</code>, or use the expression-style
+            alternatives shown below (<code>? :</code>, <code>&amp;&amp;</code>, <code>map()</code>).
+          </p>
+        </div>
+
+        <h2>Showing things conditionally</h2>
+        <p>There are three common patterns. All three are plain JavaScript.</p>
+
+        <div class="code-example">
+          <div class="example-label">Conditional rendering</div>
+          <pre><code class="language-jsx">function App() {
+  const isLoggedIn = true;
+  const unreadMessages = 3;
+  const isAdmin = false;
+
+  // 1. A normal if, BEFORE the return
+  let greeting;
+  if (isLoggedIn) {
+    greeting = &lt;h2&gt;Welcome back! 👋&lt;/h2&gt;;
+  } else {
+    greeting = &lt;h2&gt;Please log in.&lt;/h2&gt;;
+  }
+
+  return (
+    &lt;div&gt;
+      {greeting}
+
+      {/* 2. Ternary: "this OR that" */}
+      &lt;p&gt;Status: {isLoggedIn ? '🟢 Online' : '⚪ Offline'}&lt;/p&gt;
+
+      {/* 3. &amp;&amp;: "this OR nothing" */}
+      {unreadMessages &gt; 0 &amp;&amp; &lt;p&gt;📬 You have {unreadMessages} new messages&lt;/p&gt;}
+      {isAdmin &amp;&amp; &lt;button&gt;Admin panel&lt;/button&gt;}
+    &lt;/div&gt;
+  );
+}</code></pre>
+        </div>
+
+        <p>Try changing the three variables at the top and running again.</p>
+
+        <div class="info-box warning">
+          <div class="info-box-title">⚠️ The <code>0</code> trap with <code>&amp;&amp;</code></div>
+          <p>
+            <code>{count &amp;&amp; &lt;p&gt;...&lt;/p&gt;}</code> shows a stray <strong>0</strong> on
+            the page when <code>count</code> is 0, because React renders numbers. Always use a
+            real true/false condition: <code>{count &gt; 0 &amp;&amp; ...}</code>.
+          </p>
+        </div>
+
+        <p>
+          Notice the comment syntax too: inside JSX, comments are written as
+          <code>{/* ... */}</code>.
+        </p>
+
+        <h2>Composing components</h2>
+        <p>
+          Components can use other components, which can use other components… This creates a
+          <strong>component tree</strong>, just like the DOM tree:
+        </p>
+
+        <div class="code-example">
+          <div class="example-label">Component tree</div>
+          <pre><code class="language-none">App
+├── Navbar
+│   ├── Logo
+│   └── Menu
+├── ArticleList
+│   ├── ArticleCard
+│   ├── ArticleCard
+│   └── ArticleCard
+└── Footer</code></pre>
+        </div>
+
+        <div class="code-example">
+          <div class="example-label">Building a page from small parts</div>
+          <pre><code class="language-jsx">function Logo() {
+  return &lt;strong&gt;📰 DailyNews&lt;/strong&gt;;
+}
+
+function Navbar() {
+  return (
+    &lt;nav style={{ display: 'flex', justifyContent: 'space-between', borderBottom: '1px solid #ddd', paddingBottom: 8 }}&gt;
+      &lt;Logo /&gt;
+      &lt;span&gt;Home · Sports · Tech&lt;/span&gt;
+    &lt;/nav&gt;
+  );
+}
+
+function ArticleCard() {
+  return (
+    &lt;article style={{ padding: '8px 0' }}&gt;
+      &lt;h3 style={{ margin: 0 }}&gt;Breaking: React is fun&lt;/h3&gt;
+      &lt;p style={{ margin: 0, color: '#64748b' }}&gt;Learners everywhere agree.&lt;/p&gt;
+    &lt;/article&gt;
+  );
+}
+
+function Footer() {
+  return &lt;footer style={{ color: '#94a3b8', fontSize: 12 }}&gt;© 2026 DailyNews&lt;/footer&gt;;
+}
+
+function App() {
+  return (
+    &lt;&gt;
+      &lt;Navbar /&gt;
+      &lt;ArticleCard /&gt;
+      &lt;ArticleCard /&gt;
+      &lt;Footer /&gt;
+    &lt;/&gt;
+  );
+}</code></pre>
+        </div>
+
+        <p>
+          Right now every <code>ArticleCard</code> shows the same text. In the
+          <a href="react-props-state.html">next lesson</a> you'll learn to pass different data to
+          each one with <strong>props</strong>.
+        </p>
+
+        <div class="info-box warning">
+          <div class="info-box-title">⚠️ Never define a component inside another component</div>
+          <p>
+            Always declare components at the top level of the file, side by side like above.
+            A component defined <em>inside</em> another one is re-created on every render, which
+            makes React throw away its content and state each time.
+          </p>
+        </div>
+
+        <h2>One component per file</h2>
+        <p>
+          In a real project, each component usually gets its own file, named after the
+          component. Use <code>export default</code> to share it and <code>import</code> to use it:
+        </p>
+
+        <div class="code-example">
+          <div class="example-label">src/components/Navbar.jsx</div>
+          <pre><code class="language-jsx">import Logo from './Logo.jsx';
+
+function Navbar() {
+  return (
+    &lt;nav className="navbar"&gt;
+      &lt;Logo /&gt;
+    &lt;/nav&gt;
+  );
+}
+
+export default Navbar;</code></pre>
+        </div>
+
+        <div class="code-example">
+          <div class="example-label">src/App.jsx</div>
+          <pre><code class="language-jsx">import Navbar from './components/Navbar.jsx';
+import Footer from './components/Footer.jsx';
+import './App.css';
+
+function App() {
+  return (
+    &lt;&gt;
+      &lt;Navbar /&gt;
+      &lt;main&gt;...&lt;/main&gt;
+      &lt;Footer /&gt;
+    &lt;/&gt;
+  );
+}
+
+export default App;</code></pre>
+        </div>
+
+        <p>
+          Notice that CSS files are imported too. Vite adds them to the page for you, so a
+          component and its styles can live side by side.
+        </p>
+
+        <h2>Common mistakes</h2>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Mistake</th>
+              <th scope="col">Fix</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>function card()</code> (lowercase)</td><td><code>function Card()</code></td></tr>
+            <tr><td><code>class="box"</code></td><td><code>className="box"</code></td></tr>
+            <tr><td><code>&lt;img src="a.png"&gt;</code></td><td><code>&lt;img src="a.png" /&gt;</code></td></tr>
+            <tr><td>Two root elements</td><td>Wrap in <code>&lt;&gt;...&lt;/&gt;</code></td></tr>
+            <tr><td><code>style="color: red"</code></td><td><code>style={{ color: 'red' }}</code></td></tr>
+            <tr><td><code>{if (x) { ... }}</code></td><td><code>{x ? ... : ...}</code> or an <code>if</code> before <code>return</code></td></tr>
+            <tr><td>Forgetting <code>return</code></td><td>The component renders nothing; add <code>return ( ... )</code></td></tr>
+          </tbody>
+        </table>
+
+        <h2>🏋️ Exercise: a profile card</h2>
+        <div class="info-box tip">
+          <div class="info-box-title">Your task</div>
+          <p>Build a <code>ProfileCard</code> component that shows:</p>
+          <ul>
+            <li>an avatar image (use <code>https://i.pravatar.cc/100</code>) with a proper <code>alt</code>,</li>
+            <li>a name and a job title, stored in variables and displayed with <code>{ }</code>,</li>
+            <li>a "⭐ Available for work" line that appears only when <code>isAvailable</code> is <code>true</code>,</li>
+            <li>a rounded border, using either <code>style</code> or <code>className</code>.</li>
+          </ul>
+          <p>Then render two <code>ProfileCard</code>s in <code>App</code>.</p>
+        </div>
+
+        <div class="code-example">
+          <div class="example-label">Starter</div>
+          <pre><code class="language-jsx">function ProfileCard() {
+  const name = 'Your Name';
+  const job = 'Junior Developer';
+  const isAvailable = true;
+
+  return (
+    &lt;div&gt;
+      {/* your JSX here */}
+      &lt;p&gt;👉 Your profile card will appear here.&lt;/p&gt;
+    &lt;/div&gt;
+  );
+}
+
+function App() {
+  return &lt;ProfileCard /&gt;;
+}</code></pre>
+        </div>
+
+        <details>
+          <summary>Show a possible solution</summary>
+
+        <div class="code-example">
+          <div class="example-label">Solution</div>
+          <pre><code class="language-jsx">function ProfileCard() {
+  const name = 'Ana Beridze';
+  const job = 'Junior Developer';
+  const isAvailable = true;
+
+  return (
+    &lt;div style={{ border: '1px solid #e2e8f0', borderRadius: 12, padding: 16, maxWidth: 260, marginBottom: 12 }}&gt;
+      &lt;img src="https://i.pravatar.cc/100" alt={`Photo of ${name}`} style={{ borderRadius: '50%' }} /&gt;
+      &lt;h3 style={{ margin: '8px 0 0' }}&gt;{name}&lt;/h3&gt;
+      &lt;p style={{ margin: 0, color: '#64748b' }}&gt;{job}&lt;/p&gt;
+      {isAvailable &amp;&amp; &lt;p&gt;⭐ Available for work&lt;/p&gt;}
+    &lt;/div&gt;
+  );
+}
+
+function App() {
+  return (
+    &lt;&gt;
+      &lt;ProfileCard /&gt;
+      &lt;ProfileCard /&gt;
+    &lt;/&gt;
+  );
+}</code></pre>
+        </div>
+        </details>
+
+        <h2>Summary</h2>
+        <ul>
+          <li>A component is a function, named with a <strong>Capital</strong> letter, that returns JSX.</li>
+          <li>JSX looks like HTML but is JavaScript: one root element, closed tags, <code>className</code>, camelCase attributes, <code>style</code> objects.</li>
+          <li><code>{ }</code> puts any JavaScript <em>expression</em> into JSX.</li>
+          <li>Conditional UI uses <code>if</code> before <code>return</code>, <code>? :</code> or <code>&amp;&amp;</code>.</li>
+          <li>Big UIs are built by nesting small components; in projects, one component per file.</li>
+        </ul>
+
+        <h2>Further reading</h2>
+        <ul>
+          <li><a href="https://react.dev/learn/your-first-component" target="_blank" rel="noopener">react.dev: Your First Component</a></li>
+          <li><a href="https://react.dev/learn/writing-markup-with-jsx" target="_blank" rel="noopener">react.dev: Writing Markup with JSX</a></li>
+          <li><a href="https://react.dev/learn/conditional-rendering" target="_blank" rel="noopener">react.dev: Conditional Rendering</a></li>
+        </ul>
+
+
         <div class="page-navigation">
-          <a href="../index.html" class="nav-button">← Back to Dashboard</a>
+          <a href="react-introduction.html" class="nav-button">← React Introduction</a>
+          <a href="react-props-state.html" class="nav-button">Props &amp; State →</a>
         </div>
 
       </div>
@@ -60,7 +528,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-css.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-jsx.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-json.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
   <script src="assets/script.js"></script>
 </body>
 </html>

@@ -5,6 +5,9 @@
   Every doc page renders from this config, so adding a lesson only requires
   editing THIS file.
 
+  Items are lessons ({ href, label }) or sub-headings ({ heading }) that
+  group the lessons after them inside a Part.
+
   Usage in a doc page:
     <nav class="sidebar" data-current-title="Semantic HTML"></nav>
     <script src="assets/sidebar.js"></script>
@@ -19,27 +22,35 @@
   // ---------------------------------------------------------------------------
   const NAV_CONFIG = [
     {
-      title: 'Part 1: HTML & CSS',
+      title: 'Part 1: HTML',
       items: [
         { href: 'web-fundamentals.html', label: 'Web Fundamentals' },
         { href: 'html-basics.html',      label: 'HTML Basics' },
         { href: 'semantic-html.html',    label: 'Semantic HTML' },
         { href: 'html-forms.html',       label: 'HTML Forms' },
-        { href: 'css-basics.html',       label: 'CSS Basics' },
-        { href: 'css-colors.html',       label: 'CSS Colors' },
-        { href: 'box-model.html',        label: 'Box Model' },
-        { href: 'css-units.html',        label: 'CSS Units' },
-        { href: 'css-pseudo-classes.html', label: 'CSS Pseudo-Classes' },
-        { href: 'flexbox.html',          label: 'Flexbox' },
-        { href: 'css-grid.html',         label: 'CSS Grid' },
-        { href: 'responsive-design.html', label: 'Responsive Design' },
-        { href: 'responsive-images.html', label: 'Responsive Images' },
-        { href: 'scss-basics.html',      label: 'SCSS Basics' },
-        { href: 'css-architecture.html', label: 'CSS Architecture' },
       ]
     },
     {
-      title: 'Part 2: JavaScript',
+      title: 'Part 2: CSS',
+      items: [
+        { href: 'css-basics.html',               label: 'CSS Basics' },
+        { href: 'css-colors.html',               label: 'CSS Colors' },
+        { href: 'css-units.html',                label: 'CSS Units' },
+        { href: 'css-typography.html',           label: 'Typography & Web Fonts' },
+        { href: 'box-model.html',                label: 'Box Model' },
+        { href: 'css-positioning.html',          label: 'Positioning & z-index' },
+        { href: 'css-pseudo-classes.html',       label: 'Pseudo-Classes & Elements' },
+        { href: 'flexbox.html',                  label: 'Flexbox' },
+        { href: 'css-grid.html',                 label: 'CSS Grid' },
+        { href: 'responsive-design.html',        label: 'Responsive Design' },
+        { href: 'responsive-images.html',        label: 'Responsive Images' },
+        { href: 'css-transitions-animations.html', label: 'Transitions & Animations' },
+        { href: 'scss-basics.html',              label: 'SCSS Basics' },
+        { href: 'css-architecture.html',         label: 'CSS Architecture' },
+      ]
+    },
+    {
+      title: 'Part 3: JavaScript',
       items: [
         { href: 'javascript-basics.html',         label: 'JavaScript Basics' },
         { href: 'javascript-objects-arrays.html', label: 'Objects & Arrays' },
@@ -56,7 +67,7 @@
       ]
     },
     {
-      title: 'Part 3: React',
+      title: 'Part 4: React',
       items: [
         { href: 'react-introduction.html',      label: 'React Introduction' },
         { href: 'react-components.html',        label: 'Components & JSX' },
@@ -65,13 +76,15 @@
         { href: 'react-lists.html',             label: 'Lists & Keys' },
         { href: 'react-forms.html',             label: 'Forms in React' },
         { href: 'react-hooks.html',             label: 'React Hooks' },
-        { href: 'react-hooks-usecontext.html',  label: 'useContext Hook' },
         { href: 'react-context.html',           label: 'Context API' },
+        { href: 'react-hooks-usecontext.html',  label: 'Context: Best Practices' },
+        { heading: 'Styling React' },
+        { href: 'react-styling.html',           label: 'Styling Approaches' },
         { href: 'tailwind-css.html',            label: 'Tailwind CSS' },
       ]
     },
     {
-      title: 'Part 4: Design Thinking',
+      title: 'Part 5: Design Thinking',
       items: [
         { href: 'design-thinking-intro.html', label: 'Introduction to Design Thinking' },
         { href: 'user-research.html',         label: 'User Research & Personas' },
@@ -79,7 +92,7 @@
       ]
     },
     {
-      title: 'Part 5: Professional Skills',
+      title: 'Part 6: Professional Skills',
       items: [
         { href: 'performance-optimization.html', label: 'Performance Optimization' },
         { href: 'accessibility.html',            label: 'Web Accessibility' },
@@ -128,6 +141,10 @@
 
     const sectionsHTML = NAV_CONFIG.map(function (section) {
       const itemsHTML = section.items.map(function (item) {
+        // { heading: '...' } groups the lessons that follow inside a Part
+        if (item.heading) {
+          return '<li class="nav-subheading" role="presentation">' + escapeHtml(item.heading) + '</li>';
+        }
         const href = escapeHtml(item.href);
         const label = escapeHtml(item.label);
         const target = item.newTab ? ' target="_blank" rel="noopener"' : '';
@@ -161,10 +178,61 @@
 
     // Mark the current page for assistive technology (and for styling)
     const currentFile = window.location.pathname.split('/').pop();
+    let currentLink = null;
     sidebar.querySelectorAll('a').forEach(function (link) {
       if (link.getAttribute('href') === currentFile) {
         link.setAttribute('aria-current', 'page');
+        currentLink = link;
       }
+    });
+
+    restoreSidebarScroll(sidebar, currentLink);
+  }
+
+  // ---------------------------------------------------------------------------
+  // SCROLL MEMORY
+  // Every lesson is a separate page, so the sidebar is rebuilt on each
+  // navigation and would start at the top again. We remember its scroll
+  // position for the browser tab (sessionStorage) and put it back.
+  // ---------------------------------------------------------------------------
+  const SCROLL_KEY = 'frontend-academy:sidebar-scroll';
+
+  function saveSidebarScroll(sidebar) {
+    try {
+      sessionStorage.setItem(SCROLL_KEY, String(sidebar.scrollTop));
+    } catch (e) { /* storage disabled: nothing to remember */ }
+  }
+
+  function restoreSidebarScroll(sidebar, currentLink) {
+    let saved = null;
+    try {
+      saved = sessionStorage.getItem(SCROLL_KEY);
+    } catch (e) { /* storage disabled */ }
+
+    if (saved !== null) {
+      sidebar.scrollTop = Number(saved) || 0;
+    }
+
+    // Arrived some other way (prev/next button, bookmark, first visit) and the
+    // current lesson is out of view: center it. offsetTop is measured from the
+    // sidebar itself, because the sidebar is position: fixed.
+    if (currentLink) {
+      const top = currentLink.offsetTop;
+      const bottom = top + currentLink.offsetHeight;
+      const visible = top >= sidebar.scrollTop &&
+                      bottom <= sidebar.scrollTop + sidebar.clientHeight;
+      if (!visible) {
+        sidebar.scrollTop = top - (sidebar.clientHeight - currentLink.offsetHeight) / 2;
+      }
+    }
+
+    // Remember the position right before leaving the page
+    // (pagehide also fires when the page goes into the back/forward cache)
+    sidebar.addEventListener('click', function (event) {
+      if (event.target.closest('a')) saveSidebarScroll(sidebar);
+    });
+    window.addEventListener('pagehide', function () {
+      saveSidebarScroll(sidebar);
     });
   }
 

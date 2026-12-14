@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Event Handling in React - Frontend Course</title>
+  <title>Event Handling - Frontend Course</title>
   <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-okaidia.min.css" rel="stylesheet" />
   <link rel="stylesheet" href="assets/style.css">
   <link rel="icon" href="../favicon.ico">
@@ -12,41 +12,508 @@
   <div class="docs-container">
 
     <!-- Shared sidebar (rendered by sidebar.js) -->
-    <nav class="sidebar" data-current-title="Event Handling in React"></nav>
+    <nav class="sidebar" data-current-title="Event Handling"></nav>
 
     <main class="main-content">
       <div class="content-wrapper">
 
         <h1>🖱️ Event Handling in React</h1>
 
-        <div class="info-box note">
-          <div class="info-box-title">📌 Coming Soon</div>
-          <p>Handle clicks, input, form submits, and custom events the React way.</p>
-          <p>
-            This lesson is part of the planned curriculum and will be added in an upcoming update.
-            In the meantime, jump to any other lesson from the sidebar — or head back to the
-            <a href="../index.html">course dashboard</a>.
-          </p>
+        <p>
+          Events make your app interactive: clicks, key presses, typing, hovering. If you've used
+          <a href="event-handling.html"><code>addEventListener</code></a> in vanilla JavaScript,
+          you already understand the idea. React just gives you a shorter way to write it.
+        </p>
+
+        <h2>Vanilla JS vs React</h2>
+
+        <div class="code-example">
+          <div class="example-label">Vanilla JavaScript</div>
+          <pre><code class="language-html">&lt;button id="hello-btn"&gt;Say hello&lt;/button&gt;
+
+&lt;script&gt;
+  document.getElementById('hello-btn').addEventListener('click', () =&gt; {
+    alert('Hello!');
+  });
+&lt;/script&gt;</code></pre>
         </div>
 
-        <h2>What this lesson will cover</h2>
-        <ul>
-          <li>Core concepts and terminology</li>
-          <li>Practical, runnable code examples</li>
-          <li>Common pitfalls and how to avoid them</li>
-          <li>Links to further reading on MDN and official docs</li>
-        </ul>
+        <div class="code-example">
+          <div class="example-label">React</div>
+          <pre><code class="language-jsx">function App() {
+  function handleClick() {
+    alert('Hello!');
+  }
+
+  return &lt;button onClick={handleClick}&gt;Say hello&lt;/button&gt;;
+}</code></pre>
+        </div>
+
+        <p>
+          In React you attach the handler <strong>directly in the JSX</strong>, as an attribute.
+          No IDs, no <code>querySelector</code>. The handler sits right next to the element it
+          belongs to.
+        </p>
+
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Vanilla JS</th>
+              <th scope="col">React</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>addEventListener('click', fn)</code></td><td><code>onClick={fn}</code></td></tr>
+            <tr><td><code>'mouseenter'</code></td><td><code>onMouseEnter</code></td></tr>
+            <tr><td><code>'keydown'</code></td><td><code>onKeyDown</code></td></tr>
+            <tr><td><code>'input'</code> / <code>'change'</code></td><td><code>onChange</code> (fires on every keystroke)</td></tr>
+            <tr><td><code>'submit'</code></td><td><code>onSubmit</code></td></tr>
+            <tr><td><code>'focus'</code> / <code>'blur'</code></td><td><code>onFocus</code> / <code>onBlur</code></td></tr>
+          </tbody>
+        </table>
+
+        <p>The pattern: <code>on</code> + the event name in <strong>camelCase</strong>.</p>
+
+        <h2>The #1 beginner mistake: calling instead of passing</h2>
+        <p>Look closely at the difference between these two lines:</p>
+
+        <div class="code-example">
+          <pre><code class="language-jsx">&lt;button onClick={handleClick}&gt;   ✅ passes the function, React calls it on click
+&lt;button onClick={handleClick()}&gt; ❌ calls the function RIGHT NOW, during render</code></pre>
+        </div>
+
+        <p>Run this and watch the console before you click anything:</p>
+
+        <div class="code-example">
+          <div class="example-label">❌ Bug: the handler runs immediately</div>
+          <pre><code class="language-jsx">function App() {
+  function handleClick() {
+    console.log('Clicked!');
+  }
+
+  return (
+    &lt;div&gt;
+      &lt;button onClick={handleClick()}&gt;Broken button&lt;/button&gt;
+    &lt;/div&gt;
+  );
+}</code></pre>
+        </div>
+
+        <p>
+          "Clicked!" appears as soon as the page renders, and clicking does nothing. The
+          <code>()</code> calls the function while React is building the page, and passes its
+          <em>result</em> (<code>undefined</code>) to <code>onClick</code>.
+        </p>
 
         <div class="info-box tip">
-          <div class="info-box-title">💡 While you wait</div>
+          <div class="info-box-title">💡 How to remember</div>
           <p>
-            The best way to learn any topic is to experiment. Open a code editor,
-            try the concept out, break things on purpose, and read the error messages.
+            Give React the function, like handing someone a remote control. Don't press the
+            button yourself: <code>onClick={handleClick}</code>, no parentheses.
           </p>
         </div>
 
+        <h2>Three ways to write a handler</h2>
+
+        <div class="code-example">
+          <pre><code class="language-jsx">function App() {
+  // 1. A named function inside the component (best for longer logic)
+  function handleSave() {
+    console.log('Saving…');
+    console.log('Saved ✅');
+  }
+
+  // 2. An arrow function stored in a variable (same thing, different syntax)
+  const handleCancel = () =&gt; console.log('Cancelled');
+
+  return (
+    &lt;div&gt;
+      &lt;button onClick={handleSave}&gt;Save&lt;/button&gt;{' '}
+      &lt;button onClick={handleCancel}&gt;Cancel&lt;/button&gt;{' '}
+      {/* 3. Inline arrow function (good for one-liners) */}
+      &lt;button onClick={() =&gt; console.log('Help!')}&gt;Help&lt;/button&gt;
+    &lt;/div&gt;
+  );
+}</code></pre>
+        </div>
+
+        <p>
+          By convention, handler functions are named <code>handle</code> + what happened:
+          <code>handleClick</code>, <code>handleSubmit</code>, <code>handleDelete</code>.
+        </p>
+
+        <h2>Passing arguments to a handler</h2>
+        <p>
+          What if the handler needs some data, like which item was clicked? You can't write
+          <code>onClick={sayHi('Nino')}</code>, because that calls it immediately (see above).
+          Instead, <strong>wrap it in an arrow function</strong>:
+        </p>
+
+        <div class="code-example">
+          <div class="example-label">Arguments with an arrow function</div>
+          <pre><code class="language-jsx">function App() {
+  function greet(name) {
+    alert(`Hi, ${name}! 👋`);
+  }
+
+  return (
+    &lt;div&gt;
+      &lt;button onClick={() =&gt; greet('Nino')}&gt;Greet Nino&lt;/button&gt;{' '}
+      &lt;button onClick={() =&gt; greet('Luka')}&gt;Greet Luka&lt;/button&gt;{' '}
+      &lt;button onClick={() =&gt; greet('Mariam')}&gt;Greet Mariam&lt;/button&gt;
+    &lt;/div&gt;
+  );
+}</code></pre>
+        </div>
+
+        <p>
+          <code>() =&gt; greet('Nino')</code> is a new function that, <em>when called later</em>,
+          calls <code>greet('Nino')</code>. That's exactly what React needs.
+        </p>
+
+        <h2>Events + state = interactivity</h2>
+        <p>Almost every handler you write will update some state. Here's a small "light switch":</p>
+
+        <div class="code-example">
+          <div class="example-label">Toggle with state</div>
+          <pre><code class="language-jsx">import { useState } from 'react';
+
+function App() {
+  const [isOn, setIsOn] = useState(false);
+
+  return (
+    &lt;div style={{
+      textAlign: 'center',
+      padding: 30,
+      borderRadius: 12,
+      background: isOn ? '#fef9c3' : '#1e293b',
+      color: isOn ? '#1e293b' : '#f8fafc',
+      transition: 'background 0.3s',
+    }}&gt;
+      &lt;p style={{ fontSize: 60, margin: 0 }}&gt;{isOn ? '💡' : '🌑'}&lt;/p&gt;
+      &lt;button onClick={() =&gt; setIsOn(!isOn)}&gt;
+        Turn {isOn ? 'off' : 'on'}
+      &lt;/button&gt;
+    &lt;/div&gt;
+  );
+}</code></pre>
+        </div>
+
+        <h2>The event object</h2>
+        <p>
+          React passes an <strong>event object</strong> to your handler, just like vanilla JS.
+          It tells you <em>what</em> happened: which key was pressed, which element was clicked,
+          where the mouse is…
+        </p>
+
+        <div class="code-example">
+          <div class="example-label">Reading the event object</div>
+          <pre><code class="language-jsx">import { useState } from 'react';
+
+function App() {
+  const [lastKey, setLastKey] = useState('(none)');
+  const [position, setPosition] = useState({ x: 0, y: 0 });
+
+  function handleKeyDown(event) {
+    setLastKey(event.key);
+  }
+
+  function handleMouseMove(event) {
+    // offsetX / offsetY = position inside the box
+    setPosition({ x: event.nativeEvent.offsetX, y: event.nativeEvent.offsetY });
+  }
+
+  return (
+    &lt;div&gt;
+      &lt;input
+        placeholder="Click here and press any key"
+        onKeyDown={handleKeyDown}
+        style={{ width: '100%' }}
+      /&gt;
+      &lt;p&gt;Last key: &lt;kbd&gt;{lastKey}&lt;/kbd&gt;&lt;/p&gt;
+
+      &lt;div
+        onMouseMove={handleMouseMove}
+        style={{ height: 100, background: '#e0e7ff', borderRadius: 8, padding: 8 }}
+      &gt;
+        Move the mouse here: x={position.x}, y={position.y}
+      &lt;/div&gt;
+    &lt;/div&gt;
+  );
+}</code></pre>
+        </div>
+
+        <p>Useful properties you'll use a lot:</p>
+        <ul>
+          <li><code>event.target</code>: the element where the event happened (e.g. the input). <code>event.target.value</code> is what the user typed.</li>
+          <li><code>event.key</code>: for keyboard events, e.g. <code>"Enter"</code>, <code>"Escape"</code>, <code>"a"</code>.</li>
+          <li><code>event.preventDefault()</code>: stop the browser's default behavior.</li>
+          <li><code>event.stopPropagation()</code>: stop the event from bubbling up to parent elements.</li>
+        </ul>
+
+        <h3>Reacting to a specific key</h3>
+
+        <div class="code-example">
+          <div class="example-label">Press Enter to add</div>
+          <pre><code class="language-jsx">import { useState } from 'react';
+
+function App() {
+  const [messages, setMessages] = useState([]);
+
+  function handleKeyDown(event) {
+    if (event.key === 'Enter' &amp;&amp; event.target.value.trim() !== '') {
+      setMessages([...messages, event.target.value]);
+      event.target.value = ''; // clear the input
+    }
+  }
+
+  return (
+    &lt;div&gt;
+      &lt;input placeholder="Type and press Enter" onKeyDown={handleKeyDown} /&gt;
+      &lt;p&gt;Messages sent: {messages.length}&lt;/p&gt;
+      &lt;p&gt;Latest: {messages[messages.length - 1] ?? '—'}&lt;/p&gt;
+    &lt;/div&gt;
+  );
+}</code></pre>
+        </div>
+
+        <div class="info-box note">
+          <div class="info-box-title">📌 A better way for inputs is coming</div>
+          <p>
+            Clearing an input with <code>event.target.value = ''</code> works, but React has a
+            cleaner pattern called <em>controlled inputs</em>, where the input's value lives in
+            state. You'll learn it in <a href="react-forms.html">Forms in React</a>.
+          </p>
+        </div>
+
+        <h2><code>preventDefault()</code></h2>
+        <p>
+          Some elements have built-in browser behavior: a link navigates, a form reloads the page
+          when submitted. Call <code>event.preventDefault()</code> to stop it and handle things
+          yourself:
+        </p>
+
+        <div class="code-example">
+          <div class="example-label">Stopping a form from reloading the page</div>
+          <pre><code class="language-jsx">import { useState } from 'react';
+
+function App() {
+  const [status, setStatus] = useState('');
+
+  function handleSubmit(event) {
+    event.preventDefault(); // without this, the page would reload
+    setStatus('✅ Subscribed! (no page reload)');
+  }
+
+  return (
+    &lt;form onSubmit={handleSubmit}&gt;
+      &lt;input type="email" placeholder="you@example.com" required /&gt;{' '}
+      &lt;button type="submit"&gt;Subscribe&lt;/button&gt;
+      &lt;p&gt;{status}&lt;/p&gt;
+    &lt;/form&gt;
+  );
+}</code></pre>
+        </div>
+
+        <div class="info-box warning">
+          <div class="info-box-title">⚠️ Return false doesn't work</div>
+          <p>
+            In old-style HTML, <code>return false</code> in a handler prevented the default. In
+            React it does nothing: always call <code>event.preventDefault()</code> explicitly.
+          </p>
+        </div>
+
+        <h2>Event bubbling and <code>stopPropagation()</code></h2>
+        <p>
+          Events <em>bubble</em>: a click on a button inside a card is also a click on the card.
+          Usually that's fine, but sometimes you want only the inner handler to run:
+        </p>
+
+        <div class="code-example">
+          <div class="example-label">Bubbling</div>
+          <pre><code class="language-jsx">function App() {
+  return (
+    &lt;div
+      onClick={() =&gt; console.log('📦 Card clicked: open details')}
+      style={{ border: '1px solid #cbd5e1', padding: 16, borderRadius: 8, cursor: 'pointer' }}
+    &gt;
+      &lt;h3 style={{ marginTop: 0 }}&gt;Product card&lt;/h3&gt;
+      &lt;button onClick={(e) =&gt; {
+        e.stopPropagation(); // try removing this line
+        console.log('🛒 Added to cart');
+      }}&gt;
+        Add to cart
+      &lt;/button&gt;
+    &lt;/div&gt;
+  );
+}</code></pre>
+        </div>
+
+        <p>
+          Click the button, then click the card's empty space. Then remove the
+          <code>stopPropagation()</code> line, run again, and click the button: now both
+          messages appear.
+        </p>
+
+        <h2>Passing handlers to child components</h2>
+        <p>
+          You saw this in the last lesson: a parent passes a function as a prop, and the child
+          calls it. Your components can have their own "event props", named
+          <code>onSomething</code>:
+        </p>
+
+        <div class="code-example">
+          <div class="example-label">Custom event props</div>
+          <pre><code class="language-jsx">import { useState } from 'react';
+
+function ColorButton({ color, onPick }) {
+  return (
+    &lt;button
+      onClick={() =&gt; onPick(color)}
+      style={{ background: color, width: 40, height: 40, borderRadius: '50%', marginRight: 6 }}
+      aria-label={`Pick ${color}`}
+    /&gt;
+  );
+}
+
+function App() {
+  const [picked, setPicked] = useState('#4F46E5');
+
+  return (
+    &lt;div&gt;
+      &lt;ColorButton color="#4F46E5" onPick={setPicked} /&gt;
+      &lt;ColorButton color="#DC2626" onPick={setPicked} /&gt;
+      &lt;ColorButton color="#16A34A" onPick={setPicked} /&gt;
+      &lt;ColorButton color="#F59E0B" onPick={setPicked} /&gt;
+      &lt;p style={{ color: picked, fontWeight: 700, fontSize: 22 }}&gt;
+        You picked {picked}
+      &lt;/p&gt;
+    &lt;/div&gt;
+  );
+}</code></pre>
+        </div>
+
+        <p>
+          <code>ColorButton</code> doesn't know or care what happens with the color. It just
+          reports "I was picked". The parent decides what to do. This keeps components reusable.
+        </p>
+
+        <h2>Common mistakes</h2>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Mistake</th>
+              <th scope="col">What happens</th>
+              <th scope="col">Fix</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>onClick={handleClick()}</code></td><td>Runs during render, not on click</td><td><code>onClick={handleClick}</code></td></tr>
+            <tr><td><code>onClick={greet('Ana')}</code></td><td>Same as above</td><td><code>onClick={() =&gt; greet('Ana')}</code></td></tr>
+            <tr><td><code>onclick={...}</code></td><td>Lowercase: React ignores it and warns</td><td><code>onClick</code></td></tr>
+            <tr><td><code>onClick="handleClick()"</code></td><td>A string, not a function: error</td><td>Use <code>{ }</code></td></tr>
+            <tr><td>Form reloads the page</td><td>State is lost</td><td><code>event.preventDefault()</code> in <code>onSubmit</code></td></tr>
+            <tr><td>Clickable <code>&lt;div&gt;</code></td><td>Keyboard users can't use it</td><td>Use a real <code>&lt;button&gt;</code></td></tr>
+          </tbody>
+        </table>
+
+        <div class="info-box important">
+          <div class="info-box-title">♿ Accessibility tip</div>
+          <p>
+            If something is clickable and does an action, make it a <code>&lt;button&gt;</code>.
+            Buttons work with the keyboard (<kbd>Tab</kbd>, <kbd>Enter</kbd>, <kbd>Space</kbd>)
+            and screen readers for free. A <code>&lt;div onClick&gt;</code> doesn't. See the
+            <a href="accessibility.html">accessibility lesson</a>.
+          </p>
+        </div>
+
+        <h2>🏋️ Exercise: a reaction counter</h2>
+        <div class="info-box tip">
+          <div class="info-box-title">Your task</div>
+          <p>Build a row of reaction buttons, like the ones under a chat message:</p>
+          <ol>
+            <li>Three buttons: 👍, ❤️ and 😂. Each shows its own count, e.g. <code>👍 3</code>.</li>
+            <li>Use <strong>one</strong> state object: <code>{ '👍': 0, '❤️': 0, '😂': 0 }</code>.</li>
+            <li>Write <strong>one</strong> handler, <code>handleReact(emoji)</code>, used by all three buttons.</li>
+            <li>Bonus: a "Reset" button, and pressing <kbd>Escape</kbd> in a text input also resets.</li>
+          </ol>
+        </div>
+
+        <div class="code-example">
+          <div class="example-label">Starter</div>
+          <pre><code class="language-jsx">import { useState } from 'react';
+
+function App() {
+  const [counts, setCounts] = useState({ '👍': 0, '❤️': 0, '😂': 0 });
+
+  function handleReact(emoji) {
+    // update only this emoji's count (remember: copy the object!)
+  }
+
+  return (
+    &lt;div&gt;
+      {/* your buttons here */}
+      &lt;p&gt;👉 Your reaction buttons will appear here.&lt;/p&gt;
+    &lt;/div&gt;
+  );
+}</code></pre>
+        </div>
+
+        <details>
+          <summary>Show a possible solution</summary>
+
+        <div class="code-example">
+          <div class="example-label">Solution</div>
+          <pre><code class="language-jsx">import { useState } from 'react';
+
+const EMPTY = { '👍': 0, '❤️': 0, '😂': 0 };
+
+function App() {
+  const [counts, setCounts] = useState(EMPTY);
+
+  function handleReact(emoji) {
+    // [emoji] is a "computed property name": it uses the variable's value as the key
+    setCounts({ ...counts, [emoji]: counts[emoji] + 1 });
+  }
+
+  function handleKeyDown(event) {
+    if (event.key === 'Escape') setCounts(EMPTY);
+  }
+
+  return (
+    &lt;div&gt;
+      &lt;button onClick={() =&gt; handleReact('👍')}&gt;👍 {counts['👍']}&lt;/button&gt;{' '}
+      &lt;button onClick={() =&gt; handleReact('❤️')}&gt;❤️ {counts['❤️']}&lt;/button&gt;{' '}
+      &lt;button onClick={() =&gt; handleReact('😂')}&gt;😂 {counts['😂']}&lt;/button&gt;{' '}
+      &lt;button onClick={() =&gt; setCounts(EMPTY)}&gt;Reset&lt;/button&gt;
+      &lt;p&gt;
+        &lt;input placeholder="Focus me and press Escape" onKeyDown={handleKeyDown} /&gt;
+      &lt;/p&gt;
+    &lt;/div&gt;
+  );
+}</code></pre>
+        </div>
+        </details>
+
+        <h2>Summary</h2>
+        <ul>
+          <li>Attach handlers in JSX: <code>onClick</code>, <code>onChange</code>, <code>onSubmit</code>, <code>onKeyDown</code>… (camelCase).</li>
+          <li>Pass the function, don't call it: <code>onClick={handleClick}</code>.</li>
+          <li>Need arguments? Wrap it: <code>onClick={() =&gt; remove(id)}</code>.</li>
+          <li>The handler receives an event object: <code>event.target.value</code>, <code>event.key</code>, <code>event.preventDefault()</code>.</li>
+          <li>Components can expose their own event props (<code>onPick</code>, <code>onAdd</code>) for parents to handle.</li>
+        </ul>
+
+        <h2>Further reading</h2>
+        <ul>
+          <li><a href="https://react.dev/learn/responding-to-events" target="_blank" rel="noopener">react.dev: Responding to Events</a></li>
+          <li><a href="https://react.dev/reference/react-dom/components/common#react-event-object" target="_blank" rel="noopener">react.dev: React event object reference</a></li>
+        </ul>
+
+
         <div class="page-navigation">
-          <a href="../index.html" class="nav-button">← Back to Dashboard</a>
+          <a href="react-props-state.html" class="nav-button">← Props &amp; State</a>
+          <a href="react-lists.html" class="nav-button">Lists &amp; Keys →</a>
         </div>
 
       </div>
@@ -60,7 +527,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-css.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-jsx.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-json.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
   <script src="assets/script.js"></script>
 </body>
 </html>

@@ -126,17 +126,19 @@ button.<span class="function">addEventListener</span>(<span class="string">'clic
         </table>
 
         <div class="code-example">
-          <pre><code><span class="comment">// const: Cannot be reassigned</span>
-<span class="keyword">const</span> name = <span class="string">'Alice'</span>;
-<span class="comment">// name = 'Bob'; // ERROR: Cannot reassign const</span>
+          <pre><code class="language-javascript">// const: Cannot be reassigned
+const name = 'Alice';
+// name = 'Bob'; // ERROR: Cannot reassign const
 
-<span class="comment">// let: Can be reassigned</span>
-<span class="keyword">let</span> age = <span class="number">25</span>;
-age = <span class="number">26</span>; <span class="comment">// ✅ This works</span>
+// let: Can be reassigned
+let age = 25;
+age = 26; // ✅ This works
 
-<span class="comment">// var: Old way (avoid)</span>
-<span class="keyword">var</span> city = <span class="string">'New York'</span>;
-city = <span class="string">'Boston'</span>; <span class="comment">// Works but use let instead</span></code></pre>
+// var: Old way (avoid)
+var city = 'New York';
+city = 'Boston'; // Works but use let instead
+
+console.log(name, age, city); // Alice 26 Boston</code></pre>
         </div>
 
         <div class="info-box tip">
@@ -201,34 +203,40 @@ console.<span class="function">log</span>(a ** b); <span class="comment">// 1000
         <h3>Assignment Operators</h3>
 
         <div class="code-example">
-          <pre><code><span class="keyword">let</span> x = <span class="number">5</span>;
+          <pre><code class="language-javascript">let x = 5;
 
-x += <span class="number">3</span>;  <span class="comment">// Same as: x = x + 3  (x is now 8)</span>
-x -= <span class="number">2</span>;  <span class="comment">// Same as: x = x - 2  (x is now 6)</span>
-x *= <span class="number">2</span>;  <span class="comment">// Same as: x = x * 2  (x is now 12)</span>
-x /= <span class="number">3</span>;  <span class="comment">// Same as: x = x / 3  (x is now 4)</span>
+x += 3;  // Same as: x = x + 3  (x is now 8)
+console.log(x); // 8
+x -= 2;  // Same as: x = x - 2  (x is now 6)
+console.log(x); // 6
+x *= 2;  // Same as: x = x * 2  (x is now 12)
+console.log(x); // 12
+x /= 3;  // Same as: x = x / 3  (x is now 4)
+console.log(x); // 4
 
-<span class="comment">// Increment and decrement</span>
-x++;     <span class="comment">// Same as: x = x + 1  (x is now 5)</span>
-x--;     <span class="comment">// Same as: x = x - 1  (x is now 4)</span></code></pre>
+// Increment and decrement
+x++;     // Same as: x = x + 1  (x is now 5)
+console.log(x); // 5
+x--;     // Same as: x = x - 1  (x is now 4)
+console.log(x); // 4</code></pre>
         </div>
 
         <h3>Comparison Operators</h3>
 
         <div class="code-example">
-          <pre><code><span class="comment">// Equality (strict - checks value AND type)</span>
-<span class="number">5</span> === <span class="number">5</span>          <span class="comment">// true</span>
-<span class="number">5</span> === <span class="string">'5'</span>        <span class="comment">// false (different types)</span>
-<span class="number">5</span> !== <span class="number">3</span>          <span class="comment">// true (not equal)</span>
+          <pre><code class="language-javascript">// Equality (strict - checks value AND type)
+console.log(5 === 5);    // true
+console.log(5 === '5');  // false (different types)
+console.log(5 !== 3);    // true (not equal)
 
-<span class="comment">// Loose equality (converts types - AVOID)</span>
-<span class="number">5</span> == <span class="string">'5'</span>         <span class="comment">// true (converts string to number)</span>
+// Loose equality (converts types - AVOID)
+console.log(5 == '5');   // true (converts string to number)
 
-<span class="comment">// Comparisons</span>
-<span class="number">5</span> > <span class="number">3</span>           <span class="comment">// true (greater than)</span>
-<span class="number">5</span> &lt; <span class="number">3</span>           <span class="comment">// false (less than)</span>
-<span class="number">5</span> >= <span class="number">5</span>          <span class="comment">// true (greater than or equal)</span>
-<span class="number">3</span> &lt;= <span class="number">5</span>          <span class="comment">// true (less than or equal)</span></code></pre>
+// Comparisons
+console.log(5 &gt; 3);      // true (greater than)
+console.log(5 &lt; 3);      // false (less than)
+console.log(5 &gt;= 5);     // true (greater than or equal)
+console.log(3 &lt;= 5);     // true (less than or equal)</code></pre>
         </div>
 
         <div class="info-box important">

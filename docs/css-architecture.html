@@ -567,7 +567,7 @@
   padding: 0;
 }
 
-html { font-size: 16px; scroll-behavior: smooth; }
+html { scroll-behavior: smooth; } /* no px font-size: respect the user's setting */
 
 body {
   font-family: var(--font-body);
@@ -639,8 +639,11 @@ body {
   position: absolute;
   width: 1px;
   height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
   overflow: hidden;
-  clip: rect(0,0,0,0);
+  clip-path: inset(50%);
   white-space: nowrap;
 }</code></pre>
 
@@ -709,12 +712,17 @@ body {
               <div class="score-box score-id" style="font-size:0.75rem;">∞<small>cls</small></div>
               <div class="score-box score-id" style="font-size:0.75rem;">∞<small>elm</small></div>
             </div>
-            <span class="specificity-label">= beats everything — avoid</span>
+            <span class="specificity-label">= not specificity at all: <code>!important</code> wins before specificity is even compared. Avoid it.</span>
           </div>
         </div>
 
         <h3>The cascade order</h3>
-        <p>When specificity is equal, the rule that appears <strong>later</strong> in the file wins.</p>
+        <p>
+          The browser decides in this order: <strong>importance</strong> (<code>!important</code>) →
+          <strong>cascade layers</strong> (<a href="#layers"><code>@layer</code></a>, below) → <strong>specificity</strong> →
+          <strong>source order</strong>. So when specificity is equal, the rule that appears <strong>later</strong> wins,
+          which is why the order of your stylesheets matters:
+        </p>
 
         <div class="cascade-stack">
           <div class="cascade-layer">
@@ -786,7 +794,9 @@ body {
   --color-success:    #2ecc71;
   --color-danger:     #e74c3c;
   --color-text:       #2c3e50;
+  --color-text-muted: #5a6c7d;
   --color-bg:         #ffffff;
+  --color-border:     #e1e4e8;
 
   /* Spacing scale */
   --space-1: 0.25rem;   /*  4px */
@@ -871,7 +881,8 @@ body {
         <div class="info-box warning">
           <div class="info-box-title">⚠️ Common mistakes with variables</div>
           <ul>
-            <li>Defining variables inside a component selector instead of <code>:root</code> — they won't be available globally.</li>
+            <li>Defining a <em>global</em> token (brand color, spacing scale) inside a component selector: it only exists inside that component. Global values go in <code>:root</code>; variables scoped to a component (<code>.card { --card-padding: 1rem; }</code>) are fine on purpose.</li>
+            <li>Forgetting that a variable only resolves when it's used: <code>var(--missing)</code> silently makes the declaration invalid. Give a fallback or check DevTools.</li>
             <li>Naming variables by their value (<code>--blue</code>) instead of purpose (<code>--color-primary</code>). When you change the primary color to green, <code>--blue</code> becomes confusing.</li>
           </ul>
         </div>
@@ -885,7 +896,7 @@ body {
         <p class="section-intro">
           A utility class does exactly <em>one thing</em>. Instead of writing custom CSS for every small
           tweak, you compose existing utility classes directly in HTML. This approach is popularized by
-          Tailwind CSS, but you can implement a useful subset in plain CSS.
+          <a href="tailwind-css.html">Tailwind CSS</a>, but you can implement a useful subset in plain CSS.
         </p>
 
 <pre><code class="language-css">/* utilities.css */
@@ -921,7 +932,7 @@ body {
 
 /* Colors */
 .text-primary { color: var(--color-primary); }
-.text-muted   { color: var(--text-secondary, #6c757d); }
+.text-muted   { color: var(--color-text-muted); }
 
 /* Visibility */
 .hidden       { display: none !important; }
@@ -1070,28 +1081,12 @@ h1, h2, h3 { line-height: 1.3; margin-bottom: 0.5em; }</code></pre>
   font-size: var(--font-size-md);
 }</code></pre>
 
-        <table>
-          <thead>
-            <tr>
-              <th scope="col">Unit</th>
-              <th scope="col">Relative to</th>
-              <th scope="col">Best used for</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><td><code>rem</code></td><td>Root font size (16px default)</td><td>Spacing, font sizes, component sizing</td></tr>
-            <tr><td><code>em</code></td><td>Parent element font size</td><td>Padding/margin that should scale with the component's own text</td></tr>
-            <tr><td><code>%</code></td><td>Parent container size</td><td>Widths and heights relative to parent</td></tr>
-            <tr><td><code>vw / vh</code></td><td>Viewport width/height</td><td>Full-screen sections, hero images, viewport-relative type</td></tr>
-            <tr><td><code>ch</code></td><td>Width of "0" character</td><td>Readable line lengths (<code>max-width: 65ch</code>)</td></tr>
-            <tr><td><code>clamp()</code></td><td>Viewport + min/max bounds</td><td>Fluid typography and spacing</td></tr>
-          </tbody>
-        </table>
+        <p>Which unit to use where is covered in detail in <a href="css-units.html#quick-reference">CSS Units</a>.</p>
 
         <h3>Fluid typography with clamp()</h3>
-<pre><code class="language-css">/* Font grows from 1rem at narrow screens to 1.5rem at wide */
+<pre><code class="language-css">/* Font grows from 1.5rem on narrow screens to 2.5rem on wide ones */
 h1 {
-  font-size: clamp(1.5rem, 4vw, 2.5rem);
+  font-size: clamp(1.5rem, 1rem + 2vw, 2.5rem);
 }
 
 /* Padding grows with the viewport */
@@ -1119,9 +1114,9 @@ h1 {
         <!-- ══════════════════════════════════════
              SECTION 10 — MODERN FEATURES
         ══════════════════════════════════════ -->
-        <h2 id="modern">10. Optional Modern Features</h2>
+        <h2 id="modern">10. Modern CSS Features</h2>
 
-        <h3>CSS @layer — explicit cascade control</h3>
+        <h3 id="layers">CSS @layer — explicit cascade control</h3>
         <p>
           <code>@layer</code> lets you declare a cascade layer order. Styles in a later layer win,
           regardless of specificity within that layer. This makes specificity battles almost disappear.
@@ -1152,6 +1147,10 @@ h1 {
           <p>
             <code>@layer</code> is supported in all modern browsers (Chrome 99+, Firefox 97+, Safari 15.4+).
             It is safe to use in new projects today.
+          </p>
+          <p>
+            Watch out: styles that are <strong>not</strong> in any layer beat all layered styles. If an old
+            unlayered stylesheet keeps winning, wrap it in a layer too.
           </p>
         </div>
 
@@ -1196,6 +1195,130 @@ h1 {
   padding-block: 2rem;
   padding-inline: 1.5rem;
 }</code></pre>
+
+
+        <h3 id="native-nesting">Native CSS nesting</h3>
+        <p>
+          <strong>Classic way:</strong> write every selector in full (<code>.card</code>, <code>.card__title</code>,
+          <code>.card:hover</code>) or use a preprocessor like <a href="scss-basics.html">Sass</a> for nesting.
+          <strong>Modern way:</strong> plain CSS can nest too, with the same <code>&amp;</code> parent selector.
+          No build step required.
+        </p>
+
+        <div class="code-example">
+          <div class="example-label">Native nesting runs directly in the browser</div>
+          <pre><code class="language-html">&lt;style&gt;
+  .card {
+    max-width: 280px;
+    padding: 16px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    font-family: system-ui, sans-serif;
+    transition: box-shadow 0.2s;
+
+    /* &amp; = the parent selector, exactly like in Sass */
+    &amp;:hover { box-shadow: 0 8px 20px rgb(0 0 0 / 0.12); }
+
+    &amp;.featured { border-color: #4f46e5; }
+
+    /* BEM elements: in CSS, &amp; can't be glued to text (&amp;__title is Sass-only) */
+    .card__title { margin: 0 0 8px; color: #312e81; }
+
+    /* media queries can live inside the rule they change */
+    @media (min-width: 600px) {
+      padding: 24px;
+    }
+  }
+&lt;/style&gt;
+
+&lt;article class="card featured"&gt;
+  &lt;h3 class="card__title"&gt;Nested in plain CSS&lt;/h3&gt;
+  &lt;p&gt;Hover me. No Sass, no build step.&lt;/p&gt;
+&lt;/article&gt;</code></pre>
+        </div>
+
+        <div class="info-box warning">
+          <div class="info-box-title">⚠️ One difference from Sass</div>
+          <p>
+            Sass can build new class names by gluing text to <code>&amp;</code>: <code>&amp;__title</code> becomes
+            <code>.card__title</code>. Native CSS can't: <code>&amp;</code> always means the whole parent selector. Write
+            BEM elements in full, as in the demo. Keep nesting shallow (2–3 levels) in both, because every level adds
+            <a href="#specificity">specificity</a>.
+          </p>
+        </div>
+
+        <h3 id="scope">@scope — styles that stay inside a component</h3>
+        <p>
+          <strong>Classic way:</strong> avoid collisions with naming conventions like <a href="#bem">BEM</a>
+          (<code>.card__title</code>), or with tooling like CSS Modules (see
+          <a href="react-styling.html#css-modules">Styling React</a>). <strong>Modern way:</strong>
+          <code>@scope</code> limits rules to a part of the page, so short selectors like <code>.title</code> or even
+          <code>img</code> only affect that component.
+        </p>
+
+        <div class="code-example">
+          <div class="example-label">The same .title class, styled differently in two components</div>
+          <pre><code class="language-html">&lt;style&gt;
+  body { font-family: system-ui, sans-serif; }
+
+  @scope (.card) {
+    :scope { padding: 12px; border: 1px solid #cbd5e1; border-radius: 10px; margin-bottom: 12px; }
+    .title { color: #4f46e5; margin: 0; }   /* only titles inside .card */
+  }
+
+  @scope (.alert) {
+    :scope { padding: 12px; background: #fff1f2; border-radius: 10px; }
+    .title { color: #be123c; margin: 0; }   /* only titles inside .alert */
+  }
+&lt;/style&gt;
+
+&lt;div class="card"&gt;&lt;h3 class="title"&gt;Card title&lt;/h3&gt;&lt;p&gt;Styled by the .card scope.&lt;/p&gt;&lt;/div&gt;
+&lt;div class="alert"&gt;&lt;h3 class="title"&gt;Alert title&lt;/h3&gt;&lt;p&gt;Same class name, different scope.&lt;/p&gt;&lt;/div&gt;
+&lt;h3 class="title"&gt;Outside any scope: unstyled&lt;/h3&gt;</code></pre>
+        </div>
+
+        <p>
+          <code>@scope (.card) to (.card__content)</code> even sets a lower boundary ("donut scope"), so styles don't
+          leak into nested content such as user-written HTML. BEM remains a safe, universal choice, and the two can be combined.
+        </p>
+
+        <div class="info-box note">
+          <div class="info-box-title">🧭 Browser support</div>
+          <ul>
+            <li>Native CSS nesting: all modern browsers (Chrome/Edge 120+, Safari 17.2+, Firefox 117+, since 2023). <a href="https://caniuse.com/css-nesting" target="_blank" rel="noopener">caniuse</a></li>
+            <li><code>@scope</code>: Chrome/Edge 118+ and Safari 17.4+; Firefox added it most recently. In a browser without support the scoped rules are ignored completely, so use it only when your audience's browsers support it.</li>
+            <li>Current status: <a href="https://caniuse.com/css-cascade-scope" target="_blank" rel="noopener">caniuse.com</a></li>
+          </ul>
+        </div>
+
+        <h3 id="property-types">Typed custom properties: <code>@property</code></h3>
+        <p>
+          Classic custom properties accept any text, so a typo like <code>--gap: 1remm</code> silently breaks every
+          rule that uses it. <code>@property</code> registers a variable with a <strong>type</strong>, an
+          <strong>initial value</strong> and whether it <strong>inherits</strong>. An invalid value then falls back
+          to the initial value instead of breaking the rule, and typed variables can be
+          <a href="css-transitions-animations.html#property">animated</a>.
+        </p>
+
+        <div class="code-example">
+          <pre><code class="language-css no-run">@property --brand-hue {
+  syntax: '&lt;number&gt;';   /* the allowed type */
+  inherits: true;
+  initial-value: 250;    /* used when a value is invalid or missing */
+}
+
+.button {
+  background: oklch(55% 0.2 var(--brand-hue));
+}</code></pre>
+        </div>
+
+        <div class="info-box note">
+          <div class="info-box-title">🧭 Browser support</div>
+          <ul>
+            <li><code>@property</code>: all modern browsers (Chrome/Edge 85+, Safari 16.4+, Firefox 128+, since 2024).</li>
+            <li>Current status: <a href="https://caniuse.com/mdn-css_at-rules_property" target="_blank" rel="noopener">caniuse.com</a></li>
+          </ul>
+        </div>
 
 
         <!-- ══════════════════════════════════════
@@ -1255,7 +1378,7 @@ div.card {
 
 .card__body {
   font-size: var(--font-size-sm);
-  color: var(--text-secondary);
+  color: var(--color-text-muted);
 }
 
 /* In components.css — shared button */
@@ -1430,7 +1553,7 @@ div.card {
             <div class="challenge-req">No <code>!important</code>, no ID selectors, no tag selectors in component rules</div>
             <div class="challenge-req">Add a hover state to the card (lift it with <code>box-shadow</code>)</div>
             <div class="challenge-req">Add a modifier <code>.profile-card--compact</code> with reduced padding</div>
-            <div class="challenge-req">Make it responsive — stack to a single column below 480px</div>
+            <div class="challenge-req">Make it responsive, mobile first: a single column by default, side by side from 480px up</div>
           </div>
         </div>
 
@@ -1453,8 +1576,8 @@ div.card {
 
 .profile-card__actions { /* ... */ }
 
-/* Responsive */
-@media (max-width: 480px) {
+/* Responsive (mobile first) */
+@media (min-width: 480px) {
   .profile-card { /* ... */ }
 }</code></pre>
         </div>

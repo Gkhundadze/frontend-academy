@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Styling React: Approaches - Frontend Course</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-okaidia.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="icon" href="../favicon.ico">
+</head>
+<body>
+  <div class="docs-container">
+
+    <!-- Shared sidebar (rendered by sidebar.js) -->
+    <nav class="sidebar" data-current-title="Styling Approaches"></nav>
+
+    <main class="main-content">
+      <div class="content-wrapper">
+
+        <h1>🎨 Styling React: Approaches</h1>
+
+        <p>
+          React doesn't come with its own way to style components: it renders ordinary HTML elements, so
+          <strong>everything you learned about CSS still applies</strong>. What changes is <em>where</em> the
+          styles live and how they connect to components. This lesson compares the common approaches so
+          you can choose one for your project.
+        </p>
+
+        <div class="info-box note">
+          <div class="info-box-title">📌 Before you start</div>
+          <p>
+            You should know <a href="react-components.html">components &amp; JSX</a> and
+            <a href="react-props-state.html">props &amp; state</a>. On the CSS side, the
+            <a href="css-architecture.html">CSS Architecture</a> lesson (BEM, variables, layers) explains
+            the problems most of these tools were created to solve.
+          </p>
+        </div>
+
+        <h2 id="overview">The options at a glance</h2>
+
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Approach</th>
+              <th scope="col">Styles live in</th>
+              <th scope="col">Scoped to the component?</th>
+              <th scope="col">Good for</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><a href="#plain-css">Plain CSS + <code>className</code></a></td>
+              <td><code>.css</code> files</td>
+              <td>No (global), unless you use a naming convention</td>
+              <td>Small apps, global styles, beginners</td>
+            </tr>
+            <tr>
+              <td><a href="#inline">Inline <code>style</code></a></td>
+              <td>The JSX itself (JS object)</td>
+              <td>Yes</td>
+              <td>Values computed at runtime (width %, position)</td>
+            </tr>
+            <tr>
+              <td><a href="#css-modules">CSS Modules</a></td>
+              <td><code>Component.module.css</code></td>
+              <td>Yes (automatic unique class names)</td>
+              <td>Component libraries, medium and large apps</td>
+            </tr>
+            <tr>
+              <td><a href="#sass">Sass / SCSS</a></td>
+              <td><code>.scss</code> files</td>
+              <td>No, but works together with CSS Modules</td>
+              <td>Teams already using Sass</td>
+            </tr>
+            <tr>
+              <td><a href="tailwind-css.html#react">Tailwind CSS</a></td>
+              <td>Utility classes in <code>className</code></td>
+              <td>Yes (no custom class names)</td>
+              <td>Fast UI building with a consistent design system</td>
+            </tr>
+            <tr>
+              <td><a href="#css-in-js">CSS-in-JS</a></td>
+              <td>JavaScript (template strings)</td>
+              <td>Yes</td>
+              <td>Existing projects; less common in new ones</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h2 id="plain-css">1. Plain CSS files and <code>className</code></h2>
+
+        <p>
+          The simplest approach: write normal CSS and import the file in a component. In JSX the
+          <code>class</code> attribute is called <code>className</code>, because <code>class</code> is a
+          reserved word in JavaScript.
+        </p>
+
+        <div class="code-example">
+          <div class="example-label">src/components/Card.css</div>
+          <pre><code class="language-css">.card {
+  padding: 1rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.5rem;
+}
+
+.card__title {
+  margin: 0 0 0.5rem;
+  font-size: 1.25rem;
+}</code></pre>
+        </div>
+
+        <div class="code-example">
+          <div class="example-label">src/components/Card.jsx</div>
+          <pre><code class="language-jsx">import './Card.css'; // Vite adds this CSS to the page
+
+export function Card({ title, children }) {
+  return (
+    &lt;article className="card"&gt;
+      &lt;h2 className="card__title"&gt;{title}&lt;/h2&gt;
+      {children}
+    &lt;/article&gt;
+  );
+}</code></pre>
+        </div>
+
+        <div class="info-box warning">
+          <div class="info-box-title">⚠️ Imported CSS is still global</div>
+          <p>
+            <code>import './Card.css'</code> doesn't limit the styles to <code>Card</code>: once loaded, a
+            <code>.card</code> rule applies to <em>every</em> element with that class in the whole app. Two
+            components that both define <code>.title</code> will fight. Use a naming convention like
+            <a href="css-architecture.html">BEM</a> (<code>card__title</code>) or switch to
+            <a href="#css-modules">CSS Modules</a>.
+          </p>
+        </div>
+
+        <h2 id="inline">2. Inline styles with the <code>style</code> prop</h2>
+
+        <p>
+          In React, <code>style</code> takes a <strong>JavaScript object</strong>, not a string. Property names
+          are camelCase (<code>backgroundColor</code>), and numbers become pixels for most properties.
+        </p>
+
+        <div class="code-example">
+          <div class="example-label">A progress bar: the width comes from state</div>
+          <pre><code class="language-jsx">import { useState } from 'react';
+
+function ProgressBar({ value }) {
+  return (
+    &lt;div style={{ height: 12, background: '#e2e8f0', borderRadius: 999, overflow: 'hidden' }}&gt;
+      &lt;div
+        style={{
+          width: `${value}%`,            // ✅ a runtime value: inline style is the right tool
+          height: '100%',
+          backgroundColor: value === 100 ? '#16a34a' : '#4f46e5',
+          transition: 'width 0.3s ease',
+        }}
+      /&gt;
+    &lt;/div&gt;
+  );
+}
+
+function App() {
+  const [value, setValue] = useState(30);
+  return (
+    &lt;div style={{ maxWidth: 320 }}&gt;
+      &lt;ProgressBar value={value} /&gt;
+      &lt;p&gt;{value}%&lt;/p&gt;
+      &lt;button onClick={() =&gt; setValue(v =&gt; Math.min(100, v + 10))}&gt;+10%&lt;/button&gt;{' '}
+      &lt;button onClick={() =&gt; setValue(0)}&gt;Reset&lt;/button&gt;
+    &lt;/div&gt;
+  );
+}</code></pre>
+        </div>
+
+        <p>Inline styles have real limits, so use them only for values that are calculated at runtime:</p>
+        <ul>
+          <li>No <code>:hover</code>, <code>:focus-visible</code> or other <a href="css-pseudo-classes.html">pseudo-classes</a>.</li>
+          <li>No <a href="responsive-design.html">media queries</a>, no <code>::before</code>/<code>::after</code>, no animations with <code>@keyframes</code>.</li>
+          <li>They beat almost every stylesheet rule (<a href="css-basics.html#specificity">specificity</a>), which makes overriding hard.</li>
+        </ul>
+
+        <h3>The best of both: pass a CSS variable</h3>
+
+        <p>
+          Set only a <strong>CSS custom property</strong> inline and keep all the real styling (including
+          hover and media queries) in CSS. Custom property names keep their dashes and need quotes.
+        </p>
+
+        <div class="code-example">
+          <div class="example-label">style sets a variable, CSS does the rest</div>
+          <pre><code class="language-jsx">import { useState } from 'react';
+
+const css = `
+  .swatch {
+    width: 120px;
+    height: 80px;
+    border-radius: 12px;
+    background: hsl(var(--hue) 80% 55%);
+    transition: transform 0.2s;
+  }
+  .swatch:hover { transform: scale(1.08); }   /* ✅ hover works: it's real CSS */
+`;
+
+function App() {
+  const [hue, setHue] = useState(250);
+  return (
+    &lt;div&gt;
+      &lt;style&gt;{css}&lt;/style&gt;
+      &lt;div className="swatch" style={{ '--hue': hue }} /&gt;
+      &lt;label&gt;
+        Hue: {hue}{' '}
+        &lt;input type="range" min="0" max="360" value={hue} onChange={e =&gt; setHue(Number(e.target.value))} /&gt;
+      &lt;/label&gt;
+    &lt;/div&gt;
+  );
+}</code></pre>
+        </div>
+
+        <h2 id="conditional">3. Conditional classes</h2>
+
+        <p>
+          Whatever approach you use, you'll often add a class only in some state: active tab, invalid field,
+          completed todo. Build the <code>className</code> string from the state:
+        </p>
+
+        <div class="code-example">
+          <div class="example-label">Toggling classes from state</div>
+          <pre><code class="language-jsx">import { useState } from 'react';
+
+const css = `
+  .todo { padding: 8px 12px; border-radius: 6px; cursor: pointer; list-style: none; }
+  .todo:hover { background: #f1f5f9; }
+  .todo--done { text-decoration: line-through; color: #94a3b8; }
+  .todo--urgent { border-left: 4px solid #e11d48; }
+`;
+
+const INITIAL = [
+  { id: 1, text: 'Learn CSS Modules', done: false, urgent: true },
+  { id: 2, text: 'Try Tailwind', done: true, urgent: false },
+  { id: 3, text: 'Build a project', done: false, urgent: false },
+];
+
+function App() {
+  const [todos, setTodos] = useState(INITIAL);
+
+  const toggle = (id) =&gt;
+    setTodos(todos.map(t =&gt; (t.id === id ? { ...t, done: !t.done } : t)));
+
+  return (
+    &lt;ul style={{ padding: 0 }}&gt;
+      &lt;style&gt;{css}&lt;/style&gt;
+      {todos.map(todo =&gt; {
+        // Collect the classes that apply, drop the false ones, join with spaces
+        const className = [
+          'todo',
+          todo.done &amp;&amp; 'todo--done',
+          todo.urgent &amp;&amp; 'todo--urgent',
+        ].filter(Boolean).join(' ');
+
+        return (
+          &lt;li key={todo.id} className={className} onClick={() =&gt; toggle(todo.id)}&gt;
+            {todo.text}
+          &lt;/li&gt;
+        );
+      })}
+    &lt;/ul&gt;
+  );
+}</code></pre>
+        </div>
+
+        <div class="info-box tip">
+          <div class="info-box-title">💡 clsx</div>
+          <p>
+            The <code>[...].filter(Boolean).join(' ')</code> pattern is so common that most projects use the tiny
+            <code>clsx</code> package: <code>clsx('todo', { 'todo--done': todo.done, 'todo--urgent': todo.urgent })</code>.
+          </p>
+        </div>
+
+        <h2 id="css-modules">4. CSS Modules</h2>
+
+        <p>
+          A <strong>CSS Module</strong> is a CSS file whose name ends in <code>.module.css</code>. When you import
+          it, you get an object that maps your class names to <em>unique</em> generated names, like
+          <code>Button_primary_x7f2a</code>. Two components can both have a <code>.primary</code> class
+          without any conflict. Vite supports CSS Modules out of the box, no setup needed.
+        </p>
+
+        <div class="code-example">
+          <div class="example-label">src/components/Button.module.css</div>
+          <pre><code class="language-css">/* Normal CSS: hover, media queries, nesting all work */
+.button {
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 0.5rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.primary {
+  background: #4f46e5;
+  color: white;
+}
+
+.primary:hover {
+  background: #4338ca;
+}
+
+.secondary {
+  background: #e2e8f0;
+  color: #0f172a;
+}</code></pre>
+        </div>
+
+        <div class="code-example">
+          <div class="example-label">src/components/Button.jsx</div>
+          <pre><code class="language-jsx">import styles from './Button.module.css';
+
+export function Button({ variant = 'primary', children, ...props }) {
+  // styles.button → "Button_button_a1b2c", styles.primary → "Button_primary_d3e4f"
+  return (
+    &lt;button className={`${styles.button} ${styles[variant]}`} {...props}&gt;
+      {children}
+    &lt;/button&gt;
+  );
+}</code></pre>
+        </div>
+
+        <div class="info-box note">
+          <div class="info-box-title">📝 Global styles still exist</div>
+          <p>
+            Keep resets, fonts and design tokens (<a href="css-architecture.html#css-variables">CSS variables</a>)
+            in one global <code>index.css</code>, imported once in <code>main.jsx</code>. Modules then use those
+            variables: <code>background: var(--color-primary)</code>. When you really need a global selector
+            inside a module, wrap it: <code>:global(.dark) .primary { ... }</code>.
+          </p>
+        </div>
+
+        <h2 id="sass">5. Sass / SCSS in React</h2>
+
+        <p>
+          Install the compiler once (<code>npm install --save-dev sass</code>) and Vite handles
+          <code>.scss</code> imports automatically. It combines with CSS Modules too:
+          <code>Button.module.scss</code>.
+        </p>
+
+        <div class="code-example">
+          <div class="example-label">src/components/Card.module.scss</div>
+          <pre><code class="language-scss">@use '../styles/tokens' as *; // variables and mixins shared across the app
+
+.card {
+  padding: $space-4;
+  border-radius: $radius-md;
+
+  &amp;:hover {
+    box-shadow: $shadow-md;
+  }
+
+  @include respond-to(md) {
+    padding: $space-6;
+  }
+}</code></pre>
+        </div>
+
+        <p>
+          See <a href="scss-basics.html">SCSS Basics</a> for <code>@use</code>, mixins and functions. Note
+          that modern CSS now has <a href="scss-basics.html#sass-vs-modern-css">native nesting and variables</a>,
+          so new projects often don't need Sass at all.
+        </p>
+
+        <h2 id="css-in-js">6. CSS-in-JS (styled-components, Emotion)</h2>
+
+        <p>
+          These libraries let you write CSS inside JavaScript and create styled components directly. You
+          will meet them in many existing codebases:
+        </p>
+
+        <div class="code-example">
+          <div class="example-label">styled-components (for reading)</div>
+          <pre><code class="language-jsx no-run">import styled from 'styled-components';
+
+const Button = styled.button`
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  background: ${props =&gt; (props.$primary ? '#4f46e5' : '#e2e8f0')};
+  color: ${props =&gt; (props.$primary ? 'white' : '#0f172a')};
+
+  &amp;:hover {
+    opacity: 0.9;
+  }
+`;
+
+// &lt;Button $primary&gt;Save&lt;/Button&gt;</code></pre>
+        </div>
+
+        <div class="info-box warning">
+          <div class="info-box-title">⚠️ Why new projects use it less</div>
+          <p>
+            Runtime CSS-in-JS generates styles in the browser while the app runs, which costs performance, and
+            it doesn't work well with React Server Components (used by frameworks like Next.js). Teams starting
+            new projects usually pick <strong>CSS Modules</strong> or <strong>Tailwind</strong> instead. Learn to
+            <em>read</em> it; you don't need to choose it.
+          </p>
+        </div>
+
+        <h2 id="tailwind">7. Tailwind CSS</h2>
+
+        <p>
+          Tailwind replaces custom class names with small utility classes written directly in
+          <code>className</code>. With components it works especially well, because each component keeps its
+          long class list in one place. It has its own lesson:
+          <a href="tailwind-css.html">Tailwind CSS</a>, with a <a href="tailwind-css.html#react">Tailwind with React</a>
+          section showing a <code>Button</code> with variants.
+        </p>
+
+        <h2 id="choosing">How to choose</h2>
+
+        <ul>
+          <li><strong>Learning or a small project:</strong> plain CSS files with BEM names. Nothing new to install.</li>
+          <li><strong>A growing app or a component library:</strong> CSS Modules, with global design tokens in CSS variables.</li>
+          <li><strong>Building UI quickly with a consistent design system:</strong> Tailwind.</li>
+          <li><strong>Values that change at runtime</strong> (drag position, progress, user-picked color): an inline
+          <code>style</code>, ideally setting a CSS variable.</li>
+          <li><strong>Don't mix many approaches</strong> in one project. One main approach plus inline styles for dynamic values is a healthy setup.</li>
+        </ul>
+
+        <h2>Common mistakes</h2>
+        <ul>
+          <li>Writing <code>class</code> instead of <code>className</code> (React warns in the console).</li>
+          <li>Passing a string to <code>style</code>: <code>style="color: red"</code> throws an error; use <code>style={{ color: 'red' }}</code>.</li>
+          <li>Writing <code>background-color</code> in a style object; it must be <code>backgroundColor</code>
+          (only custom properties like <code>'--hue'</code> keep their dashes).</li>
+          <li>Expecting an imported <code>.css</code> file to be scoped to its component; only <code>.module.css</code> files are.</li>
+          <li>Using inline styles for everything and losing hover, focus and media queries.</li>
+        </ul>
+
+        <h2>🏋️ Exercise: one component, three styles</h2>
+        <div class="info-box note">
+          <div class="info-box-title">Practice</div>
+          <p>Build the same <code>Alert</code> component (types: <code>info</code>, <code>success</code>, <code>error</code>) three times:</p>
+          <ol>
+            <li>With a plain CSS file and BEM class names (<code>alert</code>, <code>alert--error</code>).</li>
+            <li>With a CSS Module (<code>Alert.module.css</code>) and <code>styles[type]</code>.</li>
+            <li>With Tailwind classes picked from an object (<code>{ info: 'bg-sky-50 text-sky-900', ... }</code>).</li>
+          </ol>
+          <p>Compare: which one was fastest to write? Which one would be easiest to change in six months?</p>
+        </div>
+
+        <h2>Summary</h2>
+        <ul>
+          <li>React renders normal HTML, so all CSS knowledge transfers; <code>class</code> becomes <code>className</code>.</li>
+          <li>Imported <code>.css</code> files are global; <code>.module.css</code> files are scoped automatically.</li>
+          <li><code>style</code> takes a camelCase object. Use it for runtime values, ideally by setting a CSS variable.</li>
+          <li>Build conditional class names from state (<code>filter(Boolean).join(' ')</code> or <code>clsx</code>).</li>
+          <li>CSS Modules and Tailwind are the most common choices for new React projects.</li>
+        </ul>
+
+        <h2>Further reading</h2>
+        <ul>
+          <li><a href="https://vite.dev/guide/features.html#css-modules" target="_blank" rel="noopener">Vite: CSS Modules</a></li>
+          <li><a href="https://react.dev/reference/react-dom/components/common#applying-css-styles" target="_blank" rel="noopener">React docs: applying CSS styles</a></li>
+          <li><a href="https://github.com/lukeed/clsx" target="_blank" rel="noopener">clsx</a></li>
+        </ul>
+
+        <div class="page-navigation">
+          <a href="react-hooks-usecontext.html" class="nav-button">← Context: Best Practices</a>
+          <a href="tailwind-css.html" class="nav-button">Tailwind CSS →</a>
+        </div>
+
+      </div>
+    </main>
+
+  </div>
+
+  <script src="assets/sidebar.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-css.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-jsx.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-scss.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
+  <script src="assets/script.js"></script>
+</body>
+</html>

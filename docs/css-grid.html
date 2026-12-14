@@ -157,14 +157,63 @@
 }</code></pre>
         </div>
 
-        <h3>auto-fit and auto-fill</h3>
+        <h3 id="minmax">minmax()</h3>
+
+        <p>
+          <code>minmax(min, max)</code> sets a size range for a track: never smaller than <em>min</em>, never larger than <em>max</em>.
+        </p>
 
         <div class="code-example">
-          <pre><code><span class="tag">.grid</span> {
-  <span class="comment">/* Automatically fits as many 200px columns as possible */</span>
-  <span class="attr">grid-template-columns</span>: <span class="function">repeat</span>(<span class="keyword">auto-fit</span>, <span class="function">minmax</span>(<span class="number">200px, 1fr</span>));
+          <pre><code class="language-css">.grid {
+  /* sidebar: 200px–300px, content: takes the rest */
+  grid-template-columns: minmax(200px, 300px) 1fr;
+}</code></pre>
+        </div>
 
-  <span class="comment">/* Perfect for responsive card grids! */</span>
+        <h3 id="auto-fit">auto-fit and auto-fill</h3>
+
+        <p>
+          Combine <code>repeat()</code> with <code>minmax()</code> and the grid decides the number of columns itself.
+          No media queries needed:
+        </p>
+
+        <div class="code-example">
+          <pre><code class="language-css">.grid {
+  /* As many columns as fit, each at least 200px, sharing the leftover space */
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+}</code></pre>
+        </div>
+
+        <p>The difference only shows when there are <strong>fewer items than columns</strong> (run it and resize the window):</p>
+
+        <div class="code-example">
+          <pre><code class="language-html">&lt;style&gt;
+  .grid { display: grid; gap: 8px; margin-bottom: 16px; font-family: system-ui, sans-serif; }
+  .fit  { grid-template-columns: repeat(auto-fit,  minmax(120px, 1fr)); }
+  .fill { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); }
+  .grid div { background: #c7d2fe; padding: 12px; border-radius: 6px; }
+&lt;/style&gt;
+
+&lt;p&gt;&lt;strong&gt;auto-fit&lt;/strong&gt;: empty columns collapse, the items stretch&lt;/p&gt;
+&lt;div class="grid fit"&gt;&lt;div&gt;1&lt;/div&gt;&lt;div&gt;2&lt;/div&gt;&lt;/div&gt;
+
+&lt;p&gt;&lt;strong&gt;auto-fill&lt;/strong&gt;: empty columns are kept, the items stay narrow&lt;/p&gt;
+&lt;div class="grid fill"&gt;&lt;div&gt;1&lt;/div&gt;&lt;div&gt;2&lt;/div&gt;&lt;/div&gt;</code></pre>
+        </div>
+
+        <h3 id="implicit-grid">Implicit Rows: grid-auto-rows</h3>
+
+        <p>
+          You rarely know how many items there will be. Rows that you didn't define in
+          <code>grid-template-rows</code> are created automatically (the <em>implicit grid</em>);
+          <code>grid-auto-rows</code> sets their size:
+        </p>
+
+        <div class="code-example">
+          <pre><code class="language-css">.gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-auto-rows: minmax(150px, auto);  /* every new row: at least 150px, grows with content */
 }</code></pre>
         </div>
 
@@ -230,27 +279,133 @@
           </div>
         </div>
 
-        <h2>Template Areas</h2>
+        <h2 id="template-areas">Template Areas</h2>
 
-        <p>Name areas of your grid for easier layout control:</p>
+        <p>
+          Name the areas of your grid and "draw" the layout with strings. Each string is a row; a <code>.</code>
+          is an empty cell. This is the classic "holy grail" page layout:
+        </p>
 
         <div class="code-example">
-          <div class="example-label">CSS</div>
-          <pre><code><span class="tag">.grid</span> {
-  <span class="attr">display</span>: grid;
-  <span class="attr">grid-template-columns</span>: <span class="number">200</span>px <span class="number">1</span>fr <span class="number">200</span>px;
-  <span class="attr">grid-template-rows</span>: <span class="keyword">auto</span> <span class="number">1</span>fr <span class="keyword">auto</span>;
-  <span class="attr">grid-template-areas</span>:
-    <span class="string">"header  header  header"</span>
-    <span class="string">"sidebar content aside"</span>
-    <span class="string">"footer  footer  footer"</span>;
-}
+          <pre><code class="language-html">&lt;style&gt;
+  .page {
+    display: grid;
+    min-height: 320px;
+    gap: 8px;
+    font-family: system-ui, sans-serif;
+    /* Mobile first: one column, everything stacked */
+    grid-template-areas:
+      "header"
+      "content"
+      "sidebar"
+      "footer";
+  }
 
-<span class="tag">.header</span>  { <span class="attr">grid-area</span>: header; }
-<span class="tag">.sidebar</span> { <span class="attr">grid-area</span>: sidebar; }
-<span class="tag">.content</span> { <span class="attr">grid-area</span>: content; }
-<span class="tag">.aside</span>   { <span class="attr">grid-area</span>: aside; }
-<span class="tag">.footer</span>  { <span class="attr">grid-area</span>: footer; }</code></pre>
+  /* Wider screens: three columns */
+  @media (min-width: 600px) {
+    .page {
+      grid-template-columns: 150px 1fr 150px;
+      grid-template-rows: auto 1fr auto;
+      grid-template-areas:
+        "header  header  header"
+        "sidebar content aside"
+        "footer  footer  footer";
+    }
+  }
+
+  .page &gt; * { background: #e0e7ff; padding: 12px; border-radius: 6px; }
+  header  { grid-area: header; }
+  .sidebar { grid-area: sidebar; }
+  main    { grid-area: content; }
+  .aside  { grid-area: aside; }
+  footer  { grid-area: footer; }
+&lt;/style&gt;
+
+&lt;div class="page"&gt;
+  &lt;header&gt;Header&lt;/header&gt;
+  &lt;nav class="sidebar"&gt;Sidebar&lt;/nav&gt;
+  &lt;main&gt;Main content&lt;/main&gt;
+  &lt;aside class="aside"&gt;Aside&lt;/aside&gt;
+  &lt;footer&gt;Footer&lt;/footer&gt;
+&lt;/div&gt;</code></pre>
+        </div>
+
+        <div class="info-box tip">
+          <div class="info-box-title">💡 Why areas are great for responsive layouts</div>
+          <p>The HTML never changes: only the "drawing" inside the media query does. On mobile the aside isn't
+          listed in the areas, so it's placed automatically at the end. More breakpoint techniques are in
+          <a href="responsive-design.html">Responsive Design</a>.</p>
+        </div>
+
+        <h2 id="subgrid">🆕 Subgrid: Line Up Nested Content</h2>
+
+        <p>
+          A classic problem: three cards in a row, each with a title, text and a button. Titles have different
+          lengths, so the text and buttons end up at different heights. Only the <em>cards</em> are grid items; their
+          contents can't see the parent's rows.
+        </p>
+
+        <p>
+          <strong>Classic fixes:</strong> give titles a fixed <code>min-height</code> (breaks when the text changes), or
+          make each card a flex column and push the button down with <code>margin-top: auto</code> (aligns the buttons,
+          but not the text). <strong>Modern way:</strong> <code>grid-template-rows: subgrid</code> lets each card
+          <em>reuse the parent's rows</em>, so every title, text and button lines up across all cards.
+        </p>
+
+        <div class="code-example">
+          <div class="example-label">Compare: flex column (classic) vs subgrid (modern)</div>
+          <pre><code class="language-html">&lt;style&gt;
+  body { font-family: system-ui, sans-serif; }
+  h4 { margin: 0; }
+  p { margin: 0; color: #475569; }
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 24px; }
+  .card { padding: 12px; border: 1px solid #cbd5e1; border-radius: 10px; gap: 8px; }
+
+  /* Classic: each card is its own flex column, button pushed to the bottom */
+  .classic .card { display: flex; flex-direction: column; }
+  .classic .card button { margin-top: auto; }
+
+  /* Modern: the parent defines 3 rows, each card spans them and reuses them */
+  .modern { grid-template-rows: auto 1fr auto; }   /* title / text / button */
+  .modern .card {
+    display: grid;
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+  }
+&lt;/style&gt;
+
+&lt;p&gt;&lt;strong&gt;Classic (flex):&lt;/strong&gt; buttons align, but the text starts at different heights&lt;/p&gt;
+&lt;div class="cards classic"&gt;
+  &lt;div class="card"&gt;&lt;h4&gt;Basic&lt;/h4&gt;&lt;p&gt;Good to start.&lt;/p&gt;&lt;button&gt;Choose&lt;/button&gt;&lt;/div&gt;
+  &lt;div class="card"&gt;&lt;h4&gt;Professional plan with a longer title&lt;/h4&gt;&lt;p&gt;For growing teams.&lt;/p&gt;&lt;button&gt;Choose&lt;/button&gt;&lt;/div&gt;
+  &lt;div class="card"&gt;&lt;h4&gt;Team&lt;/h4&gt;&lt;p&gt;Everything, plus priority support and more seats.&lt;/p&gt;&lt;button&gt;Choose&lt;/button&gt;&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;p&gt;&lt;strong&gt;Modern (subgrid):&lt;/strong&gt; titles, text and buttons share the same rows&lt;/p&gt;
+&lt;div class="cards modern"&gt;
+  &lt;div class="card"&gt;&lt;h4&gt;Basic&lt;/h4&gt;&lt;p&gt;Good to start.&lt;/p&gt;&lt;button&gt;Choose&lt;/button&gt;&lt;/div&gt;
+  &lt;div class="card"&gt;&lt;h4&gt;Professional plan with a longer title&lt;/h4&gt;&lt;p&gt;For growing teams.&lt;/p&gt;&lt;button&gt;Choose&lt;/button&gt;&lt;/div&gt;
+  &lt;div class="card"&gt;&lt;h4&gt;Team&lt;/h4&gt;&lt;p&gt;Everything, plus priority support and more seats.&lt;/p&gt;&lt;button&gt;Choose&lt;/button&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+        </div>
+
+        <div class="info-box note">
+          <div class="info-box-title">📝 How it works</div>
+          <ul>
+            <li>The card must itself be a grid (<code>display: grid</code>) and span the rows it wants to share
+            (<code>grid-row: span 3</code>).</li>
+            <li><code>grid-template-columns: subgrid</code> works the same way for columns, e.g. a form whose labels and
+            inputs line up across nested groups.</li>
+          </ul>
+        </div>
+
+        <div class="info-box note">
+          <div class="info-box-title">🧭 Browser support</div>
+          <ul>
+            <li><code>subgrid</code>: all modern browsers (Firefox 71+, Safari 16+, Chrome/Edge 117+, since 2023).</li>
+            <li>The flex-column version is a good fallback: in an old browser the cards simply look like the classic version.</li>
+            <li>Current status: <a href="https://caniuse.com/css-subgrid" target="_blank" rel="noopener">caniuse.com</a></li>
+          </ul>
         </div>
 
         <h2>Alignment</h2>
@@ -302,26 +457,6 @@
 }</code></pre>
         </div>
 
-        <h3>Holy Grail Layout</h3>
-
-        <div class="code-example">
-          <pre><code><span class="tag">.page</span> {
-  <span class="attr">display</span>: grid;
-  <span class="attr">grid-template-columns</span>: <span class="number">200</span>px <span class="number">1</span>fr <span class="number">200</span>px;
-  <span class="attr">grid-template-rows</span>: <span class="keyword">auto</span> <span class="number">1</span>fr <span class="keyword">auto</span>;
-  <span class="attr">min-height</span>: <span class="number">100</span>vh;
-  <span class="attr">gap</span>: <span class="number">20</span>px;
-}
-
-<span class="tag">.header</span> {
-  <span class="attr">grid-column</span>: <span class="number">1 / 4</span>; <span class="comment">/* Spans all 3 columns */</span>
-}
-
-<span class="tag">.footer</span> {
-  <span class="attr">grid-column</span>: <span class="number">1 / 4</span>; <span class="comment">/* Spans all 3 columns */</span>
-}</code></pre>
-        </div>
-
         <h3>Centered Content</h3>
 
         <div class="code-example">
@@ -353,14 +488,6 @@
           <p><strong>Often use both!</strong> Grid for overall layout, Flexbox for components.</p>
         </div>
 
-        <h2>Browser Support</h2>
-
-        <div class="info-box note">
-          <div class="info-box-title">✅ Excellent Browser Support</div>
-          <p>CSS Grid is supported in all modern browsers. For older browsers (IE 11),
-          use Flexbox as a fallback or consider using a CSS Grid polyfill.</p>
-        </div>
-
         <h2>Summary</h2>
 
         <div class="info-box note">
@@ -371,10 +498,13 @@
             <li>Define columns with <code>grid-template-columns</code></li>
             <li>Define rows with <code>grid-template-rows</code></li>
             <li><code>fr</code> unit creates flexible columns/rows</li>
-            <li><code>repeat()</code> simplifies repetitive definitions</li>
+            <li><code>repeat()</code> simplifies repetitive definitions; <code>minmax()</code> sets a size range</li>
+            <li><code>repeat(auto-fit, minmax(200px, 1fr))</code> makes a responsive grid without media queries</li>
+            <li><code>grid-auto-rows</code> sizes rows that are created automatically</li>
             <li><code>gap</code> adds space between items</li>
             <li>Items can span multiple columns/rows</li>
-            <li>Template areas provide semantic layouts</li>
+            <li>Template areas "draw" the layout and are easy to rearrange in media queries</li>
+            <li>🆕 <code>subgrid</code> lets nested elements reuse the parent grid's rows or columns, so card contents line up (<a href="#subgrid">Subgrid</a>).</li>
           </ul>
         </div>
 

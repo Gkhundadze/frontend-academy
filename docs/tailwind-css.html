@@ -34,7 +34,8 @@
             <a href="flexbox.html">Flexbox</a>, <a href="css-grid.html">Grid</a> and
             <a href="responsive-design.html">responsive design</a> first. This lesson uses
             <strong>Tailwind v4</strong>. Every <em>Run</em> example loads Tailwind from a CDN,
-            so you need an internet connection.
+            so you need an internet connection. Tailwind works with any HTML page; how to use it
+            in React components is shown in <a href="#react">Tailwind with React</a>.
           </p>
         </div>
 
@@ -388,7 +389,7 @@ export default defineConfig({
         </p>
         <ol>
           <li><strong>Loops:</strong> render repeated items from an array in JavaScript, so the classes appear once.</li>
-          <li><strong>Components:</strong> in React, a <code>&lt;Button&gt;</code> component holds the classes in one place.</li>
+          <li><strong>Components:</strong> in React, a <code>&lt;Button&gt;</code> component holds the classes in one place (see <a href="#react">Tailwind with React</a> below).</li>
           <li><strong><code>@apply</code></strong> as a last resort for plain HTML projects:</li>
         </ol>
 
@@ -431,6 +432,122 @@ export default defineConfig({
           </p>
         </div>
 
+        <h2 id="react">Tailwind with React</h2>
+
+        <p>
+          Tailwind doesn't depend on React: everything above works in plain HTML. But the two fit together
+          very well, because a React <strong>component</strong> solves Tailwind's biggest problem, long class
+          lists repeated everywhere. The classes are written once, inside the component.
+        </p>
+
+        <h3>Setup in a Vite + React project</h3>
+        <div class="code-example">
+          <div class="example-label">Terminal</div>
+          <pre><code class="language-bash">npm create vite@latest my-app -- --template react
+cd my-app
+npm install tailwindcss @tailwindcss/vite</code></pre>
+        </div>
+
+        <p>
+          Add the <code>tailwindcss()</code> plugin to <code>vite.config.js</code> next to <code>react()</code>, put
+          <code>@import "tailwindcss";</code> at the top of <code>src/index.css</code> and you're done.
+          Two things change compared to HTML:
+        </p>
+        <ul>
+          <li><code>class</code> becomes <code>className</code> (JSX rule, not a Tailwind rule).</li>
+          <li>Repeated markup becomes a component that takes <strong>props</strong> and picks classes from them.</li>
+        </ul>
+
+        <h3>A Button component with variants</h3>
+
+        <div class="code-example">
+          <div class="example-label">Button with variants and sizes (Tailwind is loaded in this preview)</div>
+          <pre><code class="language-jsx">// Every class name is written out in full, so Tailwind can find it
+const VARIANTS = {
+  primary: 'bg-indigo-600 text-white hover:bg-indigo-700',
+  secondary: 'bg-white text-slate-800 ring-1 ring-slate-300 hover:bg-slate-50',
+  danger: 'bg-rose-600 text-white hover:bg-rose-700',
+};
+
+const SIZES = {
+  sm: 'px-3 py-1.5 text-sm',
+  md: 'px-4 py-2',
+  lg: 'px-6 py-3 text-lg',
+};
+
+function Button({ variant = 'primary', size = 'md', className = '', ...props }) {
+  const classes = [
+    'rounded-lg font-semibold transition-colors',
+    'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600',
+    'disabled:cursor-not-allowed disabled:opacity-50',
+    VARIANTS[variant],
+    SIZES[size],
+    className, // let the parent add extra classes (e.g. margins)
+  ].join(' ');
+
+  return &lt;button className={classes} {...props} /&gt;;
+}
+
+function App() {
+  return (
+    &lt;div className="flex flex-wrap items-center gap-3 p-6"&gt;
+      &lt;Button&gt;Save&lt;/Button&gt;
+      &lt;Button variant="secondary"&gt;Cancel&lt;/Button&gt;
+      &lt;Button variant="danger" size="sm"&gt;Delete&lt;/Button&gt;
+      &lt;Button size="lg"&gt;Get started&lt;/Button&gt;
+      &lt;Button disabled&gt;Disabled&lt;/Button&gt;
+    &lt;/div&gt;
+  );
+}</code></pre>
+        </div>
+
+        <h3>Classes that depend on state</h3>
+
+        <div class="code-example">
+          <div class="example-label">Conditional classes from state (Tailwind is loaded in this preview)</div>
+          <pre><code class="language-jsx">import { useState } from 'react';
+
+const TABS = ['Profile', 'Settings', 'Billing'];
+
+function App() {
+  const [active, setActive] = useState('Profile');
+
+  return (
+    &lt;div className="p-6"&gt;
+      &lt;div className="inline-flex gap-1 rounded-xl bg-slate-100 p-1"&gt;
+        {TABS.map((tab) =&gt; (
+          &lt;button
+            key={tab}
+            onClick={() =&gt; setActive(tab)}
+            className={
+              'rounded-lg px-4 py-2 text-sm font-medium transition ' +
+              (tab === active
+                ? 'bg-white text-indigo-700 shadow'          // ✅ full class names
+                : 'text-slate-600 hover:text-slate-900')
+            }
+          &gt;
+            {tab}
+          &lt;/button&gt;
+        ))}
+      &lt;/div&gt;
+      &lt;p className="mt-4 text-slate-700"&gt;Current tab: &lt;strong&gt;{active}&lt;/strong&gt;&lt;/p&gt;
+    &lt;/div&gt;
+  );
+}</code></pre>
+        </div>
+
+        <div class="info-box tip">
+          <div class="info-box-title">💡 Helpers used in real projects</div>
+          <p>
+            Building class strings by hand gets messy. Most projects use the tiny
+            <a href="https://github.com/lukeed/clsx" target="_blank" rel="noopener"><code>clsx</code></a> library:
+            <code>clsx('px-4', isActive &amp;&amp; 'bg-white', { 'opacity-50': disabled })</code>.
+            When a parent's <code>className</code> must <em>override</em> a component's classes (two padding values,
+            for example), add <code>tailwind-merge</code>. All the ways to style React components, and when to choose
+            Tailwind, are compared in <a href="react-styling.html">Styling Approaches</a>.
+          </p>
+        </div>
+
         <h2>Practice exercise</h2>
         <div class="info-box note">
           <div class="info-box-title">🏋️ Pricing section</div>
@@ -465,7 +582,7 @@ export default defineConfig({
         </ul>
 
         <div class="page-navigation">
-          <a href="react-context.html" class="nav-button">← Context API</a>
+          <a href="react-styling.html" class="nav-button">← Styling Approaches</a>
           <a href="design-thinking-intro.html" class="nav-button">Introduction to Design Thinking →</a>
         </div>
 
@@ -479,6 +596,7 @@ export default defineConfig({
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-css.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-jsx.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
   <script src="assets/script.js"></script>
 </body>

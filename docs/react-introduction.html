@@ -19,34 +19,378 @@
 
         <h1>⚛️ React Introduction</h1>
 
+        <p>
+          <strong>React</strong> is a JavaScript library for building user interfaces. Instead of
+          telling the browser <em>how</em> to change the page step by step, you describe
+          <em>what</em> the page should look like for the current data, and React updates the
+          page for you whenever that data changes.
+        </p>
+
         <div class="info-box note">
-          <div class="info-box-title">📌 Coming Soon</div>
-          <p>Get started with React: what it is, why it exists, and how it compares to vanilla JS.</p>
+          <div class="info-box-title">📌 Before you start</div>
+          <p>React is "just JavaScript", so you'll move much faster if these feel familiar:</p>
+          <ul>
+            <li><a href="modern-javascript.html">Arrow functions, destructuring, spread and template literals</a></li>
+            <li>Array methods, especially <code>map()</code> and <code>filter()</code></li>
+            <li><a href="dom-manipulation.html">The DOM</a> and <a href="event-handling.html">events</a> (so you can see what React does for you)</li>
+            <li><code>import</code> / <code>export</code> (ES modules)</li>
+          </ul>
           <p>
-            This lesson is part of the planned curriculum and will be added in an upcoming update.
-            In the meantime, jump to any other lesson from the sidebar — or head back to the
-            <a href="../index.html">course dashboard</a>.
+            Every <em>Run</em> button in the React lessons loads React from a CDN, so you need an
+            internet connection. The first run can take a few seconds.
           </p>
         </div>
 
-        <h2>What this lesson will cover</h2>
-        <ul>
-          <li>Core concepts and terminology</li>
-          <li>Practical, runnable code examples</li>
-          <li>Common pitfalls and how to avoid them</li>
-          <li>Links to further reading on MDN and official docs</li>
-        </ul>
+        <h2>Why does React exist?</h2>
+
+        <p>
+          Let's build a tiny counter with plain JavaScript first. We need some HTML, we need to
+          find the elements, listen for clicks, change a variable, <strong>and remember to update
+          the page by hand</strong>:
+        </p>
+
+        <div class="code-example">
+          <div class="example-label">Vanilla JavaScript counter</div>
+          <pre><code class="language-html">&lt;p&gt;You clicked &lt;span id="count"&gt;0&lt;/span&gt; times&lt;/p&gt;
+&lt;button id="btn"&gt;Click me&lt;/button&gt;
+
+&lt;script&gt;
+  let count = 0;
+  const countEl = document.getElementById('count');
+  const btn = document.getElementById('btn');
+
+  btn.addEventListener('click', () =&gt; {
+    count = count + 1;
+    countEl.textContent = count; // 👈 we must not forget this line!
+  });
+&lt;/script&gt;</code></pre>
+        </div>
+
+        <p>
+          That works. But imagine a real app: a shopping cart where the item count, the total
+          price, the "Checkout" button and a badge in the header all depend on the same data.
+          Every time something changes, you must find and update <em>every</em> place by hand.
+          Forget one, and the page shows wrong information. This is the problem React solves.
+        </p>
+
+        <p>Here is the same counter in React:</p>
+
+        <div class="code-example">
+          <div class="example-label">React counter</div>
+          <pre><code class="language-jsx">import { useState } from 'react';
+
+function App() {
+  const [count, setCount] = useState(0);
+
+  return (
+    &lt;div&gt;
+      &lt;p&gt;You clicked {count} times&lt;/p&gt;
+      &lt;button onClick={() =&gt; setCount(count + 1)}&gt;Click me&lt;/button&gt;
+    &lt;/div&gt;
+  );
+}</code></pre>
+        </div>
+
+        <p>
+          Press <em>Run</em> and click the button. Notice what's <strong>missing</strong>: there's
+          no <code>getElementById</code>, no <code>addEventListener</code> and no
+          <code>textContent = ...</code>. We only said "the paragraph shows <code>count</code>"
+          and "clicking changes <code>count</code>". React keeps the page in sync automatically.
+        </p>
 
         <div class="info-box tip">
-          <div class="info-box-title">💡 While you wait</div>
+          <div class="info-box-title">💡 Don't worry about the details yet</div>
           <p>
-            The best way to learn any topic is to experiment. Open a code editor,
-            try the concept out, break things on purpose, and read the error messages.
+            <code>useState</code>, the curly braces and <code>onClick</code> are all explained in
+            the next lessons. For now, just notice the idea: <strong>you describe the UI, React
+            does the DOM work</strong>.
           </p>
         </div>
 
+        <h2>The three big ideas</h2>
+
+        <h3>1. Declarative: describe the result, not the steps</h3>
+        <p>
+          Think of ordering in a restaurant. <em>Imperative</em> (vanilla JS) is walking into the
+          kitchen and cooking yourself: "take the pan, add oil, crack two eggs…". <em>Declarative</em>
+          (React) is telling the waiter "two fried eggs, please". You describe the result; someone
+          else knows how to get there.
+        </p>
+
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Imperative (vanilla JS)</th>
+              <th scope="col">Declarative (React)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>"Find the span, then set its text to 3"</td>
+              <td>"The span shows <code>count</code>"</td>
+            </tr>
+            <tr>
+              <td>"If logged in, hide the login button and show the avatar"</td>
+              <td>"Show the avatar when logged in, otherwise the login button"</td>
+            </tr>
+            <tr>
+              <td>You keep the page and the data in sync</td>
+              <td>React keeps the page and the data in sync</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3>2. Components: build with LEGO bricks</h3>
+        <p>
+          A React app is made of <strong>components</strong>: small, reusable pieces of UI. A
+          page might be built from a <code>Header</code>, a <code>ProductCard</code> (used 20
+          times) and a <code>Footer</code>. Each component is just a JavaScript function that
+          returns some UI.
+        </p>
+
+        <div class="code-example">
+          <div class="example-label">Three components working together</div>
+          <pre><code class="language-jsx">function Header() {
+  return &lt;h1&gt;🛒 My Shop&lt;/h1&gt;;
+}
+
+function ProductCard() {
+  return (
+    &lt;div style={{ border: '1px solid #ccc', padding: 12, marginBottom: 8, borderRadius: 8 }}&gt;
+      &lt;strong&gt;Coffee mug&lt;/strong&gt; · $12
+    &lt;/div&gt;
+  );
+}
+
+function App() {
+  return (
+    &lt;div&gt;
+      &lt;Header /&gt;
+      &lt;ProductCard /&gt;
+      &lt;ProductCard /&gt;
+      &lt;ProductCard /&gt;
+    &lt;/div&gt;
+  );
+}</code></pre>
+        </div>
+
+        <p>
+          Write a component once, use it as many times as you like. That's the topic of the
+          <a href="react-components.html">next lesson</a>.
+        </p>
+
+        <h3>3. UI is a function of state</h3>
+        <p>
+          The data that can change while your app runs (the count, the items in a cart, whether a
+          menu is open) is called <strong>state</strong>. React's core rule fits in one line:
+        </p>
+
+        <div class="code-example">
+          <pre><code class="language-none">UI = f(state)</code></pre>
+        </div>
+
+        <p>
+          Change the state, and React calls your component function again to get the new UI. It
+          then compares the new result with the old one and changes <em>only</em> the parts of
+          the real page that are different. (This comparison step is why you'll sometimes hear
+          the term <em>virtual DOM</em>.)
+        </p>
+
+        <h2>Library vs framework</h2>
+        <p>
+          React is a <strong>library</strong>: it focuses on one job, drawing the UI. Things like
+          page routing or fetching data are handled by other tools you add when you need them.
+          Full <em>frameworks</em> built on top of React, such as <strong>Next.js</strong> and
+          <strong>React Router</strong>, add those pieces. Learn plain React first; everything
+          you learn carries over.
+        </p>
+
+        <h2>Creating your first React project</h2>
+        <p>
+          The Run buttons on these pages are great for experimenting, but real projects are
+          created on your computer with a build tool. We'll use <strong>Vite</strong> (pronounced
+          "veet", French for "fast"). You need <a href="https://nodejs.org/" target="_blank" rel="noopener">Node.js</a>
+          installed. Check with <code>node -v</code> in your terminal.
+        </p>
+
+        <div class="code-example">
+          <div class="example-label">Terminal</div>
+          <pre><code class="language-bash">npm create vite@latest my-first-react-app -- --template react
+cd my-first-react-app
+npm install
+npm run dev</code></pre>
+        </div>
+
+        <p>
+          Open the address Vite prints (usually <code>http://localhost:5173</code>) and you'll
+          see the starter app. Leave <code>npm run dev</code> running: every time you save a file,
+          the browser updates instantly.
+        </p>
+
+        <h3>What's inside the project?</h3>
+
+        <div class="code-example">
+          <div class="example-label">Project structure</div>
+          <pre><code class="language-none">my-first-react-app/
+├── index.html          ← the single HTML page, with &lt;div id="root"&gt;&lt;/div&gt;
+├── package.json        ← project info and dependencies
+├── vite.config.js      ← Vite settings (you rarely touch this)
+├── public/             ← static files copied as-is (favicon…)
+└── src/
+    ├── main.jsx        ← entry point: puts &lt;App /&gt; into #root
+    ├── App.jsx         ← your main component, start editing here!
+    ├── App.css
+    └── index.css</code></pre>
+        </div>
+
+        <p>
+          The two files that matter most are <code>main.jsx</code> and <code>App.jsx</code>.
+          <code>main.jsx</code> connects React to the page:
+        </p>
+
+        <div class="code-example">
+          <div class="example-label">src/main.jsx</div>
+          <pre><code class="language-jsx">import { StrictMode } from 'react';
+import { createRoot } from 'react-dom/client';
+import './index.css';
+import App from './App.jsx';
+
+createRoot(document.getElementById('root')).render(
+  &lt;StrictMode&gt;
+    &lt;App /&gt;
+  &lt;/StrictMode&gt;
+);</code></pre>
+        </div>
+
+        <p>Read it like a sentence:</p>
+        <ol>
+          <li>Find the <code>&lt;div id="root"&gt;</code> in <code>index.html</code>.</li>
+          <li>Make it the <em>root</em>: the place where React is in charge.</li>
+          <li><em>Render</em> (draw) the <code>App</code> component inside it.</li>
+        </ol>
+
+        <div class="info-box note">
+          <div class="info-box-title">📌 What is StrictMode?</div>
+          <p>
+            <code>&lt;StrictMode&gt;</code> is a development helper that warns you about common
+            mistakes. It renders your components <strong>twice</strong> in development (never in
+            production) to catch bugs, so don't be surprised if a <code>console.log</code> inside
+            a component appears two times.
+          </p>
+        </div>
+
+        <p>And <code>App.jsx</code> is where you write your own UI. Replace its content with:</p>
+
+        <div class="code-example">
+          <div class="example-label">src/App.jsx</div>
+          <pre><code class="language-jsx">function App() {
+  return (
+    &lt;main&gt;
+      &lt;h1&gt;Hello, React! 👋&lt;/h1&gt;
+      &lt;p&gt;This is my first component.&lt;/p&gt;
+    &lt;/main&gt;
+  );
+}
+
+export default App;</code></pre>
+        </div>
+
+        <p>
+          Save the file and look at the browser: it updates by itself. The
+          <code>export default App</code> line lets <code>main.jsx</code> import it.
+        </p>
+
+        <h2>Tools that help</h2>
+        <ul>
+          <li>
+            <strong>React Developer Tools</strong>: a browser extension
+            (<a href="https://chromewebstore.google.com/detail/react-developer-tools/fmkadmapgofadopljbjfkapdkoienihi" target="_blank" rel="noopener">Chrome</a>,
+            <a href="https://addons.mozilla.org/firefox/addon/react-devtools/" target="_blank" rel="noopener">Firefox</a>)
+            that adds a <em>Components</em> tab to DevTools, where you can see every component and
+            its current state.
+          </li>
+          <li>
+            <strong>VS Code</strong> understands <code>.jsx</code> files out of the box: you get
+            colors, autocomplete and error hints.
+          </li>
+        </ul>
+
+        <h2>Common beginner questions</h2>
+
+        <details>
+          <summary>Do I still need HTML and CSS?</summary>
+          <p>
+            Yes! React components return HTML-like markup and you still style them with CSS.
+            React replaces manual DOM manipulation, not HTML and CSS knowledge.
+          </p>
+        </details>
+
+        <details>
+          <summary>Why the <code>.jsx</code> extension?</summary>
+          <p>
+            JSX is the HTML-like syntax inside JavaScript (<code>&lt;h1&gt;Hello&lt;/h1&gt;</code>).
+            Browsers don't understand it directly; Vite translates it to regular JavaScript. The
+            <code>.jsx</code> extension tells tools that the file contains JSX.
+          </p>
+        </details>
+
+        <details>
+          <summary>Is React the same as React Native?</summary>
+          <p>
+            No. React Native uses the same ideas (components, state) to build mobile apps for iOS
+            and Android. What you learn here transfers, but the building blocks are different
+            (<code>&lt;View&gt;</code> instead of <code>&lt;div&gt;</code>, for example).
+          </p>
+        </details>
+
+        <h2>🏋️ Exercise</h2>
+        <div class="info-box tip">
+          <div class="info-box-title">Make it yours</div>
+          <p>Change the example below so that it:</p>
+          <ol>
+            <li>shows your name in the heading,</li>
+            <li>adds a second paragraph with your favorite hobby,</li>
+            <li>shows two <code>ProductCard</code>s instead of one.</li>
+          </ol>
+          <p>Click into the code to edit it, then press <em>Run</em>.</p>
+        </div>
+
+        <div class="code-example">
+          <div class="example-label">Exercise starter</div>
+          <pre><code class="language-jsx">function ProductCard() {
+  return &lt;div&gt;☕ Coffee mug · $12&lt;/div&gt;;
+}
+
+function App() {
+  return (
+    &lt;div&gt;
+      &lt;h1&gt;Hello, I'm ...&lt;/h1&gt;
+      &lt;p&gt;I'm learning React.&lt;/p&gt;
+      &lt;ProductCard /&gt;
+    &lt;/div&gt;
+  );
+}</code></pre>
+        </div>
+
+        <h2>Summary</h2>
+        <ul>
+          <li>React is a library for building UIs from <strong>components</strong>.</li>
+          <li>You describe <em>what</em> the UI should look like; React updates the DOM for you.</li>
+          <li>Data that changes over time is called <strong>state</strong>; when it changes, React re-renders.</li>
+          <li>Create real projects with <code>npm create vite@latest</code>; start editing in <code>src/App.jsx</code>.</li>
+        </ul>
+
+        <h2>Further reading</h2>
+        <ul>
+          <li><a href="https://react.dev/learn" target="_blank" rel="noopener">react.dev: Quick Start</a></li>
+          <li><a href="https://react.dev/learn/thinking-in-react" target="_blank" rel="noopener">react.dev: Thinking in React</a></li>
+          <li><a href="https://vite.dev/guide/" target="_blank" rel="noopener">Vite: Getting Started</a></li>
+        </ul>
+
+
         <div class="page-navigation">
-          <a href="../index.html" class="nav-button">← Back to Dashboard</a>
+          <a href="canvas-basics.html" class="nav-button">← Canvas &amp; Animation</a>
+          <a href="react-components.html" class="nav-button">Components &amp; JSX →</a>
         </div>
 
       </div>
@@ -60,7 +404,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-css.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-jsx.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-json.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
   <script src="assets/script.js"></script>
 </body>
 </html>
