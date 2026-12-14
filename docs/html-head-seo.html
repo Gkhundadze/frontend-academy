@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Head, Meta &amp; SEO - Frontend Course</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-okaidia.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="icon" href="../favicon.ico">
+</head>
+<body>
+  <div class="docs-container">
+
+    <nav class="sidebar" data-current-title="Head, Meta &amp; SEO"></nav>
+
+    <main class="main-content">
+      <div class="content-wrapper">
+
+        <h1>🧠 Head, Meta &amp; SEO</h1>
+
+        <p>
+          Nothing inside <code>&lt;head&gt;</code> appears on the page, yet it decides a lot: how the page looks on phones,
+          what Google shows in search results, what the preview looks like when someone shares your link, which icon sits in
+          the browser tab, and how fast your CSS and JavaScript load.
+        </p>
+
+        <h2 id="complete-head">A Complete <code>&lt;head&gt;</code></h2>
+
+        <p>Here is a realistic head for a portfolio page. The rest of the lesson explains each part.</p>
+
+        <div class="code-example">
+          <pre><code class="language-html no-run">&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;!-- 1. Essentials: always the first lines --&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+  &lt;title&gt;Ana Beridze – Frontend Developer from Tbilisi&lt;/title&gt;
+
+  &lt;!-- 2. Search engines --&gt;
+  &lt;meta name="description" content="Portfolio of Ana Beridze: accessible websites built with HTML, CSS, JavaScript and React."&gt;
+  &lt;link rel="canonical" href="https://ana.dev/"&gt;
+
+  &lt;!-- 3. Social media previews --&gt;
+  &lt;meta property="og:type" content="website"&gt;
+  &lt;meta property="og:title" content="Ana Beridze – Frontend Developer"&gt;
+  &lt;meta property="og:description" content="Accessible websites built with HTML, CSS, JavaScript and React."&gt;
+  &lt;meta property="og:image" content="https://ana.dev/images/preview.png"&gt;
+  &lt;meta property="og:url" content="https://ana.dev/"&gt;
+  &lt;meta name="twitter:card" content="summary_large_image"&gt;
+
+  &lt;!-- 4. Icons and theme --&gt;
+  &lt;link rel="icon" href="/favicon.ico" sizes="32x32"&gt;
+  &lt;link rel="icon" href="/icon.svg" type="image/svg+xml"&gt;
+  &lt;link rel="apple-touch-icon" href="/apple-touch-icon.png"&gt;
+  &lt;meta name="theme-color" content="#4f46e5"&gt;
+
+  &lt;!-- 5. Styles and scripts --&gt;
+  &lt;link rel="stylesheet" href="css/style.css"&gt;
+  &lt;script src="js/main.js" defer&gt;&lt;/script&gt;
+&lt;/head&gt;</code></pre>
+        </div>
+
+        <h2 id="essentials">1. The Essentials</h2>
+
+        <table>
+          <thead>
+            <tr><th scope="col">Tag</th><th scope="col">Why</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>&lt;html lang="en"&gt;</code></td><td>The page language: screen readers pick the right pronunciation, browsers offer translation. A Georgian page uses <code>lang="ka"</code></td></tr>
+            <tr><td><code>&lt;meta charset="UTF-8"&gt;</code></td><td>The text encoding. Must be in the first 1024 bytes, otherwise characters like <code>ქ</code> or <code>€</code> can turn into garbage</td></tr>
+            <tr><td><code>&lt;meta name="viewport"&gt;</code></td><td>Without it phones pretend to be a 980px-wide desktop and shrink the page. Required for <a href="responsive-design.html">responsive design</a></td></tr>
+            <tr><td><code>&lt;title&gt;</code></td><td>Shown in the browser tab, bookmarks and as the blue link in Google. Unique for every page</td></tr>
+          </tbody>
+        </table>
+
+        <div class="info-box warning">
+          <div class="info-box-title">⚠️ Don't block zooming</div>
+          <p>Some old templates add <code>maximum-scale=1</code> or <code>user-scalable=no</code> to the viewport. This stops people
+          with low vision from zooming in. Leave it out.</p>
+        </div>
+
+        <h2 id="seo">2. Search Engines (SEO)</h2>
+
+        <p>
+          SEO (Search Engine Optimization) means making your page easy for search engines to understand. Most of it is things
+          you already learned: a clear <code>&lt;title&gt;</code>, one <code>&lt;h1&gt;</code>, logical headings,
+          <a href="semantic-html.html">semantic elements</a>, descriptive link text and <code>alt</code> text. The head adds a
+          few more pieces.
+        </p>
+
+        <div class="code-example">
+          <div class="example-label">How a page appears in search results</div>
+          <pre><code class="language-html">&lt;style&gt;
+  .result { font-family: Arial, sans-serif; max-width: 600px; }
+  .result .site { font-size: 14px; color: #202124; }
+  .result .url  { font-size: 12px; color: #4d5156; }
+  .result h3    { font-size: 20px; font-weight: 400; color: #1a0dab; margin: 4px 0; }
+  .result p     { font-size: 14px; color: #4d5156; line-height: 1.5; margin: 0; }
+&lt;/style&gt;
+
+&lt;div class="result"&gt;
+  &lt;div class="site"&gt;Ana Beridze&lt;/div&gt;
+  &lt;div class="url"&gt;https://ana.dev&lt;/div&gt;
+  &lt;!-- ↓ comes from &lt;title&gt; --&gt;
+  &lt;h3&gt;Ana Beridze – Frontend Developer from Tbilisi&lt;/h3&gt;
+  &lt;!-- ↓ usually comes from &lt;meta name="description"&gt; --&gt;
+  &lt;p&gt;Portfolio of Ana Beridze: accessible websites built with HTML, CSS, JavaScript and React.&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+        </div>
+
+        <ul>
+          <li><strong>Title</strong>: about 50–60 characters, most important words first, then the site name:
+          <code>Blue Running Shoes – MyShop</code>.</li>
+          <li><strong>Description</strong>: about 150–160 characters, a real summary that makes people want to click.
+          Search engines may rewrite it, but a good one is usually used.</li>
+          <li><strong><code>&lt;link rel="canonical"&gt;</code></strong>: when the same content is reachable at several URLs
+          (<code>?sort=price</code>, <code>www.</code> or not), it says which one is the "real" one.</li>
+          <li><strong><code>&lt;meta name="robots" content="noindex"&gt;</code></strong>: keep a page out of search results
+          (thank-you pages, test pages).</li>
+          <li>The <code>keywords</code> meta tag is ignored by Google; you don't need it.</li>
+        </ul>
+
+        <h3 id="robots-sitemap">robots.txt and sitemap.xml</h3>
+
+        <p>Two plain files in the root folder of the website help search engines too:</p>
+
+        <div class="code-example">
+          <div class="example-label">robots.txt: which parts crawlers may visit</div>
+          <pre><code class="language-text">User-agent: *
+Disallow: /admin/
+
+Sitemap: https://ana.dev/sitemap.xml</code></pre>
+        </div>
+
+        <p>
+          <code>sitemap.xml</code> lists all your pages. For a small site it's optional; frameworks and hosting platforms can
+          generate it. To see how Google sees your site, add it to the free <strong>Google Search Console</strong>. Lighthouse
+          in DevTools also has an SEO check (see <a href="performance-optimization.html">Performance Optimization</a>).
+        </p>
+
+        <h2 id="open-graph">3. Social Media Previews (Open Graph)</h2>
+
+        <p>
+          When a link is shared on Facebook, LinkedIn, Slack, Discord, Viber or WhatsApp, the app reads the
+          <strong>Open Graph</strong> tags (<code>og:</code>) to build the preview card.
+        </p>
+
+        <div class="code-example">
+          <div class="example-label">The tags and the card they produce</div>
+          <pre><code class="language-html">&lt;!--
+  &lt;meta property="og:title" content="Ana Beridze – Frontend Developer"&gt;
+  &lt;meta property="og:description" content="Accessible websites built with HTML, CSS, JavaScript and React."&gt;
+  &lt;meta property="og:image" content="https://ana.dev/images/preview.png"&gt;
+  &lt;meta property="og:url" content="https://ana.dev/"&gt;
+--&gt;
+
+&lt;style&gt;
+  .card { max-width: 420px; border: 1px solid #dadde1; border-radius: 8px; overflow: hidden; font-family: system-ui, sans-serif; }
+  .card img { display: block; width: 100%; aspect-ratio: 1200 / 630; object-fit: cover; }
+  .card .body { padding: 10px 12px; background: #f0f2f5; }
+  .card .domain { font-size: 12px; color: #65676b; text-transform: uppercase; }
+  .card .title { font-weight: 600; margin: 2px 0; }
+  .card .desc { font-size: 14px; color: #65676b; }
+&lt;/style&gt;
+
+&lt;div class="card"&gt;
+  &lt;img src="https://picsum.photos/id/180/1200/630" alt=""&gt;     &lt;!-- og:image --&gt;
+  &lt;div class="body"&gt;
+    &lt;div class="domain"&gt;ana.dev&lt;/div&gt;                          &lt;!-- og:url --&gt;
+    &lt;div class="title"&gt;Ana Beridze – Frontend Developer&lt;/div&gt;  &lt;!-- og:title --&gt;
+    &lt;div class="desc"&gt;Accessible websites built with HTML, CSS, JavaScript and React.&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+        </div>
+
+        <ul>
+          <li>Make the image <strong>1200 × 630 px</strong> and use a full URL starting with <code>https://</code> (relative paths don't work).</li>
+          <li><code>twitter:card</code> set to <code>summary_large_image</code> gives a big image on X; it also reads the <code>og:</code> tags.</li>
+          <li>Apps cache previews. After a change, re-check with a debugger such as Facebook's <em>Sharing Debugger</em> or LinkedIn's <em>Post Inspector</em>.</li>
+        </ul>
+
+        <h2 id="favicon">4. Favicons and Theme Color</h2>
+
+        <div class="code-example">
+          <pre><code class="language-html no-run">&lt;!-- Classic: works everywhere --&gt;
+&lt;link rel="icon" href="/favicon.ico" sizes="32x32"&gt;
+
+&lt;!-- Modern: one sharp SVG for every size (it can even adapt to dark mode with a media query inside) --&gt;
+&lt;link rel="icon" href="/icon.svg" type="image/svg+xml"&gt;
+
+&lt;!-- Icon when someone adds your site to the iPhone home screen (180×180 PNG) --&gt;
+&lt;link rel="apple-touch-icon" href="/apple-touch-icon.png"&gt;
+
+&lt;!-- Colors the browser bar on some mobile browsers --&gt;
+&lt;meta name="theme-color" content="#4f46e5"&gt;</code></pre>
+        </div>
+
+        <p>
+          These four lines cover all modern browsers. For an installable web app you'd add a <code>manifest.webmanifest</code>
+          file, which is outside the scope of this course.
+        </p>
+
+        <h2 id="css-js">5. Loading CSS and JavaScript</h2>
+
+        <p>
+          CSS goes in the head with <code>&lt;link rel="stylesheet"&gt;</code>: the browser waits for it before showing the page,
+          which prevents a flash of unstyled content. JavaScript is different: a plain <code>&lt;script&gt;</code> <strong>stops
+          the HTML parser</strong> until the script is downloaded and run.
+        </p>
+
+        <table>
+          <thead>
+            <tr><th scope="col">How</th><th scope="col">Downloads</th><th scope="col">Runs</th><th scope="col">Use for</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>&lt;script src&gt;</code> in head</td><td>Blocks the page</td><td>Immediately, before the HTML below exists</td><td>Almost never</td></tr>
+            <tr><td><code>&lt;script src&gt;</code> at end of body</td><td>Late</td><td>After the HTML</td><td>Classic way, still works</td></tr>
+            <tr><td><code>&lt;script src defer&gt;</code></td><td>In parallel</td><td>After the HTML is parsed, in order</td><td><strong>Your own scripts (recommended)</strong></td></tr>
+            <tr><td><code>&lt;script src async&gt;</code></td><td>In parallel</td><td>As soon as it arrives, in any order</td><td>Independent scripts: analytics, ads</td></tr>
+            <tr><td><code>&lt;script type="module"&gt;</code></td><td>In parallel</td><td>Like <code>defer</code></td><td>Modern JS with <code>import</code> (see <a href="modern-javascript.html">Modern JavaScript</a>)</td></tr>
+          </tbody>
+        </table>
+
+        <div class="code-example">
+          <div class="example-label">Why a script in the head can't find elements (without defer)</div>
+          <pre><code class="language-html">&lt;script&gt;
+  // Runs BEFORE the &lt;h1&gt; below exists
+  console.log('Without defer:', document.querySelector('h1'));   // null
+
+  // DOMContentLoaded waits for the HTML (this is what defer does for you)
+  document.addEventListener('DOMContentLoaded', () =&gt; {
+    console.log('After parsing:', document.querySelector('h1').textContent);
+  });
+&lt;/script&gt;
+
+&lt;h1&gt;Hello&lt;/h1&gt;</code></pre>
+        </div>
+
+        <h3 id="resource-hints">Resource hints</h3>
+
+        <div class="code-example">
+          <pre><code class="language-html no-run">&lt;!-- Open the connection to another server early (e.g. Google Fonts) --&gt;
+&lt;link rel="preconnect" href="https://fonts.gstatic.com" crossorigin&gt;
+
+&lt;!-- Download an important file early (a font or the hero image) --&gt;
+&lt;link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin&gt;</code></pre>
+        </div>
+
+        <p>
+          Use them only for a few critical files: preloading everything means nothing is a priority. Fonts are covered in
+          <a href="css-typography.html">Typography &amp; Web Fonts</a> and loading speed in
+          <a href="performance-optimization.html">Performance Optimization</a>.
+        </p>
+
+        <h2 id="order">Does the Order Matter?</h2>
+
+        <ol>
+          <li><code>charset</code> first, then <code>viewport</code>.</li>
+          <li><code>&lt;title&gt;</code> and the meta tags.</li>
+          <li><code>preconnect</code> / <code>preload</code> before the CSS that needs them.</li>
+          <li>Stylesheets.</li>
+          <li>Scripts with <code>defer</code> or <code>type="module"</code> (they can be in the head because they wait anyway).</li>
+        </ol>
+
+        <h2>Common Mistakes</h2>
+        <ul>
+          <li>The same <code>&lt;title&gt;</code> ("Home") on every page.</li>
+          <li>A missing viewport tag: the page looks tiny on phones.</li>
+          <li><code>og:image</code> with a relative path, or a tiny image: the link preview has no picture.</li>
+          <li>A <code>&lt;script&gt;</code> in the head without <code>defer</code> that uses <code>querySelector</code> and gets <code>null</code>.</li>
+          <li><code>user-scalable=no</code> in the viewport.</li>
+        </ul>
+
+        <h2>Practice Exercise</h2>
+        <div class="info-box note">
+          <div class="info-box-title">🎯 Make your page share-ready</div>
+          <ol>
+            <li>Take the page from the <a href="html-basics.html">HTML Basics</a> exercise and write a full <code>&lt;head&gt;</code>: title, description, Open Graph tags, favicon, theme color.</li>
+            <li>Move your JavaScript into a separate file and load it with <code>defer</code>.</li>
+            <li>After you <a href="deployment.html">deploy it</a>, paste the link into a chat app and check the preview.</li>
+            <li>Run Lighthouse and get the SEO score to 100.</li>
+          </ol>
+        </div>
+
+        <h2>Summary</h2>
+        <ul>
+          <li><code>lang</code>, <code>charset</code>, <code>viewport</code> and a unique <code>&lt;title&gt;</code> on every page.</li>
+          <li><code>description</code> and <code>canonical</code> for search engines; good HTML structure is the rest of SEO.</li>
+          <li>Open Graph tags build link previews; the image needs a full URL.</li>
+          <li>A favicon (ICO + SVG), an Apple touch icon and <code>theme-color</code>.</li>
+          <li>CSS in the head; scripts with <code>defer</code> (or <code>type="module"</code>).</li>
+        </ul>
+
+        <div class="page-navigation">
+          <a href="semantic-html.html" class="nav-button">← Semantic HTML</a>
+          <a href="html-forms.html" class="nav-button">HTML Forms →</a>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <script src="assets/sidebar.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-css.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
+  <script src="assets/script.js"></script>
+</body>
+</html>

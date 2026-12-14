@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interactive Elements - Frontend Course</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-okaidia.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="icon" href="../favicon.ico">
+</head>
+<body>
+  <div class="docs-container">
+
+    <nav class="sidebar" data-current-title="Interactive Elements"></nav>
+
+    <main class="main-content">
+      <div class="content-wrapper">
+
+        <h1>🎛️ Interactive Elements</h1>
+
+        <p>
+          Accordions, modal windows, pop-up menus and tooltips used to need JavaScript libraries. Today HTML has elements
+          and attributes for them that handle the keyboard, focus and screen readers for you. For each one this lesson shows
+          the <strong>classic way</strong> (which you will still meet in existing projects) and the <strong>modern way</strong>.
+        </p>
+
+        <div class="info-box tip">
+          <div class="info-box-title">💡 Why built-in beats home-made</div>
+          <p>A home-made modal has to trap focus, close on <kbd>Esc</kbd>, return focus to the button, hide the page behind
+          it from screen readers and stack above everything else. <code>&lt;dialog&gt;</code> does all of this in one line.
+          Less code also means fewer bugs.</p>
+        </div>
+
+        <!-- ========================= DETAILS ========================= -->
+        <h2 id="details">Disclosure: <code>&lt;details&gt;</code> and <code>&lt;summary&gt;</code></h2>
+
+        <p>
+          <code>&lt;details&gt;</code> hides content until the user clicks the <code>&lt;summary&gt;</code>. It works with the
+          keyboard, screen readers announce "expanded / collapsed", and <kbd>Ctrl</kbd>+<kbd>F</kbd> finds text inside closed
+          panels and opens them. Perfect for FAQs, "show more" and spoilers.
+        </p>
+
+        <div class="code-example">
+          <pre><code class="language-html">&lt;style&gt;
+  details { border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px 14px; margin-bottom: 8px; }
+  summary { cursor: pointer; font-weight: 600; }
+  details[open] summary { color: #4f46e5; margin-bottom: 6px; }
+&lt;/style&gt;
+
+&lt;details&gt;
+  &lt;summary&gt;Do I need to know programming before the course?&lt;/summary&gt;
+  &lt;p&gt;No. We start from zero with HTML.&lt;/p&gt;
+&lt;/details&gt;
+
+&lt;!-- open = expanded from the start --&gt;
+&lt;details open&gt;
+  &lt;summary&gt;How long does it take?&lt;/summary&gt;
+  &lt;p&gt;About 6 months at 10 hours per week.&lt;/p&gt;
+&lt;/details&gt;</code></pre>
+        </div>
+
+        <h3 id="exclusive-accordion">🆕 Exclusive accordion: only one open at a time</h3>
+
+        <p>
+          <strong>Classic way:</strong> JavaScript listens for <code>toggle</code> and closes the other panels.
+          <strong>Modern way:</strong> give the <code>&lt;details&gt;</code> elements the same <code>name</code>, and opening one
+          closes the others, just like radio buttons.
+        </p>
+
+        <div class="code-example">
+          <pre><code class="language-html">&lt;style&gt;
+  details { border-bottom: 1px solid #e2e8f0; padding: 10px 0; }
+  summary { cursor: pointer; font-weight: 600; }
+&lt;/style&gt;
+
+&lt;details name="faq" open&gt;
+  &lt;summary&gt;Shipping&lt;/summary&gt;
+  &lt;p&gt;Free delivery in Tbilisi within 2 days.&lt;/p&gt;
+&lt;/details&gt;
+&lt;details name="faq"&gt;
+  &lt;summary&gt;Returns&lt;/summary&gt;
+  &lt;p&gt;Return any item within 14 days.&lt;/p&gt;
+&lt;/details&gt;
+&lt;details name="faq"&gt;
+  &lt;summary&gt;Payment&lt;/summary&gt;
+  &lt;p&gt;Card, Apple Pay or cash on delivery.&lt;/p&gt;
+&lt;/details&gt;</code></pre>
+        </div>
+
+        <div class="info-box note">
+          <div class="info-box-title">🧭 Browser support</div>
+          <ul>
+            <li><code>&lt;details&gt;</code>/<code>&lt;summary&gt;</code>: every browser.</li>
+            <li><code>name</code> (exclusive accordion): all modern browsers (Chrome/Edge 120+, Safari 17.2+, Firefox 130+).</li>
+            <li>Older browsers ignore <code>name</code>: several panels can be open at once, nothing breaks.</li>
+            <li>Current status: <a href="https://caniuse.com/mdn-html_elements_details_name" target="_blank" rel="noopener">caniuse.com</a></li>
+          </ul>
+        </div>
+
+        <!-- ========================= DIALOG ========================= -->
+        <h2 id="dialog">Modal Windows: <code>&lt;dialog&gt;</code></h2>
+
+        <h3>Classic way: a div and a lot of JavaScript</h3>
+
+        <div class="code-example">
+          <pre><code class="language-html no-run">&lt;div class="modal-overlay" hidden&gt;
+  &lt;div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"&gt;
+    &lt;h2 id="modal-title"&gt;Delete file?&lt;/h2&gt;
+    ...
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;!-- + JavaScript to: show the overlay, move focus inside, keep Tab inside the modal,
+     close on Esc, close on overlay click, return focus to the button, stop page scroll… --&gt;</code></pre>
+        </div>
+
+        <h3>Modern way: <code>&lt;dialog&gt;</code> + <code>showModal()</code></h3>
+
+        <div class="code-example">
+          <pre><code class="language-html">&lt;style&gt;
+  body { min-height: 280px; }   /* room for the dialog in this preview */
+  dialog { border: none; border-radius: 12px; padding: 20px; max-width: 320px; box-shadow: 0 20px 50px rgb(0 0 0 / 0.3); }
+  dialog::backdrop { background: rgb(15 23 42 / 0.5); }   /* the dark layer behind the modal */
+  .actions { display: flex; gap: 8px; justify-content: flex-end; }
+&lt;/style&gt;
+
+&lt;button id="open"&gt;Delete file…&lt;/button&gt;
+&lt;p id="status"&gt;&lt;/p&gt;
+
+&lt;dialog id="confirm" aria-labelledby="confirm-title"&gt;
+  &lt;h2 id="confirm-title"&gt;Delete "report.pdf"?&lt;/h2&gt;
+  &lt;p&gt;This can't be undone.&lt;/p&gt;
+
+  &lt;!-- method="dialog": submitting closes the dialog, and the button's value becomes returnValue --&gt;
+  &lt;form method="dialog" class="actions"&gt;
+    &lt;button value="cancel" autofocus&gt;Cancel&lt;/button&gt;
+    &lt;button value="delete"&gt;Delete&lt;/button&gt;
+  &lt;/form&gt;
+&lt;/dialog&gt;
+
+&lt;script&gt;
+  const dialog = document.getElementById('confirm');
+
+  document.getElementById('open').addEventListener('click', () =&gt; dialog.showModal());
+
+  dialog.addEventListener('close', () =&gt; {
+    document.getElementById('status').textContent = 'You chose: ' + (dialog.returnValue || 'Esc');
+  });
+&lt;/script&gt;</code></pre>
+        </div>
+
+        <p>With <code>showModal()</code> you get, for free:</p>
+        <ul>
+          <li>It appears above everything (the <strong>top layer</strong>, no <code>z-index</code> battles) with a <code>::backdrop</code>.</li>
+          <li>The rest of the page can't be clicked or reached with <kbd>Tab</kbd>.</li>
+          <li><kbd>Esc</kbd> closes it, and focus returns to the button that opened it.</li>
+          <li><code>show()</code> (without "Modal") opens a non-blocking dialog instead.</li>
+        </ul>
+
+        <h3 id="closedby">🆕 Close on backdrop click: <code>closedby</code></h3>
+
+        <p>
+          <strong>Classic way:</strong> a click listener that checks whether the click landed outside the dialog's box.
+          <strong>Modern way:</strong> <code>closedby="any"</code>.
+        </p>
+
+        <div class="code-example">
+          <pre><code class="language-html">&lt;style&gt;
+  body { min-height: 280px; }   /* room for the dialog in this preview */
+  dialog { border: none; border-radius: 12px; padding: 20px; }
+  dialog::backdrop { background: rgb(15 23 42 / 0.5); }
+&lt;/style&gt;
+
+&lt;button onclick="info.showModal()"&gt;Show info&lt;/button&gt;
+
+&lt;!-- any = Esc OR click outside; closerequest = Esc only; none = only your own button --&gt;
+&lt;dialog id="info" closedby="any"&gt;
+  &lt;p&gt;Click outside this box or press Esc to close.&lt;/p&gt;
+  &lt;form method="dialog"&gt;&lt;button&gt;OK&lt;/button&gt;&lt;/form&gt;
+&lt;/dialog&gt;</code></pre>
+        </div>
+
+        <div class="info-box note">
+          <div class="info-box-title">🧭 Browser support</div>
+          <ul>
+            <li><code>&lt;dialog&gt;</code>, <code>showModal()</code>, <code>::backdrop</code>: all modern browsers (since 2022).</li>
+            <li><code>closedby</code>: Chrome/Edge 134+ and Firefox 141+; not yet in Safari, where only <kbd>Esc</kbd> closes it. Keep a visible close button.</li>
+            <li>Current status: <a href="https://caniuse.com/mdn-html_elements_dialog_closedby" target="_blank" rel="noopener">caniuse.com</a></li>
+          </ul>
+        </div>
+
+        <!-- ========================= INVOKERS ========================= -->
+        <h2 id="invokers">🆕 Buttons Without JavaScript: <code>command</code> and <code>commandfor</code></h2>
+
+        <p>
+          <strong>Classic way:</strong> every "open dialog" button needs a <code>click</code> listener (like the example above).
+          <strong>Modern way:</strong> <strong>invoker commands</strong> connect a button to an element in HTML:
+          <code>commandfor</code> is the target's <code>id</code>, <code>command</code> is what to do.
+        </p>
+
+        <div class="code-example">
+          <pre><code class="language-html">&lt;style&gt;
+  body { min-height: 280px; }   /* room for the dialog in this preview */
+  dialog { border: none; border-radius: 12px; padding: 20px; }
+  dialog::backdrop { background: rgb(15 23 42 / 0.5); }
+&lt;/style&gt;
+
+&lt;button commandfor="newsletter" command="show-modal"&gt;Subscribe&lt;/button&gt;
+
+&lt;dialog id="newsletter"&gt;
+  &lt;h2&gt;Our newsletter&lt;/h2&gt;
+  &lt;p&gt;One email per month. No spam.&lt;/p&gt;
+  &lt;button commandfor="newsletter" command="close"&gt;Close&lt;/button&gt;
+&lt;/dialog&gt;
+
+&lt;!-- Not a single line of JavaScript --&gt;</code></pre>
+        </div>
+
+        <table>
+          <thead>
+            <tr><th scope="col"><code>command</code></th><th scope="col">Target</th><th scope="col">Does</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>show-modal</code> / <code>close</code> / <code>request-close</code></td><td><code>&lt;dialog&gt;</code></td><td>Open as modal / close it</td></tr>
+            <tr><td><code>toggle-popover</code> / <code>show-popover</code> / <code>hide-popover</code></td><td>An element with <code>popover</code></td><td>Same as <code>popovertarget</code></td></tr>
+            <tr><td><code>--anything</code></td><td>Any element</td><td>A custom command: your JavaScript listens for the <code>command</code> event</td></tr>
+          </tbody>
+        </table>
+
+        <div class="info-box note">
+          <div class="info-box-title">🧭 Browser support</div>
+          <ul>
+            <li>Invoker commands: Chrome/Edge 135+, Firefox 144+, Safari 26.2+.</li>
+            <li>In older browsers the button does nothing. For important actions, add the classic <code>click</code> listener as a fallback.</li>
+            <li>Current status: <a href="https://caniuse.com/mdn-html_elements_button_command" target="_blank" rel="noopener">caniuse.com</a></li>
+          </ul>
+        </div>
+
+        <!-- ========================= POPOVER ========================= -->
+        <h2 id="popover">Menus and Tooltips: the Popover API</h2>
+
+        <p>
+          A <strong>popover</strong> is content that appears on top of the page but doesn't block it: menus, tooltips,
+          notifications. Add the <code>popover</code> attribute, and a button with <code>popovertarget</code> opens and closes it.
+          It also lives in the top layer, and clicking outside or pressing <kbd>Esc</kbd> closes it ("light dismiss").
+        </p>
+
+        <div class="code-example">
+          <pre><code class="language-html">&lt;style&gt;
+  [popover] { border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px 16px; box-shadow: 0 10px 25px rgb(0 0 0 / 0.15); }
+&lt;/style&gt;
+
+&lt;button popovertarget="help"&gt;What is a popover?&lt;/button&gt;
+
+&lt;div id="help" popover&gt;
+  &lt;p&gt;Content on top of the page that closes when you click outside.&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+        </div>
+
+        <table>
+          <thead>
+            <tr><th scope="col"></th><th scope="col"><code>&lt;dialog&gt;</code> + <code>showModal()</code></th><th scope="col"><code>popover</code></th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Blocks the page</td><td>Yes</td><td>No</td></tr>
+            <tr><td>Closes on outside click</td><td>Only with <code>closedby="any"</code></td><td>Yes (<code>popover="manual"</code> turns it off)</td></tr>
+            <tr><td>Use for</td><td>Confirmations, forms that need an answer</td><td>Menus, tooltips, pickers, toasts</td></tr>
+          </tbody>
+        </table>
+
+        <p>
+          Placing a popover right next to its button with <strong>anchor positioning</strong> and styling it is covered in
+          <a href="css-positioning.html#popover-anchor">Positioning → Popover API and Anchor Positioning</a>.
+        </p>
+
+        <!-- ========================= INERT ========================= -->
+        <h2 id="inert">Disabling a Whole Area: <code>inert</code></h2>
+
+        <p>
+          <strong>Classic way:</strong> loop over every link and button in an area and set <code>tabindex="-1"</code>, plus
+          <code>aria-hidden</code>. <strong>Modern way:</strong> the <code>inert</code> attribute makes a whole part of the page
+          unclickable, unfocusable and invisible to screen readers. Useful for off-screen menus, content behind a loading
+          overlay, or the steps of a wizard that aren't active yet.
+        </p>
+
+        <div class="code-example">
+          <pre><code class="language-html">&lt;style&gt;
+  [inert] { opacity: 0.4; }   /* inert has no look of its own: show it */
+  section { border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px 14px; margin-top: 10px; }
+&lt;/style&gt;
+
+&lt;label&gt;&lt;input type="checkbox" id="agree"&gt; I accept the terms&lt;/label&gt;
+
+&lt;section id="payment" inert&gt;
+  &lt;h3&gt;Step 2: Payment&lt;/h3&gt;
+  &lt;input placeholder="Card number"&gt;
+  &lt;button&gt;Pay&lt;/button&gt;
+&lt;/section&gt;
+
+&lt;script&gt;
+  document.getElementById('agree').addEventListener('change', (e) =&gt; {
+    document.getElementById('payment').inert = !e.target.checked;
+  });
+&lt;/script&gt;</code></pre>
+        </div>
+
+        <div class="info-box note">
+          <div class="info-box-title">🧭 Browser support</div>
+          <ul>
+            <li><code>inert</code>: all modern browsers (Chrome/Edge 102+, Firefox 112+, Safari 15.5+).</li>
+            <li>Current status: <a href="https://caniuse.com/mdn-api_htmlelement_inert" target="_blank" rel="noopener">caniuse.com</a></li>
+          </ul>
+        </div>
+
+        <!-- ========================= UNTIL-FOUND ========================= -->
+        <h2 id="until-found">🆕 Hidden but Searchable: <code>hidden="until-found"</code></h2>
+
+        <p>
+          Content hidden with <code>display: none</code> or the plain <code>hidden</code> attribute can't be found with the
+          browser's find-in-page (<kbd>Ctrl</kbd>+<kbd>F</kbd>). <code>hidden="until-found"</code> hides it too, but when the
+          search finds text inside, the browser reveals it and fires a <code>beforematch</code> event, so you can update your
+          own tabs or accordion.
+        </p>
+
+        <div class="code-example">
+          <div class="example-label">Click in the preview, press Ctrl+F (Cmd+F on Mac) and search for "Kutaisi"</div>
+          <pre><code class="language-html">&lt;h3&gt;Our offices&lt;/h3&gt;
+&lt;p&gt;Tbilisi, Batumi&lt;/p&gt;
+
+&lt;div id="more" hidden="until-found"&gt;
+  &lt;p&gt;Kutaisi, Rustavi, Zugdidi&lt;/p&gt;
+&lt;/div&gt;
+
+&lt;p id="log"&gt;&lt;/p&gt;
+
+&lt;script&gt;
+  document.getElementById('more').addEventListener('beforematch', () =&gt; {
+    document.getElementById('log').textContent = 'Found by search: the hidden part is now visible.';
+  });
+&lt;/script&gt;</code></pre>
+        </div>
+
+        <div class="info-box note">
+          <div class="info-box-title">🧭 Browser support</div>
+          <ul>
+            <li><code>hidden="until-found"</code>: Chrome/Edge 102+ and Firefox 139+. Safari treats it like plain <code>hidden</code>: the content stays hidden and can't be searched.</li>
+            <li>Content inside <code>&lt;details&gt;</code> is searchable this way in the same browsers.</li>
+            <li>Current status: <a href="https://caniuse.com/mdn-html_global_attributes_hidden_until-found_value" target="_blank" rel="noopener">caniuse.com</a></li>
+          </ul>
+        </div>
+
+        <!-- ========================= SUMMARY TABLE ========================= -->
+        <h2 id="which">Which One Do I Need?</h2>
+
+        <table>
+          <thead>
+            <tr><th scope="col">You want…</th><th scope="col">Use</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>FAQ, "show more", accordion</td><td><code>&lt;details&gt;</code> (+ <code>name</code> for one-at-a-time)</td></tr>
+            <tr><td>A window that needs an answer</td><td><code>&lt;dialog&gt;</code> + <code>showModal()</code></td></tr>
+            <tr><td>A menu, tooltip or toast</td><td><code>popover</code> (+ anchor positioning)</td></tr>
+            <tr><td>Buttons that open/close these without JS</td><td><code>commandfor</code> + <code>command</code> (or <code>popovertarget</code>)</td></tr>
+            <tr><td>Switch off part of the page</td><td><code>inert</code></td></tr>
+            <tr><td>Collapsed content that stays searchable</td><td><code>hidden="until-found"</code></td></tr>
+          </tbody>
+        </table>
+
+        <p>
+          Animating dialogs and popovers when they open and close (<code>@starting-style</code>,
+          <code>allow-discrete</code>) is in <a href="css-transitions-animations.html#starting-style">Transitions &amp; Animations</a>.
+          Building your own widgets when HTML has none (tabs, comboboxes) needs ARIA: see
+          <a href="accessibility.html">Web Accessibility</a>.
+        </p>
+
+        <h2>Common Mistakes</h2>
+        <ul>
+          <li>Building a modal from <code>&lt;div&gt;</code>s when <code>&lt;dialog&gt;</code> exists.</li>
+          <li>Calling <code>show()</code> when you meant <code>showModal()</code> (no backdrop, page still clickable).</li>
+          <li>A dialog without a visible close button (not everyone has an <kbd>Esc</kbd> key, e.g. on phones).</li>
+          <li>Using <code>popover</code> for something the user must answer: it closes on the first outside click.</li>
+          <li>Forgetting that <code>inert</code> has no visual style: users wonder why a button doesn't work.</li>
+        </ul>
+
+        <h2>Practice Exercise</h2>
+        <div class="info-box note">
+          <div class="info-box-title">🎯 A product page</div>
+          <ol>
+            <li>An exclusive accordion with "Description", "Sizes" and "Delivery".</li>
+            <li>A "Size guide" button that opens a modal <code>&lt;dialog&gt;</code> with a <a href="html-tables.html">table</a>, using <code>commandfor</code>.</li>
+            <li>A "Share" button with a popover menu of three links.</li>
+            <li>An "Add to cart" area that is <code>inert</code> until a size is chosen.</li>
+          </ol>
+        </div>
+
+        <h2>Summary</h2>
+        <ul>
+          <li><code>&lt;details&gt;</code>/<code>&lt;summary&gt;</code> for disclosure; the same <code>name</code> makes an exclusive accordion.</li>
+          <li><code>&lt;dialog&gt;</code> + <code>showModal()</code> for modal windows; <code>closedby</code> controls how they close.</li>
+          <li><code>command</code>/<code>commandfor</code> wire buttons to dialogs and popovers without JavaScript.</li>
+          <li><code>popover</code> for non-blocking layers with light dismiss.</li>
+          <li><code>inert</code> disables a region; <code>hidden="until-found"</code> hides content but keeps it searchable.</li>
+          <li>Built-in elements handle keyboard, focus and screen readers for you.</li>
+        </ul>
+
+        <div class="page-navigation">
+          <a href="html-forms.html" class="nav-button">← HTML Forms</a>
+          <a href="css-basics.html" class="nav-button">CSS Basics →</a>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <script src="assets/sidebar.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-css.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
+  <script src="assets/script.js"></script>
+</body>
+</html>

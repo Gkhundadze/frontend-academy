@@ -26,8 +26,12 @@
       items: [
         { href: 'web-fundamentals.html', label: 'Web Fundamentals' },
         { href: 'html-basics.html',      label: 'HTML Basics' },
+        { href: 'html-links-media.html', label: 'Links, Images & Media' },
+        { href: 'html-tables.html',      label: 'Tables' },
         { href: 'semantic-html.html',    label: 'Semantic HTML' },
+        { href: 'html-head-seo.html',    label: 'Head, Meta & SEO' },
         { href: 'html-forms.html',       label: 'HTML Forms' },
+        { href: 'html-interactive.html', label: 'Interactive Elements' },
       ]
     },
     {

@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tables - Frontend Course</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-okaidia.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="icon" href="../favicon.ico">
+</head>
+<body>
+  <div class="docs-container">
+
+    <nav class="sidebar" data-current-title="Tables"></nav>
+
+    <main class="main-content">
+      <div class="content-wrapper">
+
+        <h1>📊 Tables</h1>
+
+        <p>
+          Tables show <strong>data in rows and columns</strong>: prices, timetables, results, comparisons. Anything you would
+          put in a spreadsheet belongs in a table. In this lesson you'll build tables that are easy to read for everyone,
+          including screen reader users, and make them look good and work on phones.
+        </p>
+
+        <div class="info-box warning">
+          <div class="info-box-title">⚠️ Tables are for data, not for layout</div>
+          <p>Before CSS was powerful, whole websites were built with tables to place columns side by side. Don't do this:
+          screen readers read layout tables as data, and they can't adapt to small screens. For page layout use
+          <a href="flexbox.html">Flexbox</a> and <a href="css-grid.html">CSS Grid</a>.</p>
+        </div>
+
+        <h2 id="basic">A Basic Table</h2>
+
+        <table>
+          <thead>
+            <tr><th scope="col">Element</th><th scope="col">Meaning</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>&lt;table&gt;</code></td><td>The table</td></tr>
+            <tr><td><code>&lt;tr&gt;</code></td><td>Table row</td></tr>
+            <tr><td><code>&lt;th&gt;</code></td><td>Header cell (bold and centered by default)</td></tr>
+            <tr><td><code>&lt;td&gt;</code></td><td>Data cell</td></tr>
+          </tbody>
+        </table>
+
+        <div class="code-example">
+          <pre><code class="language-html">&lt;table&gt;
+  &lt;tr&gt;
+    &lt;th&gt;Name&lt;/th&gt;
+    &lt;th&gt;Age&lt;/th&gt;
+    &lt;th&gt;City&lt;/th&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td&gt;Nino&lt;/td&gt;
+    &lt;td&gt;24&lt;/td&gt;
+    &lt;td&gt;Tbilisi&lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td&gt;Giorgi&lt;/td&gt;
+    &lt;td&gt;31&lt;/td&gt;
+    &lt;td&gt;Batumi&lt;/td&gt;
+  &lt;/tr&gt;
+&lt;/table&gt;</code></pre>
+        </div>
+
+        <p>Every row must have the same number of cells (unless cells are merged, see below).</p>
+
+        <h2 id="structure">A Well-Structured Table</h2>
+
+        <p>Real tables add structure so browsers, screen readers and your CSS know what each part is:</p>
+
+        <ul>
+          <li><code>&lt;caption&gt;</code>: the table's title. It must be the first thing inside <code>&lt;table&gt;</code>.</li>
+          <li><code>&lt;thead&gt;</code>, <code>&lt;tbody&gt;</code>, <code>&lt;tfoot&gt;</code>: header rows, data rows, summary rows.</li>
+          <li><code>scope="col"</code> / <code>scope="row"</code> on <code>&lt;th&gt;</code>: says whether the header is for a column or a row.</li>
+        </ul>
+
+        <div class="code-example">
+          <div class="example-label">Monthly expenses</div>
+          <pre><code class="language-html">&lt;table&gt;
+  &lt;caption&gt;Monthly expenses, 2026&lt;/caption&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;
+      &lt;th scope="col"&gt;Category&lt;/th&gt;
+      &lt;th scope="col"&gt;January&lt;/th&gt;
+      &lt;th scope="col"&gt;February&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;
+      &lt;th scope="row"&gt;Rent&lt;/th&gt;
+      &lt;td&gt;₾1,200&lt;/td&gt;
+      &lt;td&gt;₾1,200&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;th scope="row"&gt;Food&lt;/th&gt;
+      &lt;td&gt;₾640&lt;/td&gt;
+      &lt;td&gt;₾580&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;th scope="row"&gt;Transport&lt;/th&gt;
+      &lt;td&gt;₾90&lt;/td&gt;
+      &lt;td&gt;₾110&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tbody&gt;
+  &lt;tfoot&gt;
+    &lt;tr&gt;
+      &lt;th scope="row"&gt;Total&lt;/th&gt;
+      &lt;td&gt;₾1,930&lt;/td&gt;
+      &lt;td&gt;₾1,890&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tfoot&gt;
+&lt;/table&gt;</code></pre>
+        </div>
+
+        <div class="info-box tip">
+          <div class="info-box-title">💡 Why headers matter for accessibility</div>
+          <p>A screen reader moving to the cell "₾580" announces "<strong>Food, February</strong>, ₾580". It can only do this
+          when headers are real <code>&lt;th&gt;</code> elements with the right <code>scope</code>. A bold <code>&lt;td&gt;</code>
+          looks the same but says nothing.</p>
+        </div>
+
+        <h2 id="merging">Merging Cells: colspan and rowspan</h2>
+
+        <ul>
+          <li><code>colspan="2"</code>: the cell is two columns wide.</li>
+          <li><code>rowspan="2"</code>: the cell is two rows tall.</li>
+        </ul>
+
+        <div class="code-example">
+          <div class="example-label">A class timetable</div>
+          <pre><code class="language-html">&lt;style&gt;
+  table { border-collapse: collapse; }
+  th, td { border: 1px solid #cbd5e1; padding: 8px 12px; text-align: center; }
+  thead th { background: #eef2ff; }
+  .break { background: #fef9c3; }
+&lt;/style&gt;
+
+&lt;table&gt;
+  &lt;caption&gt;Class timetable&lt;/caption&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;
+      &lt;th scope="col"&gt;Time&lt;/th&gt;
+      &lt;th scope="col"&gt;Monday&lt;/th&gt;
+      &lt;th scope="col"&gt;Tuesday&lt;/th&gt;
+      &lt;th scope="col"&gt;Wednesday&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;
+      &lt;th scope="row"&gt;10:00&lt;/th&gt;
+      &lt;td rowspan="2"&gt;HTML (2 hours)&lt;/td&gt;
+      &lt;td&gt;CSS&lt;/td&gt;
+      &lt;td&gt;JavaScript&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;th scope="row"&gt;11:00&lt;/th&gt;
+      &lt;!-- no Monday cell here: the HTML cell above fills it --&gt;
+      &lt;td&gt;Git&lt;/td&gt;
+      &lt;td&gt;React&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;th scope="row"&gt;12:00&lt;/th&gt;
+      &lt;td colspan="3" class="break"&gt;Lunch break&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;</code></pre>
+        </div>
+
+        <div class="info-box note">
+          <div class="info-box-title">📝 Counting cells</div>
+          <p>When a cell has <code>rowspan</code>, the rows below it have <em>one cell fewer</em>. If the table looks broken,
+          count the cells in each row, remembering the spans.</p>
+        </div>
+
+        <p>
+          Heavily merged tables are hard to understand with a screen reader. If you need many spans, consider splitting the data
+          into several simpler tables.
+        </p>
+
+        <h2 id="styling">Styling Tables with CSS</h2>
+
+        <div class="code-example">
+          <div class="example-label">A clean, readable data table</div>
+          <pre><code class="language-html">&lt;style&gt;
+  .data-table {
+    border-collapse: collapse;   /* one line between cells instead of double borders */
+    width: 100%;
+    font-size: 0.95rem;
+  }
+  .data-table caption {
+    caption-side: top;
+    text-align: left;
+    font-weight: 700;
+    padding-bottom: 8px;
+  }
+  .data-table th,
+  .data-table td {
+    padding: 10px 14px;
+    border-bottom: 1px solid #e2e8f0;
+    text-align: left;
+  }
+  .data-table thead th {
+    background: #4f46e5;
+    color: white;
+  }
+  /* zebra stripes make long rows easier to follow */
+  .data-table tbody tr:nth-child(even) { background: #f8fafc; }
+  .data-table tbody tr:hover { background: #eef2ff; }
+
+  /* numbers: right-aligned, all digits the same width */
+  .data-table .num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+&lt;/style&gt;
+
+&lt;table class="data-table"&gt;
+  &lt;caption&gt;Top languages in our course survey&lt;/caption&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;
+      &lt;th scope="col"&gt;Language&lt;/th&gt;
+      &lt;th scope="col" class="num"&gt;Students&lt;/th&gt;
+      &lt;th scope="col" class="num"&gt;Share&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;&lt;th scope="row"&gt;JavaScript&lt;/th&gt;&lt;td class="num"&gt;1,240&lt;/td&gt;&lt;td class="num"&gt;48.1%&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;th scope="row"&gt;Python&lt;/th&gt;&lt;td class="num"&gt;811&lt;/td&gt;&lt;td class="num"&gt;31.5%&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;th scope="row"&gt;TypeScript&lt;/th&gt;&lt;td class="num"&gt;377&lt;/td&gt;&lt;td class="num"&gt;14.6%&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;th scope="row"&gt;Go&lt;/th&gt;&lt;td class="num"&gt;150&lt;/td&gt;&lt;td class="num"&gt;5.8%&lt;/td&gt;&lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;</code></pre>
+        </div>
+
+        <p>
+          <code>:nth-child(even)</code> is explained in <a href="css-pseudo-classes.html">Pseudo-Classes &amp; Elements</a>.
+          Aligning numbers to the right lets readers compare them at a glance.
+        </p>
+
+        <h2 id="responsive">Tables on Small Screens</h2>
+
+        <p>
+          A table with many columns doesn't fit on a phone. The simplest reliable solution: let the table
+          <strong>scroll sideways inside a wrapper</strong>, while the rest of the page stays put.
+        </p>
+
+        <div class="code-example">
+          <div class="example-label">Scroll the table horizontally; the first column stays visible</div>
+          <pre><code class="language-html">&lt;style&gt;
+  .table-scroll {
+    max-width: 320px;        /* simulates a phone; in real projects: no max-width */
+    overflow-x: auto;        /* scroll only the table, not the whole page */
+    border: 1px solid #e2e8f0;
+  }
+  .table-scroll table { border-collapse: collapse; white-space: nowrap; }
+  .table-scroll th,
+  .table-scroll td { padding: 8px 12px; border-bottom: 1px solid #e2e8f0; }
+
+  /* keep the first column visible while scrolling */
+  .table-scroll th[scope="row"] {
+    position: sticky;
+    left: 0;
+    background: white;
+    box-shadow: 2px 0 0 #e2e8f0;
+  }
+&lt;/style&gt;
+
+&lt;div class="table-scroll" tabindex="0" role="region" aria-label="Phone comparison (scrollable)"&gt;
+  &lt;table&gt;
+    &lt;thead&gt;
+      &lt;tr&gt;&lt;th scope="col"&gt;Phone&lt;/th&gt;&lt;th scope="col"&gt;Screen&lt;/th&gt;&lt;th scope="col"&gt;Battery&lt;/th&gt;&lt;th scope="col"&gt;Camera&lt;/th&gt;&lt;th scope="col"&gt;Weight&lt;/th&gt;&lt;th scope="col"&gt;Price&lt;/th&gt;&lt;/tr&gt;
+    &lt;/thead&gt;
+    &lt;tbody&gt;
+      &lt;tr&gt;&lt;th scope="row"&gt;Model A&lt;/th&gt;&lt;td&gt;6.1"&lt;/td&gt;&lt;td&gt;3,500 mAh&lt;/td&gt;&lt;td&gt;48 MP&lt;/td&gt;&lt;td&gt;170 g&lt;/td&gt;&lt;td&gt;₾2,100&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;th scope="row"&gt;Model B&lt;/th&gt;&lt;td&gt;6.7"&lt;/td&gt;&lt;td&gt;5,000 mAh&lt;/td&gt;&lt;td&gt;50 MP&lt;/td&gt;&lt;td&gt;205 g&lt;/td&gt;&lt;td&gt;₾1,750&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;th scope="row"&gt;Model C&lt;/th&gt;&lt;td&gt;6.3"&lt;/td&gt;&lt;td&gt;4,400 mAh&lt;/td&gt;&lt;td&gt;64 MP&lt;/td&gt;&lt;td&gt;188 g&lt;/td&gt;&lt;td&gt;₾1,300&lt;/td&gt;&lt;/tr&gt;
+    &lt;/tbody&gt;
+  &lt;/table&gt;
+&lt;/div&gt;</code></pre>
+        </div>
+
+        <ul>
+          <li><code>tabindex="0"</code> lets keyboard users focus the wrapper and scroll it with the arrow keys.</li>
+          <li><code>role="region"</code> + <code>aria-label</code> tells screen reader users what the scrollable area is.</li>
+          <li><code>position: sticky</code> is explained in <a href="css-positioning.html#sticky">Positioning</a>.</li>
+        </ul>
+
+        <h2 id="when">Table or Not?</h2>
+
+        <table>
+          <thead>
+            <tr><th scope="col">Content</th><th scope="col">Use</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Data that is compared across rows AND columns (prices, schedules, specs)</td><td><code>&lt;table&gt;</code></td></tr>
+            <tr><td>A list of name → value pairs</td><td><code>&lt;dl&gt;</code> (see <a href="html-basics.html#lists">HTML Basics</a>)</td></tr>
+            <tr><td>Product cards side by side</td><td>A list + <a href="css-grid.html">CSS Grid</a></td></tr>
+            <tr><td>Page columns, sidebars</td><td>Semantic elements + Grid / Flexbox</td></tr>
+          </tbody>
+        </table>
+
+        <h2>Common Mistakes</h2>
+        <ul>
+          <li>Using tables for page layout.</li>
+          <li>Bold <code>&lt;td&gt;</code>s instead of <code>&lt;th&gt;</code> headers.</li>
+          <li>No <code>&lt;caption&gt;</code>, so nobody knows what the table is about.</li>
+          <li>Forgetting <code>border-collapse: collapse</code> and getting double borders.</li>
+          <li>A wide table that pushes the whole page sideways on phones (wrap it in an <code>overflow-x: auto</code> container).</li>
+        </ul>
+
+        <h2>Practice Exercise</h2>
+        <div class="info-box note">
+          <div class="info-box-title">🎯 Your weekly timetable</div>
+          <ol>
+            <li>Build a table of your week: days as columns, hours as rows, with a <code>&lt;caption&gt;</code>.</li>
+            <li>Use <code>&lt;thead&gt;</code>, <code>&lt;tbody&gt;</code> and <code>&lt;th&gt;</code> with the right <code>scope</code>.</li>
+            <li>Merge cells for a two-hour activity (<code>rowspan</code>) and a lunch break across all days (<code>colspan</code>).</li>
+            <li>Style it: collapsed borders, a colored header row, zebra stripes.</li>
+            <li>Make it scroll sideways on small screens.</li>
+          </ol>
+        </div>
+
+        <h2>Summary</h2>
+        <ul>
+          <li>Tables are for data; layout belongs to Flexbox and Grid.</li>
+          <li><code>table</code> → <code>tr</code> → <code>th</code>/<code>td</code>; group rows with <code>thead</code>, <code>tbody</code>, <code>tfoot</code>.</li>
+          <li>Give every table a <code>&lt;caption&gt;</code> and use <code>&lt;th scope&gt;</code> for headers.</li>
+          <li><code>colspan</code> and <code>rowspan</code> merge cells.</li>
+          <li><code>border-collapse</code>, padding, zebra stripes and right-aligned numbers make tables readable.</li>
+          <li>On small screens, wrap wide tables in a scrollable container.</li>
+        </ul>
+
+        <div class="page-navigation">
+          <a href="html-links-media.html" class="nav-button">← Links, Images &amp; Media</a>
+          <a href="semantic-html.html" class="nav-button">Semantic HTML →</a>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <script src="assets/sidebar.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-css.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
+  <script src="assets/script.js"></script>
+</body>
+</html>

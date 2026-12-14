@@ -23,7 +23,13 @@
           using elements called <strong>tags</strong>. Let's learn how to create your first web page!
         </p>
 
-        <h2>HTML Document Structure</h2>
+        <div class="info-box tip">
+          <div class="info-box-title">▶️ Try every example</div>
+          <p>Most examples on this page have a <strong>Run</strong> button: it shows what the browser renders. Click
+          <strong>Edit</strong> to change the code and run it again. Experimenting is the fastest way to learn HTML.</p>
+        </div>
+
+        <h2 id="document-structure">HTML Document Structure</h2>
 
         <p>
           Every HTML document follows a standard structure. This is the minimal template you need:
@@ -66,7 +72,12 @@
           when you visit a website or folder.</p>
         </div>
 
-        <h2>HTML Tags and Elements</h2>
+        <p>
+          Everything inside <code>&lt;head&gt;</code> (title, description, social media previews, favicon, links to CSS
+          and JavaScript) is covered in detail in <a href="html-head-seo.html">Head, Meta &amp; SEO</a>.
+        </p>
+
+        <h2 id="tags-elements">HTML Tags and Elements</h2>
 
         <p>
           HTML uses <strong>tags</strong> to mark up content. Most tags come in pairs:
@@ -74,7 +85,7 @@
 
         <div class="demo-section">
           <div class="demo-title">Tag Structure</div>
-          <pre><code class="language-html">&lt;tagname&gt;Content goes here&lt;/tagname&gt;
+          <pre><code class="language-html no-run">&lt;tagname&gt;Content goes here&lt;/tagname&gt;
    ↑              ↑              ↑
 Opening tag    Content      Closing tag
 
@@ -87,35 +98,36 @@ Opening tag    Content      Closing tag
           <li><strong>Closing tag</strong>: <code>&lt;/tagname&gt;</code> - Marks where it ends (has a forward slash)</li>
         </ul>
 
-        <h3>Self-Closing Tags</h3>
+        <h3 id="void-elements">Void (Self-Closing) Elements</h3>
 
-        <p>Some tags don't have content and don't need a closing tag:</p>
+        <p>Some elements have no content, so they have no closing tag. They are called <strong>void elements</strong>:</p>
 
         <div class="code-example">
-          <pre><code class="language-html no-run">&lt;!-- Images --&gt;
-&lt;img src="photo.jpg" alt="Description"&gt;
+          <pre><code class="language-html">&lt;p&gt;Line one&lt;br&gt;Line two (br = line break)&lt;/p&gt;
 
-&lt;!-- Line breaks --&gt;
-&lt;br&gt;
+&lt;hr&gt; &lt;!-- horizontal rule: a thematic break between sections --&gt;
 
-&lt;!-- Horizontal line --&gt;
-&lt;hr&gt;
+&lt;img src="https://picsum.photos/id/1025/200/120" alt="A dog wrapped in a blanket" width="200" height="120"&gt;
 
-&lt;!-- Link to CSS or other files --&gt;
-&lt;link rel="stylesheet" href="style.css"&gt;</code></pre>
+&lt;input placeholder="An input is a void element too"&gt;</code></pre>
         </div>
 
-        <h2>Common HTML Tags</h2>
+        <div class="info-box note">
+          <div class="info-box-title">📝 &lt;br&gt; or &lt;br /&gt;?</div>
+          <p>Both are valid HTML. The slash is optional and comes from the older XHTML style. In <a href="react-components.html">React's JSX</a> the slash is <em>required</em> (<code>&lt;img /&gt;</code>), so you will see both.</p>
+        </div>
 
-        <h3>Headings</h3>
+        <h2 id="headings">Headings</h2>
 
         <p>
-          Headings create a hierarchy of content, from most important (h1) to least important (h6).
+          Headings create a hierarchy of content, from most important (<code>h1</code>) to least important
+          (<code>h6</code>). Think of them as the <strong>table of contents</strong> of your page: screen reader users
+          jump between headings, and search engines use them to understand the page.
         </p>
 
         <div class="code-example">
           <div class="example-label">HTML</div>
-          <pre><code class="language-html">&lt;!-- Always use only ONE h1 per page (main heading) --&gt;
+          <pre><code class="language-html">&lt;!-- Use one h1 per page: the main topic --&gt;
 &lt;h1&gt;Main Page Title&lt;/h1&gt;
 
 &lt;h2&gt;Section Heading&lt;/h2&gt;
@@ -125,127 +137,195 @@ Opening tag    Content      Closing tag
 &lt;h6&gt;Smallest heading&lt;/h6&gt;</code></pre>
         </div>
 
-        <div class="demo-section">
-          <div class="demo-title">Live Example</div>
-          <h1 style="font-size: 2em; margin: 10px 0;">Main Page Title</h1>
-          <h2 style="font-size: 1.5em; margin: 10px 0;">Section Heading</h2>
-          <h3 style="font-size: 1.25em; margin: 10px 0;">Subsection</h3>
-          <h4 style="font-size: 1em; margin: 10px 0;">Sub-subsection</h4>
+        <div class="info-box warning">
+          <div class="info-box-title">⚠️ Choose headings by level, not by size</div>
+          <p>Don't pick <code>&lt;h4&gt;</code> because it "looks smaller", and don't skip levels (<code>h2</code> → <code>h4</code>).
+          Choose the level that matches the structure, then change the size with <a href="css-typography.html">CSS</a>.</p>
         </div>
 
-        <h3>Paragraphs and Text</h3>
+        <h2 id="text">Paragraphs and Text</h2>
 
         <div class="code-example">
           <pre><code class="language-html">&lt;!-- Paragraph: block of text --&gt;
 &lt;p&gt;This is a paragraph of text.&lt;/p&gt;
 
-&lt;!-- Line break: creates a new line within text --&gt;
+&lt;!-- Line break: a new line INSIDE a paragraph (addresses, poems) --&gt;
 &lt;p&gt;First line&lt;br&gt;Second line&lt;/p&gt;
 
-&lt;!-- Strong (bold) text --&gt;
-&lt;p&gt;This is &lt;strong&gt;very important&lt;/strong&gt;&lt;/p&gt;
+&lt;!-- strong = important, em = stressed emphasis --&gt;
+&lt;p&gt;This is &lt;strong&gt;very important&lt;/strong&gt; and I &lt;em&gt;really&lt;/em&gt; mean it.&lt;/p&gt;
 
-&lt;!-- Emphasis (italic) text --&gt;
-&lt;p&gt;This is &lt;em&gt;emphasized&lt;/em&gt;&lt;/p&gt;
+&lt;!-- mark = highlighted / relevant (e.g. search matches) --&gt;
+&lt;p&gt;Results for "HTML": learn &lt;mark&gt;HTML&lt;/mark&gt; step by step.&lt;/p&gt;
 
-&lt;!-- Mark (highlight) text --&gt;
-&lt;p&gt;This is &lt;mark&gt;highlighted&lt;/mark&gt;&lt;/p&gt;</code></pre>
+&lt;!-- small = side comments, fine print --&gt;
+&lt;p&gt;&lt;small&gt;Prices include VAT.&lt;/small&gt;&lt;/p&gt;
+
+&lt;!-- sub / sup = subscript / superscript --&gt;
+&lt;p&gt;H&lt;sub&gt;2&lt;/sub&gt;O and E = mc&lt;sup&gt;2&lt;/sup&gt;&lt;/p&gt;
+
+&lt;!-- del / ins = removed / added text --&gt;
+&lt;p&gt;Price: &lt;del&gt;$50&lt;/del&gt; &lt;ins&gt;$35&lt;/ins&gt;&lt;/p&gt;
+
+&lt;!-- code = a piece of code inside text --&gt;
+&lt;p&gt;Use the &lt;code&gt;&amp;lt;p&amp;gt;&lt;/code&gt; element for paragraphs.&lt;/p&gt;</code></pre>
         </div>
 
-        <h3>Links (Anchors)</h3>
+        <h3 id="b-vs-strong"><code>&lt;b&gt;</code> vs <code>&lt;strong&gt;</code>, <code>&lt;i&gt;</code> vs <code>&lt;em&gt;</code></h3>
 
-        <p>
-          Links let users navigate between pages. The <code>href</code> attribute specifies the destination.
-        </p>
+        <p>They look the same by default, but they <strong>mean</strong> different things:</p>
+
+        <table>
+          <thead>
+            <tr><th scope="col">Element</th><th scope="col">Meaning</th><th scope="col">Example</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>&lt;strong&gt;</code></td><td>Important, serious, urgent</td><td>Warning: <strong>do not unplug</strong></td></tr>
+            <tr><td><code>&lt;em&gt;</code></td><td>Stress that changes the meaning of the sentence</td><td>I <em>did</em> send it.</td></tr>
+            <tr><td><code>&lt;b&gt;</code></td><td>Draws attention, no extra importance (keywords, product names)</td><td><b>Ingredients:</b> flour, sugar</td></tr>
+            <tr><td><code>&lt;i&gt;</code></td><td>Different voice: foreign words, technical terms, thoughts</td><td>The word <i lang="fr">déjà vu</i></td></tr>
+          </tbody>
+        </table>
+
+        <p>If you only want text to <em>look</em> bold or italic, without any meaning, use CSS (<code>font-weight</code>, <code>font-style</code>).</p>
+
+        <h3 id="quotes-pre">Quotes, Preformatted Text and Breaks</h3>
 
         <div class="code-example">
-          <pre><code class="language-html">&lt;!-- Link to another page --&gt;
-&lt;a href="about.html"&gt;About Us&lt;/a&gt;
+          <pre><code class="language-html">&lt;!-- blockquote = a longer quotation on its own; cite = the source --&gt;
+&lt;blockquote cite="https://www.w3.org/"&gt;
+  &lt;p&gt;The power of the Web is in its universality.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;— &lt;cite&gt;Tim Berners-Lee&lt;/cite&gt;&lt;/p&gt;
 
-&lt;!-- Link to external website --&gt;
-&lt;a href="https://google.com"&gt;Visit Google&lt;/a&gt;
+&lt;!-- q = a short quotation inside a sentence (the browser adds quote marks) --&gt;
+&lt;p&gt;She said &lt;q&gt;HTML is easy&lt;/q&gt; and smiled.&lt;/p&gt;
 
-&lt;!-- Open in new tab (target="_blank") --&gt;
-&lt;a href="https://google.com" target="_blank"&gt;Open in new tab&lt;/a&gt;
+&lt;hr&gt;
 
-&lt;!-- Email link --&gt;
-&lt;a href="mailto:hello@example.com"&gt;Send us an email&lt;/a&gt;
-
-&lt;!-- Phone link (clickable on mobile) --&gt;
-&lt;a href="tel:+1234567890"&gt;Call us&lt;/a&gt;</code></pre>
+&lt;!-- pre keeps spaces and line breaks exactly as written --&gt;
+&lt;pre&gt;
+  *
+ ***
+*****
+&lt;/pre&gt;</code></pre>
         </div>
 
-        <div class="info-box tip">
-          <div class="info-box-title">💡 Accessibility Tip</div>
-          <p>Always write descriptive link text. Instead of "click here", use meaningful text like
-          "download the report" or "read our privacy policy".</p>
-        </div>
+        <h2 id="lists">Lists</h2>
 
-        <h3>Images</h3>
-
-        <p>
-          The <code>img</code> tag displays images. The <code>src</code> attribute is the image path,
-          and <code>alt</code> provides alternative text for accessibility.
-        </p>
+        <p>HTML has three kinds of lists:</p>
 
         <div class="code-example">
-          <pre><code class="language-html no-run">&lt;!-- Basic image --&gt;
-&lt;img src="logo.png" alt="Company logo"&gt;
+          <div class="example-label">Unordered, ordered and nested lists</div>
+          <pre><code class="language-html">&lt;!-- ul = unordered list (bullets): order doesn't matter --&gt;
+&lt;ul&gt;
+  &lt;li&gt;Milk&lt;/li&gt;
+  &lt;li&gt;Bread&lt;/li&gt;
+&lt;/ul&gt;
 
-&lt;!-- Image with size attributes --&gt;
-&lt;img src="photo.jpg" alt="Beach sunset" width="600" height="400"&gt;
+&lt;!-- ol = ordered list (numbers): order matters --&gt;
+&lt;ol&gt;
+  &lt;li&gt;Preheat the oven&lt;/li&gt;
+  &lt;li&gt;Mix the ingredients&lt;/li&gt;
+  &lt;li&gt;Bake for 30 minutes&lt;/li&gt;
+&lt;/ol&gt;
 
-&lt;!-- Image from external URL --&gt;
-&lt;img src="https://example.com/image.jpg" alt="Description"&gt;</code></pre>
-        </div>
+&lt;!-- start, reversed and type change the numbering --&gt;
+&lt;ol start="10" reversed&gt;
+  &lt;li&gt;Ten&lt;/li&gt;
+  &lt;li&gt;Nine&lt;/li&gt;
+&lt;/ol&gt;
 
-        <div class="info-box important">
-          <div class="info-box-title">⚠️ Always Include Alt Text</div>
-          <p>The <code>alt</code> attribute is crucial for accessibility. Screen readers use it to
-          describe images to visually impaired users. It also shows if the image fails to load.</p>
-        </div>
-
-        <h3>Lists</h3>
-
-        <p>HTML supports ordered (numbered) and unordered (bulleted) lists:</p>
-
-        <div class="code-example">
-          <div class="example-label">Unordered List (bullets)</div>
-          <pre><code class="language-html">&lt;ul&gt;
-  &lt;!-- ul = unordered list --&gt;
-  &lt;li&gt;First item&lt;/li&gt;
-  &lt;li&gt;Second item&lt;/li&gt;
-  &lt;li&gt;Third item&lt;/li&gt;
+&lt;!-- A nested list goes INSIDE an &lt;li&gt; --&gt;
+&lt;ul&gt;
+  &lt;li&gt;Frontend
+    &lt;ul&gt;
+      &lt;li&gt;HTML&lt;/li&gt;
+      &lt;li&gt;CSS&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/li&gt;
+  &lt;li&gt;Backend&lt;/li&gt;
 &lt;/ul&gt;</code></pre>
         </div>
 
-        <div class="demo-section">
-          <ul>
-            <li>First item</li>
-            <li>Second item</li>
-            <li>Third item</li>
-          </ul>
+        <div class="code-example">
+          <div class="example-label">Description list: terms and their descriptions</div>
+          <pre><code class="language-html">&lt;!-- dl = description list, dt = term, dd = description --&gt;
+&lt;dl&gt;
+  &lt;dt&gt;HTML&lt;/dt&gt;
+  &lt;dd&gt;The structure of a web page.&lt;/dd&gt;
+
+  &lt;dt&gt;CSS&lt;/dt&gt;
+  &lt;dd&gt;The presentation: colors, layout, fonts.&lt;/dd&gt;
+
+  &lt;dt&gt;JavaScript&lt;/dt&gt;
+  &lt;dd&gt;The behavior: interactivity.&lt;/dd&gt;
+&lt;/dl&gt;</code></pre>
         </div>
+
+        <p>
+          Use <code>&lt;dl&gt;</code> for glossaries, FAQs and key–value data (for example product specs: "Weight → 1.2 kg").
+          Navigation menus are usually a <code>&lt;ul&gt;</code> of links (see <a href="semantic-html.html">Semantic HTML</a>).
+        </p>
+
+        <h2 id="links-images">Links and Images: a First Look</h2>
+
+        <p>
+          A link uses <code>&lt;a href="…"&gt;</code>, an image uses <code>&lt;img src="…" alt="…"&gt;</code>. Both are so
+          important that they have their own lesson, together with video, audio and embedded content:
+          <a href="html-links-media.html">Links, Images &amp; Media</a>.
+        </p>
 
         <div class="code-example">
-          <div class="example-label">Ordered List (numbers)</div>
-          <pre><code class="language-html">&lt;ol&gt;
-  &lt;!-- ol = ordered list --&gt;
-  &lt;li&gt;Step one&lt;/li&gt;
-  &lt;li&gt;Step two&lt;/li&gt;
-  &lt;li&gt;Step three&lt;/li&gt;
-&lt;/ol&gt;</code></pre>
+          <pre><code class="language-html">&lt;p&gt;Read the &lt;a href="https://developer.mozilla.org/"&gt;MDN Web Docs&lt;/a&gt;.&lt;/p&gt;
+
+&lt;img src="https://picsum.photos/id/1043/300/180" alt="A tree on a hill under a cloudy sky" width="300" height="180"&gt;</code></pre>
         </div>
 
-        <div class="demo-section">
-          <ol>
-            <li>Step one</li>
-            <li>Step two</li>
-            <li>Step three</li>
-          </ol>
+        <h2 id="block-inline">Block and Inline Elements</h2>
+
+        <p>Every element has a default way of taking up space:</p>
+
+        <ul>
+          <li><strong>Block</strong> elements start on a new line and take the full available width:
+          <code>&lt;p&gt;</code>, <code>&lt;h1&gt;</code>–<code>&lt;h6&gt;</code>, <code>&lt;ul&gt;</code>, <code>&lt;li&gt;</code>,
+          <code>&lt;div&gt;</code>, <code>&lt;blockquote&gt;</code>, <code>&lt;section&gt;</code>…</li>
+          <li><strong>Inline</strong> elements sit inside a line of text and are only as wide as their content:
+          <code>&lt;a&gt;</code>, <code>&lt;strong&gt;</code>, <code>&lt;em&gt;</code>, <code>&lt;span&gt;</code>,
+          <code>&lt;code&gt;</code>, <code>&lt;img&gt;</code>…</li>
+        </ul>
+
+        <h3 id="div-span"><code>&lt;div&gt;</code> and <code>&lt;span&gt;</code>: the generic containers</h3>
+
+        <p>
+          <code>&lt;div&gt;</code> (block) and <code>&lt;span&gt;</code> (inline) have <strong>no meaning</strong> at all.
+          They exist so you can group things for styling or JavaScript. Use them only when no meaningful element fits.
+          The meaningful alternatives (<code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;article&gt;</code>…) are the
+          topic of <a href="semantic-html.html">Semantic HTML</a>.
+        </p>
+
+        <div class="code-example">
+          <div class="example-label">Block vs inline, made visible with outlines</div>
+          <pre><code class="language-html">&lt;style&gt;
+  div  { outline: 2px dashed #6366f1; margin-bottom: 8px; }
+  span { outline: 2px dashed #e11d48; }
+&lt;/style&gt;
+
+&lt;div&gt;A div is a block: it takes the whole width.&lt;/div&gt;
+&lt;div&gt;Another div starts on a new line.&lt;/div&gt;
+
+&lt;p&gt;
+  A span is inline: &lt;span&gt;it stays inside&lt;/span&gt; the line,
+  and &lt;span&gt;another span&lt;/span&gt; sits right next to it.
+&lt;/p&gt;</code></pre>
         </div>
 
-        <h2>HTML Attributes</h2>
+        <p>
+          CSS can change this behavior with the <code>display</code> property. The details are in
+          <a href="box-model.html#inline-boxes">Box Model → Inline vs Block</a>.
+        </p>
+
+        <h2 id="attributes">HTML Attributes</h2>
 
         <p>
           Attributes provide additional information about elements. They go in the opening tag:
@@ -253,7 +333,7 @@ Opening tag    Content      Closing tag
 
         <div class="demo-section">
           <div class="demo-title">Attribute Syntax</div>
-          <pre><code class="language-html">&lt;tagname attribute="value"&gt;Content&lt;/tagname&gt;
+          <pre><code class="language-html no-run">&lt;tagname attribute="value"&gt;Content&lt;/tagname&gt;
             ↑            ↑
         Attribute     Value (in quotes)</code></pre>
         </div>
@@ -269,52 +349,69 @@ Opening tag    Content      Closing tag
             </tr>
           </thead>
           <tbody>
-            <tr>
-              <td><code>href</code></td>
-              <td><code>&lt;a&gt;</code></td>
-              <td>Link destination</td>
-            </tr>
-            <tr>
-              <td><code>src</code></td>
-              <td><code>&lt;img&gt;</code></td>
-              <td>Image source path</td>
-            </tr>
-            <tr>
-              <td><code>alt</code></td>
-              <td><code>&lt;img&gt;</code></td>
-              <td>Alternative text</td>
-            </tr>
-            <tr>
-              <td><code>id</code></td>
-              <td>Any element</td>
-              <td>Unique identifier</td>
-            </tr>
-            <tr>
-              <td><code>class</code></td>
-              <td>Any element</td>
-              <td>CSS styling group</td>
-            </tr>
-            <tr>
-              <td><code>style</code></td>
-              <td>Any element</td>
-              <td>Inline CSS styles</td>
-            </tr>
+            <tr><td><code>href</code></td><td><code>&lt;a&gt;</code></td><td>Link destination</td></tr>
+            <tr><td><code>src</code></td><td><code>&lt;img&gt;</code>, <code>&lt;video&gt;</code>…</td><td>File to load</td></tr>
+            <tr><td><code>alt</code></td><td><code>&lt;img&gt;</code></td><td>Alternative text</td></tr>
+            <tr><td><code>id</code></td><td>Any element</td><td>Unique identifier (once per page)</td></tr>
+            <tr><td><code>class</code></td><td>Any element</td><td>Group for CSS and JavaScript (reusable)</td></tr>
+            <tr><td><code>style</code></td><td>Any element</td><td>Inline CSS styles (avoid in real projects)</td></tr>
+            <tr><td><code>title</code></td><td>Any element</td><td>Tooltip on mouse hover (not shown on touch screens)</td></tr>
+            <tr><td><code>lang</code></td><td>Any element</td><td>Language of the content (e.g. <code>lang="ka"</code>)</td></tr>
+            <tr><td><code>hidden</code></td><td>Any element</td><td>Hides the element completely</td></tr>
+            <tr><td><code>data-*</code></td><td>Any element</td><td>Your own data for JavaScript (<code>data-price="20"</code>)</td></tr>
           </tbody>
         </table>
 
         <div class="code-example">
           <pre><code class="language-html">&lt;!-- Multiple attributes on one element --&gt;
-&lt;img src="logo.png" alt="Logo" width="200" class="header-logo"&gt;
+&lt;img src="https://picsum.photos/id/1062/160/100" alt="A dog under a blanket" width="160" height="100" class="thumbnail"&gt;
 
 &lt;!-- ID must be unique on the page --&gt;
-&lt;div id="main-content"&gt;...&lt;/div&gt;
+&lt;div id="main-content"&gt;Main content&lt;/div&gt;
 
 &lt;!-- Class can be reused multiple times --&gt;
 &lt;p class="highlight"&gt;Important text&lt;/p&gt;
-&lt;p class="highlight"&gt;More important text&lt;/p&gt;</code></pre>
+&lt;p class="highlight"&gt;More important text&lt;/p&gt;
+
+&lt;!-- Boolean attribute: present = true, no value needed --&gt;
+&lt;p hidden&gt;You can't see me.&lt;/p&gt;
+
+&lt;!-- Custom data for JavaScript --&gt;
+&lt;button data-product-id="42" title="Adds the item to your cart"&gt;Add to cart&lt;/button&gt;</code></pre>
         </div>
 
-        <h2>Comments</h2>
+        <h2 id="entities">Special Characters (Entities)</h2>
+
+        <p>
+          Some characters have a special meaning in HTML: <code>&lt;</code> starts a tag and <code>&amp;</code> starts an
+          entity. To show them as text, write them as <strong>character entities</strong>:
+        </p>
+
+        <table>
+          <thead>
+            <tr><th scope="col">Write</th><th scope="col">Shows</th><th scope="col">Why</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>&amp;lt;</code> / <code>&amp;gt;</code></td><td>&lt; / &gt;</td><td>Show a tag as text</td></tr>
+            <tr><td><code>&amp;amp;</code></td><td>&amp;</td><td>Ampersand</td></tr>
+            <tr><td><code>&amp;quot;</code></td><td>"</td><td>Quote inside an attribute value</td></tr>
+            <tr><td><code>&amp;nbsp;</code></td><td>(space)</td><td>Non-breaking space: keeps two words on the same line (<code>10&amp;nbsp;kg</code>)</td></tr>
+            <tr><td><code>&amp;copy;</code></td><td>&copy;</td><td>Copyright sign</td></tr>
+            <tr><td><code>&amp;mdash;</code></td><td>&mdash;</td><td>Long dash</td></tr>
+          </tbody>
+        </table>
+
+        <div class="code-example">
+          <pre><code class="language-html">&lt;p&gt;To start a paragraph, write &amp;lt;p&amp;gt;.&lt;/p&gt;
+&lt;p&gt;Tom &amp;amp; Jerry&lt;/p&gt;
+&lt;p&gt;Weight: 10&amp;nbsp;kg&lt;/p&gt;
+&lt;p&gt;&amp;copy; 2026 Frontend Academy&lt;/p&gt;
+
+&lt;!-- With &lt;meta charset="UTF-8"&gt; you can also type most symbols directly --&gt;
+&lt;p&gt;© → ✓ 🎉 ქართული ტექსტი&lt;/p&gt;</code></pre>
+        </div>
+
+        <h2 id="comments">Comments</h2>
 
         <p>
           Comments are notes in your code that browsers ignore. They're only for developers:
@@ -333,13 +430,13 @@ Opening tag    Content      Closing tag
 &lt;!-- &lt;p&gt;This text is NOT visible (commented out)&lt;/p&gt; --&gt;</code></pre>
         </div>
 
-        <div class="info-box tip">
-          <div class="info-box-title">💡 Use Comments Wisely</div>
-          <p>Write comments to explain <em>why</em> you're doing something, not <em>what</em> the code does.
-          Good code should be self-explanatory, with comments for complex logic or important decisions.</p>
+        <div class="info-box warning">
+          <div class="info-box-title">⚠️ Comments are public</div>
+          <p>Comments don't appear on the page, but anyone can read them with "View source" or DevTools. Never put
+          passwords, API keys or private notes in HTML comments.</p>
         </div>
 
-        <h2>Nested Elements</h2>
+        <h2 id="nesting">Nested Elements</h2>
 
         <p>
           Elements can be placed inside other elements (nesting). Proper indentation makes this clear:
@@ -361,12 +458,28 @@ Opening tag    Content      Closing tag
 
         <div class="info-box warning">
           <div class="info-box-title">⚠️ Common Mistake: Incorrect Nesting</div>
-          <pre><code class="language-html">&lt;!-- WRONG: Tags overlap --&gt;
+          <pre><code class="language-html no-run">&lt;!-- WRONG: Tags overlap --&gt;
 &lt;p&gt;Text with &lt;strong&gt;bold&lt;/p&gt;&lt;/strong&gt;
 
 &lt;!-- CORRECT: Tags properly nested --&gt;
 &lt;p&gt;Text with &lt;strong&gt;bold&lt;/strong&gt;&lt;/p&gt;</code></pre>
+          <p>Also: a <code>&lt;p&gt;</code> can't contain block elements like <code>&lt;div&gt;</code>, <code>&lt;ul&gt;</code> or another
+          <code>&lt;p&gt;</code>. The browser closes the paragraph early, and your CSS stops matching.</p>
         </div>
+
+        <h2 id="validation">Checking Your HTML</h2>
+
+        <p>
+          Browsers are forgiving: they try to display even broken HTML, so mistakes are easy to miss. Check your code:
+        </p>
+        <ul>
+          <li><strong><a href="https://validator.w3.org/" target="_blank" rel="noopener">W3C Markup Validator</a></strong>: paste your
+          code (or upload the file) and it lists every error, like unclosed tags, duplicate <code>id</code>s or a missing
+          <code>alt</code>.</li>
+          <li><strong>DevTools → Elements</strong> (see <a href="web-fundamentals.html#devtools">Web Fundamentals</a>): shows
+          how the browser <em>actually</em> understood your HTML. If the tree looks different from your code, there is a nesting mistake.</li>
+          <li><strong>Your editor</strong>: VS Code highlights matching tags and auto-closes them; formatting with Prettier keeps the indentation correct.</li>
+        </ul>
 
         <h2>Practice Exercise</h2>
 
@@ -375,11 +488,13 @@ Opening tag    Content      Closing tag
           <p>Create an HTML file with:</p>
           <ol>
             <li>A main heading with your name</li>
-            <li>A paragraph about yourself</li>
+            <li>A paragraph about yourself with one <code>&lt;strong&gt;</code> and one <code>&lt;em&gt;</code></li>
             <li>An unordered list of your hobbies</li>
-            <li>A link to your favorite website</li>
-            <li>An image (any image you like)</li>
+            <li>An ordered list: your morning routine</li>
+            <li>A description list: three skills and your level in each</li>
+            <li>A link to your favorite website and an image</li>
           </ol>
+          <p>Then check it with the W3C validator.</p>
         </div>
 
         <div class="code-example">
@@ -395,8 +510,8 @@ Opening tag    Content      Closing tag
   &lt;h1&gt;John Doe&lt;/h1&gt;
 
   &lt;p&gt;
-    I'm a beginner web developer learning HTML, CSS, and JavaScript.
-    I enjoy creating beautiful and functional websites.
+    I'm a &lt;strong&gt;beginner web developer&lt;/strong&gt; learning HTML, CSS, and JavaScript.
+    I &lt;em&gt;love&lt;/em&gt; creating useful websites.
   &lt;/p&gt;
 
   &lt;h2&gt;My Hobbies&lt;/h2&gt;
@@ -406,9 +521,23 @@ Opening tag    Content      Closing tag
     &lt;li&gt;Photography&lt;/li&gt;
   &lt;/ul&gt;
 
-  &lt;a href="https://github.com" target="_blank"&gt;Visit GitHub&lt;/a&gt;
+  &lt;h2&gt;My Morning&lt;/h2&gt;
+  &lt;ol&gt;
+    &lt;li&gt;Coffee&lt;/li&gt;
+    &lt;li&gt;Walk&lt;/li&gt;
+    &lt;li&gt;Code&lt;/li&gt;
+  &lt;/ol&gt;
 
-  &lt;img src="photo.jpg" alt="My photo" width="300"&gt;
+  &lt;h2&gt;Skills&lt;/h2&gt;
+  &lt;dl&gt;
+    &lt;dt&gt;HTML&lt;/dt&gt;&lt;dd&gt;Good&lt;/dd&gt;
+    &lt;dt&gt;CSS&lt;/dt&gt;&lt;dd&gt;Learning&lt;/dd&gt;
+    &lt;dt&gt;JavaScript&lt;/dt&gt;&lt;dd&gt;Starting soon&lt;/dd&gt;
+  &lt;/dl&gt;
+
+  &lt;p&gt;My favorite site: &lt;a href="https://github.com"&gt;GitHub&lt;/a&gt;&lt;/p&gt;
+
+  &lt;img src="https://picsum.photos/id/64/300/200" alt="Portrait of a woman" width="300" height="200"&gt;
 &lt;/body&gt;
 &lt;/html&gt;</code></pre>
         </div>
@@ -419,16 +548,18 @@ Opening tag    Content      Closing tag
           <div class="info-box-title">📚 What you learned</div>
           <ul>
             <li>HTML document structure (DOCTYPE, html, head, body)</li>
-            <li>Common tags: headings, paragraphs, links, images, lists</li>
-            <li>How to use attributes to provide extra information</li>
-            <li>Proper nesting and indentation</li>
-            <li>How to write HTML comments</li>
+            <li>Elements, tags and void elements</li>
+            <li>Headings as the outline of the page; text elements and what they mean</li>
+            <li>Three kinds of lists: <code>ul</code>, <code>ol</code>, <code>dl</code></li>
+            <li>Block vs inline elements; <code>div</code> and <code>span</code></li>
+            <li>Attributes (including <code>hidden</code> and <code>data-*</code>) and character entities</li>
+            <li>Proper nesting, comments and validating your HTML</li>
           </ul>
         </div>
 
         <div class="page-navigation">
           <a href="web-fundamentals.html" class="nav-button">← Web Fundamentals</a>
-          <a href="semantic-html.html" class="nav-button">Semantic HTML →</a>
+          <a href="html-links-media.html" class="nav-button">Links, Images &amp; Media →</a>
         </div>
 
       </div>

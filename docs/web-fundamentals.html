@@ -55,12 +55,38 @@
           <div class="demo-title">Example: What happens when you visit a website</div>
           <ol>
             <li>You type <code>www.example.com</code> in your browser</li>
-            <li>Your browser sends an HTTP request to the server</li>
-            <li>The server finds the requested files (HTML, CSS, JavaScript)</li>
-            <li>The server sends these files back to your browser</li>
-            <li>Your browser reads and displays the files as a web page</li>
+            <li><strong>DNS lookup</strong>: the browser asks a DNS server "what is the IP address of
+            <code>www.example.com</code>?" (like looking up a name in a phone book) and gets a number such as <code>93.184.215.14</code></li>
+            <li>Your browser connects to that server (over HTTPS, the connection is encrypted) and sends an HTTP request</li>
+            <li>The server finds the requested HTML file and sends it back with a <strong>status code</strong></li>
+            <li>The browser reads the HTML, finds links to CSS, JavaScript and images, and requests each of them too</li>
+            <li>Your browser combines everything and displays the page</li>
           </ol>
         </div>
+
+        <h3 id="status-codes">HTTP Status Codes</h3>
+
+        <p>Every response from a server starts with a three-digit <strong>status code</strong> that says how the request went:</p>
+
+        <table>
+          <thead>
+            <tr><th scope="col">Code</th><th scope="col">Meaning</th><th scope="col">When you see it</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>200</code> OK</td><td>Success</td><td>The page loaded normally</td></tr>
+            <tr><td><code>301</code> / <code>302</code></td><td>Redirect</td><td>The page moved to another address (e.g. <code>http://</code> → <code>https://</code>)</td></tr>
+            <tr><td><code>304</code> Not Modified</td><td>Use your cached copy</td><td>The file hasn't changed since your last visit</td></tr>
+            <tr><td><code>404</code> Not Found</td><td>The file doesn't exist</td><td>A typo in a link or file path</td></tr>
+            <tr><td><code>403</code> / <code>401</code></td><td>Not allowed / not logged in</td><td>Protected pages</td></tr>
+            <tr><td><code>500</code></td><td>Server error</td><td>Something broke on the server, not in your browser</td></tr>
+          </tbody>
+        </table>
+
+        <p>
+          Rule of thumb: <strong>2xx</strong> success, <strong>3xx</strong> redirect, <strong>4xx</strong> your request is
+          wrong, <strong>5xx</strong> the server is wrong. You can see the code of every file in the DevTools
+          <strong>Network</strong> panel. You'll use them again with JavaScript in <a href="fetch-api.html">Fetch API</a>.
+        </p>
 
         <h2>The Three Core Technologies</h2>
 
@@ -170,7 +196,7 @@ button.addEventListener('click', function() {
           everywhere. Different browsers can render the same code slightly differently.</p>
         </div>
 
-        <h2>Developer Tools</h2>
+        <h2 id="devtools">Developer Tools</h2>
 
         <p>
           Every modern browser has built-in <strong>Developer Tools</strong> (DevTools) that let you
@@ -287,6 +313,48 @@ protocol    domain       port      path           query         fragment</code><
           external resources (like images from other websites or CDN links).</p>
         </div>
 
+        <div class="info-box warning">
+          <div class="info-box-title">⚠️ Paths are case-sensitive on servers</div>
+          <p>Windows and macOS usually don't care if you write <code>Logo.png</code> or <code>logo.png</code>, but most web
+          servers (Linux) do: a page that works on your computer can show broken images online. Use lowercase file names
+          without spaces: <code>about-us.html</code>, not <code>About Us.html</code>.</p>
+        </div>
+
+        <h2 id="setup">Setting Up Your Tools</h2>
+
+        <p>You only need two programs to start: a <strong>browser</strong> and a <strong>code editor</strong>.</p>
+
+        <ol>
+          <li><strong>Install <a href="https://code.visualstudio.com/" target="_blank" rel="noopener">Visual Studio Code</a></strong>,
+          the most popular free editor for web development.</li>
+          <li><strong>Add the Live Server extension</strong> (Extensions panel → search "Live Server"). Right-click an HTML file →
+          <em>Open with Live Server</em>: the page opens in the browser and <strong>reloads automatically</strong> every time you save.</li>
+          <li><strong>Optional: Prettier</strong>, an extension that formats your code (indentation, quotes) when you save.</li>
+          <li><strong>Learn the Emmet shortcut</strong>, built into VS Code: in an empty <code>.html</code> file type <code>!</code> and
+          press <kbd>Tab</kbd> to get the full HTML template. <code>ul&gt;li*3</code> + <kbd>Tab</kbd> creates a list with three items.</li>
+        </ol>
+
+        <h3 id="project-structure">A Typical Project Folder</h3>
+
+        <div class="code-example">
+          <pre><code class="language-text">my-website/
+├── index.html          ← the home page (always called index.html)
+├── about.html
+├── css/
+│   └── style.css
+├── js/
+│   └── script.js
+└── images/
+    ├── logo.svg
+    └── hero.jpg</code></pre>
+        </div>
+
+        <p>
+          From <code>index.html</code>, the stylesheet is <code>css/style.css</code> and an image is <code>images/logo.svg</code>
+          (relative paths, see above). Later in the course, tools like Vite and the <a href="git-workflow.html">Git</a>
+          workflow build on this same structure.
+        </p>
+
         <h2>Next Steps</h2>
 
         <p>
@@ -297,10 +365,12 @@ protocol    domain       port      path           query         fragment</code><
         <div class="info-box note">
           <div class="info-box-title">📚 What you learned</div>
           <ul>
-            <li>How the client-server model works</li>
+            <li>How the client-server model works, including DNS</li>
+            <li>What HTTP status codes mean (200, 301, 404, 500…)</li>
             <li>The three core web technologies (HTML, CSS, JavaScript)</li>
             <li>What web browsers do and how to use DevTools</li>
             <li>How URLs and file paths work</li>
+            <li>How to set up VS Code, Live Server and a project folder</li>
           </ul>
         </div>
 

@@ -27,8 +27,12 @@ frontend-academy/
 │   │   └── script.js        # Code editor, Run sandbox, dark mode, mobile menu
 │   ├── web-fundamentals.html
 │   ├── html-basics.html
+│   ├── html-links-media.html
+│   ├── html-tables.html
 │   ├── semantic-html.html
+│   ├── html-head-seo.html
 │   ├── html-forms.html
+│   ├── html-interactive.html
 │   ├── css-basics.html
 │   ├── box-model.html
 │   ├── flexbox.html
@@ -95,8 +99,8 @@ Then open: `http://localhost:8000`
 
 Learn the structure of the web:
 
-- **Week 1**: Web fundamentals, HTML basics, semantic HTML
-- **Week 2**: Forms, inputs, validation
+- **Week 1**: Web fundamentals, HTML basics, links, images & media, tables
+- **Week 2**: Semantic HTML, head/meta & SEO, forms & validation, interactive elements (details, dialog, popover)
 
 ### Part 2: CSS (Weeks 3-5)
 
