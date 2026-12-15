@@ -6,6 +6,7 @@
   <title>Web Fundamentals - Frontend Course</title>
   <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-okaidia.min.css" rel="stylesheet" />
   <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/web-visuals.css">
   <link rel="icon" href="../favicon.ico">
 </head>
 <body>
@@ -39,6 +40,166 @@
           while the web is the information system that runs on top of it.</p>
         </div>
 
+        <figure class="wv wv-net">
+          <svg viewBox="0 0 640 270" role="img" aria-labelledby="wv-net-title">
+            <title id="wv-net-title">The web is a layer of linked pages that lives on servers; the internet is the network of cables and routers below that carries the data.</title>
+            <defs>
+              <marker id="wv-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path class="arrow" d="M0 0 10 5 0 10z"/>
+              </marker>
+            </defs>
+
+            <rect class="band-web" x="0" y="0" width="640" height="125" rx="12"/>
+            <text class="label" x="16" y="22">THE WEB: pages + links (what you browse)</text>
+
+            <path class="link" d="M150 70 C 190 34, 222 34, 258 56" marker-end="url(#wv-arrow)"/>
+            <path class="link" d="M350 64 C 392 40, 420 44, 452 66" marker-end="url(#wv-arrow)"/>
+            <path class="link" d="M470 104 C 360 128, 200 128, 130 102" marker-end="url(#wv-arrow)"/>
+
+            <g>
+              <rect class="page" x="60" y="42" width="90" height="62" rx="6"/>
+              <line class="page-title" x1="72" y1="56" x2="118" y2="56"/>
+              <line class="page-line" x1="72" y1="70" x2="138" y2="70"/>
+              <line class="page-line" x1="72" y1="80" x2="130" y2="80"/>
+              <line class="page-line" x1="72" y1="90" x2="110" y2="90"/>
+            </g>
+            <g>
+              <rect class="page" x="260" y="34" width="90" height="62" rx="6"/>
+              <line class="page-title" x1="272" y1="48" x2="320" y2="48"/>
+              <line class="page-line" x1="272" y1="62" x2="338" y2="62"/>
+              <line class="page-line" x1="272" y1="72" x2="326" y2="72"/>
+              <line class="page-line" x1="272" y1="82" x2="300" y2="82"/>
+            </g>
+            <g>
+              <rect class="page" x="455" y="46" width="90" height="62" rx="6"/>
+              <line class="page-title" x1="467" y1="60" x2="510" y2="60"/>
+              <line class="page-line" x1="467" y1="74" x2="533" y2="74"/>
+              <line class="page-line" x1="467" y1="84" x2="520" y2="84"/>
+              <line class="page-line" x1="467" y1="94" x2="495" y2="94"/>
+            </g>
+
+            <line class="host" x1="105" y1="104" x2="105" y2="182"/>
+            <line class="host" x1="305" y1="96" x2="305" y2="182"/>
+            <line class="host" x1="500" y1="108" x2="500" y2="182"/>
+
+            <rect class="band-net" x="0" y="140" width="640" height="130" rx="12"/>
+            <text class="label" x="16" y="162">THE INTERNET: cables, routers, servers (how data travels)</text>
+
+            <path id="wv-cable" class="cable" d="M40 222 L105 196 L200 232 L305 196 L405 232 L500 196 L600 222"/>
+            <circle class="dot" r="5"><animateMotion dur="5s" repeatCount="indefinite"><mpath href="#wv-cable"/></animateMotion></circle>
+            <circle class="dot" r="5"><animateMotion dur="5s" begin="-2.5s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#wv-cable"/></animateMotion></circle>
+
+            <circle class="router" cx="200" cy="232" r="10"/>
+            <circle class="router" cx="405" cy="232" r="10"/>
+            <circle class="router" cx="40" cy="222" r="8"/>
+            <circle class="router" cx="600" cy="222" r="8"/>
+            <rect class="server" x="90" y="182" width="30" height="28" rx="4"/>
+            <rect class="server" x="290" y="182" width="30" height="28" rx="4"/>
+            <rect class="server" x="485" y="182" width="30" height="28" rx="4"/>
+            <text class="small" x="389" y="258">router</text>
+            <text class="small" x="126" y="200">server</text>
+          </svg>
+          <figcaption class="wv-caption">Every web page lives on a server. The internet below carries its data through cables and routers to your browser. Let's zoom in on that lower layer.</figcaption>
+        </figure>
+
+        <h3 id="internet-up-close">The Internet Up Close: a Request's Trip</h3>
+
+        <p>
+          "The internet" is very physical: Wi-Fi, fiber-optic cables under the streets, buildings where networks meet,
+          and cables on the sea floor between countries. Follow one request from your laptop in Tbilisi to a server,
+          and watch how far it goes and how long it takes.
+        </p>
+
+        <div class="wv wv-trip" data-wv="trip">
+          <div class="wv-head">
+            <div class="wv-title">🌍 A request's trip across the internet</div>
+            <div class="wv-toolbar">
+              <label class="wv-check">Server in
+                <select class="wv-select" data-act="dest">
+                  <option value="tbilisi">Tbilisi (example.ge)</option>
+                  <option value="frankfurt">Frankfurt (example.org)</option>
+                  <option value="virginia" selected>Virginia, USA (example.com)</option>
+                </select>
+              </label>
+              <label class="wv-check"><input type="checkbox" data-act="cdn"> Use a CDN</label>
+            </div>
+          </div>
+          <div class="wv-toolbar wv-trip-controls">
+            <button type="button" class="wv-btn primary" data-act="play">▶ Play</button>
+            <button type="button" class="wv-btn" data-act="next">Next step</button>
+            <button type="button" class="wv-btn" data-act="reset">↺ Reset</button>
+            <div class="wv-trip-stats" aria-label="Trip so far">
+              <span>📏 <strong data-stat="km">0 km</strong></span>
+              <span>⏱️ <strong data-stat="ms">0 ms</strong></span>
+              <span>🔀 <strong data-stat="hops">0</strong> hops</span>
+            </div>
+          </div>
+
+          <div class="wv-trip-map">
+            <svg viewBox="0 0 1000 360" role="img" aria-label="A map from Tbilisi to the USA: your laptop, Wi-Fi router, internet provider, an exchange point in Tbilisi, an undersea cable across the Black Sea, Frankfurt, an undersea cable across the Atlantic, and data centers in Tbilisi, Frankfurt and Virginia."></svg>
+          </div>
+
+          <p class="wv-caption" aria-live="polite"></p>
+
+          <div class="wv-trip-grid">
+            <div class="wv-trip-card">
+              <div class="wv-zoom-title">📦 The packet</div>
+              <dl class="wv-pk-fields">
+                <dt>From</dt><dd><code data-card="from"></code></dd>
+                <dt>To</dt><dd><code data-card="to"></code></dd>
+                <dt>TTL</dt><dd><code data-card="ttl"></code> <span class="hint">routers left before it is dropped</span></dd>
+                <dt>Size</dt><dd>≤ 1,500 bytes</dd>
+              </dl>
+            </div>
+            <div class="wv-trip-card wv-zoom">
+              <div class="wv-zoom-title"></div>
+              <div class="wv-zoom-body" aria-live="polite"></div>
+            </div>
+          </div>
+
+          <div class="wv-trace">
+            <div class="wv-zoom-title">🧭 Route so far (like the <code>traceroute</code> command)</div>
+            <table>
+              <thead><tr><th scope="col">Hop</th><th scope="col">Device</th><th scope="col">Where</th><th scope="col">Round trip</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+
+          <div class="info-box tip wv-trip-tip" hidden>
+            <div class="info-box-title">💡 Try it on your computer</div>
+            <p>Open a terminal and run <code>tracert example.com</code> (Windows) or <code>traceroute example.com</code> (macOS/Linux).
+            Every line is a real router on the way, with the round-trip time to it. <code>ping example.com</code> shows just the total round trip.</p>
+          </div>
+        </div>
+
+        <p>
+          The numbers above are typical, not exact: real routes change every moment, depending on traffic and on which
+          cables are working. The addresses are examples.
+        </p>
+
+        <p>
+          Data never travels in one piece. Everything you download (a page, a photo, a video) is cut into small
+          <strong>packets</strong> of about 1,500 bytes. Each packet finds its own way through the network of
+          <strong>routers</strong>, and your computer puts them back together in the right order.
+        </p>
+
+        <div class="wv wv-packets" data-wv="packets">
+          <div class="wv-head">
+            <div class="wv-title">📦 How data travels: packets</div>
+            <div class="wv-toolbar">
+              <button type="button" class="wv-btn primary" data-act="send">▶ Send the page</button>
+              <label class="wv-check"><input type="checkbox" data-act="cut"> Cut a cable</label>
+            </div>
+          </div>
+          <svg viewBox="0 0 640 200" role="img" aria-label="A network of routers between a server and your browser. Numbered packets travel through it on different routes."></svg>
+          <div class="wv-assembly">
+            Packets received:
+            <span class="wv-slot">?</span><span class="wv-slot">?</span><span class="wv-slot">?</span><span class="wv-slot">?</span>
+            <span class="wv-assembled" hidden>→ 📄 page complete!</span>
+          </div>
+          <p class="wv-caption" aria-live="polite">Press <strong>Send the page</strong> and watch the four packets.</p>
+        </div>
+
         <h2>How Websites Work</h2>
 
         <h3>The Client-Server Model</h3>
@@ -51,9 +212,114 @@
           <li><strong>HTTP/HTTPS</strong>: The protocol (language) browsers and servers use to communicate</li>
         </ul>
 
-        <div class="demo-section">
-          <div class="demo-title">Example: What happens when you visit a website</div>
-          <ol>
+        <figure class="wv wv-net wv-clients">
+          <svg viewBox="0 0 640 210" role="img" aria-labelledby="wv-cs-title">
+            <title id="wv-cs-title">Many clients (a phone, a laptop and a tablet) send requests to one server, and the server sends responses back.</title>
+            <path id="wv-cs-1" class="wire" d="M150 40 C 300 40, 330 100, 470 95"/>
+            <path id="wv-cs-2" class="wire" d="M150 105 L 470 105"/>
+            <path id="wv-cs-3" class="wire" d="M150 170 C 300 170, 330 110, 470 115"/>
+
+            <rect class="device" x="70" y="18" width="80" height="44" rx="8"/>
+            <text class="emoji" x="110" y="48" text-anchor="middle">📱</text>
+            <text class="small" x="62" y="45" text-anchor="end">Phone</text>
+            <rect class="device" x="70" y="83" width="80" height="44" rx="8"/>
+            <text class="emoji" x="110" y="113" text-anchor="middle">💻</text>
+            <text class="small" x="62" y="110" text-anchor="end">Laptop</text>
+            <rect class="device" x="70" y="148" width="80" height="44" rx="8"/>
+            <text class="emoji" x="110" y="178" text-anchor="middle">📟</text>
+            <text class="small" x="62" y="175" text-anchor="end">Tablet</text>
+            <text class="label" x="110" y="12" text-anchor="middle">CLIENTS</text>
+
+            <rect class="server" x="470" y="50" width="90" height="110" rx="8"/>
+            <rect class="device" x="482" y="64" width="66" height="14" rx="3"/>
+            <rect class="device" x="482" y="86" width="66" height="14" rx="3"/>
+            <rect class="device" x="482" y="108" width="66" height="14" rx="3"/>
+            <text class="label" x="515" y="178" text-anchor="middle">SERVER</text>
+            <text class="small" x="515" y="196" text-anchor="middle">always on, waiting for requests</text>
+
+            <circle class="dot req" r="5"><animateMotion dur="2.6s" repeatCount="indefinite"><mpath href="#wv-cs-1"/></animateMotion></circle>
+            <circle class="dot res" r="5"><animateMotion dur="2.6s" begin="-1.3s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#wv-cs-1"/></animateMotion></circle>
+            <circle class="dot req" r="5"><animateMotion dur="2.6s" begin="-0.9s" repeatCount="indefinite"><mpath href="#wv-cs-2"/></animateMotion></circle>
+            <circle class="dot res" r="5"><animateMotion dur="2.6s" begin="-2.2s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#wv-cs-2"/></animateMotion></circle>
+            <circle class="dot req" r="5"><animateMotion dur="2.6s" begin="-1.7s" repeatCount="indefinite"><mpath href="#wv-cs-3"/></animateMotion></circle>
+            <circle class="dot res" r="5"><animateMotion dur="2.6s" begin="-0.4s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#wv-cs-3"/></animateMotion></circle>
+          </svg>
+          <figcaption class="wv-caption">Many <strong>clients</strong> talk to one <strong>server</strong>: <span style="color: var(--primary)">●</span> requests go in, <span style="color: var(--success)">●</span> responses come back. The client always asks first; the server only answers.</figcaption>
+        </figure>
+
+        <div class="wv wv-journey" data-wv="journey">
+          <div class="wv-head">
+            <div class="wv-title">🎬 What happens when you visit a website</div>
+            <div class="wv-toolbar">
+              <button type="button" class="wv-btn primary" data-act="play">▶ Play</button>
+              <button type="button" class="wv-btn" data-act="next">Next step</button>
+              <button type="button" class="wv-btn" data-act="reset">↺ Reset</button>
+            </div>
+          </div>
+
+          <div class="wv-stage">
+            <svg class="wv-lines" aria-hidden="true">
+              <line data-line="dns" x1="23%" y1="45%" x2="56%" y2="15%"/>
+              <line data-line="server" x1="23%" y1="56%" x2="85%" y2="56%"/>
+            </svg>
+
+            <div class="wv-actor" data-actor="browser">
+              <div class="wv-box wv-window">
+                <div class="wv-window-bar">
+                  <span class="wv-dots"><i></i><i></i><i></i></span>
+                  <span class="wv-urlbar"><span class="wv-lock" hidden>🔒</span><span class="wv-url"></span></span>
+                </div>
+                <div class="wv-viewport">
+                  <div class="wv-pg">
+                    <div class="wv-pg-h"></div>
+                    <div class="wv-pg-img"></div>
+                    <div class="wv-pg-l"></div>
+                    <div class="wv-pg-l short"></div>
+                    <div class="wv-pg-btn">Buy</div>
+                  </div>
+                </div>
+              </div>
+              <span class="wv-actor-label">💻 Your browser (client)</span>
+            </div>
+
+            <div class="wv-actor" data-actor="dns">
+              <div class="wv-box wv-dnsbook">
+                <span class="wv-book" aria-hidden="true">📒</span>
+                <span class="wv-record" hidden>www.example.com<br>→ 93.184.215.14</span>
+              </div>
+              <span class="wv-actor-label">DNS server</span>
+            </div>
+
+            <div class="wv-actor" data-actor="server">
+              <div class="wv-box">
+                <div class="wv-rack"><i></i><i></i><i></i></div>
+                <ul class="wv-files">
+                  <li data-file="index.html">index.html</li>
+                  <li data-file="style.css">style.css</li>
+                  <li data-file="app.js">app.js</li>
+                  <li data-file="photo.jpg">photo.jpg</li>
+                </ul>
+              </div>
+              <span class="wv-actor-label">🖥️ Server<br>93.184.215.14</span>
+            </div>
+          </div>
+
+          <div class="wv-waterfall" aria-label="Timeline of this page load">
+            <div class="wv-wf-row"><span>Timeline</span><div class="wv-wf-ticks"><span>0</span><span>100</span><span>200</span><span>300</span><span>400 ms</span></div></div>
+            <div class="wv-wf-row" data-wf="dns"><span>DNS lookup</span><div class="wv-wf-track"><i style="--s: 0; --e: 22"></i></div></div>
+            <div class="wv-wf-row" data-wf="tcp"><span>Connect (TCP)</span><div class="wv-wf-track"><i style="--s: 22; --e: 48"></i></div></div>
+            <div class="wv-wf-row" data-wf="tls"><span>Encryption (TLS)</span><div class="wv-wf-track"><i style="--s: 48; --e: 85"></i></div></div>
+            <div class="wv-wf-row" data-wf="wait"><span>Waiting for server</span><div class="wv-wf-track"><i style="--s: 85; --e: 150"></i></div></div>
+            <div class="wv-wf-row" data-wf="html"><span>index.html</span><div class="wv-wf-track"><i style="--s: 150; --e: 172"></i></div></div>
+            <div class="wv-wf-row" data-wf="css"><span>style.css</span><div class="wv-wf-track"><i style="--s: 178; --e: 232"></i></div></div>
+            <div class="wv-wf-row" data-wf="js"><span>app.js</span><div class="wv-wf-track"><i style="--s: 182; --e: 262"></i></div></div>
+            <div class="wv-wf-row" data-wf="img"><span>photo.jpg</span><div class="wv-wf-track"><i style="--s: 188; --e: 318"></i></div></div>
+            <div class="wv-wf-row" data-wf="render"><span>Render the page</span><div class="wv-wf-track"><i style="--s: 318; --e: 380"></i></div></div>
+          </div>
+
+          <p class="wv-caption" aria-live="polite"></p>
+
+          <ol class="wv-steps">
             <li>You type <code>www.example.com</code> in your browser</li>
             <li><strong>DNS lookup</strong>: the browser asks a DNS server "what is the IP address of
             <code>www.example.com</code>?" (like looking up a name in a phone book) and gets a number such as <code>93.184.215.14</code></li>
@@ -62,6 +328,132 @@
             <li>The browser reads the HTML, finds links to CSS, JavaScript and images, and requests each of them too</li>
             <li>Your browser combines everything and displays the page</li>
           </ol>
+        </div>
+
+        <h3 id="http-messages">What a Request and a Response Look Like</h3>
+
+        <p>
+          Requests and responses are just text with a fixed structure: a first line, some <strong>headers</strong>
+          (<code>Name: value</code> pairs with extra information), an empty line, and then the <strong>body</strong>.
+        </p>
+
+        <div class="wv wv-http" data-wv="anatomy">
+          <div class="wv-title">✉️ Click any line to see what it means</div>
+          <div class="wv-http-grid">
+            <div class="wv-msg">
+              <div class="wv-msg-head">➡️ Request (browser → server)</div>
+              <button type="button" class="wv-line" data-k="req-line"><span class="hm">GET</span> /index.html HTTP/1.1</button>
+              <button type="button" class="wv-line" data-k="host"><span class="hk">Host:</span> www.example.com</button>
+              <button type="button" class="wv-line" data-k="ua"><span class="hk">User-Agent:</span> Mozilla/5.0 (Windows NT 10.0) Chrome/…</button>
+              <button type="button" class="wv-line" data-k="accept"><span class="hk">Accept:</span> text/html</button>
+              <button type="button" class="wv-line" data-k="lang"><span class="hk">Accept-Language:</span> ka, en;q=0.8</button>
+              <button type="button" class="wv-line" data-k="cookie"><span class="hk">Cookie:</span> theme=dark</button>
+              <button type="button" class="wv-line blank" data-k="blank">(empty line, no body)</button>
+            </div>
+            <div class="wv-msg">
+              <div class="wv-msg-head">⬅️ Response (server → browser)</div>
+              <button type="button" class="wv-line" data-k="status">HTTP/1.1 <span class="ok">200 OK</span></button>
+              <button type="button" class="wv-line" data-k="ctype"><span class="hk">Content-Type:</span> text/html; charset=utf-8</button>
+              <button type="button" class="wv-line" data-k="clen"><span class="hk">Content-Length:</span> 1256</button>
+              <button type="button" class="wv-line" data-k="cache"><span class="hk">Cache-Control:</span> max-age=3600</button>
+              <button type="button" class="wv-line" data-k="setcookie"><span class="hk">Set-Cookie:</span> visited=yes</button>
+              <button type="button" class="wv-line blank" data-k="blank">(empty line)</button>
+              <button type="button" class="wv-line" data-k="body">&lt;!DOCTYPE html&gt;&lt;html lang="en"&gt;…</button>
+            </div>
+          </div>
+          <div class="wv-explain" aria-live="polite">Every line has a job. Hover or click one.</div>
+          <div class="wv-explain-src" hidden>
+            <div data-for="req-line"><strong>Request line</strong>: the <strong>method</strong> (<code>GET</code> = "give me", <code>POST</code> = "here is some data", e.g. from a form), the <strong>path</strong> of the file, and the protocol version.</div>
+            <div data-for="host"><strong>Host</strong>: which website. One server can host many sites, so the browser says which one it wants.</div>
+            <div data-for="ua"><strong>User-Agent</strong>: which browser and operating system is asking. Servers use it mostly for statistics.</div>
+            <div data-for="accept"><strong>Accept</strong>: what kind of file the browser expects back. For a page: HTML.</div>
+            <div data-for="lang"><strong>Accept-Language</strong>: your preferred languages from the browser settings: Georgian first, then English (<code>q</code> = how much). A site can use it to pick a language.</div>
+            <div data-for="cookie"><strong>Cookie</strong>: small values this site saved in your browser earlier. They are sent with every request to the same site: that's how you stay logged in. See <a href="web-storage.html">Web Storage</a>.</div>
+            <div data-for="blank"><strong>Empty line</strong>: separates the headers from the body. A <code>GET</code> request has no body; a response almost always does.</div>
+            <div data-for="status"><strong>Status line</strong>: the protocol and the <strong>status code</strong>. <code>200 OK</code> means success. Try other codes in <a href="#status-codes">HTTP Status Codes</a> below.</div>
+            <div data-for="ctype"><strong>Content-Type</strong>: what the body is (<code>text/html</code>, <code>text/css</code>, <code>image/png</code>…) and its encoding. The browser decides how to handle the file from this header, not from the file name.</div>
+            <div data-for="clen"><strong>Content-Length</strong>: the size of the body in bytes (about 1.2 kB).</div>
+            <div data-for="cache"><strong>Cache-Control</strong>: how long the browser may reuse this file without asking again: 3600 seconds = 1 hour. That's what makes the second visit faster.</div>
+            <div data-for="setcookie"><strong>Set-Cookie</strong>: the server asks the browser to remember a value. It comes back in the <code>Cookie</code> header of the next requests.</div>
+            <div data-for="body"><strong>Body</strong>: the file itself, here the HTML of the page. The browser starts reading it right away (see <a href="#rendering">How a Browser Draws a Page</a>).</div>
+          </div>
+        </div>
+
+        <p>
+          These are HTTP/1.1 messages, the easiest to read. HTTP/2 and HTTP/3 send the same information in a compact form,
+          and DevTools shows all of them the same way: <strong>Network</strong> → click a file → <strong>Headers</strong>.
+        </p>
+
+        <h3 id="dns">DNS: the Internet's Phone Book</h3>
+
+        <p>
+          Computers find each other by <strong>IP address</strong> (like <code>93.184.215.14</code>), but people remember
+          names. <strong>DNS</strong> (Domain Name System) translates names into addresses. No single server knows every
+          name: the question is passed down a hierarchy, and the answer is remembered (<strong>cached</strong>) so the next
+          visit is instant.
+        </p>
+
+        <div class="wv wv-dns" data-wv="dns">
+          <div class="wv-title">🔎 A DNS lookup, step by step</div>
+          <div class="wv-toolbar">
+            <label class="wv-select">Domain
+              <select>
+                <option value="example.com">example.com</option>
+                <option value="example.org">example.org</option>
+                <option value="example.ge">example.ge</option>
+              </select>
+            </label>
+            <button type="button" class="wv-btn primary" data-act="lookup">Look up</button>
+            <button type="button" class="wv-btn" data-act="clear">Clear cache</button>
+          </div>
+
+          <div class="wv-stage">
+            <svg class="wv-lines" aria-hidden="true">
+              <line data-line="you" x1="8%" y1="50%" x2="41%" y2="50%"/>
+              <line data-line="root" x1="41%" y1="50%" x2="84%" y2="14%"/>
+              <line data-line="tld" x1="41%" y1="50%" x2="84%" y2="46%"/>
+              <line data-line="auth" x1="41%" y1="50%" x2="84%" y2="78%"/>
+            </svg>
+
+            <div class="wv-actor" data-actor="you">
+              <div class="wv-box wv-node">💻</div>
+              <span class="wv-actor-label">You</span>
+            </div>
+
+            <div class="wv-actor" data-actor="resolver">
+              <div class="wv-box">
+                <div class="wv-node">🧭<span class="wv-node-name">Resolver</span></div>
+                <div class="wv-cache-title">Cache</div>
+                <ul class="wv-cache-list"></ul>
+              </div>
+              <span class="wv-actor-label">Resolver (your internet provider)</span>
+            </div>
+
+            <div class="wv-actor" data-actor="root">
+              <div class="wv-box wv-node">🌍<span class="wv-node-name">.</span></div>
+              <span class="wv-actor-label">Root server</span>
+            </div>
+
+            <div class="wv-actor" data-actor="tld">
+              <div class="wv-box wv-node">🏷️<span class="wv-node-name">.com</span></div>
+              <span class="wv-actor-label">TLD server</span>
+            </div>
+
+            <div class="wv-actor" data-actor="auth">
+              <div class="wv-box wv-node">📒<span class="wv-node-name">example.com</span></div>
+              <span class="wv-actor-label">Authoritative server</span>
+            </div>
+          </div>
+
+          <p class="wv-caption" aria-live="polite">Choose a domain and press <strong>Look up</strong>. Then press it again.</p>
+          <div class="wv-timer">Lookup time: <strong>–</strong></div>
+        </div>
+
+        <div class="info-box tip">
+          <div class="info-box-title">💡 Caches everywhere</div>
+          <p>Your browser and your operating system keep their own small DNS caches too. That's why a site you visited a minute
+          ago opens faster, and why a newly connected domain can take a while to work "everywhere": old answers live until
+          their TTL runs out.</p>
         </div>
 
         <h3 id="status-codes">HTTP Status Codes</h3>
@@ -87,6 +479,52 @@
           wrong, <strong>5xx</strong> the server is wrong. You can see the code of every file in the DevTools
           <strong>Network</strong> panel. You'll use them again with JavaScript in <a href="fetch-api.html">Fetch API</a>.
         </p>
+
+        <div class="wv wv-status" data-wv="status">
+          <div class="wv-title">🧪 Send a request and watch the status code</div>
+          <div class="wv-toolbar" role="group" aria-label="Choose a request">
+            <button type="button" class="wv-btn" data-code="200">200 OK</button>
+            <button type="button" class="wv-btn" data-code="301">301 Redirect</button>
+            <button type="button" class="wv-btn" data-code="304">304 Not Modified</button>
+            <button type="button" class="wv-btn" data-code="404">404 Not Found</button>
+            <button type="button" class="wv-btn" data-code="500">500 Server Error</button>
+          </div>
+
+          <div class="wv-stage">
+            <svg class="wv-lines" aria-hidden="true">
+              <line data-line="server" x1="25%" y1="50%" x2="84%" y2="50%"/>
+            </svg>
+
+            <div class="wv-actor" data-actor="browser">
+              <div class="wv-box wv-window">
+                <div class="wv-window-bar">
+                  <span class="wv-dots"><i></i><i></i><i></i></span>
+                  <span class="wv-urlbar"><span class="wv-lock" hidden>🔒</span><span class="wv-url">example.com</span></span>
+                </div>
+                <div class="wv-viewport"></div>
+              </div>
+              <div class="wv-cache">💾 browser cache: logo.png (v1)</div>
+            </div>
+
+            <div class="wv-actor" data-actor="server">
+              <div class="wv-box">
+                <div class="wv-rack"><i></i><i></i><i></i></div>
+                <div class="wv-server-note"></div>
+              </div>
+              <span class="wv-actor-label">🖥️ Server</span>
+            </div>
+          </div>
+
+          <p class="wv-caption" aria-live="polite">Pick a request above.</p>
+
+          <div class="wv-network">
+            <div class="wv-network-title">DevTools → Network</div>
+            <table>
+              <thead><tr><th scope="col">Name</th><th scope="col">Status</th><th scope="col">Time</th></tr></thead>
+              <tbody><tr class="empty"><td colspan="3">No requests yet</td></tr></tbody>
+            </table>
+          </div>
+        </div>
 
         <h2>The Three Core Technologies</h2>
 
@@ -119,6 +557,37 @@
           </tbody>
         </table>
 
+        <div class="wv wv-layers" data-wv="layers">
+          <div class="wv-head">
+            <div class="wv-title">🧩 One page, three layers: switch them on and off</div>
+            <div class="wv-toolbar" role="group" aria-label="Layers">
+              <button type="button" class="wv-btn" data-layer="html" aria-pressed="true">🦴 HTML</button>
+              <button type="button" class="wv-btn" data-layer="css" aria-pressed="false">🎨 CSS</button>
+              <button type="button" class="wv-btn" data-layer="js" aria-pressed="false">⚡ JavaScript</button>
+            </div>
+          </div>
+
+          <div class="wv-layers-frame">
+            <div class="wv-mini">
+              <header class="m-header">
+                <strong class="m-logo">☕ Café Luna</strong>
+                <nav class="m-nav" aria-label="Café menu (demo)"><a href="#">Menu</a> <a href="#">Visit</a> <a href="#">Contact</a></nav>
+              </header>
+              <div class="m-card">
+                <img class="m-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='88' height='88' viewBox='0 0 88 88'%3E%3Crect width='88' height='88' rx='14' fill='%23fde68a'/%3E%3Cpath d='M22 38h36v14a14 14 0 0 1-14 14h-8a14 14 0 0 1-14-14z' fill='%2378350f'/%3E%3Cpath d='M58 42h4a6 6 0 0 1 0 12h-4' stroke='%2378350f' stroke-width='4' fill='none'/%3E%3Cpath d='M32 22c0 4 4 4 4 9M42 20c0 4 4 4 4 9' stroke='%2378350f' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E" alt="A cup of coffee" width="88" height="88">
+                <div>
+                  <h4 class="m-title">Flat white</h4>
+                  <p class="m-text">Double espresso with silky steamed milk. ₾7</p>
+                  <button type="button" class="m-like">♥ Like <span class="m-count">0</span></button>
+                </div>
+              </div>
+            </div>
+            <p class="wv-mini-empty" hidden>(empty page)</p>
+          </div>
+
+          <p class="wv-caption" aria-live="polite"></p>
+        </div>
+
         <h3>HTML - The Structure</h3>
 
         <p>
@@ -136,6 +605,30 @@
 &lt;a href="https://example.com"&gt;Click here to visit Example&lt;/a&gt;</code></pre>
         </div>
 
+        <div class="wv wv-element" data-wv="anatomy">
+          <div class="wv-title">🔬 Anatomy of an HTML element: hover each part</div>
+          <div class="wv-anat-grid">
+            <div class="wv-code-line">
+              <span class="wv-grp outer" data-label="element">
+                <span class="wv-grp g-open" data-label="opening tag"><button type="button" class="wv-part" data-k="tag">&lt;a</button><button type="button" class="wv-part" data-k="attr">&nbsp;href</button><button type="button" class="wv-part" data-k="value">="https://example.com"</button><button type="button" class="wv-part" data-k="tag">&gt;</button></span><span class="wv-grp g-content" data-label="content"><button type="button" class="wv-part" data-k="content">Visit Example</button></span><span class="wv-grp g-close" data-label="closing tag"><button type="button" class="wv-part" data-k="close">&lt;/a&gt;</button></span>
+              </span>
+            </div>
+            <div class="wv-anat-preview">
+              <div class="pv-label">The browser shows</div>
+              <a href="https://example.com" target="_blank" rel="noopener">Visit Example</a>
+              <p class="pv-p" style="margin-top: 8px">Only the content is visible; the tags and attributes tell the browser what it is.</p>
+            </div>
+          </div>
+          <div class="wv-explain" aria-live="polite">An <strong>element</strong> = opening tag + content + closing tag.</div>
+          <div class="wv-explain-src" hidden>
+            <div data-for="tag"><strong>Opening tag</strong>: <code>&lt;</code>, the <strong>tag name</strong> and <code>&gt;</code>. <code>a</code> means "anchor", a link. Attributes go between the name and <code>&gt;</code>.</div>
+            <div data-for="attr"><strong>Attribute name</strong>: extra information about the element. It sits inside the opening tag, after a space.</div>
+            <div data-for="value"><strong>Attribute value</strong>: always after <code>=</code> and in quotes. For <code>href</code> it's the address the link goes to.</div>
+            <div data-for="content"><strong>Content</strong>: what the user sees and clicks. It can be text or other elements.</div>
+            <div data-for="close"><strong>Closing tag</strong>: the same name with a <code>/</code>. It tells the browser where the element ends. A few elements (like <code>&lt;img&gt;</code>) have no content and no closing tag.</div>
+          </div>
+        </div>
+
         <h3>CSS - The Style</h3>
 
         <p>
@@ -145,14 +638,40 @@
 
         <div class="code-example">
           <div class="example-label">CSS Example</div>
-          <pre><code><span class="comment">/* This CSS makes headings blue and adds spacing */</span>
-<span class="comment">/* The selector (h1) targets HTML elements */</span>
+          <pre><code class="language-css">/* This CSS makes headings blue and adds spacing */
+/* The selector (h1) targets HTML elements */
 
-<span class="tag">h1</span> {
-  <span class="attr">color</span>: <span class="string">blue</span>;
-  <span class="attr">font-size</span>: <span class="number">32</span>px;
-  <span class="attr">margin-bottom</span>: <span class="number">20</span>px;
+h1 {
+  color: blue;
+  font-size: 32px;
+  margin-bottom: 20px;
 }</code></pre>
+        </div>
+
+        <div class="wv wv-cssrule" data-wv="anatomy">
+          <div class="wv-title">🎨 Anatomy of a CSS rule: hover the parts, <em>click a value</em> to change it</div>
+          <div class="wv-anat-grid">
+            <div class="wv-css-rule">
+              <div class="row"><button type="button" class="wv-part" data-k="selector">h1</button><button type="button" class="wv-part" data-k="brace">&nbsp;{</button></div>
+              <div class="row in"><button type="button" class="wv-part" data-k="prop">color</button><span class="wv-sep">:&nbsp;</span><button type="button" class="wv-part" data-k="val" data-values="blue|crimson|teal|#7c3aed" data-prop="color" data-target=".pv-h1">blue</button><button type="button" class="wv-part" data-k="semi">;</button></div>
+              <div class="row in"><button type="button" class="wv-part" data-k="prop">font-size</button><span class="wv-sep">:&nbsp;</span><button type="button" class="wv-part" data-k="val" data-values="32px|24px|40px|16px" data-prop="font-size" data-target=".pv-h1">32px</button><button type="button" class="wv-part" data-k="semi">;</button></div>
+              <div class="row in"><button type="button" class="wv-part" data-k="prop">margin-bottom</button><span class="wv-sep">:&nbsp;</span><button type="button" class="wv-part" data-k="val" data-values="20px|4px|40px" data-prop="margin-bottom" data-target=".pv-h1">20px</button><button type="button" class="wv-part" data-k="semi">;</button></div>
+              <div class="row"><button type="button" class="wv-part" data-k="brace">}</button></div>
+            </div>
+            <div class="wv-anat-preview" data-preview>
+              <div class="pv-label">Preview</div>
+              <div class="pv-h1" style="color: blue; font-size: 32px; margin-bottom: 20px; line-height: 1.15">Welcome to My Website</div>
+              <p class="pv-p">This paragraph is not an h1, so the rule doesn't touch it.</p>
+            </div>
+          </div>
+          <div class="wv-explain" aria-live="polite">A CSS rule = a <strong>selector</strong> + a block of <strong>declarations</strong> (<code>property: value;</code>).</div>
+          <div class="wv-explain-src" hidden>
+            <div data-for="selector"><strong>Selector</strong>: which elements the rule applies to. <code>h1</code> = every <code>&lt;h1&gt;</code> on the page. The paragraph in the preview is not affected.</div>
+            <div data-for="brace"><strong>Curly braces</strong> hold the <strong>declaration block</strong>: all the styles for that selector.</div>
+            <div data-for="prop"><strong>Property</strong>: what you want to change: color, size, spacing… There are hundreds; you'll learn the important ones step by step in <a href="css-basics.html">CSS Basics</a>.</div>
+            <div data-for="val"><strong>Value</strong>: the setting for that property. <strong>Click it</strong> to try another value and watch the preview change.</div>
+            <div data-for="semi"><strong>Semicolon</strong>: ends each declaration. Forgetting it breaks the <em>next</em> line too, one of the most common CSS mistakes.</div>
+          </div>
         </div>
 
         <h3>JavaScript - The Behavior</h3>
@@ -176,6 +695,43 @@ button.addEventListener('click', function() {
 });</code></pre>
         </div>
 
+        <div class="wv wv-event" data-wv="event">
+          <div class="wv-head">
+            <div class="wv-title">⚡ What happens when you click a button</div>
+            <div class="wv-toolbar">
+              <button type="button" class="wv-btn primary" data-act="load">▶ Load the page</button>
+              <button type="button" class="wv-btn" data-act="reset">↺ Reset</button>
+            </div>
+          </div>
+          <div class="wv-stage">
+            <svg class="wv-lines" aria-hidden="true"><line data-line="js" x1="20%" y1="50%" x2="70%" y2="50%"/></svg>
+            <div class="wv-actor" data-actor="page">
+              <div class="wv-box wv-ev-page">
+                <span class="wv-ev-ear" hidden>👂 listening</span>
+                <button type="button" class="wv-ev-btn">Click me</button>
+                <p class="wv-ev-msg msg" aria-live="polite"></p>
+              </div>
+              <span class="wv-actor-label">📄 The page (DOM)</span>
+            </div>
+            <div class="wv-actor" data-actor="js">
+              <div class="wv-box wv-ev-code">
+                <div class="lines">
+                  <span class="ln" data-l="1">const button = document.querySelector('button');</span>
+                  <span class="ln" data-l="2">const msg = document.querySelector('.msg');</span>
+                  <span class="ln" data-l="3">let clicks = 0;</span>
+                  <span class="ln" data-l="4">button.addEventListener('click', function () {</span>
+                  <span class="ln" data-l="5">  clicks = clicks + 1;</span>
+                  <span class="ln" data-l="6">  msg.textContent = 'Button clicked! (' + clicks + ')';</span>
+                  <span class="ln" data-l="7">});</span>
+                </div>
+                <div class="wv-ev-vars"></div>
+              </div>
+              <span class="wv-actor-label">📜 script.js</span>
+            </div>
+          </div>
+          <p class="wv-caption" aria-live="polite"></p>
+        </div>
+
         <h2>Web Browsers</h2>
 
         <p>
@@ -190,10 +746,109 @@ button.addEventListener('click', function() {
           <li><strong>Edge</strong> - Microsoft's browser, also Chromium-based</li>
         </ul>
 
+        <figure class="wv wv-engines">
+          <div class="wv-engine">
+            <div class="wv-engine-name">Blink</div>
+            <div class="wv-engine-sub">from the Chromium project</div>
+            <ul class="wv-browsers">
+              <li><b style="--c: #2563eb">C</b>Chrome</li>
+              <li><b style="--c: #0ea5e9">E</b>Edge</li>
+              <li><b style="--c: #dc2626">O</b>Opera</li>
+              <li><b style="--c: #f97316">B</b>Brave</li>
+              <li><b style="--c: #7c3aed">S</b>Samsung Internet</li>
+            </ul>
+          </div>
+          <div class="wv-engine">
+            <div class="wv-engine-name">Gecko</div>
+            <div class="wv-engine-sub">by Mozilla</div>
+            <ul class="wv-browsers">
+              <li><b style="--c: #ea580c">F</b>Firefox</li>
+            </ul>
+          </div>
+          <div class="wv-engine">
+            <div class="wv-engine-name">WebKit</div>
+            <div class="wv-engine-sub">by Apple</div>
+            <ul class="wv-browsers">
+              <li><b style="--c: #0284c7">S</b>Safari</li>
+              <li><b style="--c: #64748b">i</b>Almost every browser on iPhone and iPad</li>
+            </ul>
+          </div>
+          <figcaption class="wv-caption">Dozens of browsers, but only <strong>three engines</strong>: the part that turns HTML, CSS and JavaScript into a page. Testing in Chrome, Firefox and Safari covers almost every user. Small differences between the engines are why <a href="https://caniuse.com" target="_blank" rel="noopener">caniuse.com</a> exists.</figcaption>
+        </figure>
+
         <div class="info-box tip">
           <div class="info-box-title">💡 Tip</div>
           <p>As a developer, you should test your websites in multiple browsers to ensure they work
           everywhere. Different browsers can render the same code slightly differently.</p>
+        </div>
+
+        <h3 id="rendering">How a Browser Draws a Page</h3>
+
+        <p>
+          When the files arrive, the browser still has work to do before you see anything. It turns text into a tree of
+          objects, works out the styles, calculates where every box goes, and finally paints the pixels.
+        </p>
+
+        <div class="wv wv-render" data-wv="render">
+          <div class="wv-head">
+            <div class="wv-title">🖌️ From code to pixels</div>
+            <div class="wv-toolbar">
+              <button type="button" class="wv-btn primary" data-act="play">▶ Play</button>
+              <button type="button" class="wv-btn" data-act="next">Next step</button>
+              <button type="button" class="wv-btn" data-act="reset">↺ Reset</button>
+            </div>
+          </div>
+          <div class="wv-rp">
+            <div class="wv-rp-col">
+              <div class="wv-rp-label">Code</div>
+              <div class="wv-rp-code">
+                <div class="wv-rp-file">index.html</div>
+                <span class="ln" data-l="h0">&lt;body&gt;</span>
+                <span class="ln" data-l="h1">  &lt;h1&gt;Café Luna&lt;/h1&gt;</span>
+                <span class="ln" data-l="h2">  &lt;p class="intro"&gt;Fresh coffee daily.&lt;/p&gt;</span>
+                <span class="ln" data-l="h3">  &lt;p class="secret"&gt;Staff only&lt;/p&gt;</span>
+                <span class="ln" data-l="h4">  &lt;button&gt;Order&lt;/button&gt;</span>
+                <span class="ln" data-l="h5">&lt;/body&gt;</span>
+                <div class="wv-rp-file">style.css</div>
+                <span class="ln" data-l="c1">h1 { color: brown; }</span>
+                <span class="ln" data-l="c2">.intro { font-size: 14px; }</span>
+                <span class="ln" data-l="c3">.secret { display: none; }</span>
+                <span class="ln" data-l="c4">button { background: crimson; }</span>
+                <div class="wv-rp-file">app.js</div>
+                <span class="ln" data-l="j1">button.textContent = 'Ordered ✓';</span>
+              </div>
+            </div>
+            <div class="wv-rp-col">
+              <div class="wv-rp-label">DOM tree</div>
+              <ul class="wv-rp-tree">
+                <li data-n="body"><span class="tag">body</span>
+                  <ul>
+                    <li data-n="h1"><span class="tag">h1</span> <span class="txt">"Café Luna"</span> <span class="sty">color: brown</span></li>
+                    <li data-n="intro"><span class="tag">p.intro</span> <span class="txt">"Fresh coffee daily."</span> <span class="sty">font-size: 14px</span></li>
+                    <li data-n="secret"><span class="tag">p.secret</span> <span class="txt">"Staff only"</span> <span class="sty">display: none</span></li>
+                    <li data-n="button"><span class="tag">button</span> <span class="txt">"Order"</span> <span class="sty">background: crimson</span></li>
+                  </ul>
+                </li>
+              </ul>
+            </div>
+            <div class="wv-rp-col">
+              <div class="wv-rp-label">Screen</div>
+              <div class="wv-rp-screen">
+                <div class="f f-h1" data-size="h1 · 100% × 29px">Café Luna</div>
+                <div class="f f-p" data-size="p · 100% × 19px">Fresh coffee daily.</div>
+                <div class="f f-btn" data-size="button · 72 × 30">Order</div>
+              </div>
+            </div>
+          </div>
+          <p class="wv-caption" aria-live="polite"></p>
+          <ol class="wv-steps">
+            <li>HTML → DOM tree</li>
+            <li>CSS → styles for every node (CSSOM)</li>
+            <li>Render tree: only what is visible</li>
+            <li>Layout: position and size of every box</li>
+            <li>Paint: the pixels</li>
+            <li>A change → layout and paint again</li>
+          </ol>
         </div>
 
         <h2 id="devtools">Developer Tools</h2>
@@ -240,6 +895,92 @@ button.addEventListener('click', function() {
           </tbody>
         </table>
 
+        <h3 id="devtools-practice">Practice: a Simulated DevTools</h3>
+
+        <div class="wv wv-devtools" data-wv="devtools">
+          <div class="wv-dt">
+            <div class="wv-dt-page">
+              <div class="wv-dt-site">
+                <div class="d-title" data-el="h2">Café Luna</div>
+                <p class="d-text" data-el="p">Fresh coffee every morning.</p>
+                <div class="d-img" data-el="img" role="img" aria-label="Café Luna logo (failed to load)">🖼️ logo.png<br>failed to load</div>
+                <button type="button" class="d-btn" data-el="button">Order</button>
+              </div>
+              <div class="wv-dt-overlay" hidden></div>
+            </div>
+
+            <div class="wv-dt-panel">
+              <div class="wv-dt-tabs" role="tablist" aria-label="DevTools panels">
+                <button type="button" role="tab" id="wv-tab-elements" aria-controls="wv-pane-elements" data-tab="elements" aria-selected="true">Elements</button>
+                <button type="button" role="tab" id="wv-tab-console" aria-controls="wv-pane-console" data-tab="console" aria-selected="false">Console <span aria-label="2 errors" style="color: var(--danger)">●2</span></button>
+                <button type="button" role="tab" id="wv-tab-network" aria-controls="wv-pane-network" data-tab="network" aria-selected="false">Network</button>
+                <button type="button" role="tab" id="wv-tab-sources" aria-controls="wv-pane-sources" data-tab="sources" aria-selected="false">Sources</button>
+              </div>
+
+              <div class="wv-dt-pane" data-pane="elements" role="tabpanel" id="wv-pane-elements" aria-labelledby="wv-tab-elements">
+                <div class="wv-dt-pane-bar"><button type="button" class="wv-btn" data-act="inspect" aria-pressed="false">🔍 Inspect</button><span>hover or click a line</span></div>
+                <div class="wv-dt-dom">
+                  <div class="dl">&lt;<span class="tg">body</span>&gt;</div>
+                  <button type="button" class="dl" data-sel="h2">&lt;<span class="tg">h2</span> <span class="at">class</span>=<span class="av">"d-title"</span>&gt;Café Luna&lt;/<span class="tg">h2</span>&gt;</button>
+                  <button type="button" class="dl" data-sel="p">&lt;<span class="tg">p</span> <span class="at">class</span>=<span class="av">"d-text"</span>&gt;Fresh coffee every morning.&lt;/<span class="tg">p</span>&gt;</button>
+                  <button type="button" class="dl" data-sel="img">&lt;<span class="tg">img</span> <span class="at">src</span>=<span class="av">"images/logo.png"</span> <span class="at">alt</span>=<span class="av">"Café Luna logo"</span>&gt;</button>
+                  <button type="button" class="dl" data-sel="button">&lt;<span class="tg">button</span> <span class="at">class</span>=<span class="av">"d-btn"</span>&gt;<span class="tx">Order</span>&lt;/<span class="tg">button</span>&gt;</button>
+                  <div class="dl">&lt;/<span class="tg">body</span>&gt;</div>
+                </div>
+                <div class="wv-dt-styles"><div class="st-title">Styles</div><div style="color: var(--text-muted)">Select an element to see its CSS.</div></div>
+              </div>
+
+              <div class="wv-dt-pane" data-pane="console" role="tabpanel" id="wv-pane-console" aria-labelledby="wv-tab-console" hidden>
+                <div class="wv-dt-out">
+                  <div class="cl">Page loaded in 380 ms<span class="src">app.js:1</span></div>
+                  <button type="button" class="cl err" data-explain="A file the page needs is missing: &lt;code&gt;images/logo.png&lt;/code&gt; answered &lt;strong&gt;404&lt;/strong&gt;. The Network tab shows the same request in red.">✖ GET images/logo.png 404 (Not Found)<span class="src">index.html</span></button>
+                  <button type="button" class="cl err" data-explain="The most common beginner error. &lt;code&gt;querySelector&lt;/code&gt; found nothing and returned &lt;code&gt;null&lt;/code&gt;, so &lt;code&gt;.addEventListener&lt;/code&gt; can't be called on it. Usually the selector has a typo, or the script ran before the HTML existed (fix: &lt;code&gt;defer&lt;/code&gt;, see &lt;a href='html-head-seo.html#css-js'&gt;Head, Meta &amp;amp; SEO&lt;/a&gt;). The link on the right shows the file and line.">✖ Uncaught TypeError: Cannot read properties of null (reading 'addEventListener')<span class="src">menu.js:3</span></button>
+                </div>
+                <div class="wv-dt-in"><span aria-hidden="true">›</span><input type="text" aria-label="Console: type JavaScript and press Enter" placeholder="Type JavaScript and press Enter" spellcheck="false" autocomplete="off"></div>
+                <div class="wv-dt-hints">
+                  Try:
+                  <button type="button" class="wv-chip" data-cmd="2 + 2">2 + 2</button>
+                  <button type="button" class="wv-chip" data-cmd="page.querySelector('.d-title').textContent = 'Hello, DevTools!'">change the heading</button>
+                  <button type="button" class="wv-chip" data-cmd="page.querySelectorAll('p').length">count paragraphs</button>
+                  <button type="button" class="wv-chip" data-cmd="missingVariable">an error</button>
+                </div>
+                <div class="wv-dt-hints">Here <code>page</code> is the demo page; in the real Console you use <code>document</code>.</div>
+              </div>
+
+              <div class="wv-dt-pane" data-pane="network" role="tabpanel" id="wv-pane-network" aria-labelledby="wv-tab-network" hidden>
+                <div class="wv-dt-pane-bar"><button type="button" class="wv-btn" data-act="reload">⟳ Reload</button><span class="wv-dt-summary"></span></div>
+                <div class="wv-dt-net">
+                  <table>
+                    <thead><tr><th scope="col">Name</th><th scope="col">Status</th><th scope="col">Type</th><th scope="col">Size</th><th scope="col">Time</th><th scope="col">Waterfall</th></tr></thead>
+                    <tbody></tbody>
+                  </table>
+                </div>
+                <div class="wv-dt-detail">Click a row to see its details.</div>
+              </div>
+
+              <div class="wv-dt-pane" data-pane="sources" role="tabpanel" id="wv-pane-sources" aria-labelledby="wv-tab-sources" hidden>
+                <div class="wv-dt-pane-bar"><span>📄 app.js · click line number 5 or 6</span></div>
+                <div class="wv-dt-code">
+                  <div class="sl" data-line="1"><span class="gut">1</span><code>const button = document.querySelector('.d-btn');</code></div>
+                  <div class="sl" data-line="2"><span class="gut">2</span><code>let count = 0;</code></div>
+                  <div class="sl" data-line="3"><span class="gut">3</span><code> </code></div>
+                  <div class="sl" data-line="4"><span class="gut">4</span><code>button.addEventListener('click', () =&gt; {</code></div>
+                  <div class="sl" data-line="5"><button type="button" class="gut" aria-label="Breakpoint on line 5" aria-pressed="false">5</button><code>  count = count + 1;</code></div>
+                  <div class="sl" data-line="6"><button type="button" class="gut" aria-label="Breakpoint on line 6" aria-pressed="false">6</button><code>  button.textContent = `Ordered (${count})`;</code></div>
+                  <div class="sl" data-line="7"><span class="gut">7</span><code>});</code></div>
+                </div>
+                <div class="wv-dt-debug">
+                  <span class="dbg-status"></span>
+                  <span class="dbg-scope"></span>
+                  <button type="button" class="wv-btn" data-act="step" disabled>Step ▸</button>
+                  <button type="button" class="wv-btn" data-act="resume" disabled>Resume ▶</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="wv-caption" aria-live="polite"></p>
+        </div>
+
         <div class="info-box important">
           <div class="info-box-title">⚠️ Important</div>
           <p>Get comfortable with DevTools early! Professional developers use them constantly.
@@ -254,19 +995,26 @@ button.addEventListener('click', function() {
         </p>
 
         <div class="demo-section">
-          <div class="demo-title">URL Structure</div>
-          <pre><code>https://www.example.com:443/products/shoes?color=blue&amp;size=10#reviews
-━━━━━  ━━━━━━━━━━━━━━━  ━━━  ━━━━━━━━━━━━━━━  ━━━━━━━━━━━━━━━━  ━━━━━━━
-  ↓           ↓           ↓          ↓                 ↓             ↓
-protocol    domain       port      path           query         fragment</code></pre>
-
-          <ul style="margin-top: 1rem;">
-            <li><strong>Protocol</strong>: <code>https://</code> - How to access the resource (HTTP or HTTPS)</li>
-            <li><strong>Domain</strong>: <code>www.example.com</code> - The server address</li>
-            <li><strong>Port</strong>: <code>:443</code> - Optional, defaults to 80 (HTTP) or 443 (HTTPS)</li>
-            <li><strong>Path</strong>: <code>/products/shoes</code> - Location of the resource on the server</li>
-            <li><strong>Query</strong>: <code>?color=blue&amp;size=10</code> - Additional parameters</li>
-            <li><strong>Fragment</strong>: <code>#reviews</code> - Anchor to specific page section</li>
+          <div class="wv wv-anatomy" data-wv="anatomy" data-linked="#wv-url-list">
+            <div class="wv-title">🔍 Hover or click each part of the URL</div>
+            <div class="wv-url-line" role="group" aria-label="Parts of the URL"><button type="button" class="wv-part" data-k="protocol">https://</button><button type="button" class="wv-part" data-k="domain">www.example.com</button><button type="button" class="wv-part" data-k="port">:443</button><button type="button" class="wv-part" data-k="path">/products/shoes</button><button type="button" class="wv-part" data-k="query">?color=blue&amp;size=10</button><button type="button" class="wv-part" data-k="fragment">#reviews</button></div>
+            <div class="wv-explain" aria-live="polite">Each color is one part of the address.</div>
+            <div class="wv-explain-src" hidden>
+              <div data-for="protocol">🔐 <strong>Protocol</strong>: how the browser talks to the server. <code>https</code> = HTTP + encryption (the 🔒 in the address bar). Plain <code>http://</code> travels as readable text, so avoid it.</div>
+              <div data-for="domain">🏠 <strong>Domain</strong>: which server. A human-friendly name that DNS turns into an IP address (see <a href="#dns">DNS</a> above). <code>www</code> is a subdomain.</div>
+              <div data-for="port">🚪 <strong>Port</strong>: which "door" of the server. Browsers hide it because HTTPS always uses 443 and HTTP uses 80. You will see ports in development: <code>localhost:5173</code>.</div>
+              <div data-for="path">📁 <strong>Path</strong>: which page or file on that server, like folders on your computer.</div>
+              <div data-for="query">🧾 <strong>Query</strong>: extra data as <code>name=value</code> pairs after <code>?</code>, joined with <code>&amp;</code>. Used for search, filters and sorting: the same page shows different results.</div>
+              <div data-for="fragment">🔖 <strong>Fragment</strong>: a place on the page (an element's <code>id</code>). It is never sent to the server; the browser just scrolls there.</div>
+            </div>
+          </div>
+          <ul id="wv-url-list" style="margin-top: 1rem;">
+            <li data-k="protocol"><strong>Protocol</strong>: <code>https://</code> - How to access the resource (HTTP or HTTPS)</li>
+            <li data-k="domain"><strong>Domain</strong>: <code>www.example.com</code> - The server address</li>
+            <li data-k="port"><strong>Port</strong>: <code>:443</code> - Optional, defaults to 80 (HTTP) or 443 (HTTPS)</li>
+            <li data-k="path"><strong>Path</strong>: <code>/products/shoes</code> - Location of the resource on the server</li>
+            <li data-k="query"><strong>Query</strong>: <code>?color=blue&amp;size=10</code> - Additional parameters</li>
+            <li data-k="fragment"><strong>Fragment</strong>: <code>#reviews</code> - Anchor to specific page section</li>
           </ul>
         </div>
 
@@ -295,6 +1043,32 @@ protocol    domain       port      path           query         fragment</code><
 &lt;link rel="stylesheet" href="../css/style.css"&gt;</code></pre>
         </div>
 
+        <div class="wv wv-paths" data-wv="paths" id="wv-paths-demo">
+          <div class="wv-title">🧭 Follow a path, starting from <code>pages/about.html</code></div>
+          <div class="wv-toolbar" role="group" aria-label="Choose a path">
+            <button type="button" class="wv-btn" data-path="../css/style.css" aria-pressed="false">../css/style.css</button>
+            <button type="button" class="wv-btn" data-path="../images/logo.png" aria-pressed="false">../images/logo.png</button>
+            <button type="button" class="wv-btn" data-path="../index.html" aria-pressed="false">../index.html</button>
+            <button type="button" class="wv-btn" data-path="/images/logo.png" aria-pressed="false">/images/logo.png</button>
+            <button type="button" class="wv-btn" data-path="images/logo.png" aria-pressed="false">images/logo.png ❓</button>
+          </div>
+          <div class="wv-paths-body">
+            <ul class="wv-tree">
+              <li data-node="" style="--d: 0">📁 my-website/</li>
+              <li data-node="index.html" style="--d: 1">📄 index.html</li>
+              <li data-node="pages" style="--d: 1">📁 pages/</li>
+              <li data-node="pages/about.html" style="--d: 2">📄 about.html <span class="wv-here">you are here</span></li>
+              <li data-node="css" style="--d: 1">📁 css/</li>
+              <li data-node="css/style.css" style="--d: 2">🎨 style.css</li>
+              <li data-node="images" style="--d: 1">📁 images/</li>
+              <li data-node="images/logo.png" style="--d: 2">🖼️ logo.png</li>
+            </ul>
+            <ol class="wv-path-log" aria-live="polite">
+              <li>Pick a path above. The last one has a mistake: can you guess which?</li>
+            </ol>
+          </div>
+        </div>
+
         <h3>Absolute Paths</h3>
 
         <p>Full path from the root or complete URL:</p>
@@ -320,6 +1094,25 @@ protocol    domain       port      path           query         fragment</code><
           without spaces: <code>about-us.html</code>, not <code>About Us.html</code>.</p>
         </div>
 
+        <div class="wv wv-case" data-wv="case">
+          <div class="wv-title">🔠 Same code, two computers</div>
+          <div class="wv-case-grid">
+            <div class="wv-case-box">
+              <div class="wv-case-head">💻 Your computer (Windows or macOS)</div>
+              <div class="wv-case-file">📁 images/ → <span class="fname">Logo.png</span></div>
+              <code>&lt;img src="images/logo.png"&gt;</code>
+              <div class="wv-case-result ok">✅ The image shows: upper/lower case is ignored here</div>
+            </div>
+            <div class="wv-case-box">
+              <div class="wv-case-head">🐧 Web server (Linux)</div>
+              <div class="wv-case-file">📁 images/ → <span class="fname">Logo.png</span></div>
+              <code>&lt;img src="images/logo.png"&gt;</code>
+              <div class="wv-case-result bad" data-server>❌ 404 Not Found: <code>logo.png</code> is not <code>Logo.png</code></div>
+            </div>
+          </div>
+          <button type="button" class="wv-btn" data-act="rename">Rename the file to logo.png</button>
+        </div>
+
         <h2 id="setup">Setting Up Your Tools</h2>
 
         <p>You only need two programs to start: a <strong>browser</strong> and a <strong>code editor</strong>.</p>
@@ -334,19 +1127,73 @@ protocol    domain       port      path           query         fragment</code><
           press <kbd>Tab</kbd> to get the full HTML template. <code>ul&gt;li*3</code> + <kbd>Tab</kbd> creates a list with three items.</li>
         </ol>
 
+        <div class="wv wv-live" data-wv="live">
+          <div class="wv-head">
+            <div class="wv-title">🔁 Your daily loop: edit, save, see it</div>
+            <div class="wv-toolbar">
+              <button type="button" class="wv-btn primary" data-act="play">▶ Play</button>
+              <button type="button" class="wv-btn" data-act="next">Next step</button>
+              <button type="button" class="wv-btn" data-act="reset">↺ Reset</button>
+            </div>
+          </div>
+          <div class="wv-stage">
+            <svg class="wv-lines" aria-hidden="true"><line data-line="live" x1="30%" y1="50%" x2="78%" y2="50%"/></svg>
+            <div class="wv-actor" data-actor="editor">
+              <div class="wv-box wv-ed">
+                <div class="wv-ed-tab">📄 index.html <span class="wv-ed-dot" hidden>●</span></div>
+                <div class="wv-ed-code"></div>
+                <div class="wv-key" aria-hidden="true"></div>
+              </div>
+              <span class="wv-actor-label">VS Code</span>
+            </div>
+            <div class="wv-actor" data-actor="browser">
+              <div class="wv-box wv-window">
+                <div class="wv-window-bar">
+                  <span class="wv-dots"><i></i><i></i><i></i></span>
+                  <span class="wv-urlbar"><span class="wv-url"></span></span>
+                </div>
+                <div class="wv-viewport"></div>
+              </div>
+              <span class="wv-actor-label">Browser</span>
+            </div>
+          </div>
+          <p class="wv-caption" aria-live="polite"></p>
+        </div>
+
         <h3 id="project-structure">A Typical Project Folder</h3>
 
-        <div class="code-example">
-          <pre><code class="language-text">my-website/
-├── index.html          ← the home page (always called index.html)
-├── about.html
-├── css/
-│   └── style.css
-├── js/
-│   └── script.js
-└── images/
-    ├── logo.svg
-    └── hero.jpg</code></pre>
+        <div class="wv wv-links" data-wv="links">
+          <div class="wv-title">🔗 How the files find each other: hover a highlighted line of <code>index.html</code></div>
+          <div class="wv-lk">
+            <svg class="wv-lk-wire" aria-hidden="true"><path d=""/></svg>
+            <ul class="wv-tree wv-lk-tree">
+              <li data-node="" style="--d: 0">📁 my-website/</li>
+              <li data-node="index.html" style="--d: 1">📄 index.html <span class="wv-here">home page</span></li>
+              <li data-node="about.html" style="--d: 1">📄 about.html</li>
+              <li data-node="css" style="--d: 1">📁 css/</li>
+              <li data-node="css/style.css" style="--d: 2">🎨 style.css</li>
+              <li data-node="js" style="--d: 1">📁 js/</li>
+              <li data-node="js/script.js" style="--d: 2">⚙️ script.js</li>
+              <li data-node="images" style="--d: 1">📁 images/</li>
+              <li data-node="images/logo.svg" style="--d: 2">🖼️ logo.svg</li>
+              <li data-node="images/hero.jpg" style="--d: 2">🖼️ hero.jpg</li>
+            </ul>
+            <div class="wv-lk-code" aria-label="index.html">
+              <span class="ln">&lt;!DOCTYPE html&gt;</span>
+              <span class="ln">&lt;html lang="en"&gt;</span>
+              <span class="ln">&lt;head&gt;</span>
+              <button type="button" class="ln" data-to="css/style.css" data-explain="&lt;code&gt;&amp;lt;link&amp;gt;&lt;/code&gt; loads the stylesheet. The path &lt;code&gt;css/style.css&lt;/code&gt; means: from the folder of index.html, go into &lt;code&gt;css/&lt;/code&gt; and take &lt;code&gt;style.css&lt;/code&gt;.">  &lt;link rel="stylesheet" href="<span class="p">css/style.css</span>"&gt;</button>
+              <span class="ln">&lt;/head&gt;</span>
+              <span class="ln">&lt;body&gt;</span>
+              <button type="button" class="ln" data-to="images/logo.svg" data-explain="&lt;code&gt;&amp;lt;img&amp;gt;&lt;/code&gt; loads the logo from the &lt;code&gt;images/&lt;/code&gt; folder. SVG is the best format for logos: sharp at every size.">  &lt;img src="<span class="p">images/logo.svg</span>" alt="MyShop"&gt;</button>
+              <button type="button" class="ln" data-to="about.html" data-explain="A link to another page in the &lt;strong&gt;same folder&lt;/strong&gt;: the path is just the file name.">  &lt;a href="<span class="p">about.html</span>"&gt;About us&lt;/a&gt;</button>
+              <button type="button" class="ln" data-to="images/hero.jpg" data-explain="Another image from &lt;code&gt;images/&lt;/code&gt;. Big photos like this are usually the heaviest files of a site, so compress them.">  &lt;img src="<span class="p">images/hero.jpg</span>" alt="Our shop"&gt;</button>
+              <button type="button" class="ln" data-to="js/script.js" data-explain="The JavaScript file from &lt;code&gt;js/&lt;/code&gt;, loaded with &lt;code&gt;defer&lt;/code&gt; so it runs after the HTML is ready.">  &lt;script src="<span class="p">js/script.js</span>" defer&gt;&lt;/script&gt;</button>
+              <span class="ln">&lt;/body&gt;</span>
+              <span class="ln">&lt;/html&gt;</span>
+            </div>
+          </div>
+          <div class="wv-explain" aria-live="polite">Every file is connected to <code>index.html</code> by a <strong>path</strong>. Hover a highlighted line.</div>
         </div>
 
         <p>
@@ -366,6 +1213,9 @@ protocol    domain       port      path           query         fragment</code><
           <div class="info-box-title">📚 What you learned</div>
           <ul>
             <li>How the client-server model works, including DNS</li>
+            <li>What the internet physically is (Wi-Fi, fiber, exchange points, undersea cables) and why distance costs time</li>
+            <li>That data travels in packets, and what HTTP requests and responses contain</li>
+            <li>How a browser turns code into pixels: DOM, CSSOM, layout and paint</li>
             <li>What HTTP status codes mean (200, 301, 404, 500…)</li>
             <li>The three core web technologies (HTML, CSS, JavaScript)</li>
             <li>What web browsers do and how to use DevTools</li>
@@ -390,5 +1240,6 @@ protocol    domain       port      path           query         fragment</code><
 
   <script src="assets/sidebar.js"></script>
   <script src="assets/script.js"></script>
+  <script src="assets/web-visuals.js"></script>
 </body>
 </html>
