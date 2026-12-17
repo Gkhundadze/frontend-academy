@@ -1,34 +1,7 @@
 /* ==========================================================================
-   HTML Basics: interactive illustrations (experimental).
+   HTML Basics: interactive illustrations.
    Builds on the shared styles in visuals.css. Every class starts with "wv-".
    ========================================================================== */
-
-.wv-soft { animation: wv-soft 0.35s ease-out; }
-@keyframes wv-soft { from { opacity: 0.25; transform: translateY(5px); } }
-
-.wv-hint { font-size: 0.8rem; font-weight: 600; color: var(--text-muted); }
-.wv-muted { margin: 0; color: var(--text-muted); font-size: 0.875rem; }
-
-.wv-ps-label {
-  display: block;
-  margin-bottom: 6px;
-  color: var(--text-muted);
-  font: 700 0.68rem system-ui, sans-serif;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-}
-
-.wv pre:not([class*="language-"]) {
-  margin: 0;
-  padding: 10px 12px;
-  border: 1px solid var(--border-primary);
-  border-radius: 8px;
-  background: var(--bg-secondary);
-  color: var(--text-primary);
-  font: 0.8rem/1.6 var(--font-code, ui-monospace, monospace);
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-}
 
 .wv textarea,
 .wv input[type="text"],
@@ -49,12 +22,6 @@
 .wv textarea:focus-visible,
 .wv input:focus-visible,
 .wv select:focus-visible { outline: 2px solid var(--border-focus); outline-offset: 1px; }
-
-/* A white "page" inside the widget: it always looks like a real browser page */
-.wv-paper {
-  background: #ffffff;
-  color: #1f2937;
-}
 
 /* ---------- 1. Document template ---------- */
 
@@ -246,8 +213,6 @@
 .wv-ps-stack li.empty { border-style: dashed; background: transparent; color: var(--text-muted); font-weight: 500; }
 .wv-ps-stack li.is-in { animation: wv-push 0.4s ease-out; }
 .wv-ps-stack li.is-out { animation: wv-popout 0.6s ease-in forwards; border-color: #f9a8d4; background: #fdf2f8; color: #9d174d; }
-@keyframes wv-blink { 50% { opacity: 0.25; } }
-@keyframes wv-push { from { transform: translateY(-14px); opacity: 0; } }
 @keyframes wv-popout { to { transform: translateX(40px); opacity: 0; } }
 
 .wv-ps-tree ul { margin: 0; padding-left: 16px; list-style: none; border-left: 1px dashed var(--border-secondary); }

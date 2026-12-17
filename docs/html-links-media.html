@@ -4,8 +4,26 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Links, Images &amp; Media - Frontend Course</title>
+  <meta name="description" content="Links, images, video, audio and iframes: good link text, alt text, lazy loading, captions and SVG icons, with interactive demos.">
+  <link rel="canonical" href="https://gkhundadze.github.io/frontend-academy/docs/html-links-media.html">
+  <meta name="theme-color" content="#4F46E5">
+
+  <!-- Link previews (Discord, Facebook, Slack, X…) -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Frontend Academy">
+  <meta property="og:title" content="Links, Images &amp; Media · Frontend Academy">
+  <meta property="og:description" content="Links, images, video, audio and iframes: good link text, alt text, lazy loading, captions and SVG icons, with interactive demos.">
+  <meta property="og:url" content="https://gkhundadze.github.io/frontend-academy/docs/html-links-media.html">
+  <meta property="og:image" content="https://gkhundadze.github.io/frontend-academy/docs/assets/og/html.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Frontend Academy, Part 1: HTML">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
   <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-okaidia.min.css" rel="stylesheet" />
   <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/visuals.css">
+  <link rel="stylesheet" href="assets/media-visuals.css">
   <link rel="icon" href="../favicon.ico">
 </head>
 <body>
@@ -32,6 +50,25 @@
           to go to. The text between the tags is what the user clicks.
         </p>
 
+        <div class="wv wv-link" data-wv="anatomy">
+          <div class="wv-title">🔬 Anatomy of a link: hover each part</div>
+          <div class="wv-code-line">
+            <span class="wv-grp outer" data-label="opening tag"><button type="button" class="wv-part" data-k="tag">&lt;a</button><span class="wv-grp g-attr" data-label="where to"><button type="button" class="wv-part" data-k="attr">&nbsp;href</button><button type="button" class="wv-part" data-k="value">="https://github.com"</button></span><span class="wv-grp g-tab" data-label="new tab"><button type="button" class="wv-part" data-k="target">&nbsp;target</button><button type="button" class="wv-part" data-k="tval">="_blank"</button></span><span class="wv-grp g-rel" data-label="relation"><button type="button" class="wv-part" data-k="rel">&nbsp;rel</button><button type="button" class="wv-part" data-k="rval">="noopener"</button></span><button type="button" class="wv-part" data-k="tag">&gt;</button></span><span class="wv-grp g-content" data-label="link text"><button type="button" class="wv-part" data-k="content">GitHub</button></span><span class="wv-grp g-close" data-label="closing tag"><button type="button" class="wv-part" data-k="close">&lt;/a&gt;</button></span>
+          </div>
+          <div class="wv-explain" aria-live="polite">Only <code>href</code> is needed for a working link. The other attributes change <em>how</em> it opens.</div>
+          <div class="wv-explain-src" hidden>
+            <div data-for="tag"><code>&lt;a&gt;</code> stands for <strong>anchor</strong>. It is an inline element: it sits inside a sentence, like a word.</div>
+            <div data-for="attr"><code>href</code> = "hypertext reference": <strong>where the link goes</strong>. Without it, <code>&lt;a&gt;</code> is not a link at all: it can't be focused with the keyboard.</div>
+            <div data-for="value">The address: a full URL (another site), a relative path (<code>about.html</code>), a part of the page (<code>#faq</code>), <code>mailto:</code> or <code>tel:</code>. Try them all in the next demo.</div>
+            <div data-for="target"><code>target</code> says <strong>where to open</strong> the page. Without it: in the same tab (the default, and usually the best).</div>
+            <div data-for="tval"><code>_blank</code> = a new tab. Use it sparingly, and tell the user it opens a new tab.</div>
+            <div data-for="rel"><code>rel</code> describes the <strong>relationship</strong> to the linked page.</div>
+            <div data-for="rval"><code>noopener</code>: the new tab gets no access to your page. See "tabnabbing" below to understand why.</div>
+            <div data-for="content">The <strong>link text</strong>: what the user clicks and what a screen reader reads. It should say where the link goes.</div>
+            <div data-for="close">The closing tag. Everything between the tags is clickable, even an image.</div>
+          </div>
+        </div>
+
         <div class="code-example">
           <pre><code class="language-html">&lt;!-- To another page in your project (relative path) --&gt;
 &lt;a href="about.html"&gt;About us&lt;/a&gt;
@@ -42,6 +79,31 @@
 &lt;!-- Email and phone: open the mail app / the dialer on phones --&gt;
 &lt;p&gt;&lt;a href="mailto:hello@example.com?subject=Question"&gt;Email us&lt;/a&gt;&lt;/p&gt;
 &lt;p&gt;&lt;a href="tel:+995555123456"&gt;+995 555 12 34 56&lt;/a&gt;&lt;/p&gt;</code></pre>
+        </div>
+
+        <div class="wv wv-hrefs" data-wv="hrefs">
+          <div class="wv-title">🧭 Where does a link take you? Click a link on index.html</div>
+          <div class="wv-hr-grid">
+            <div class="wv-hr-links" role="group" aria-label="Links to try">
+              <button type="button" class="wv-hr-link" data-href="rel"><code>href="about.html"</code><span>About us</span></button>
+              <button type="button" class="wv-hr-link" data-href="abs"><code>href="https://developer.mozilla.org/"</code><span>MDN Web Docs</span></button>
+              <button type="button" class="wv-hr-link" data-href="frag"><code>href="#pricing"</code><span>Pricing</span></button>
+              <button type="button" class="wv-hr-link" data-href="mail"><code>href="mailto:hello@example.com?subject=Question"</code><span>Email us</span></button>
+              <button type="button" class="wv-hr-link" data-href="tel"><code>href="tel:+995555123456"</code><span>+995 555 12 34 56</span></button>
+              <button type="button" class="wv-hr-link" data-href="dl"><code>href="files/price-list.pdf" download</code><span>Download the price list</span></button>
+            </div>
+            <div class="wv-hr-out">
+              <div class="wv-hr-win">
+                <div class="wv-window-bar"><span class="wv-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="wv-urlbar"></span></div>
+                <div class="wv-hr-load" aria-hidden="true"></div>
+                <div class="wv-hr-view"><div class="wv-hr-page"></div></div>
+                <div class="wv-hr-app"></div>
+              </div>
+              <span class="wv-ps-label">Network</span>
+              <ul class="wv-hr-net"></ul>
+            </div>
+          </div>
+          <p class="wv-caption" aria-live="polite">Each link is clicked on <code>index.html</code>. Watch the address bar and the network: which links ask a server for something?</p>
         </div>
 
         <p>How relative and absolute paths work is explained in <a href="web-fundamentals.html">Web Fundamentals → File Paths</a>.</p>
@@ -74,6 +136,29 @@
           <code>scroll-margin-top</code> in CSS stops a <a href="css-positioning.html#fixed">fixed header</a> from covering the target.
         </p>
 
+        <div class="wv wv-frag" data-wv="fragment">
+          <div class="wv-head">
+            <div class="wv-title">⚓ Click the links inside the page</div>
+            <div class="wv-toolbar">
+              <label class="wv-check"><input type="checkbox" data-opt="smooth" checked> smooth scrolling</label>
+              <label class="wv-check"><input type="checkbox" data-opt="header"> fixed header</label>
+              <label class="wv-check"><input type="checkbox" data-opt="margin"> <code>scroll-margin-top</code></label>
+            </div>
+          </div>
+          <div class="wv-fr-grid">
+            <div class="wv-fr-win">
+              <div class="wv-window-bar"><span class="wv-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="wv-urlbar">https://tbilisi-tours.ge/</span></div>
+              <div class="wv-fr-view"></div>
+            </div>
+            <div>
+              <span class="wv-ps-label">The CSS</span>
+              <pre class="wv-fr-css"></pre>
+              <p class="wv-muted wv-fr-tip">Switch on <strong>fixed header</strong>, click <em>Pricing</em>, then add <code>scroll-margin-top</code>.</p>
+            </div>
+          </div>
+          <p class="wv-caption" aria-live="polite">Click <em>Intro</em>, <em>Pricing</em> or <em>FAQ</em> in the small page.</p>
+        </div>
+
         <h3 id="new-tab">Opening in a new tab: <code>target="_blank"</code></h3>
 
         <div class="code-example">
@@ -90,6 +175,30 @@
           button. It makes sense for external links in the middle of a task (e.g. "terms" while filling in a form). Tell the user
           it opens in a new tab.</li>
         </ul>
+
+        <div class="wv wv-tabnab" data-wv="tabnab">
+          <div class="wv-head">
+            <div class="wv-title">🎣 Why <code>rel="noopener"</code>: tabnabbing, step by step</div>
+            <label class="wv-check"><input type="checkbox" data-opt="noopener"> add <code>rel="noopener"</code></label>
+          </div>
+          <div class="wv-toolbar">
+            <button type="button" class="wv-btn primary" data-act="play">▶ Play</button>
+            <button type="button" class="wv-btn" data-act="next">Next step</button>
+            <button type="button" class="wv-btn" data-act="reset">↺ Reset</button>
+          </div>
+          <pre class="wv-tn-code"></pre>
+          <div class="wv-stage wv-tn-stage">
+            <div class="wv-actor wv-tn-a" data-actor="a"><div class="wv-box wv-tn-win"></div><span class="wv-actor-label">Tab 1: your shop</span></div>
+            <div class="wv-actor wv-tn-b" data-actor="b"><div class="wv-box wv-tn-win"></div><span class="wv-actor-label">Tab 2: opened by the link</span></div>
+          </div>
+          <ol class="wv-steps">
+            <li>You click a link with <code>target="_blank"</code></li>
+            <li>The page opens in a new tab</li>
+            <li>The new page runs a script that uses <code>window.opener</code></li>
+            <li>You go back to your first tab</li>
+          </ol>
+          <p class="wv-caption" aria-live="polite"></p>
+        </div>
 
         <h3 id="download">Download links</h3>
 
@@ -115,11 +224,43 @@
 &lt;a href="/menu.pdf"&gt;Lunch menu (PDF, 1 MB)&lt;/a&gt;</code></pre>
         </div>
 
+        <div class="wv wv-linklist" data-wv="linklist">
+          <div class="wv-head">
+            <div class="wv-title">🔊 Links out of context: how a screen reader user browses</div>
+            <div class="wv-toolbar" role="group" aria-label="Choose the link texts">
+              <button type="button" class="wv-btn" data-version="bad" aria-pressed="true">❌ "Click here"</button>
+              <button type="button" class="wv-btn" data-version="good" aria-pressed="false">✅ Descriptive</button>
+            </div>
+          </div>
+          <div class="wv-ll-grid">
+            <div class="wv-ll-page" aria-label="A café page (picture)"></div>
+            <div>
+              <button type="button" class="wv-btn primary" data-act="list">🔊 List all links (Insert + F7)</button>
+              <ol class="wv-ll-list" aria-live="polite"></ol>
+              <p class="wv-ll-verdict" aria-live="polite"></p>
+            </div>
+          </div>
+        </div>
+
         <div class="info-box important">
           <div class="info-box-title">⚠️ Link or button?</div>
           <p><strong>Goes somewhere</strong> (another page, a part of the page, a file) → <code>&lt;a href&gt;</code>.
           <strong>Does something</strong> (submit, open a menu, add to cart) → <code>&lt;button&gt;</code>.
           A link without <code>href</code>, or a <code>&lt;div&gt;</code> with a click handler, can't be reached with the keyboard.</p>
+        </div>
+
+        <div class="wv wv-focus" data-wv="focus">
+          <div class="wv-head">
+            <div class="wv-title">⌨️ Use it without a mouse: which of these can you reach?</div>
+            <div class="wv-toolbar" role="group" aria-label="Keyboard keys">
+              <button type="button" class="wv-btn primary" data-key="tab">⇥ Tab</button>
+              <button type="button" class="wv-btn" data-key="shift">⇧ Shift + Tab</button>
+              <button type="button" class="wv-btn" data-key="enter">⏎ Enter</button>
+              <button type="button" class="wv-btn" data-key="space">␣ Space</button>
+            </div>
+          </div>
+          <div class="wv-fc-row"><span class="wv-fc-ring" aria-hidden="true"></span></div>
+          <ul class="wv-fc-log" aria-live="polite"></ul>
         </div>
 
         <!-- ========================= IMAGES ========================= -->
@@ -154,6 +295,50 @@
           <code>img { max-width: 100%; height: auto; }</code>. The aspect ratio stays correct and no space jumps.</p>
         </div>
 
+        <div class="wv wv-cls" data-wv="cls">
+          <div class="wv-head">
+            <div class="wv-title">📐 Why <code>width</code> and <code>height</code>: the jumping page</div>
+            <div class="wv-toolbar">
+              <label class="wv-check"><input type="checkbox" data-opt="dims"> <code>width</code> and <code>height</code> on the image</label>
+              <button type="button" class="wv-btn primary" data-act="reload">↻ Reload the page</button>
+            </div>
+          </div>
+          <div class="wv-cls-grid">
+            <div class="wv-cls-win">
+              <div class="wv-window-bar"><span class="wv-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="wv-urlbar">hike.ge/kazbegi</span></div>
+              <div class="wv-cls-page"></div>
+            </div>
+            <div class="wv-cls-side">
+              <pre class="wv-cls-code"></pre>
+              <div class="wv-cls-meter"></div>
+            </div>
+          </div>
+          <p class="wv-caption" aria-live="polite"></p>
+        </div>
+
+        <div class="wv wv-lazy" data-wv="lazy">
+          <div class="wv-head">
+            <div class="wv-title">💤 <code>loading="lazy"</code>: scroll the page and watch the network</div>
+            <div class="wv-toolbar">
+              <label class="wv-check"><input type="checkbox" data-opt="lazy" checked> <code>loading="lazy"</code> on the photos</label>
+              <label class="wv-check"><input type="checkbox" data-opt="hero"> also on the hero image (a mistake)</label>
+              <button type="button" class="wv-btn" data-act="reload">↻ Reload</button>
+            </div>
+          </div>
+          <div class="wv-lz-grid">
+            <div class="wv-lz-win">
+              <div class="wv-window-bar"><span class="wv-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="wv-urlbar">travel.ge/svaneti</span></div>
+              <div class="wv-lz-view" tabindex="0" aria-label="A long page with photos: scroll it"></div>
+            </div>
+            <div class="wv-lz-net">
+              <span class="wv-ps-label">Network (like DevTools)</span>
+              <ol class="wv-lz-log"></ol>
+              <div class="wv-lz-total" aria-live="polite"></div>
+            </div>
+          </div>
+          <p class="wv-caption">Scroll inside the page. With <code>lazy</code> a photo is requested only when it comes close to the screen; without it, all eight load at once, even the ones nobody scrolls to.</p>
+        </div>
+
         <h3 id="alt-text">Writing good alt text</h3>
 
         <table>
@@ -179,6 +364,30 @@
 &lt;img src="missing-photo.jpg" width="300" height="120"&gt;</code></pre>
         </div>
 
+        <div class="wv wv-alt" data-wv="alt">
+          <div class="wv-head">
+            <div class="wv-title">🗣️ Choose the alt text and hear what a screen reader says</div>
+            <div class="wv-toolbar" role="group" aria-label="Choose an image">
+              <button type="button" class="wv-btn" data-case="photo" aria-pressed="true">📷 Photo</button>
+              <button type="button" class="wv-btn" data-case="logo" aria-pressed="false">🔗 Logo link</button>
+              <button type="button" class="wv-btn" data-case="deco" aria-pressed="false">〰️ Decoration</button>
+              <button type="button" class="wv-btn" data-case="chart" aria-pressed="false">📊 Chart</button>
+            </div>
+          </div>
+          <div class="wv-alt-grid">
+            <div>
+              <div class="wv-alt-ctx"></div>
+              <label class="wv-check wv-alt-break"><input type="checkbox" data-act="broken"> 💥 the image fails to load</label>
+            </div>
+            <div>
+              <div class="wv-alt-choices" role="group" aria-label="alt text options"></div>
+              <pre class="wv-alt-code"></pre>
+              <p class="wv-sr" aria-live="polite"></p>
+              <p class="wv-alt-verdict"></p>
+            </div>
+          </div>
+        </div>
+
         <h3 id="formats">Image formats</h3>
 
         <table>
@@ -199,6 +408,32 @@
           <code>&lt;picture&gt;</code>) is covered in <a href="responsive-images.html">Responsive Images</a>. Images with a caption
           use <code>&lt;figure&gt;</code> and <code>&lt;figcaption&gt;</code> (see <a href="semantic-html.html">Semantic HTML</a>).
         </p>
+
+        <div class="wv wv-formats" data-wv="formats">
+          <div class="wv-head">
+            <div class="wv-title">🗜️ The same picture in different formats</div>
+            <div class="wv-toolbar" role="group" aria-label="Choose a kind of image">
+              <button type="button" class="wv-btn" data-kind="photo" aria-pressed="true">📷 Photo</button>
+              <button type="button" class="wv-btn" data-kind="logo" aria-pressed="false">🏷️ Logo</button>
+              <button type="button" class="wv-btn" data-kind="anim" aria-pressed="false">🎞️ Animation</button>
+            </div>
+          </div>
+          <div class="wv-fm-grid">
+            <div>
+              <span class="wv-ps-label">File size (typical values, rounded)</span>
+              <div class="wv-fm-bars"></div>
+              <p class="wv-fm-note"></p>
+            </div>
+            <div>
+              <span class="wv-ps-label">Zoom in: pixels vs shapes</span>
+              <div class="wv-fm-zoom">
+                <figure><div class="wv-fm-box"><canvas width="24" height="24" role="img" aria-label="The heart icon as 24 by 24 pixels"></canvas></div><figcaption>PNG, 24 × 24 pixels</figcaption></figure>
+                <figure><div class="wv-fm-box"><svg class="wv-fm-vector" viewBox="0 0 24 24" aria-hidden="true"><path fill="#e11d48" d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6c-2.5 4.5-9.5 9-9.5 9z"/></svg></div><figcaption>SVG, one path</figcaption></figure>
+              </div>
+              <label class="wv-select">Zoom <input type="range" min="1" max="8" step="1" value="3" data-act="zoom"> <output data-out="zoom">3×</output></label>
+            </div>
+          </div>
+        </div>
 
         <!-- ========================= VIDEO ========================= -->
         <h2 id="video">Video</h2>
@@ -231,6 +466,51 @@
           </tbody>
         </table>
 
+        <div class="wv wv-video" data-wv="video">
+          <div class="wv-title">🎬 Switch the attributes on and off</div>
+          <div class="wv-toolbar" role="group" aria-label="Video attributes">
+            <label class="wv-check"><input type="checkbox" data-opt="controls" checked> controls</label>
+            <label class="wv-check"><input type="checkbox" data-opt="poster" checked> poster</label>
+            <label class="wv-check"><input type="checkbox" data-opt="autoplay"> autoplay</label>
+            <label class="wv-check"><input type="checkbox" data-opt="muted"> muted</label>
+            <label class="wv-check"><input type="checkbox" data-opt="loop"> loop</label>
+            <label class="wv-check"><input type="checkbox" data-opt="playsinline"> playsinline</label>
+            <label class="wv-select">preload
+              <select data-opt="preload">
+                <option value="none">none</option>
+                <option value="metadata" selected>metadata</option>
+                <option value="auto">auto</option>
+              </select>
+            </label>
+            <button type="button" class="wv-btn" data-act="reload">↻ Load the page again</button>
+          </div>
+          <div class="wv-vd-grid">
+            <div class="wv-vd-screen">
+              <svg class="wv-vd-scene" viewBox="0 0 320 180" aria-hidden="true">
+                <rect width="320" height="180" fill="#fde68a"/>
+                <circle class="wv-vd-sun" cx="30" cy="110" r="18" fill="#f97316"/>
+                <g class="wv-vd-cloud" fill="#ffffff" opacity="0.9"><ellipse cx="80" cy="40" rx="26" ry="10"/><ellipse cx="96" cy="33" rx="16" ry="10"/><ellipse cx="220" cy="60" rx="22" ry="8"/></g>
+                <path d="M0 140 L70 95 L130 130 L200 85 L270 125 L320 105 V180 H0Z" fill="#b45309"/>
+                <path d="M0 160 Q90 130 170 155 T320 150 V180 H0Z" fill="#78350f"/>
+              </svg>
+              <img class="wv-vd-poster" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 180'%3E%3Crect width='320' height='180' fill='%231e1b4b'/%3E%3Ctext x='160' y='62' font-family='system-ui,sans-serif' font-size='22' font-weight='800' fill='%23fde68a' text-anchor='middle'%3ESunrise in Kakheti%3C/text%3E%3C/svg%3E" alt="">
+              <div class="wv-vd-black"></div>
+              <button type="button" class="wv-vd-big" aria-label="Play">▶</button>
+              <div class="wv-vd-toast" aria-live="polite"></div>
+              <div class="wv-vd-controls">
+                <button type="button" data-c="play" aria-label="Play">▶</button>
+                <span class="wv-vd-track"><i></i></span>
+                <span class="wv-vd-time">0:00 / 0:08</span>
+                <button type="button" data-c="mute" aria-label="Mute">🔊</button>
+              </div>
+            </div>
+            <div>
+              <pre class="wv-vd-code"></pre>
+              <ul class="wv-vd-notes"></ul>
+            </div>
+          </div>
+        </div>
+
         <h3 id="captions">Captions and subtitles</h3>
 
         <div class="code-example">
@@ -244,6 +524,45 @@
           A <code>.vtt</code> (WebVTT) file is plain text with time codes and lines. Captions are essential for deaf users and
           useful for everyone watching without sound.
         </p>
+
+        <div class="wv wv-vtt" data-wv="vtt">
+          <div class="wv-head">
+            <div class="wv-title">💬 Captions come from a .vtt file</div>
+            <div class="wv-toolbar" role="group" aria-label="Choose a text track">
+              <button type="button" class="wv-btn" data-track="off" aria-pressed="false">Off</button>
+              <button type="button" class="wv-btn" data-track="en" aria-pressed="true">English (captions)</button>
+              <button type="button" class="wv-btn" data-track="ka" aria-pressed="false">ქართული (subtitles)</button>
+            </div>
+          </div>
+          <div class="wv-vt-grid">
+            <div>
+              <div class="wv-vt-screen">
+                <svg viewBox="0 0 320 180" aria-hidden="true">
+                  <rect width="320" height="180" fill="#e0e7ff"/>
+                  <rect x="20" y="24" width="110" height="70" rx="6" fill="#ffffff" stroke="#c7d2fe"/>
+                  <path d="M34 44h70M34 58h50M34 72h60" stroke="#a5b4fc" stroke-width="5" stroke-linecap="round"/>
+                  <path d="M170 180 Q215 110 260 180Z" fill="#4f46e5"/>
+                  <circle cx="215" cy="92" r="30" fill="#f5d0a9"/>
+                  <path d="M185 88 Q215 50 245 88 Q240 66 215 64 Q190 66 185 88Z" fill="#422006"/>
+                  <circle cx="204" cy="90" r="3" fill="#1f2937"/><circle cx="226" cy="90" r="3" fill="#1f2937"/>
+                  <ellipse class="wv-vt-mouth" cx="215" cy="106" rx="7" ry="1.5" fill="#9f1239"/>
+                  <g class="wv-vt-notes-fx" fill="#4f46e5" font-size="20" font-family="system-ui,sans-serif"><text x="270" y="70">♪</text><text x="150" y="60">♫</text><text x="285" y="120">♪</text></g>
+                </svg>
+                <div class="wv-vt-cc" hidden></div>
+              </div>
+              <div class="wv-vt-controls">
+                <button type="button" class="wv-btn primary" data-act="play">▶ Play</button>
+                <input type="range" min="0" max="14" step="0.1" value="0" aria-label="Video time">
+                <span class="wv-vt-time">0:00 / 0:14</span>
+              </div>
+            </div>
+            <div>
+              <span class="wv-ps-label wv-vt-label"></span>
+              <pre class="wv-vt-file"></pre>
+            </div>
+          </div>
+          <p class="wv-caption" aria-live="polite"></p>
+        </div>
 
         <h2 id="audio">Audio</h2>
 
@@ -293,6 +612,45 @@
 &gt;&lt;/iframe&gt;</code></pre>
         </div>
 
+        <div class="wv wv-iframe" data-wv="iframe">
+          <div class="wv-head">
+            <div class="wv-title">🪟 A page inside your page</div>
+            <div class="wv-toolbar" role="group" aria-label="Choose what to embed">
+              <button type="button" class="wv-btn" data-embed="map" aria-pressed="true">🗺️ Map</button>
+              <button type="button" class="wv-btn" data-embed="video" aria-pressed="false">▶️ Video</button>
+              <button type="button" class="wv-btn" data-embed="bank" aria-pressed="false">🏦 A bank</button>
+              <button type="button" class="wv-btn" data-embed="ad" aria-pressed="false">🧩 Unknown widget</button>
+            </div>
+          </div>
+          <div class="wv-toolbar">
+            <label class="wv-check"><input type="checkbox" data-opt="title" checked> <code>title</code></label>
+            <label class="wv-check"><input type="checkbox" data-opt="sandbox"> <code>sandbox</code></label>
+          </div>
+          <div class="wv-if-grid">
+            <div class="wv-if-win">
+              <div class="wv-window-bar"><span class="wv-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="wv-urlbar">https://my-site.ge/contact</span></div>
+              <div class="wv-if-page">
+                <div class="wv-if-h">Contact us</div>
+                <div class="wv-ph" aria-hidden="true"><i></i><i class="s"></i></div>
+                <div class="wv-if-frame">
+                  <div class="wv-if-tag">&lt;iframe&gt; <span class="wv-if-host-url"></span></div>
+                  <div class="wv-if-inner"></div>
+                </div>
+                <div class="wv-if-alert" role="alertdialog" aria-label="A pop-up from the embedded page" hidden>
+                  <div class="from">free-widgets.example says</div>
+                  <div>🎉 You won an iPhone! Click OK to claim it.</div>
+                  <button type="button" class="wv-btn primary">OK</button>
+                </div>
+              </div>
+            </div>
+            <div>
+              <pre class="wv-if-code"></pre>
+              <p class="wv-sr" aria-live="polite"></p>
+              <ul class="wv-if-log"></ul>
+            </div>
+          </div>
+        </div>
+
         <ul>
           <li><strong><code>title</code> is required for accessibility:</strong> screen readers announce it, so describe the content.</li>
           <li><code>loading="lazy"</code> works on iframes too, and embeds are heavy: use it for everything below the top of the page.</li>
@@ -301,6 +659,19 @@
           <li><code>sandbox</code> restricts what an untrusted embedded page may do (scripts, forms, pop-ups).</li>
           <li>Many sites forbid being embedded (banks, Google Search…) and show an empty frame. That's their choice, not a bug in your code.</li>
         </ul>
+
+        <div class="wv wv-ratio" data-wv="ratio">
+          <div class="wv-head">
+            <div class="wv-title">📺 A responsive video embed: drag the width</div>
+            <label class="wv-check"><input type="checkbox" data-opt="ratio" checked> <code>aspect-ratio: 16 / 9</code></label>
+          </div>
+          <label class="wv-select">Screen width <input type="range" min="30" max="100" value="100" data-act="width"> <output data-out="width">100%</output></label>
+          <div class="wv-ra-grid">
+            <div class="wv-ra-stage"><div class="wv-ra-box"><div class="wv-ra-frame"><img alt="" width="480" height="270"><span class="wv-ra-play" aria-hidden="true">▶</span></div></div></div>
+            <pre class="wv-ra-code"></pre>
+          </div>
+          <p class="wv-caption" aria-live="polite"></p>
+        </div>
 
         <!-- ========================= SVG ========================= -->
         <h2 id="svg">Inline SVG Icons</h2>
@@ -336,6 +707,45 @@
           An icon-only button needs a label instead: <code>&lt;button aria-label="Delete"&gt;</code> (see
           <a href="accessibility.html">Web Accessibility</a>).
         </p>
+
+        <div class="wv wv-svg" data-wv="svg">
+          <div class="wv-head">
+            <div class="wv-title">✒️ Inside an SVG icon</div>
+            <div class="wv-toolbar">
+              <button type="button" class="wv-btn primary" data-act="draw">✏️ Draw the path</button>
+              <label class="wv-check"><input type="checkbox" data-opt="grid" checked> show the viewBox grid</label>
+            </div>
+          </div>
+          <div class="wv-sv-grid">
+            <div class="wv-sv-left">
+              <svg class="wv-sv-big" viewBox="-2.5 -2 28 28" role="img" aria-label="The heart icon on a 24 by 24 grid">
+                <g class="grid"></g>
+                <path class="heart" d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6c-2.5 4.5-9.5 9-9.5 9z"/>
+              </svg>
+              <div class="wv-sv-xy" aria-hidden="true">Hover the grid</div>
+              <p class="wv-muted"><code>viewBox="0 0 24 24"</code> is the icon's own coordinate system. The path is drawn in it, so the icon stays sharp at any size.</p>
+            </div>
+            <div>
+              <div class="wv-sv-demo">
+                <button type="button" class="wv-sv-btn"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6c-2.5 4.5-9.5 9-9.5 9z"/></svg><span class="label">Like</span></button>
+              </div>
+              <div class="wv-sv-ctrls">
+                <label class="wv-select">Size <input type="range" min="12" max="64" value="18" data-act="size"> <output data-out="size">18px</output></label>
+                <div class="wv-toolbar" role="group" aria-label="Text color of the button">
+                  <span class="wv-hint">color:</span>
+                  <button type="button" class="wv-sv-swatch" data-color="#e11d48" aria-pressed="true" aria-label="Red" style="--sw:#e11d48"></button>
+                  <button type="button" class="wv-sv-swatch" data-color="#4f46e5" aria-pressed="false" aria-label="Indigo" style="--sw:#4f46e5"></button>
+                  <button type="button" class="wv-sv-swatch" data-color="#059669" aria-pressed="false" aria-label="Green" style="--sw:#059669"></button>
+                  <button type="button" class="wv-sv-swatch" data-color="#d97706" aria-pressed="false" aria-label="Amber" style="--sw:#d97706"></button>
+                </div>
+                <label class="wv-check"><input type="checkbox" data-opt="only"> icon only (no text)</label>
+                <label class="wv-check"><input type="checkbox" data-opt="label" disabled> <code>aria-label="Like"</code></label>
+              </div>
+              <pre class="wv-sv-code"></pre>
+              <p class="wv-sr" aria-live="polite"></p>
+            </div>
+          </div>
+        </div>
 
         <h2>Common Mistakes</h2>
         <ul>
@@ -385,5 +795,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-css.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
   <script src="assets/script.js"></script>
+  <script src="assets/visuals.js"></script>
+  <script src="assets/media-visuals.js"></script>
 </body>
 </html>

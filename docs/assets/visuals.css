@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Shared styles for the interactive illustrations (experimental).
+   Shared styles for the interactive illustrations.
    Every class starts with "wv-" so nothing leaks into the lesson styles.
    Colors come from the design tokens in style.css, so light and dark
    themes both work. Page-specific widgets live in their own CSS file.
@@ -356,6 +356,62 @@ li[data-k].is-lit { background: var(--primary-subtle); }
 }
 
 .wv-lock { margin-right: 2px; }
+
+/* ---------- Speed slider ---------- */
+
+.wv-speed {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+  padding: 2px 8px;
+  border: 1px solid var(--border-primary);
+  border-radius: 999px;
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+.wv-speed input { width: 84px; margin: 0; accent-color: var(--primary); cursor: pointer; }
+.wv-speed output { min-width: 3.2em; color: var(--text-primary); font-weight: 700; font-variant-numeric: tabular-nums; text-align: right; }
+.wv-head > .wv-speed { margin-left: 0; }
+
+/* ---------- Small shared pieces ---------- */
+
+.wv-soft { animation: wv-soft 0.35s ease-out; }
+@keyframes wv-soft { from { opacity: 0.25; transform: translateY(5px); } }
+@keyframes wv-blink { 50% { opacity: 0.25; } }
+@keyframes wv-push { from { transform: translateY(-14px); opacity: 0; } }
+
+.wv-hint { font-size: 0.8rem; font-weight: 600; color: var(--text-muted); }
+.wv-muted { margin: 0; color: var(--text-muted); font-size: 0.875rem; }
+
+.wv-ps-label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--text-muted);
+  font: 700 0.68rem system-ui, sans-serif;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.wv pre:not([class*="language-"]) {
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--border-primary);
+  border-radius: 8px;
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  font: 0.8rem/1.6 var(--font-code, ui-monospace, monospace);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* A white "page" inside the widget: it always looks like a real browser page */
+.wv-paper {
+  background: #ffffff;
+  color: #1f2937;
+}
 
 /* ---------- Small screens ---------- */
 
