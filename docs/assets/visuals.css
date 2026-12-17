@@ -1,0 +1,381 @@
+/* ==========================================================================
+   Shared styles for the interactive illustrations (experimental).
+   Every class starts with "wv-" so nothing leaks into the lesson styles.
+   Colors come from the design tokens in style.css, so light and dark
+   themes both work. Page-specific widgets live in their own CSS file.
+   ========================================================================== */
+
+.wv {
+  margin: 1.5rem 0;
+  padding: 16px;
+  border: 1px solid var(--border-primary);
+  border-radius: 14px;
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.wv-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-bottom: 12px;
+}
+
+.wv-title {
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.wv > .wv-title { margin-bottom: 10px; }
+
+/* [hidden] must win over the display of the widget's own classes */
+.wv [hidden] { display: none !important; }
+
+.wv-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.wv > .wv-toolbar { margin-bottom: 12px; }
+
+.wv-btn {
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  padding: 6px 12px;
+  border: 1px solid var(--primary-border);
+  border-radius: 8px;
+  background: var(--primary-subtle);
+  color: var(--primary);
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s, opacity 0.15s;
+}
+
+.wv-btn:hover:not(:disabled) { background: var(--bg-active); }
+.wv-btn:focus-visible { outline: 2px solid var(--border-focus); outline-offset: 2px; }
+.wv-btn:disabled { opacity: 0.45; cursor: default; }
+
+.wv-btn.primary,
+.wv-btn[aria-pressed="true"] {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--text-inverse);
+}
+
+.wv-btn.primary:hover:not(:disabled),
+.wv-btn[aria-pressed="true"]:hover:not(:disabled) { background: var(--primary-hover); }
+
+.wv-select {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+}
+
+.wv-select select {
+  font: inherit;
+  padding: 5px 8px;
+  border: 1px solid var(--border-secondary);
+  border-radius: 8px;
+  background: var(--bg-surface);
+  color: var(--text-primary);
+}
+
+.wv-caption {
+  margin: 12px 0 0;
+  min-height: 3em;
+  font-size: 0.925rem;
+  color: var(--text-secondary);
+}
+
+/* ---------- Stage: a dotted "network" background with actors on it ---------- */
+
+.wv-stage {
+  position: relative;
+  height: 320px;
+  border-radius: 10px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 1px 1px, var(--border-secondary) 1px, transparent 0) 0 0 / 18px 18px,
+    var(--bg-secondary);
+}
+
+.wv-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.wv-lines line {
+  stroke: var(--border-secondary);
+  stroke-width: 2;
+  stroke-dasharray: 6 6;
+  transition: stroke 0.3s;
+}
+
+.wv-lines line.active {
+  stroke: var(--primary);
+  animation: wv-dash 0.6s linear infinite;
+}
+
+@keyframes wv-dash { to { stroke-dashoffset: -12; } }
+
+.wv-actor {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.wv-box {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 8px;
+  border: 1px solid var(--border-secondary);
+  border-radius: 10px;
+  background: var(--bg-elevated);
+  transition: box-shadow 0.3s, transform 0.3s;
+}
+
+.wv-actor.is-active .wv-box { box-shadow: 0 0 0 3px var(--primary-border), var(--shadow-md); }
+
+.wv-actor-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: center;
+  color: var(--text-secondary);
+}
+
+/* A message travelling between two actors */
+.wv-packet {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 5;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--primary);
+  color: var(--text-inverse);
+  font: 600 0.72rem/1.4 ui-monospace, SFMono-Regular, Consolas, monospace;
+  white-space: nowrap;
+  box-shadow: var(--shadow-md);
+  pointer-events: none;
+}
+
+.wv-packet.ok   { background: var(--success); }
+.wv-packet.info { background: var(--accent); color: #0f172a; }
+.wv-packet.warn { background: var(--warning); color: #0f172a; }
+.wv-packet.err  { background: var(--danger); }
+
+@keyframes wv-pop {
+  50% { transform: scale(1.25); }
+}
+
+/* Steps list under an animation: the current step is highlighted */
+.wv-steps { margin-top: 12px; }
+.wv-steps li { padding: 2px 6px; border-radius: 6px; transition: background-color 0.3s, color 0.3s; }
+.wv-steps li.is-current { background: var(--primary-subtle); color: var(--text-primary); }
+.wv-steps li.is-done { color: var(--text-muted); }
+
+@keyframes wv-row { from { background: var(--primary-subtle); } }
+
+.wv-part {
+  --c: var(--primary);
+  padding: 4px 6px;
+  border: 2px solid transparent;
+  border-bottom-color: var(--c);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-primary);
+  font: 600 0.95rem ui-monospace, SFMono-Regular, Consolas, monospace;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+
+.wv-part.is-on,
+.wv-part:hover { border-color: var(--c); background: var(--bg-surface); }
+.wv-part:focus-visible { outline: 2px solid var(--border-focus); outline-offset: 2px; }
+
+.wv-chip {
+  font: 600 0.75rem system-ui, sans-serif;
+  padding: 2px 8px;
+  border: 1px solid var(--border-secondary);
+  border-radius: 999px;
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+.wv-chip:hover { border-color: var(--primary); color: var(--primary); }
+
+.wv-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.wv-popped { animation: wv-pop 0.35s; }
+
+/* ---------- Generic explanation box (anatomy widgets) ---------- */
+
+.wv-explain {
+  min-height: 3.2em;
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-left: 4px solid var(--border-secondary);
+  border-radius: 6px;
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
+  font-size: 0.925rem;
+  transition: border-color 0.2s;
+}
+
+/* ---------- Anatomy: code with labelled groups ---------- */
+
+.wv-code-line {
+  display: flex;
+  align-items: flex-start;
+  overflow-x: auto;
+  padding: 14px 12px 12px;
+  border-radius: 10px;
+  background: var(--bg-secondary);
+}
+
+.wv-grp {
+  --g: var(--text-muted);
+  position: relative;
+  display: inline-flex;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+  padding-bottom: 2px;
+  border-bottom: 3px solid var(--g);
+}
+.wv-grp::after {
+  content: attr(data-label);
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  margin-top: 3px;
+  color: var(--g);
+  font: 700 0.64rem system-ui, sans-serif;
+  letter-spacing: 0.04em;
+  text-align: center;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.wv-grp.outer { --g: var(--text-secondary); flex-wrap: nowrap; margin-bottom: 2px; padding-bottom: 24px; }
+.wv-grp > .wv-grp { flex: none; }
+.wv-element .wv-anat-grid { grid-template-columns: 1fr; }
+.wv-grp.outer::after { margin-top: 4px; }
+.wv-grp.g-open { --g: #4f46e5; }
+.wv-grp.g-content { --g: #059669; }
+.wv-grp.g-close { --g: #db2777; }
+
+.wv-part[data-k="tag"]       { --c: #4f46e5; }
+.wv-part[data-k="attr"]      { --c: #d97706; }
+.wv-part[data-k="value"]     { --c: #0891b2; }
+.wv-part[data-k="content"]   { --c: #059669; }
+.wv-part[data-k="close"]     { --c: #db2777; }
+.wv-part[data-k="selector"]  { --c: #4f46e5; }
+.wv-part[data-k="brace"]     { --c: #64748b; }
+.wv-part[data-k="prop"]      { --c: #d97706; }
+.wv-part[data-k="val"]       { --c: #0891b2; }
+.wv-part[data-k="semi"]      { --c: #64748b; }
+.wv-part[data-k="protocol"]  { --c: #e11d48; }
+.wv-part[data-k="domain"]    { --c: #4f46e5; }
+.wv-part[data-k="port"]      { --c: #0891b2; }
+.wv-part[data-k="path"]      { --c: #059669; }
+.wv-part[data-k="query"]     { --c: #d97706; }
+.wv-part[data-k="fragment"]  { --c: #7c3aed; }
+.wv-part.ws { padding-left: 0; padding-right: 0; border-bottom-color: transparent; }
+.wv-part[data-values] { cursor: pointer; text-decoration: underline dotted; text-underline-offset: 3px; }
+
+.wv-css-rule { padding: 12px; border-radius: 10px; background: var(--bg-secondary); }
+.wv-css-rule .row { display: flex; flex-wrap: wrap; align-items: center; }
+.wv-css-rule .row.in { padding-left: 2ch; }
+
+.wv-anat-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 12px; align-items: start; }
+.wv-anat-preview {
+  padding: 12px;
+  border: 1px solid var(--border-secondary);
+  border-radius: 10px;
+  background: #ffffff;
+  color: #1f2937;
+  font-family: system-ui, sans-serif;
+}
+.wv-anat-preview .pv-label { margin-bottom: 6px; color: #64748b; font: 700 0.64rem system-ui, sans-serif; text-transform: uppercase; letter-spacing: 0.05em; }
+.wv-anat-preview .pv-h1 { font-weight: 800; transition: all 0.3s; }
+.wv-anat-preview .pv-p { margin: 0; color: #57534e; font-size: 0.85rem; }
+.wv-anat-preview a { color: #4f46e5; }
+
+li[data-k] { border-radius: 6px; transition: background-color 0.2s; }
+li[data-k].is-lit { background: var(--primary-subtle); }
+
+/* ---------- A small browser window ---------- */
+
+.wv-window { padding: 0; overflow: hidden; }
+
+.wv-window-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 6px;
+  border-bottom: 1px solid var(--border-primary);
+  background: var(--bg-secondary);
+}
+
+.wv-dots { display: inline-flex; gap: 3px; flex: none; }
+.wv-dots i { width: 7px; height: 7px; border-radius: 50%; background: #f87171; }
+.wv-dots i:nth-child(2) { background: #fbbf24; }
+.wv-dots i:nth-child(3) { background: #34d399; }
+
+.wv-urlbar {
+  flex: 1;
+  min-width: 0;
+  min-height: 1.4em;
+  padding: 1px 6px;
+  border-radius: 5px;
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font: 600 0.68rem/1.4 ui-monospace, SFMono-Regular, Consolas, monospace;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.wv-lock { margin-right: 2px; }
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 640px) {
+  .wv { padding: 12px; }
+  .wv-packet { font-size: 0.64rem; padding: 2px 7px; }
+}
+
+@media (max-width: 760px) {
+  .wv-anat-grid { grid-template-columns: 1fr; }
+}
+
+/* ---------- Reduced motion: keep the steps, drop the movement ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .wv *,
+  .wv *::before,
+  .wv *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

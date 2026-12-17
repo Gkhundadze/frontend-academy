@@ -6,6 +6,8 @@
   <title>HTML Basics - Frontend Course</title>
   <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-okaidia.min.css" rel="stylesheet" />
   <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/visuals.css">
+  <link rel="stylesheet" href="assets/html-visuals.css">
   <link rel="icon" href="../favicon.ico">
 </head>
 <body>
@@ -65,6 +67,70 @@
 &lt;/html&gt;</code></pre>
         </div>
 
+        <div class="wv wv-doc" data-wv="doc">
+          <div class="wv-head">
+            <div class="wv-title">🧩 What each line does: hover a line, or remove one</div>
+            <div class="wv-toolbar" role="group" aria-label="Remove a line from the template">
+              <span class="wv-hint">Remove:</span>
+              <button type="button" class="wv-btn" data-drop="doctype" aria-pressed="false">&lt;!DOCTYPE&gt;</button>
+              <button type="button" class="wv-btn" data-drop="charset" aria-pressed="false">charset</button>
+              <button type="button" class="wv-btn" data-drop="viewport" aria-pressed="false">viewport</button>
+              <button type="button" class="wv-btn" data-drop="title" aria-pressed="false">&lt;title&gt;</button>
+            </div>
+          </div>
+          <div class="wv-doc-grid">
+            <div class="wv-doc-code">
+              <button type="button" class="wv-doc-ln" data-k="doctype">&lt;!DOCTYPE html&gt;</button>
+              <button type="button" class="wv-doc-ln" data-k="html">&lt;html lang="en"&gt;</button>
+              <button type="button" class="wv-doc-ln in1" data-k="head">&lt;head&gt;</button>
+              <button type="button" class="wv-doc-ln in2" data-k="charset">&lt;meta charset="UTF-8"&gt;</button>
+              <button type="button" class="wv-doc-ln in2" data-k="viewport">&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</button>
+              <button type="button" class="wv-doc-ln in2" data-k="title">&lt;title&gt;My First Web Page&lt;/title&gt;</button>
+              <button type="button" class="wv-doc-ln in1" data-k="head">&lt;/head&gt;</button>
+              <button type="button" class="wv-doc-ln in1" data-k="body">&lt;body&gt;</button>
+              <button type="button" class="wv-doc-ln in2" data-k="body">&lt;h1&gt;Hello, World!&lt;/h1&gt;</button>
+              <button type="button" class="wv-doc-ln in2" data-k="body">&lt;p&gt;გამარჯობა, მსოფლიო! Café ✓&lt;/p&gt;</button>
+              <button type="button" class="wv-doc-ln in1" data-k="body">&lt;/body&gt;</button>
+              <button type="button" class="wv-doc-ln" data-k="html">&lt;/html&gt;</button>
+            </div>
+            <div class="wv-doc-out">
+              <div class="wv-doc-win" data-k="html">
+                <div class="wv-doc-tabs"><span class="wv-doc-tab" data-k="title"><span aria-hidden="true">📄</span> <span data-tab-title>My First Web Page</span></span></div>
+                <div class="wv-window-bar"><span class="wv-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="wv-urlbar">my-site/index.html</span></div>
+                <div class="wv-doc-headzone" data-k="head">🧠 &lt;head&gt;: read by the browser, never shown on the page</div>
+                <div class="wv-doc-page" data-k="body">
+                  <div class="wv-doc-h1" data-k="charset" data-text="Hello, World!"></div>
+                  <p data-k="charset" data-text="გამარჯობა, მსოფლიო! Café ✓"></p>
+                </div>
+                <div class="wv-doc-mode" data-k="doctype" data-mode></div>
+              </div>
+              <div class="wv-doc-phone" data-k="viewport">
+                <div class="wv-phone-screen">
+                  <div class="wv-phone-page">
+                    <div class="wv-doc-h1" data-text="Hello, World!"></div>
+                    <p data-text="გამარჯობა, მსოფლიო! Café ✓"></p>
+                  </div>
+                </div>
+                <div class="wv-phone-label">📱 On a phone</div>
+              </div>
+            </div>
+          </div>
+          <div class="wv-explain" aria-live="polite">The same template, with a Georgian sentence added. Hover a line to see what it controls; press a <strong>Remove</strong> button to see what breaks without it.</div>
+          <div class="wv-explain-src" hidden>
+            <div data-for="doctype"><strong><code>&lt;!DOCTYPE html&gt;</code></strong> is not a tag but an instruction: "this is modern HTML". The browser then works in <strong>standards mode</strong>.</div>
+            <div data-for="doctype-off">Without the DOCTYPE the browser switches to <strong>quirks mode</strong>: it imitates the bugs of late-1990s browsers, so some CSS (sizes, tables, line heights) behaves differently from every tutorial. You won't notice at once, which is what makes it dangerous. Check any page in the Console with <code>document.compatMode</code>.</div>
+            <div data-for="html"><code>&lt;html&gt;</code> is the <strong>root</strong>: every other element is inside it. <code>lang="en"</code> tells screen readers which voice and pronunciation to use, and helps translation tools and search engines. A Georgian page uses <code>lang="ka"</code>.</div>
+            <div data-for="head"><code>&lt;head&gt;</code> holds information <em>about</em> the page: encoding, title, links to CSS. Nothing in it appears on the page itself (the title goes to the tab).</div>
+            <div data-for="charset"><code>charset="UTF-8"</code> tells the browser how to turn the bytes of the file into letters. UTF-8 covers every language, Georgian included, and emoji.</div>
+            <div data-for="charset-off">Without <code>charset</code> the browser may guess the wrong encoding: each Georgian letter (3 bytes in UTF-8) turns into 3 strange characters, and so do "é" and "✓". English letters survive: they are the same in every encoding. Servers often send the encoding too, so you won't always see this, but never rely on it.</div>
+            <div data-for="viewport">The <strong>viewport</strong> meta tells phones: "make the page as wide as the screen, at 100% zoom". Text gets a readable size and your <a href="responsive-design.html">responsive CSS</a> can work.</div>
+            <div data-for="viewport-off">Without it, a phone pretends to be a ~980&nbsp;px wide desktop screen and shrinks the whole page to fit: tiny text that people have to zoom into. Every mobile-friendly page needs this line.</div>
+            <div data-for="title"><code>&lt;title&gt;</code> is shown in the browser tab, in bookmarks and history, and as the clickable headline in search results.</div>
+            <div data-for="title-off">Without a title the tab shows the file name or the address, and search engines and screen readers have no name for your page.</div>
+            <div data-for="body"><code>&lt;body&gt;</code> contains everything <strong>visible</strong>: text, images, links, buttons. There is exactly one per page.</div>
+          </div>
+        </div>
+
         <div class="info-box important">
           <div class="info-box-title">⚠️ Important</div>
           <p>Save your HTML files with the <code>.html</code> extension (e.g., <code>index.html</code>).
@@ -83,13 +149,17 @@
           HTML uses <strong>tags</strong> to mark up content. Most tags come in pairs:
         </p>
 
-        <div class="demo-section">
-          <div class="demo-title">Tag Structure</div>
-          <pre><code class="language-html no-run">&lt;tagname&gt;Content goes here&lt;/tagname&gt;
-   ↑              ↑              ↑
-Opening tag    Content      Closing tag
-
-&lt;!-- Together, they form an ELEMENT --&gt;</code></pre>
+        <div class="wv wv-tag" data-wv="anatomy">
+          <div class="wv-title">🔬 Tag structure: hover each part</div>
+          <div class="wv-code-line">
+            <span class="wv-grp outer" data-label="element"><span class="wv-grp g-open" data-label="opening tag"><button type="button" class="wv-part" data-k="tag">&lt;p&gt;</button></span><span class="wv-grp g-content" data-label="content"><button type="button" class="wv-part" data-k="content">Content goes here</button></span><span class="wv-grp g-close" data-label="closing tag"><button type="button" class="wv-part" data-k="close">&lt;/p&gt;</button></span></span>
+          </div>
+          <div class="wv-explain" aria-live="polite">Opening tag + content + closing tag = one <strong>element</strong>.</div>
+          <div class="wv-explain-src" hidden>
+            <div data-for="tag"><strong>Opening tag</strong>: <code>&lt;</code>, the tag name and <code>&gt;</code>. It says where the element starts and what it is: <code>p</code> = paragraph. Attributes go here too.</div>
+            <div data-for="content"><strong>Content</strong>: text, or other elements. This is what the user sees.</div>
+            <div data-for="close"><strong>Closing tag</strong>: the same name with a <code>/</code> in front. It says where the element ends.</div>
+          </div>
         </div>
 
         <ul>
@@ -97,6 +167,40 @@ Opening tag    Content      Closing tag
           <li><strong>Content</strong>: The text or other elements inside</li>
           <li><strong>Closing tag</strong>: <code>&lt;/tagname&gt;</code> - Marks where it ends (has a forward slash)</li>
         </ul>
+
+        <div class="wv wv-parse" data-wv="parse">
+          <div class="wv-head">
+            <div class="wv-title">🔍 How the browser reads tags, step by step</div>
+            <label class="wv-select">Example
+              <select data-act="example">
+                <option value="para">A paragraph with bold text</option>
+                <option value="void">Void elements: br and img</option>
+              </select>
+            </label>
+          </div>
+          <div class="wv-toolbar">
+            <button type="button" class="wv-btn primary" data-act="play">▶ Play</button>
+            <button type="button" class="wv-btn" data-act="next">Next step</button>
+            <button type="button" class="wv-btn" data-act="reset">↺ Reset</button>
+          </div>
+          <div class="wv-ps-src" aria-label="The HTML code being read"></div>
+          <div class="wv-ps-grid">
+            <div class="wv-ps-panel">
+              <div class="wv-ps-label">What the browser sees</div>
+              <div class="wv-ps-state"></div>
+              <p class="wv-ps-card"></p>
+            </div>
+            <div class="wv-ps-panel">
+              <div class="wv-ps-label">Open elements (a stack)</div>
+              <ul class="wv-ps-stack"></ul>
+            </div>
+            <div class="wv-ps-panel">
+              <div class="wv-ps-label">The DOM tree it builds</div>
+              <div class="wv-ps-tree"></div>
+            </div>
+          </div>
+          <p class="wv-caption" aria-live="polite"></p>
+        </div>
 
         <h3 id="void-elements">Void (Self-Closing) Elements</h3>
 
@@ -141,6 +245,25 @@ Opening tag    Content      Closing tag
           <div class="info-box-title">⚠️ Choose headings by level, not by size</div>
           <p>Don't pick <code>&lt;h4&gt;</code> because it "looks smaller", and don't skip levels (<code>h2</code> → <code>h4</code>).
           Choose the level that matches the structure, then change the size with <a href="css-typography.html">CSS</a>.</p>
+        </div>
+
+        <div class="wv wv-outline" data-wv="outline">
+          <div class="wv-head">
+            <div class="wv-title">🗂️ Headings are the table of contents of a page</div>
+            <div class="wv-toolbar" role="group" aria-label="Choose a version of the page">
+              <button type="button" class="wv-btn" data-version="good" aria-pressed="true">✅ Levels by structure</button>
+              <button type="button" class="wv-btn" data-version="bad" aria-pressed="false">❌ Levels by size</button>
+            </div>
+          </div>
+          <div class="wv-ol-grid">
+            <div class="wv-ol-page" aria-label="A recipe page (picture)"></div>
+            <div class="wv-ol-side">
+              <div class="wv-ps-label">Outline: what screen readers and search engines get</div>
+              <ul class="wv-ol-list"></ul>
+              <button type="button" class="wv-btn primary" data-act="sr">🔊 Next heading (H)</button>
+              <p class="wv-ol-bubble" aria-live="polite"></p>
+            </div>
+          </div>
         </div>
 
         <h2 id="text">Paragraphs and Text</h2>
@@ -189,6 +312,27 @@ Opening tag    Content      Closing tag
 
         <p>If you only want text to <em>look</em> bold or italic, without any meaning, use CSS (<code>font-weight</code>, <code>font-style</code>).</p>
 
+        <div class="wv wv-meaning" data-wv="meaning">
+          <div class="wv-head">
+            <div class="wv-title">🩻 Same look, different meaning</div>
+            <button type="button" class="wv-btn" data-act="xray" aria-pressed="false">🩻 Show what the tags mean</button>
+          </div>
+          <div class="wv-mn-lines">
+            <p><strong data-tag="strong" data-mean="important">Warning:</strong> do not unplug the router.</p>
+            <p>I <em data-tag="em" data-mean="stress">did</em> send the email.</p>
+            <p><b data-tag="b" data-mean="attention, no importance">Ingredients:</b> flour, sugar, eggs.</p>
+            <p>That feeling is called <i lang="fr" data-tag="i" data-mean="another voice: French">déjà vu</i>.</p>
+            <p>Results for "HTML": learn <mark data-tag="mark" data-mean="relevant">HTML</mark> today.</p>
+            <p>Price: <del data-tag="del" data-mean="removed">$50</del> <ins data-tag="ins" data-mean="added">$35</ins></p>
+          </div>
+          <div class="wv-mn-game">
+            <div class="wv-ps-label">🎯 Stress changes the meaning: click a word to put it in &lt;em&gt;</div>
+            <p class="wv-mn-sentence"><button type="button" class="wv-mn-word" data-w="I">I</button> <button type="button" class="wv-mn-word" data-w="didn't">didn't</button> <button type="button" class="wv-mn-word" data-w="say">say</button> <button type="button" class="wv-mn-word" data-w="she">she</button> <button type="button" class="wv-mn-word" data-w="took">took</button> the <button type="button" class="wv-mn-word" data-w="money">money</button>.</p>
+            <div class="wv-mn-code">&lt;p&gt;I didn't say she took the money.&lt;/p&gt;</div>
+            <p class="wv-mn-out" aria-live="polite">No stress: a neutral sentence. Click a word to put it in &lt;em&gt;.</p>
+          </div>
+        </div>
+
         <h3 id="quotes-pre">Quotes, Preformatted Text and Breaks</h3>
 
         <div class="code-example">
@@ -209,6 +353,25 @@ Opening tag    Content      Closing tag
  ***
 *****
 &lt;/pre&gt;</code></pre>
+        </div>
+
+        <div class="wv wv-ws" data-wv="ws">
+          <div class="wv-head">
+            <div class="wv-title">␣ Where did my spaces go?</div>
+            <div class="wv-toolbar">
+              <span class="wv-hint">Try:</span>
+              <button type="button" class="wv-btn" data-preset="poem">Poem</button>
+              <button type="button" class="wv-btn" data-preset="art">ASCII art</button>
+              <button type="button" class="wv-btn" data-preset="code">Code</button>
+            </div>
+          </div>
+          <div class="wv-ws-grid">
+            <label class="wv-ws-in"><span class="wv-ps-label">Type here (spaces, Enter…)</span><textarea rows="6" spellcheck="false"></textarea></label>
+            <div><div class="wv-ps-label">What's really in the file (· = space, ↵ = new line)</div><pre class="wv-ws-marks"></pre></div>
+            <div><div class="wv-ps-label">Inside &lt;p&gt;</div><p class="wv-ws-p"></p></div>
+            <div><div class="wv-ps-label">Inside &lt;pre&gt;</div><pre class="wv-ws-pre"></pre></div>
+          </div>
+          <p class="wv-caption wv-ws-stats" aria-live="polite"></p>
         </div>
 
         <h2 id="lists">Lists</h2>
@@ -268,6 +431,36 @@ Opening tag    Content      Closing tag
           Navigation menus are usually a <code>&lt;ul&gt;</code> of links (see <a href="semantic-html.html">Semantic HTML</a>).
         </p>
 
+        <div class="wv wv-lists" data-wv="lists">
+          <div class="wv-head">
+            <div class="wv-title">🧪 List builder</div>
+            <div class="wv-toolbar" role="group" aria-label="List type">
+              <button type="button" class="wv-btn" data-kind="ul" aria-pressed="true">&lt;ul&gt; bullets</button>
+              <button type="button" class="wv-btn" data-kind="ol" aria-pressed="false">&lt;ol&gt; numbers</button>
+              <button type="button" class="wv-btn" data-kind="dl" aria-pressed="false">&lt;dl&gt; terms</button>
+            </div>
+          </div>
+          <div class="wv-toolbar wv-ls-opts">
+            <label class="wv-check wv-ls-ol">start <input type="number" data-opt="start" value="1" min="-99" max="999"></label>
+            <label class="wv-check wv-ls-ol"><input type="checkbox" data-opt="reversed"> reversed</label>
+            <label class="wv-check wv-ls-ol">type
+              <select data-opt="type">
+                <option value="1">1, 2, 3</option>
+                <option value="a">a, b, c</option>
+                <option value="A">A, B, C</option>
+                <option value="i">i, ii, iii</option>
+                <option value="I">I, II, III</option>
+              </select>
+            </label>
+            <label class="wv-check"><input type="checkbox" data-opt="nest"> a nested list inside "CSS"</label>
+          </div>
+          <div class="wv-ls-grid">
+            <pre class="wv-ls-code" aria-label="Generated code"></pre>
+            <div class="wv-ls-out" aria-label="What the browser shows"></div>
+          </div>
+          <p class="wv-caption wv-ls-note" aria-live="polite"></p>
+        </div>
+
         <h2 id="links-images">Links and Images: a First Look</h2>
 
         <p>
@@ -320,6 +513,33 @@ Opening tag    Content      Closing tag
 &lt;/p&gt;</code></pre>
         </div>
 
+        <div class="wv wv-flow" data-wv="flow">
+          <div class="wv-head">
+            <div class="wv-title">📐 Block vs inline in a real layout</div>
+            <label class="wv-check">Width <input type="range" data-act="width" min="30" max="100" value="100"> <output data-out="width">100%</output></label>
+          </div>
+          <div class="wv-toolbar">
+            <span class="wv-hint">Add a block:</span>
+            <button type="button" class="wv-btn" data-add="p">p</button>
+            <button type="button" class="wv-btn" data-add="h2">h2</button>
+            <button type="button" class="wv-btn" data-add="div">div</button>
+            <button type="button" class="wv-btn" data-add="ul">ul</button>
+          </div>
+          <div class="wv-toolbar">
+            <span class="wv-hint">Add inline:</span>
+            <button type="button" class="wv-btn" data-add="span">span</button>
+            <button type="button" class="wv-btn" data-add="strong">strong</button>
+            <button type="button" class="wv-btn" data-add="a">a</button>
+            <button type="button" class="wv-btn" data-add="em">em</button>
+            <button type="button" class="wv-btn" data-add="code">code</button>
+            <button type="button" class="wv-btn" data-add="img">img</button>
+            <button type="button" class="wv-btn" data-act="clear">↺ Reset</button>
+          </div>
+          <div class="wv-fl-legend"><span class="b">block</span> <span class="i">inline</span> Click an element to switch its <code>display</code> with CSS.</div>
+          <div class="wv-fl-stage"><div class="wv-fl-box"></div></div>
+          <p class="wv-caption" aria-live="polite"></p>
+        </div>
+
         <p>
           CSS can change this behavior with the <code>display</code> property. The details are in
           <a href="box-model.html#inline-boxes">Box Model → Inline vs Block</a>.
@@ -331,11 +551,24 @@ Opening tag    Content      Closing tag
           Attributes provide additional information about elements. They go in the opening tag:
         </p>
 
-        <div class="demo-section">
-          <div class="demo-title">Attribute Syntax</div>
-          <pre><code class="language-html no-run">&lt;tagname attribute="value"&gt;Content&lt;/tagname&gt;
-            ↑            ↑
-        Attribute     Value (in quotes)</code></pre>
+        <div class="wv wv-attr" data-wv="anatomy">
+          <div class="wv-title">🔬 Attribute syntax: hover each part</div>
+          <div class="wv-code-line">
+            <span class="wv-grp outer" data-label="opening tag"><button type="button" class="wv-part" data-k="tag">&lt;button</button><span class="wv-grp g-attr" data-label="attribute"><button type="button" class="wv-part" data-k="attr">&nbsp;type</button><button type="button" class="wv-part" data-k="value">="button"</button></span><span class="wv-grp g-attr" data-label="attribute"><button type="button" class="wv-part" data-k="class">&nbsp;class</button><button type="button" class="wv-part" data-k="value2">="buy big"</button></span><span class="wv-grp g-data" data-label="custom data"><button type="button" class="wv-part" data-k="data">&nbsp;data-id</button><button type="button" class="wv-part" data-k="value3">="42"</button></span><span class="wv-grp g-bool" data-label="boolean"><button type="button" class="wv-part" data-k="bool">&nbsp;disabled</button></span><button type="button" class="wv-part" data-k="tag">&gt;</button></span><span class="wv-grp g-content" data-label="content"><button type="button" class="wv-part" data-k="content">Buy</button></span><span class="wv-grp g-close" data-label="closing tag"><button type="button" class="wv-part" data-k="close">&lt;/button&gt;</button></span>
+          </div>
+          <div class="wv-explain" aria-live="polite">Attributes always go in the <strong>opening tag</strong>, separated by spaces: <code>name="value"</code>.</div>
+          <div class="wv-explain-src" hidden>
+            <div data-for="tag">The opening tag starts with <code>&lt;</code> and the tag name and ends with <code>&gt;</code>. All attributes live between them, in any order.</div>
+            <div data-for="attr"><strong>Attribute name</strong>, after a space. <code>type="button"</code> says this button doesn't submit a form.</div>
+            <div data-for="value"><strong>Value</strong>: after <code>=</code>, in quotes. Double quotes are the convention; single quotes work too.</div>
+            <div data-for="class"><code>class</code>: one or more group names for CSS and JavaScript, separated by <strong>spaces</strong>.</div>
+            <div data-for="value2">This value holds <strong>two</strong> classes: <code>buy</code> and <code>big</code>. CSS can style each one.</div>
+            <div data-for="data"><code>data-*</code>: your own attribute. Any name after <code>data-</code> is valid, and JavaScript reads it as <code>button.dataset.id</code>.</div>
+            <div data-for="value3">Values are always text: JavaScript gets <code>"42"</code> (a string), not the number 42.</div>
+            <div data-for="bool"><strong>Boolean attribute</strong>: no value needed. If it is there, it's "on". Even <code>disabled="false"</code> still disables the button! To switch it off, remove the attribute.</div>
+            <div data-for="content">The content: the text on the button.</div>
+            <div data-for="close">The closing tag never has attributes.</div>
+          </div>
         </div>
 
         <h3>Common Attributes</h3>
@@ -380,6 +613,32 @@ Opening tag    Content      Closing tag
 &lt;button data-product-id="42" title="Adds the item to your cart"&gt;Add to cart&lt;/button&gt;</code></pre>
         </div>
 
+        <div class="wv wv-sel" data-wv="select">
+          <div class="wv-head">
+            <div class="wv-title">🎯 id, class and data-*: who gets selected?</div>
+          </div>
+          <div class="wv-toolbar" role="group" aria-label="Find elements">
+            <span class="wv-hint">Find:</span>
+            <button type="button" class="wv-btn" data-q="#top" aria-pressed="false">#top</button>
+            <button type="button" class="wv-btn" data-q=".highlight" aria-pressed="false">.highlight</button>
+            <button type="button" class="wv-btn" data-q=".sale" aria-pressed="false">.sale</button>
+            <button type="button" class="wv-btn" data-q="[data-price]" aria-pressed="false">[data-price]</button>
+            <button type="button" class="wv-btn" data-q="p" aria-pressed="false">p</button>
+          </div>
+          <div class="wv-toolbar">
+            <label class="wv-check"><input type="checkbox" data-act="dup"> Give "Contact us" <code>id="top"</code> too</label>
+            <label class="wv-check"><input type="checkbox" data-act="hide"> Add <code>hidden</code> to "A note"</label>
+          </div>
+          <div class="wv-sl-page">
+            <header class="wv-sl-el" id="top"><span class="wv-sl-tag"></span><span class="wv-sl-body">🏠 Site header</span></header>
+            <p class="highlight wv-sl-el"><span class="wv-sl-tag"></span><span class="wv-sl-body">New courses every month</span></p>
+            <p class="highlight sale wv-sl-el" data-price="20"><span class="wv-sl-tag"></span><span class="wv-sl-body">Summer sale: 20 GEL</span></p>
+            <p class="wv-sl-el wv-dup-target"><span class="wv-sl-tag"></span><span class="wv-sl-body">Contact us</span></p>
+            <p class="wv-sl-el wv-hide-target"><span class="wv-sl-tag"></span><span class="wv-sl-body">A note for the team</span></p>
+          </div>
+          <p class="wv-caption wv-sl-result" aria-live="polite">Press a button: the matching elements light up, found the same way CSS and JavaScript find them.</p>
+        </div>
+
         <h2 id="entities">Special Characters (Entities)</h2>
 
         <p>
@@ -411,6 +670,41 @@ Opening tag    Content      Closing tag
 &lt;p&gt;© → ✓ 🎉 ქართული ტექსტი&lt;/p&gt;</code></pre>
         </div>
 
+        <div class="wv wv-escape" data-wv="escape">
+          <div class="wv-head">
+            <div class="wv-title">🛡️ Why entities? Type some text</div>
+            <div class="wv-toolbar">
+              <span class="wv-hint">Try:</span>
+              <button type="button" class="wv-btn" data-preset="tags">Tags as text</button>
+              <button type="button" class="wv-btn" data-preset="amp">&amp; and ©</button>
+              <button type="button" class="wv-btn" data-preset="math">a &lt; b</button>
+            </div>
+          </div>
+          <input type="text" class="wv-es-input" aria-label="Text to put on the page" spellcheck="false">
+          <div class="wv-es-grid">
+            <div class="wv-es-col bad">
+              <div class="wv-ps-label">❌ Written as it is</div>
+              <pre class="wv-es-raw-code"></pre>
+              <div class="wv-ps-label">The browser shows</div>
+              <iframe class="wv-es-frame" sandbox="" title="What the browser shows for the text written as it is"></iframe>
+            </div>
+            <div class="wv-es-col good">
+              <div class="wv-ps-label">✅ Written with entities</div>
+              <pre class="wv-es-safe-code"></pre>
+              <div class="wv-ps-label">The browser shows</div>
+              <div class="wv-es-safe-out"></div>
+            </div>
+          </div>
+          <p class="wv-caption">On the left the browser treats <code>&lt;…&gt;</code> as tags and <code>&amp;…</code> as entities, so parts of your text vanish or change. On the right, <code>&amp;lt;</code>, <code>&amp;gt;</code> and <code>&amp;amp;</code> are shown as the plain characters.</p>
+          <div class="wv-es-nbsp">
+            <label class="wv-ps-label">&amp;nbsp; keeps "10 kg" on one line. Box width: <input type="range" data-act="nbsp" min="90" max="260" value="125"></label>
+            <div class="wv-es-nb-row">
+              <div><code>10 kg</code><div class="wv-es-nb">The box weighs 10 kg and costs 25 GEL.</div></div>
+              <div><code>10&amp;nbsp;kg</code><div class="wv-es-nb">The box weighs 10&nbsp;kg and costs 25&nbsp;GEL.</div></div>
+            </div>
+          </div>
+        </div>
+
         <h2 id="comments">Comments</h2>
 
         <p>
@@ -434,6 +728,33 @@ Opening tag    Content      Closing tag
           <div class="info-box-title">⚠️ Comments are public</div>
           <p>Comments don't appear on the page, but anyone can read them with "View source" or DevTools. Never put
           passwords, API keys or private notes in HTML comments.</p>
+        </div>
+
+        <div class="wv wv-peek" data-wv="peek">
+          <div class="wv-head">
+            <div class="wv-title">👀 Hidden on the page, not in the source</div>
+            <button type="button" class="wv-btn primary" data-act="flip" aria-pressed="false">🔍 View page source (Ctrl+U)</button>
+          </div>
+          <div class="wv-pe-scene">
+            <div class="wv-pe-card">
+              <div class="wv-pe-face wv-pe-front">
+                <div class="wv-window-bar"><span class="wv-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="wv-urlbar">bakery.example</span></div>
+                <div class="wv-pe-page">
+                  <div class="wv-pe-h">🥖 Fresh bread every day</div>
+                  <p>Open every day, 8:00–20:00.</p>
+                  <p class="wv-pe-note">Nothing secret to see here…</p>
+                </div>
+              </div>
+              <div class="wv-pe-face wv-pe-back" aria-hidden="true">
+                <div class="wv-window-bar"><span class="wv-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="wv-urlbar">view-source:bakery.example</span></div>
+<pre class="wv-pe-src"><span class="cm">&lt;!-- Main banner --&gt;</span>
+&lt;h1&gt;🥖 Fresh bread every day&lt;/h1&gt;
+<span class="cm">&lt;!-- TODO: add the Sunday hours --&gt;</span>
+&lt;p&gt;Open every day, 8:00–20:00.&lt;/p&gt;
+<span class="cm bad">&lt;!-- admin login: boss / bread123 --&gt;</span> <span class="flag">⚠️ anyone can read this</span></pre>
+              </div>
+            </div>
+          </div>
         </div>
 
         <h2 id="nesting">Nested Elements</h2>
@@ -467,6 +788,25 @@ Opening tag    Content      Closing tag
           <code>&lt;p&gt;</code>. The browser closes the paragraph early, and your CSS stops matching.</p>
         </div>
 
+        <div class="wv wv-dom" data-wv="tree">
+          <div class="wv-head">
+            <div class="wv-title">🌳 What you wrote vs what the browser built</div>
+            <div class="wv-toolbar" role="group" aria-label="Examples">
+              <button type="button" class="wv-btn" data-example="good" aria-pressed="true">✅ Correct</button>
+              <button type="button" class="wv-btn" data-example="overlap" aria-pressed="false">❌ Overlapping tags</button>
+              <button type="button" class="wv-btn" data-example="pdiv" aria-pressed="false">❌ div inside p</button>
+              <button type="button" class="wv-btn" data-example="li" aria-pressed="false">🤔 No &lt;/li&gt;</button>
+            </div>
+          </div>
+          <div class="wv-tr-grid">
+            <label class="wv-tr-in"><span class="wv-ps-label">Your HTML (edit it!)</span><textarea rows="9" spellcheck="false"></textarea></label>
+            <div><div class="wv-ps-label">Nested boxes</div><div class="wv-tr-boxes"></div></div>
+            <div><div class="wv-ps-label">DOM tree (like DevTools → Elements)</div><ul class="wv-tr-list"></ul></div>
+          </div>
+          <p class="wv-tr-verdict" aria-live="polite"></p>
+          <div class="wv-tr-fixed" hidden></div>
+        </div>
+
         <h2 id="validation">Checking Your HTML</h2>
 
         <p>
@@ -480,6 +820,23 @@ Opening tag    Content      Closing tag
           how the browser <em>actually</em> understood your HTML. If the tree looks different from your code, there is a nesting mistake.</li>
           <li><strong>Your editor</strong>: VS Code highlights matching tags and auto-closes them; formatting with Prettier keeps the indentation correct.</li>
         </ul>
+
+        <div class="wv wv-validator" data-wv="validator">
+          <div class="wv-head">
+            <div class="wv-title">✅ A validator at work (a simulation of validator.w3.org)</div>
+            <div class="wv-toolbar">
+              <button type="button" class="wv-btn primary" data-act="validate">▶ Check</button>
+              <button type="button" class="wv-btn" data-act="restore">↺ Reset</button>
+            </div>
+          </div>
+          <div class="wv-vl-grid">
+            <div class="wv-vl-codewrap">
+              <div class="wv-vl-bar" aria-hidden="true"></div>
+              <div class="wv-vl-code" aria-label="The HTML being checked"></div>
+            </div>
+            <ol class="wv-vl-results" aria-live="polite"></ol>
+          </div>
+        </div>
 
         <h2>Practice Exercise</h2>
 
@@ -572,5 +929,7 @@ Opening tag    Content      Closing tag
 
   <script src="assets/sidebar.js"></script>
   <script src="assets/script.js"></script>
+  <script src="assets/visuals.js"></script>
+  <script src="assets/html-visuals.js"></script>
 </body>
 </html>
