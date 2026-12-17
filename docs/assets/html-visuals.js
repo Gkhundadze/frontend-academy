@@ -1,5 +1,5 @@
 /**
- * HTML Basics: interactive illustrations (experimental).
+ * HTML Basics: interactive illustrations.
  *
  * Widgets (data-wv="…"), wired up by Visuals.register() at the end:
  *   doc       – what each line of the HTML template does (remove one and see)
@@ -20,35 +20,9 @@
 (() => {
   'use strict';
 
-  const { reduced, $, $$, stageTools, stepper } = window.Visuals;
+  const { reduced, $, $$, stageTools, stepper, esc, pop, explainer, onPoint } = window.Visuals;
 
-  const esc = (s) =>
-    String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   const VOID = new Set(['area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr']);
-
-  /** A short "something changed here" animation (a fade-up, no scaling: some targets are big). */
-  function pop(el) {
-    el.classList.remove('wv-soft');
-    void el.offsetWidth;
-    el.classList.add('wv-soft');
-  }
-
-  /** Returns show(k): puts the text of .wv-explain-src [data-for=k] into .wv-explain. */
-  function explainer(root) {
-    const explain = $(root, '.wv-explain');
-    const src = $(root, '.wv-explain-src');
-    return (k) => {
-      const text = src && src.querySelector(`[data-for="${k}"]`);
-      if (text && explain) explain.innerHTML = text.innerHTML;
-    };
-  }
-
-  /** Hover, focus and click all call fn. */
-  function onPoint(el, fn) {
-    el.addEventListener('mouseenter', fn);
-    el.addEventListener('focus', fn);
-    el.addEventListener('click', fn);
-  }
 
   /* ------------------------------------------------------------------ */
   /* 1. The HTML template: what each line does                            */

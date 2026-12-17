@@ -1,5 +1,5 @@
 /**
- * Web Fundamentals: animated illustrations (experimental).
+ * Web Fundamentals: animated illustrations.
  *
  * Every widget is an element with data-wv="<name>"; Visuals.register() at
  * the end wires it to the matching init function below. Widgets:
@@ -12,7 +12,7 @@
   'use strict';
 
   const {
-    STOP, reduced, sleep, $, $$,
+    STOP, reduced, sleep, wait, speedOf, addSpeed, $, $$,
     stageTools, setActive, setLine, clearLines, stepper, moveAlong,
   } = window.Visuals;
 
@@ -536,6 +536,7 @@
 
 
   function initPackets(root) {
+    addSpeed(root);
     const NS = 'http://www.w3.org/2000/svg';
     const svg = $(root, 'svg');
     const caption = $(root, '.wv-caption');
@@ -625,7 +626,7 @@
 
       const order = [];
       await Promise.all(plan.map(async (p, k) => {
-        await sleep(k * 380);
+        await wait(root, k * 380);
         if (stale()) return;
         const nodes = ROUTES[p.route];
         nodes.slice(1).forEach((n, i) => cable(nodes[i], n).classList.add('active'));
@@ -635,7 +636,7 @@
         const duration = routes[p.route].getTotalLength() * 5.5 * p.slow;
         if (reduced()) {
           g.style.visibility = 'hidden';
-          await sleep(duration / 3);
+          await wait(root, duration / 3);
         } else {
           await moveAlong(g, routes[p.route], duration, stale);
         }
@@ -753,6 +754,7 @@
   /* ------------------------------------------------------------------ */
 
   function initDevtools(root) {
+    addSpeed(root);
     const caption = $(root, '.wv-caption');
     const say = (html) => {
       caption.innerHTML = html;
@@ -947,7 +949,7 @@
       detail.innerHTML = 'Click a row to see its details.';
       summary.textContent = 'Loading…';
       for (const r of NET) {
-        if (!reduced()) await sleep(220);
+        if (!reduced()) await wait(root, 220);
         if (my !== netToken) return;
         const tr = document.createElement('tr');
         tr.className = r.status >= 400 ? 'is-err' : '';
@@ -1639,7 +1641,7 @@
       const path = paths[key];
       const e = E[key];
       const length = path.getTotalLength();
-      const duration = reduced() ? 0 : (500 + length * 5.5) / speed;
+      const duration = reduced() ? 0 : (500 + length * 5.5) / speed / speedOf(root);
       const km0 = km;
       const ms0 = ms;
       return new Promise((resolve, reject) => {
