@@ -22,6 +22,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-okaidia.min.css" rel="stylesheet" />
   <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/visuals.css">
+  <link rel="stylesheet" href="assets/head-visuals.css">
   <link rel="icon" href="../favicon.ico">
 </head>
 <body>
@@ -77,6 +79,53 @@
 &lt;/head&gt;</code></pre>
         </div>
 
+        <div class="wv wv-hwhere" data-wv="hwhere">
+          <div class="wv-title">🗺️ Where does each line show up? <span class="wv-hint">Point at a line or at a place</span></div>
+          <div class="wv-hw-grid">
+            <div class="wv-hw-code"></div>
+            <div class="wv-hw-scenes">
+              <div class="wv-hw-scene">
+                <span class="wv-ps-label">Browser</span>
+                <div class="wv-paper wv-hw-browser">
+                  <div class="wv-hw-tabs"><span class="wv-hw-tab"><span class="wv-hw-fav" data-k="icon">A</span><span data-k="title">Ana Beridze – Frontend…</span></span></div>
+                  <div class="wv-hw-addr">🔒 ana.dev</div>
+                  <div class="wv-hw-pagearea" data-k="css">
+                    <b>Ana Beridze</b>
+                    <span data-k="charset">გამარჯობა! ქართული ტექსტი</span>
+                    <span class="wv-hw-btn" data-k="js">✉ Contact me</span>
+                    <span class="wv-hw-translate" data-k="lang">🌐 Page language: English</span>
+                  </div>
+                </div>
+              </div>
+              <div class="wv-hw-scene">
+                <span class="wv-ps-label">Phone</span>
+                <div class="wv-hw-phone">
+                  <div class="wv-hw-pbar" data-k="theme">ana.dev</div>
+                  <div class="wv-paper wv-hw-pscreen" data-k="viewport"><b>Ana Beridze</b><i></i><i></i><i class="s"></i></div>
+                  <div class="wv-hw-dock"><span class="wv-hw-app" data-k="touch">A</span><span class="wv-hw-app o"></span><span class="wv-hw-app o"></span></div>
+                </div>
+              </div>
+              <div class="wv-hw-scene">
+                <span class="wv-ps-label">Search result</span>
+                <div class="wv-paper wv-hw-serp">
+                  <span class="wv-hw-url" data-k="canonical">https://ana.dev</span>
+                  <span class="wv-hw-stitle" data-k="title">Ana Beridze – Frontend Developer</span>
+                  <span class="wv-hw-sdesc" data-k="description">Portfolio of Ana Beridze: accessible websites built with HTML, CSS…</span>
+                </div>
+              </div>
+              <div class="wv-hw-scene">
+                <span class="wv-ps-label">Shared link in a chat</span>
+                <div class="wv-paper wv-hw-card">
+                  <img class="wv-hw-og-img" data-k="ogimage" alt="">
+                  <span class="wv-hw-ctitle" data-k="ogtitle">Ana Beridze – Frontend Developer</span>
+                  <span class="wv-hw-cdesc" data-k="ogdesc">Accessible websites built with HTML, CSS…</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="wv-explain">Nothing in <code>&lt;head&gt;</code> is on the page itself, but almost every line shows up somewhere. Point at one.</div>
+        </div>
+
         <h2 id="essentials">1. The Essentials</h2>
 
         <table>
@@ -95,6 +144,36 @@
           <div class="info-box-title">⚠️ Don't block zooming</div>
           <p>Some old templates add <code>maximum-scale=1</code> or <code>user-scalable=no</code> to the viewport. This stops people
           with low vision from zooming in. Leave it out.</p>
+        </div>
+
+        <div class="wv wv-hphone" data-wv="hphone">
+          <div class="wv-head">
+            <div class="wv-title">📱 The essentials on a phone</div>
+            <div class="wv-toolbar">
+              <label class="wv-check"><input type="checkbox" data-opt="charset" checked> <code>charset</code></label>
+              <label class="wv-check"><input type="checkbox" data-opt="viewport" checked> <code>viewport</code></label>
+              <label class="wv-check"><input type="checkbox" data-opt="noscale"> <code>user-scalable=no</code></label>
+              <button type="button" class="wv-btn primary" data-act="zoom">🤏 Pinch to zoom</button>
+            </div>
+          </div>
+          <div class="wv-hp-grid">
+            <div class="wv-hp-phone">
+              <div class="wv-hp-screen">
+                <div class="wv-paper wv-hp-page" lang="ka">
+                  <div class="wv-hp-nav">◆ ana.dev</div>
+                  <h4></h4>
+                  <p></p>
+                  <span class="wv-hp-btn">კონტაქტი</span>
+                </div>
+              </div>
+              <div class="wv-hp-fingers" aria-hidden="true" hidden><span>👆</span><span>👆</span></div>
+            </div>
+            <div>
+              <span class="wv-ps-label">In the &lt;head&gt;</span>
+              <pre class="wv-hp-code"></pre>
+            </div>
+          </div>
+          <p class="wv-caption" aria-live="polite"></p>
         </div>
 
         <h2 id="seo">2. Search Engines (SEO)</h2>
@@ -137,6 +216,26 @@
           (thank-you pages, test pages).</li>
           <li>The <code>keywords</code> meta tag is ignored by Google; you don't need it.</li>
         </ul>
+
+        <div class="wv wv-hserp" data-wv="hserp">
+          <div class="wv-head">
+            <div class="wv-title">🔎 Write the search result</div>
+            <div class="wv-toolbar">
+              <button type="button" class="wv-btn" data-preset="good" aria-pressed="true">✓ Good</button>
+              <button type="button" class="wv-btn" data-preset="long" aria-pressed="false">Too long</button>
+              <button type="button" class="wv-btn" data-preset="home" aria-pressed="false">“Home” everywhere</button>
+            </div>
+          </div>
+          <div class="wv-hs-grid">
+            <div class="wv-hs-form">
+              <label class="wv-hs-field"><code>&lt;title&gt;</code><input type="text" data-in="title"></label>
+              <label class="wv-hs-field"><code>&lt;meta name="description"&gt;</code><textarea rows="3" data-in="desc"></textarea></label>
+              <div class="wv-hs-meters"></div>
+            </div>
+            <div class="wv-paper wv-hs-results"></div>
+          </div>
+          <p class="wv-caption" aria-live="polite"></p>
+        </div>
 
         <h3 id="robots-sitemap">robots.txt and sitemap.xml</h3>
 
@@ -197,6 +296,26 @@ Sitemap: https://ana.dev/sitemap.xml</code></pre>
           <li>Apps cache previews. After a change, re-check with a debugger such as Facebook's <em>Sharing Debugger</em> or LinkedIn's <em>Post Inspector</em>.</li>
         </ul>
 
+        <div class="wv wv-hog" data-wv="hog">
+          <div class="wv-head">
+            <div class="wv-title">💬 Build the link preview</div>
+            <div class="wv-toolbar">
+              <label class="wv-check"><input type="checkbox" data-opt="title" checked> <code>og:title</code></label>
+              <label class="wv-check"><input type="checkbox" data-opt="desc" checked> <code>og:description</code></label>
+              <label class="wv-check"><input type="checkbox" data-opt="image" checked> <code>og:image</code></label>
+              <label class="wv-select">path <select data-sel="path"><option value="abs">https://ana.dev/images/…</option><option value="rel">/images/… (relative)</option></select></label>
+              <label class="wv-check"><input type="checkbox" data-opt="large" checked> <code>summary_large_image</code></label>
+            </div>
+          </div>
+          <div class="wv-og-grid">
+            <div class="wv-og-chat">
+              <div class="wv-og-msg"><span class="wv-og-avatar">N</span><div><b>Nino</b><span class="wv-og-link">look at my portfolio 👉 https://ana.dev/</span><div class="wv-og-card"></div></div></div>
+            </div>
+            <pre class="wv-og-code"></pre>
+          </div>
+          <p class="wv-caption" aria-live="polite"></p>
+        </div>
+
         <h2 id="favicon">4. Favicons and Theme Color</h2>
 
         <div class="code-example">
@@ -238,6 +357,49 @@ Sitemap: https://ana.dev/sitemap.xml</code></pre>
             <tr><td><code>&lt;script type="module"&gt;</code></td><td>In parallel</td><td>Like <code>defer</code></td><td>Modern JS with <code>import</code> (see <a href="modern-javascript.html">Modern JavaScript</a>)</td></tr>
           </tbody>
         </table>
+
+        <div class="wv wv-hscript" data-wv="hscript">
+          <div class="wv-head">
+            <div class="wv-title">🏁 Four ways to load two scripts</div>
+            <div class="wv-toolbar">
+              <button type="button" class="wv-btn" data-mode="head" aria-pressed="true">in &lt;head&gt;</button>
+              <button type="button" class="wv-btn" data-mode="body" aria-pressed="false">end of &lt;body&gt;</button>
+              <button type="button" class="wv-btn" data-mode="defer" aria-pressed="false">defer</button>
+              <button type="button" class="wv-btn" data-mode="async" aria-pressed="false">async</button>
+            </div>
+          </div>
+          <div class="wv-toolbar">
+            <button type="button" class="wv-btn primary" data-act="play">▶ Play</button>
+            <button type="button" class="wv-btn" data-act="reset">↺ Reset</button>
+            <span class="wv-hx-clock">0.00 s</span>
+          </div>
+          <div class="wv-hx-chart">
+            <div class="wv-hx-lanes"></div>
+            <div class="wv-hx-axis"><span>0 s</span><span>1 s</span><span>2 s</span><span>3 s</span><span>4 s</span></div>
+            <span class="wv-hx-cursor" aria-hidden="true"></span>
+          </div>
+          <div class="wv-hx-grid">
+            <div>
+              <span class="wv-ps-label">The HTML</span>
+              <pre class="wv-hx-code"></pre>
+            </div>
+            <div>
+              <span class="wv-ps-label">What the user sees</span>
+              <div class="wv-paper wv-hx-view">
+                <b data-i="h1">Hello!</b>
+                <span data-i="p" class="wv-hx-ph"><i></i><i></i></span>
+                <span data-i="btn" class="wv-hx-btn">Open menu</span>
+                <span data-i="foot" class="wv-hx-foot">© 2026</span>
+              </div>
+            </div>
+            <div>
+              <span class="wv-ps-label">Console</span>
+              <ul class="wv-hx-log"></ul>
+              <ul class="wv-hx-stats"></ul>
+            </div>
+          </div>
+          <p class="wv-caption" aria-live="polite"></p>
+        </div>
 
         <div class="code-example">
           <div class="example-label">Why a script in the head can't find elements (without defer)</div>
@@ -323,6 +485,8 @@ Sitemap: https://ana.dev/sitemap.xml</code></pre>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-css.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
+  <script src="assets/visuals.js"></script>
+  <script src="assets/head-visuals.js"></script>
   <script src="assets/script.js"></script>
 </body>
 </html>
