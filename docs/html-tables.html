@@ -22,6 +22,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-okaidia.min.css" rel="stylesheet" />
   <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/visuals.css">
+  <link rel="stylesheet" href="assets/table-visuals.css">
   <link rel="icon" href="../favicon.ico">
 </head>
 <body>
@@ -131,11 +133,68 @@
 &lt;/table&gt;</code></pre>
         </div>
 
+        <div class="wv wv-tmap" data-wv="tmap">
+          <div class="wv-head">
+            <div class="wv-title">🧱 From code to table, row by row</div>
+            <div class="wv-toolbar">
+              <button type="button" class="wv-btn primary" data-act="play">▶ Play</button>
+              <button type="button" class="wv-btn" data-act="next">Next step</button>
+              <button type="button" class="wv-btn" data-act="reset">↺ Reset</button>
+            </div>
+          </div>
+          <pre class="wv-tm-code" aria-label="The HTML of the table"></pre>
+          <div class="wv-tm-grid">
+            <div>
+              <span class="wv-ps-label">In the browser</span>
+              <div class="wv-paper wv-tm-paper"><table class="wv-t wv-tm-table"></table></div>
+            </div>
+            <ol class="wv-steps">
+              <li><code>&lt;table&gt;</code> and its title, <code>&lt;caption&gt;</code></li>
+              <li><code>&lt;thead&gt;</code>: one row of column headers</li>
+              <li><code>&lt;tbody&gt;</code>: the first row, cell by cell, left to right</li>
+              <li>The next <code>&lt;tr&gt;</code> is a new row below</li>
+              <li>Every row has the same number of cells</li>
+              <li><code>&lt;tfoot&gt;</code>: the totals</li>
+            </ol>
+          </div>
+          <div class="wv-explain">Point at a piece of code or a part of the table, or press <strong>▶ Play</strong> to build it row by row.</div>
+        </div>
+
         <div class="info-box tip">
           <div class="info-box-title">💡 Why headers matter for accessibility</div>
           <p>A screen reader moving to the cell "₾580" announces "<strong>Food, February</strong>, ₾580". It can only do this
           when headers are real <code>&lt;th&gt;</code> elements with the right <code>scope</code>. A bold <code>&lt;td&gt;</code>
           looks the same but says nothing.</p>
+        </div>
+
+        <div class="wv wv-tsr" data-wv="tsr">
+          <div class="wv-head">
+            <div class="wv-title">🔊 The same table, heard by a screen reader</div>
+            <div class="wv-toolbar">
+              <button type="button" class="wv-btn" data-mode="th" aria-pressed="true">&lt;th scope&gt;</button>
+              <button type="button" class="wv-btn" data-mode="bold" aria-pressed="false">bold &lt;td&gt;</button>
+              <label class="wv-check"><input type="checkbox" data-opt="caption" checked> <code>&lt;caption&gt;</code></label>
+            </div>
+          </div>
+          <div class="wv-tsr-grid">
+            <div class="wv-paper wv-tsr-paper" tabindex="0" role="group" aria-label="Table: click a cell or use the arrow keys">
+              <table class="wv-t wv-tsr-table"></table>
+            </div>
+            <div class="wv-tsr-side">
+              <div class="wv-tsr-ctl">
+                <div class="wv-tsr-pad" aria-label="Move between cells">
+                  <button type="button" class="wv-btn" data-move="up" aria-label="Up">↑</button>
+                  <button type="button" class="wv-btn" data-move="left" aria-label="Left">←</button>
+                  <button type="button" class="wv-btn" data-move="down" aria-label="Down">↓</button>
+                  <button type="button" class="wv-btn" data-move="right" aria-label="Right">→</button>
+                </div>
+                <button type="button" class="wv-btn primary" data-act="read">▶ Read the row</button>
+              </div>
+              <div class="wv-tsr-sr"><span class="wv-tsr-icon" aria-hidden="true">🔊</span><span class="wv-tsr-say" aria-live="polite"></span></div>
+              <pre class="wv-tsr-code"></pre>
+            </div>
+          </div>
+          <p class="wv-caption"></p>
         </div>
 
         <h2 id="merging">Merging Cells: colspan and rowspan</h2>
@@ -189,6 +248,21 @@
           <div class="info-box-title">📝 Counting cells</div>
           <p>When a cell has <code>rowspan</code>, the rows below it have <em>one cell fewer</em>. If the table looks broken,
           count the cells in each row, remembering the spans.</p>
+        </div>
+
+        <div class="wv wv-tmerge" data-wv="tmerge">
+          <div class="wv-title">🧩 Merge cells, then count them</div>
+          <div class="wv-toolbar">
+            <span class="wv-tg-ctl wv-tg-ctl-row">HTML <code>rowspan</code>
+              <button type="button" class="wv-btn" data-d="rs:-1" aria-label="Fewer rows">−</button><output data-o="rs">2</output><button type="button" class="wv-btn" data-d="rs:1" aria-label="More rows">+</button></span>
+            <span class="wv-tg-ctl wv-tg-ctl-col">Lunch <code>colspan</code>
+              <button type="button" class="wv-btn" data-d="cs:-1" aria-label="Fewer columns">−</button><output data-o="cs">3</output><button type="button" class="wv-btn" data-d="cs:1" aria-label="More columns">+</button></span>
+            <label class="wv-check"><input type="checkbox" data-opt="remove" checked> Remove the cells that the span covers</label>
+          </div>
+          <div class="wv-paper wv-tg-paper"><table class="wv-t wv-tg-table"></table></div>
+          <span class="wv-ps-label wv-tg-label">The rows in the code, and how many columns each one fills <span class="wv-hint">(scope left out to keep the lines short)</span></span>
+          <div class="wv-tg-code"></div>
+          <p class="wv-caption" aria-live="polite"></p>
         </div>
 
         <p>
@@ -251,10 +325,45 @@
 &lt;/table&gt;</code></pre>
         </div>
 
+        <div class="wv wv-tcollapse" data-wv="tcollapse">
+          <div class="wv-head">
+            <div class="wv-title">🔲 <code>border-collapse</code>: two borders or one?</div>
+            <div class="wv-toolbar">
+              <button type="button" class="wv-btn" data-bc="separate" aria-pressed="true">separate (default)</button>
+              <button type="button" class="wv-btn" data-bc="collapse" aria-pressed="false">collapse</button>
+              <label class="wv-check"><code>border-spacing</code> <input type="range" min="0" max="10" value="0" data-act="spacing" aria-label="border-spacing"> <output data-o="spacing">0px</output></label>
+            </div>
+          </div>
+          <div class="wv-tc-grid">
+            <div>
+              <div class="wv-paper wv-tc-paper"><table class="wv-t wv-tc-table"></table></div>
+              <pre class="wv-tc-code"></pre>
+            </div>
+            <div class="wv-tc-zoom">
+              <div class="wv-tc-lens" aria-hidden="true"></div>
+              <p class="wv-tc-measure"></p>
+            </div>
+          </div>
+          <p class="wv-caption" aria-live="polite"></p>
+        </div>
+
         <p>
           <code>:nth-child(even)</code> is explained in <a href="css-pseudo-classes.html">Pseudo-Classes &amp; Elements</a>.
           Aligning numbers to the right lets readers compare them at a glance.
         </p>
+
+        <div class="wv wv-tnum" data-wv="tnum">
+          <div class="wv-head">
+            <div class="wv-title">🔢 Numbers that don't jump</div>
+            <div class="wv-toolbar">
+              <label class="wv-check"><input type="checkbox" data-opt="right"> <code>text-align: right</code></label>
+              <label class="wv-check"><input type="checkbox" data-opt="tab"> <code>tabular-nums</code></label>
+              <button type="button" class="wv-btn" data-act="live">▶ Live</button>
+            </div>
+          </div>
+          <div class="wv-paper wv-tn-paper"><table class="wv-t wv-tn-table"></table></div>
+          <p class="wv-caption" aria-live="polite"></p>
+        </div>
 
         <h2 id="responsive">Tables on Small Screens</h2>
 
@@ -303,6 +412,25 @@
           <li><code>role="region"</code> + <code>aria-label</code> tells screen reader users what the scrollable area is.</li>
           <li><code>position: sticky</code> is explained in <a href="css-positioning.html#sticky">Positioning</a>.</li>
         </ul>
+
+        <div class="wv wv-tscroll" data-wv="tscroll">
+          <div class="wv-head">
+            <div class="wv-title">📱 A wide table on a phone</div>
+            <div class="wv-toolbar">
+              <label class="wv-check"><input type="checkbox" data-opt="wrap"> Wrapper with <code>overflow-x: auto</code></label>
+              <label class="wv-check"><input type="checkbox" data-opt="sticky"> Sticky first column</label>
+              <button type="button" class="wv-btn primary" data-act="swipe">👉 Swipe</button>
+            </div>
+          </div>
+          <div class="wv-ts-grid">
+            <div class="wv-ts-phone">
+              <div class="wv-ts-screen"><div class="wv-paper wv-ts-page"></div></div>
+              <span class="wv-ts-finger" aria-hidden="true" hidden>👆</span>
+            </div>
+            <ul class="wv-ts-status" aria-live="polite"></ul>
+          </div>
+          <p class="wv-caption"></p>
+        </div>
 
         <h2 id="when">Table or Not?</h2>
 
@@ -363,6 +491,8 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-css.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
+  <script src="assets/visuals.js"></script>
+  <script src="assets/table-visuals.js"></script>
   <script src="assets/script.js"></script>
 </body>
 </html>
