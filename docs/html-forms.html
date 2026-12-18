@@ -22,6 +22,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-okaidia.min.css" rel="stylesheet" />
   <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/visuals.css">
+  <link rel="stylesheet" href="assets/forms-visuals.css">
   <link rel="icon" href="../favicon.ico">
 </head>
 <body>
@@ -120,6 +122,38 @@
     document.getElementById('result').textContent = 'GET /search?' + query;
   });
 &lt;/script&gt;</code></pre>
+        </div>
+
+        <div class="wv wv-fsend" data-wv="fsend">
+          <div class="wv-head">
+            <div class="wv-title">📨 What does the form send?</div>
+            <div class="wv-toolbar">
+              <button type="button" class="wv-btn" data-form="search" aria-pressed="true">🔎 Search form</button>
+              <button type="button" class="wv-btn" data-form="login" aria-pressed="false">🔐 Login form</button>
+            </div>
+          </div>
+          <div class="wv-toolbar">
+            <span class="wv-fs-method"><code>method=</code></span>
+            <button type="button" class="wv-btn" data-method="get" aria-pressed="true">"get"</button>
+            <button type="button" class="wv-btn" data-method="post" aria-pressed="false">"post"</button>
+            <button type="button" class="wv-btn primary" data-act="play">📤 Submit</button>
+          </div>
+          <div class="wv-fs-grid">
+            <form class="wv-paper wv-fs-form" novalidate></form>
+            <div class="wv-fs-side">
+              <div>
+                <span class="wv-ps-label">Address bar</span>
+                <div class="wv-fs-url"><span class="wv-lock">🔒</span>ana.shop<span class="wv-fs-path"></span><span class="wv-fs-query"></span></div>
+              </div>
+              <div class="wv-fs-body">
+                <span class="wv-ps-label">Request body</span>
+                <div class="wv-fs-bodybox"></div>
+              </div>
+              <div class="wv-fs-server"><strong>🖥️ The server received</strong><ul></ul></div>
+              <div class="wv-fs-history"><span class="wv-ps-label">Browser history</span><ul></ul></div>
+            </div>
+          </div>
+          <p class="wv-caption" aria-live="polite"></p>
         </div>
 
         <p>
@@ -290,6 +324,53 @@
 &lt;/p&gt;</code></pre>
         </div>
 
+        <div class="wv wv-fkeys" data-wv="fkeys">
+          <div class="wv-title">⌨️ Which keyboard does the phone show? <span class="wv-hint">Tap the keys</span></div>
+          <div class="wv-fk-grid">
+            <div class="wv-fk-phone">
+              <div class="wv-fk-screen">
+                <div class="wv-paper wv-fk-app">
+                  <div class="wv-fk-label"></div>
+                  <div class="wv-fk-input"><span class="wv-fk-val"></span><span class="wv-fk-caret" aria-hidden="true"></span></div>
+                  <div class="wv-fk-done" aria-live="polite"></div>
+                </div>
+                <div class="wv-fk-bottom">
+                  <div class="wv-fk-suggest"></div>
+                  <div class="wv-fk-kb" role="group" aria-label="On-screen keyboard"></div>
+                </div>
+              </div>
+            </div>
+            <div class="wv-fk-side">
+              <span class="wv-ps-label">The input</span>
+              <div class="wv-fk-types">
+                <button type="button" class="wv-btn" data-kt="text" aria-pressed="false">text</button>
+                <button type="button" class="wv-btn" data-kt="email" aria-pressed="true">email</button>
+                <button type="button" class="wv-btn" data-kt="url" aria-pressed="false">url</button>
+                <button type="button" class="wv-btn" data-kt="search" aria-pressed="false">search</button>
+                <button type="button" class="wv-btn" data-kt="tel" aria-pressed="false">tel</button>
+                <button type="button" class="wv-btn" data-kt="number" aria-pressed="false">number</button>
+                <button type="button" class="wv-btn" data-kt="numeric" aria-pressed="false">inputmode="numeric"</button>
+                <button type="button" class="wv-btn" data-kt="decimal" aria-pressed="false">inputmode="decimal"</button>
+              </div>
+              <div class="wv-toolbar">
+                <label class="wv-select"><code>enterkeyhint</code>
+                  <select data-sel="hint">
+                    <option value="">(none)</option>
+                    <option>next</option>
+                    <option>send</option>
+                    <option>search</option>
+                    <option>done</option>
+                    <option>go</option>
+                  </select>
+                </label>
+                <label class="wv-check"><input type="checkbox" data-opt="ac" checked> <code>autocomplete</code></label>
+              </div>
+              <pre class="wv-fk-code"></pre>
+              <p class="wv-caption" aria-live="polite"></p>
+            </div>
+          </div>
+        </div>
+
         <h2>Labels</h2>
 
         <p>
@@ -312,6 +393,29 @@
           <div class="info-box-title">♿ Accessibility</div>
           <p>Labels are essential for screen readers and improve usability. Users can click
           the label to focus the input.</p>
+        </div>
+
+        <div class="wv wv-flabel" data-wv="flabel">
+          <div class="wv-head">
+            <div class="wv-title">🏷️ Is the label connected?</div>
+            <div class="wv-toolbar">
+              <button type="button" class="wv-btn" data-lm="none" aria-pressed="true">Placeholder only</button>
+              <button type="button" class="wv-btn" data-lm="loose" aria-pressed="false">&lt;label&gt; without for</button>
+              <button type="button" class="wv-btn" data-lm="for" aria-pressed="false">for + id</button>
+              <button type="button" class="wv-btn" data-lm="wrap" aria-pressed="false">Wrapping &lt;label&gt;</button>
+            </div>
+          </div>
+          <div class="wv-fl-grid">
+            <div>
+              <div class="wv-paper wv-fl-stage"></div>
+              <ul class="wv-fl-checks"></ul>
+            </div>
+            <div class="wv-fl-side">
+              <div class="wv-fl-sr"><span class="wv-fl-icon" aria-hidden="true">🔊</span><span class="wv-fl-say"></span></div>
+              <pre class="wv-fl-code"></pre>
+            </div>
+          </div>
+          <p class="wv-caption" aria-live="polite"></p>
         </div>
 
         <h2>Checkboxes and Radio Buttons</h2>
@@ -347,6 +451,25 @@
   &lt;input type="radio" name="size" value="large"&gt;
   Large
 &lt;/label&gt;</code></pre>
+        </div>
+
+        <div class="wv wv-fradio" data-wv="fradio">
+          <div class="wv-head">
+            <div class="wv-title">🔘 Groups, and what gets sent</div>
+            <div class="wv-toolbar">
+              <label class="wv-check"><input type="checkbox" data-opt="samename" checked> radios share one <code>name</code></label>
+              <label class="wv-check"><input type="checkbox" data-opt="values" checked> <code>value</code> attributes</label>
+            </div>
+          </div>
+          <div class="wv-fr-grid">
+            <form class="wv-paper wv-fr-form" novalidate></form>
+            <div>
+              <span class="wv-ps-label">Sent to the server</span>
+              <div class="wv-fr-sent" aria-live="polite"></div>
+              <pre class="wv-fr-code"></pre>
+            </div>
+          </div>
+          <p class="wv-caption" aria-live="polite"></p>
         </div>
 
         <h3 id="switch">🆕 A native switch</h3>
@@ -524,6 +647,33 @@ Default text here...
 &lt;input type="submit" value="Submit"&gt;</code></pre>
         </div>
 
+        <div class="wv wv-fbutton" data-wv="fbutton">
+          <div class="wv-head">
+            <div class="wv-title">💥 The button that sends the form by accident</div>
+            <div class="wv-toolbar">
+              <label class="wv-check"><input type="checkbox" data-opt="type"> add <code>type="button"</code> to 👁 Show</label>
+              <button type="button" class="wv-btn" data-act="fill">✎ Fill in again</button>
+            </div>
+          </div>
+          <div class="wv-fb-grid">
+            <div class="wv-fb-browser">
+              <div class="wv-fb-bar"><span class="wv-fb-load"></span><span class="wv-lock">🔒</span>ana.shop/signup</div>
+              <form class="wv-paper wv-fb-form" action="/signup" method="post" novalidate>
+                <label>Email <input name="email" type="email" autocomplete="off"></label>
+                <label>Password <span class="wv-fb-pw"><input name="password" type="password" autocomplete="off"><button class="wv-btn" data-b="show">👁 Show</button></span></label>
+                <div class="wv-fb-actions"><button class="wv-btn" type="reset">↺ Reset</button><button class="wv-btn primary">Sign up</button></div>
+              </form>
+              <div class="wv-fb-veil" hidden><span>⟳</span></div>
+            </div>
+            <div>
+              <pre class="wv-fb-code"></pre>
+              <span class="wv-ps-label">What happened</span>
+              <ol class="wv-fb-log" aria-live="polite"></ol>
+            </div>
+          </div>
+          <p class="wv-caption" aria-live="polite"></p>
+        </div>
+
         <h2 id="states">disabled vs readonly</h2>
 
         <div class="code-example">
@@ -541,6 +691,32 @@ Default text here...
     &lt;button type="button"&gt;Check&lt;/button&gt;
   &lt;/fieldset&gt;
 &lt;/form&gt;</code></pre>
+        </div>
+
+        <div class="wv wv-fstates" data-wv="fstates">
+          <div class="wv-head">
+            <div class="wv-title">🔒 readonly or disabled?</div>
+            <div class="wv-toolbar">
+              <button type="button" class="wv-btn" data-act="tab">⇥ Tab</button>
+              <button type="button" class="wv-btn primary" data-act="send">📤 Submit</button>
+              <label class="wv-check"><input type="checkbox" data-opt="fieldset"> wrap in <code>&lt;fieldset disabled&gt;</code></label>
+            </div>
+          </div>
+          <div class="wv-fst-grid">
+            <form class="wv-paper wv-fst-form" novalidate>
+              <fieldset class="wv-fst-fs">
+                <label data-row="normal"><span>Name <code>normal</code></span><input name="name" value="Ana"></label>
+                <label data-row="readonly"><span>Order <code>readonly</code></span><input name="order" value="ORD-1042" readonly></label>
+                <label data-row="disabled"><span>Coupon <code>disabled</code></span><input name="coupon" value="SUMMER" disabled></label>
+              </fieldset>
+            </form>
+            <div>
+              <div class="wv-fst-table"></div>
+              <span class="wv-ps-label">Sent to the server</span>
+              <div class="wv-fst-sent" aria-live="polite"></div>
+            </div>
+          </div>
+          <p class="wv-caption" aria-live="polite"></p>
         </div>
 
         <h2 id="output-progress-meter">Showing Values: output, progress, meter</h2>
@@ -570,6 +746,36 @@ Default text here...
         </div>
 
         <p>The color of <code>&lt;meter&gt;</code> changes automatically depending on <code>low</code>, <code>high</code> and <code>optimum</code>.</p>
+
+        <div class="wv wv-fmeter" data-wv="fmeter">
+          <div class="wv-head">
+            <div class="wv-title">🚦 Why is the meter green, yellow or red?</div>
+            <div class="wv-toolbar">
+              <button type="button" class="wv-btn" data-mp="disk" aria-pressed="true">💾 Disk</button>
+              <button type="button" class="wv-btn" data-mp="battery" aria-pressed="false">🔋 Battery</button>
+              <button type="button" class="wv-btn" data-mp="temp" aria-pressed="false">🌡️ Temperature</button>
+            </div>
+          </div>
+          <div class="wv-toolbar">
+            <button type="button" class="wv-btn primary" data-act="play">▶ Sweep the value</button>
+          </div>
+          <div class="wv-fm-scale"></div>
+          <div class="wv-fm-sliders">
+            <label><code>value</code><input type="range" data-m="value"><output></output></label>
+            <label><code>low</code><input type="range" data-m="low"><output></output></label>
+            <label><code>high</code><input type="range" data-m="high"><output></output></label>
+            <label><code>optimum</code><input type="range" data-m="optimum"><output></output></label>
+          </div>
+          <div class="wv-fm-out">
+            <div class="wv-paper wv-fm-real">
+              <span class="wv-fm-name"></span>
+              <meter class="wv-fm-meter"></meter>
+              <span class="wv-fm-state"></span>
+            </div>
+            <pre class="wv-fm-code"></pre>
+          </div>
+          <p class="wv-caption" aria-live="polite"></p>
+        </div>
 
         <h2>Form Validation</h2>
 
@@ -621,6 +827,34 @@ Default text here...
 
 &lt;!-- Email validation (built-in) --&gt;
 &lt;input type="email" required&gt;</code></pre>
+        </div>
+
+        <div class="wv wv-fvalid" data-wv="fvalid">
+          <div class="wv-head">
+            <div class="wv-title">🩺 Ask the browser: is this field valid?</div>
+            <div class="wv-toolbar">
+              <button type="button" class="wv-btn" data-vp="user" aria-pressed="true">minlength</button>
+              <button type="button" class="wv-btn" data-vp="pass" aria-pressed="false">password</button>
+              <button type="button" class="wv-btn" data-vp="age" aria-pressed="false">min / max</button>
+              <button type="button" class="wv-btn" data-vp="email" aria-pressed="false">email</button>
+              <button type="button" class="wv-btn" data-vp="code" aria-pressed="false">pattern</button>
+            </div>
+          </div>
+          <div class="wv-fv-grid">
+            <form class="wv-paper wv-fv-form">
+              <label class="wv-fv-label"><span></span><input class="wv-fv-in"></label>
+              <div class="wv-fv-tries"></div>
+              <button class="wv-btn primary">Submit</button>
+            </form>
+            <div>
+              <pre class="wv-fv-code"></pre>
+              <span class="wv-ps-label">input.validity</span>
+              <ul class="wv-fv-flags"></ul>
+              <div class="wv-fv-pseudo"></div>
+              <div class="wv-fv-msg"></div>
+            </div>
+          </div>
+          <p class="wv-caption" aria-live="polite"></p>
         </div>
 
         <h3>Styling valid and invalid fields</h3>
@@ -709,6 +943,33 @@ Default text here...
           <code>novalidate</code> turns off the browser's own error bubbles so you can show your own messages; the
           validation rules (<code>required</code>, <code>type="email"</code>) still work through <code>checkValidity()</code>.
         </p>
+
+        <div class="wv wv-ferror" data-wv="ferror">
+          <div class="wv-head">
+            <div class="wv-title">🔊 Can a screen reader hear the error?</div>
+            <div class="wv-toolbar">
+              <button type="button" class="wv-btn" data-em="border" aria-pressed="true">Red border only</button>
+              <button type="button" class="wv-btn" data-em="text" aria-pressed="false">+ error text</button>
+              <button type="button" class="wv-btn" data-em="aria" aria-pressed="false">+ aria-invalid &amp; aria-describedby</button>
+            </div>
+          </div>
+          <div class="wv-toolbar">
+            <button type="button" class="wv-btn primary" data-act="play">⇥ Tab into the field</button>
+            <label class="wv-check"><input type="checkbox" data-opt="blind"> 🙈 Hide the screen</label>
+          </div>
+          <div class="wv-fe-grid">
+            <div class="wv-paper wv-fe-page">
+              <label for="wvfe-mail">Email</label>
+              <input id="wvfe-mail" class="wv-fe-in" type="email" value="ana@">
+              <p id="wvfe-err" class="wv-fe-err">Enter an email like name@example.com</p>
+            </div>
+            <div>
+              <div class="wv-fe-sr"><span class="wv-fe-icon" aria-hidden="true">🔊</span><span class="wv-fe-say"></span></div>
+              <pre class="wv-fe-code"></pre>
+            </div>
+          </div>
+          <p class="wv-caption" aria-live="polite"></p>
+        </div>
 
         <h2>Complete Form Example</h2>
 
@@ -799,6 +1060,8 @@ Default text here...
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js"></script>
 
   <script src="assets/sidebar.js"></script>
+  <script src="assets/visuals.js"></script>
+  <script src="assets/forms-visuals.js"></script>
   <script src="assets/script.js"></script>
 </body>
 </html>
