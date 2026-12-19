@@ -3,11 +3,27 @@
   Handles navigation, mobile menu, and interactive features
 */
 
+const FA_ASSETS_BASE = (function () {
+  const cur = document.currentScript && document.currentScript.src;
+  if (cur) return cur.slice(0, cur.lastIndexOf('/') + 1);
+  return document.querySelector('.dashboard') ? 'docs/assets/' : 'assets/';
+})();
+window.FA_ASSETS_BASE = FA_ASSETS_BASE;
+
 // Wait for the DOM to be fully loaded before running scripts
 document.addEventListener('DOMContentLoaded', function() {
 
   // Initialize dark mode (check saved preference and apply)
   initDarkMode();
+
+  // Assign deterministic anchor IDs to lesson h2/h3 headings (used by Quick Search & deep links)
+  initHeadingAnchors();
+
+  // Record current lesson in recent history for Quick Search
+  recordRecentLesson();
+
+  // Load Quick Search (Command Palette: Ctrl+K / /)
+  initQuickSearch();
 
   // Mobile menu toggle functionality
   initMobileMenu();
@@ -117,6 +133,17 @@ function initMobileMenu() {
     document.body.prepend(menuToggle);
   }
 
+  // Create mobile search shortcut button next to menu toggle on mobile viewports
+  if (!document.querySelector('.mobile-search-toggle')) {
+    const mobileSearch = document.createElement('button');
+    mobileSearch.type = 'button';
+    mobileSearch.className = 'mobile-search-toggle';
+    mobileSearch.setAttribute('data-search-open', '');
+    mobileSearch.setAttribute('aria-label', 'Search course');
+    mobileSearch.innerHTML = '<fa-icon name="search"></fa-icon>';
+    document.body.prepend(mobileSearch);
+  }
+
   // Toggle sidebar visibility when button is clicked
   menuToggle.addEventListener('click', function() {
     sidebar.classList.toggle('active');
@@ -167,6 +194,110 @@ function highlightActivePage() {
       link.classList.add('active');
     }
   });
+}
+
+/**
+ * Deterministic heading slugifier — must stay identical to scripts/build-search-index.js.
+ */
+function slugifyHeading(text) {
+  return String(text || '')
+    .toLowerCase()
+    .replace(/['"`]/g, '')
+    .replace(/[^a-z0-9\u10A0-\u10FF]+/g, '-')
+    .replace(/^-+|-+$/g, '') || 'section';
+}
+
+function flashTargetHeading(el) {
+  if (!el) return;
+  el.classList.remove('search-target-flash');
+  void el.offsetWidth;
+  el.classList.add('search-target-flash');
+  setTimeout(function () { el.classList.remove('search-target-flash'); }, 1800);
+}
+
+function scrollToHashTarget(smooth) {
+  if (!window.location.hash || window.location.hash.length < 2) return;
+  let id;
+  try {
+    id = decodeURIComponent(window.location.hash.slice(1));
+  } catch (e) {
+    id = window.location.hash.slice(1);
+  }
+  const el = id ? document.getElementById(id) : null;
+  if (!el) return;
+  const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  el.scrollIntoView({ behavior: smooth && !reduced ? 'smooth' : 'auto', block: 'start' });
+  flashTargetHeading(el);
+}
+
+/**
+ * Assign deterministic IDs to every lesson h2/h3 inside .main-content so
+ * Quick Search deep links and bookmarks always resolve reliably.
+ */
+function initHeadingAnchors() {
+  const main = document.querySelector('.main-content');
+  if (!main) return;
+
+  const usedIds = new Set();
+  document.querySelectorAll('[id]').forEach(function (el) {
+    if (el.id) usedIds.add(el.id);
+  });
+
+  main.querySelectorAll('h2, h3').forEach(function (heading) {
+    if (heading.closest('.wv, .code-editor, .live-preview-wrapper')) return;
+    if (heading.id) return;
+    const text = (heading.textContent || '').trim();
+    if (!text) return;
+    const base = slugifyHeading(text);
+    let id = base;
+    let n = 2;
+    while (usedIds.has(id)) {
+      id = base + '-' + (n++);
+    }
+    heading.id = id;
+    usedIds.add(id);
+  });
+
+  if (window.location.hash) {
+    requestAnimationFrame(function () { scrollToHashTarget(false); });
+  }
+  window.addEventListener('hashchange', function () { scrollToHashTarget(true); });
+}
+
+/**
+ * Track recently visited lessons in localStorage for Quick Search empty state.
+ */
+function recordRecentLesson() {
+  const sidebar = document.querySelector('.sidebar');
+  if (!sidebar) return;
+  const file = window.location.pathname.split('/').pop();
+  if (!file || !file.endsWith('.html')) return;
+  const title = sidebar.dataset.currentTitle || document.title;
+  const KEY = 'frontend-academy:recent-lessons';
+  try {
+    const prev = JSON.parse(localStorage.getItem(KEY) || '[]');
+    const list = Array.isArray(prev) ? prev.filter(function (x) { return x && x.h !== file; }) : [];
+    list.unshift({ h: file, t: title });
+    localStorage.setItem(KEY, JSON.stringify(list.slice(0, 6)));
+  } catch (e) { /* storage disabled */ }
+}
+
+/**
+ * Load the Command Palette Quick Search module across all course pages.
+ */
+function initQuickSearch() {
+  if (document.querySelector('script[data-fa-search]')) return;
+  // Early click capture in case user clicks search trigger before search.js loads
+  document.addEventListener('click', function (e) {
+    if (e.target.closest('[data-search-open]') && !window.FaSearch) {
+      window.FA_SEARCH_PENDING = true;
+    }
+  });
+  const s = document.createElement('script');
+  s.src = FA_ASSETS_BASE + 'search.js';
+  s.defer = true;
+  s.setAttribute('data-fa-search', '1');
+  document.body.appendChild(s);
 }
 
 /**

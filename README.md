@@ -27,6 +27,8 @@ frontend-academy/
 │   │   ├── style.css        # Documentation styling (Modern Indigo design system)
 │   │   ├── icons.js         # Custom Soft Flat Color SVG icon library (<fa-icon>)
 │   │   ├── sidebar.js       # Shared sidebar navigation (single source of truth)
+│   │   ├── search.js        # Quick Search Command Palette (Ctrl+K / /)
+│   │   ├── search-index.js  # Pre-built client-side search index (file:// safe)
 │   │   ├── visuals.css/.js  # Shared interactive lesson animation engine
 │   │   └── script.js        # Code editor, Run sandbox, dark mode, mobile menu
 │   │
@@ -71,6 +73,8 @@ frontend-academy/
 │   ├── memory-game/          # Card-matching game with best scores
 │   ├── quiz-app/
 │   └── react-tic-tac-toe/    # React + Vite (npm install && npm run dev)
+├── scripts/
+│   └── build-search-index.js # Regenerates docs/assets/search-index.js
 └── README.md                  # This file
 ```
 
@@ -298,6 +302,7 @@ Each project includes:
 - Syntax-highlighted code blocks with copy-to-clipboard
 - Responsive layout (works on mobile)
 - Sidebar navigation that remembers its scroll position between lessons
+- Instant **Quick Search (`Ctrl+K` / `/`)** Command Palette across all 53 lessons, 973 sections, technical terms and 7 projects (with category filters, animated-lesson filter, keyboard navigation and recent history)
 - Light and dark theme with zero-flash `<head>` initialization (no FOUC)
 - Social preview cards (Open Graph & Twitter meta tags) across all lessons and projects
 

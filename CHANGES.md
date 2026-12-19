@@ -369,3 +369,11 @@ See the **Interactive Visuals Coverage** checklist in `README.md` for the full l
   - Split `index.html` into all 6 parts (**Part 5: Design Thinking** and **Part 6: Professional Skills**) matching `docs/assets/sidebar.js` 1:1.
   - Upgraded `projects/react-tic-tac-toe` from React `18.3.1` + Vite `5` to **React `19.3.1`** + **Vite `6.4.6`** (`0 vulnerabilities`, verified production build & live gameplay in headless Chrome).
   - Updated `README.md` with the 6-part curriculum, all 7 full-source projects, custom icon library, interactive visuals coverage table + 53-lesson checklist, and updated `CHANGES.md` through the latest release.
+
+## Quick Search Command Palette (`Ctrl+K` / `/`)
+
+- Added `scripts/build-search-index.js` to generate a zero-build, `file://`-compatible client-side index (`docs/assets/search-index.js`) covering all 53 lessons, 973 `h2`/`h3` sections (excluding widget-internal demo headings), inline `<code>` API/concept keywords, interactive visual counts, and all 7 practice projects.
+- Added `docs/assets/search.js` and Modern Indigo Command Palette styling in `docs/assets/style.css`:
+  - Opens with `Ctrl+K` (`⌘K` on macOS), `/` (outside inputs), the sidebar Search button (`docs/assets/sidebar.js`), the homepage hero search bar (`index.html`), or the floating mobile Search button.
+  - Ranked multi-token search with `<mark>` match highlights, category filter chips (`All`, `HTML`, `CSS`, `JS`, `React`, `Design`, `Skills`, `Projects`), an `Animated` toggle for lessons with interactive visuals, full `↑`/`↓`/`Enter`/`Esc` keyboard navigation, and an empty state with recently visited lessons (`localStorage`) + popular topic pills.
+- Added deterministic heading anchor assignment (`initHeadingAnchors`) and target highlight flash (`search-target-flash`) in `docs/assets/script.js`, verified in headless Chrome across all 53 lessons (`973 / 973` deep-link anchors resolved, 0 JS errors, 0 horizontal overflow on desktop and mobile).

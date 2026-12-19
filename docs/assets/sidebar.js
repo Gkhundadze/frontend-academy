@@ -141,6 +141,11 @@
       '<div class="sidebar-header">' +
         '<h1>Frontend Course</h1>' +
         '<p>' + safeTitle + '</p>' +
+        '<button type="button" class="search-trigger" data-search-open aria-label="Search course">' +
+          '<fa-icon name="search"></fa-icon>' +
+          '<span class="search-trigger-label">Search…</span>' +
+          '<kbd data-search-kbd>Ctrl K</kbd>' +
+        '</button>' +
       '</div>';
 
     const sectionsHTML = NAV_CONFIG.map(function (section) {
