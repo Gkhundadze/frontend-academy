@@ -121,57 +121,57 @@ Then open: `http://localhost:8000`
 
 Learn the structure of the web:
 
-- **Week 1**: Web fundamentals, HTML basics, links, images & media, tables
-- **Week 2**: Semantic HTML, head/meta & SEO, forms & validation, interactive elements (details, dialog, popover)
+- **Week 1**: Web Fundamentals, HTML Basics, Links, Images & Media, Tables
+- **Week 2**: Semantic HTML, Head, Meta & SEO, HTML Forms (inputs & native validation), Interactive Elements (`<details>`, `<dialog>`, `popover`)
 
-### Part 2: CSS (Weeks 3-5)
+### Part 2: CSS (Weeks 3-6)
 
 Style, lay out and animate pages:
 
-- **Week 3**: CSS fundamentals, colors, units, typography, box model, positioning
-- **Week 4**: Pseudo-classes & pseudo-elements, Flexbox, CSS Grid, responsive design, responsive images
-- **Week 5**: Transitions & animations, SCSS, CSS architecture
+- **Week 3**: CSS Basics, CSS Colors, CSS Units, Typography & Web Fonts
+- **Week 4**: Box Model, Positioning & z-index, Pseudo-Classes & Pseudo-Elements
+- **Week 5**: Flexbox, CSS Grid, Responsive Design, Responsive Images
+- **Week 6**: Transitions & Animations, SCSS Basics, CSS Architecture + **Project**: Responsive Landing Page
 
 **Project**: Responsive Landing Page
 
-### Part 3: JavaScript (Weeks 6-11)
+### Part 3: JavaScript (Weeks 7-12)
 
 Master programming and interactivity:
 
-- **Week 6**: Variables, operators, functions, conditionals
-- **Week 7**: Objects, arrays, string methods, array methods
-- **Week 8**: DOM manipulation, event handling
-- **Week 9**: Canvas API, animation loops
-- **Week 10**: Asynchronous JavaScript, fetch API, working with APIs
-- **Week 11**: Mini games project collection
+- **Week 7**: JavaScript Basics (variables, operators, conditionals, loops, functions), Objects & Arrays
+- **Week 8**: Array Methods (`map`, `filter`, `reduce`), DOM Manipulation
+- **Week 9**: Web Storage API (`localStorage`, `sessionStorage`), Event Handling + **Projects**: Dark Mode Toggle & Burger Menu
+- **Week 10**: Async JavaScript (Promises, `async`/`await`), Fetch & Working with APIs
+- **Week 11**: Advanced JavaScript (closures, `this`, prototypes, Event Loop), Modern JS (ES6+ & ES Modules), JavaScript Classes
+- **Week 12**: Canvas & Animation + **Projects**: Snake Game, Memory Game & Quiz App
 
 **Projects**: Dark Mode Toggle, Burger Menu, Snake Game, Memory Game, Quiz App
 
-### Part 4: React (Weeks 12-18)
+### Part 4: React (Weeks 13-17)
 
 Build modern single-page applications:
 
-- **Week 12**: React introduction, components, JSX
-- **Week 13**: Props, state, event handling
-- **Week 14**: Rendering lists, keys, conditional rendering
-- **Week 15**: Forms, controlled components, useState
-- **Week 16**: Hooks, Context API, avoiding props drilling, Context best practices
-- **Week 17**: Styling React: CSS files, inline styles, CSS Modules, Tailwind CSS
-- **Week 18**: Final React project
+- **Week 13**: React Introduction, Components & JSX
+- **Week 14**: Props & State, Event Handling + **Project**: Tic Tac Toe
+- **Week 15**: Lists & Keys, Forms in React
+- **Week 16**: React Hooks (`useEffect`, `useRef`, custom hooks), Context API, Context: Best Practices (`useMemo`, React 19 `use()`)
+- **Week 17**: Styling Approaches (CSS Modules, CSS-in-JS, utility classes), Tailwind CSS
 
-**Projects**: Tic Tac Toe (Movie App and Mini E-commerce coming soon)
+**Projects**: Tic Tac Toe (Movie Database App and Mini E-commerce coming soon)
 
-### Part 5: Design Thinking (Week 19)
+### Part 5: Design Thinking (Week 18)
 
 Design user-centered interfaces before writing code:
 
-- **Week 19**: Design thinking, user research & personas, wireframing & prototyping
+- **Week 18**: Introduction to Design Thinking, User Research & Personas, Wireframing & Prototyping
 
-### Part 6: Professional Skills (Week 20)
+### Part 6: Professional Skills (Weeks 19-20)
 
-Industry best practices:
+Industry best practices for shipping production apps:
 
-- **Week 20**: Performance optimization, web accessibility, Git & GitHub, team collaboration, deployment, portfolio
+- **Week 19**: Performance Optimization (Core Web Vitals), Web Accessibility (WCAG & ARIA), Git & GitHub
+- **Week 20**: Team Collaboration, Deployment & **Final Portfolio Showcase**
 
 ## <img src="docs/assets/icons/sparkle.svg" width="22" height="22" alt="" align="absmiddle"> Interactive Visuals Coverage
 
@@ -207,7 +207,7 @@ Current progress: **9 / 53 lessons · 87 interactive widgets**.
 - [ ] [Typography & Web Fonts](docs/css-typography.html)
 - [ ] [Box Model](docs/box-model.html)
 - [ ] [Positioning & z-index](docs/css-positioning.html)
-- [ ] [Pseudo-Classes & Elements](docs/css-pseudo-classes.html)
+- [ ] [Pseudo-Classes & Pseudo-Elements](docs/css-pseudo-classes.html)
 - [ ] [Flexbox](docs/flexbox.html)
 - [ ] [CSS Grid](docs/css-grid.html)
 - [ ] [Responsive Design](docs/responsive-design.html)
@@ -224,7 +224,7 @@ Current progress: **9 / 53 lessons · 87 interactive widgets**.
 - [ ] [Web Storage API](docs/web-storage.html)
 - [ ] [Event Handling](docs/event-handling.html)
 - [x] [Async JavaScript](docs/async-javascript.html) — 8 widgets (`async-visuals.js`)
-- [ ] [Fetch API & AJAX](docs/fetch-api.html)
+- [ ] [Fetch & Working with APIs](docs/fetch-api.html)
 - [ ] [Advanced JavaScript](docs/advanced-javascript.html)
 - [ ] [Modern JS (ES6+)](docs/modern-javascript.html)
 - [ ] [JavaScript Classes](docs/javascript-classes.html)

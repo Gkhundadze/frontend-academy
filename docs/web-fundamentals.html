@@ -359,7 +359,7 @@
           <div class="wv-title"><fa-icon name="mail"></fa-icon> Click any line to see what it means</div>
           <div class="wv-http-grid">
             <div class="wv-msg">
-              <div class="wv-msg-head">➡️ Request (browser → server)</div>
+              <div class="wv-msg-head"><fa-icon name="rocket"></fa-icon> Request (browser → server)</div>
               <button type="button" class="wv-line" data-k="req-line"><span class="hm">GET</span> /index.html HTTP/1.1</button>
               <button type="button" class="wv-line" data-k="host"><span class="hk">Host:</span> www.example.com</button>
               <button type="button" class="wv-line" data-k="ua"><span class="hk">User-Agent:</span> Mozilla/5.0 (Windows NT 10.0) Chrome/…</button>
@@ -369,7 +369,7 @@
               <button type="button" class="wv-line blank" data-k="blank">(empty line, no body)</button>
             </div>
             <div class="wv-msg">
-              <div class="wv-msg-head">⬅️ Response (server → browser)</div>
+              <div class="wv-msg-head"><fa-icon name="mail"></fa-icon> Response (server → browser)</div>
               <button type="button" class="wv-line" data-k="status">HTTP/1.1 <span class="ok">200 OK</span></button>
               <button type="button" class="wv-line" data-k="ctype"><span class="hk">Content-Type:</span> text/html; charset=utf-8</button>
               <button type="button" class="wv-line" data-k="clen"><span class="hk">Content-Length:</span> 1256</button>
@@ -1122,7 +1122,7 @@ button.addEventListener('click', function() {
               <div class="wv-case-result ok"><fa-icon name="check"></fa-icon> The image shows: upper/lower case is ignored here</div>
             </div>
             <div class="wv-case-box">
-              <div class="wv-case-head">🐧 Web server (Linux)</div>
+              <div class="wv-case-head"><fa-icon name="monitor"></fa-icon> Web server (Linux)</div>
               <div class="wv-case-file"><fa-icon name="folder"></fa-icon> images/ → <span class="fname">Logo.png</span></div>
               <code>&lt;img src="images/logo.png"&gt;</code>
               <div class="wv-case-result bad" data-server><fa-icon name="cross"></fa-icon> 404 Not Found: <code>logo.png</code> is not <code>Logo.png</code></div>
