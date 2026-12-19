@@ -985,6 +985,72 @@
         </table>
 
         <!-- ========================
+             PRACTICE EXERCISE
+        ========================= -->
+        <h2><fa-icon name="wrench"></fa-icon> Practice Exercise: Build Semantic Status Badges</h2>
+
+        <div class="info-box tip">
+          <div class="info-box-title"><fa-icon name="target"></fa-icon> Your Task</div>
+          <ol>
+            <li>Define a <code>--tone</code> custom property on <code>.badge-ok</code> (<code>#047857</code>) and <code>.badge-warn</code> (<code>#b45309</code>).</li>
+            <li>Set <code>color: var(--tone)</code> and derive a soft tint background using <code>color-mix(in srgb, var(--tone) 14%, white)</code> so contrast stays crisp (WCAG AA).</li>
+            <li>Fill the inline SVG dot with <code>currentColor</code> so it automatically matches each badge's text color!</li>
+          </ol>
+        </div>
+
+        <div class="code-example">
+          <div class="example-label">Starter — Click Edit &amp; Run</div>
+          <pre><code class="language-html">&lt;style&gt;
+  body { font-family: system-ui, sans-serif; padding: 16px; display: flex; gap: 10px; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 6px 12px; border-radius: 999px; font-weight: 600; font-size: 14px;
+    /* TODO: use var(--tone) for text, border, and color-mix() background */
+  }
+  .badge-ok   { /* TODO: set --tone */ }
+  .badge-warn { /* TODO: set --tone */ }
+&lt;/style&gt;
+
+&lt;span class="badge badge-ok"&gt;
+  &lt;svg width="8" height="8"&gt;&lt;circle cx="4" cy="4" r="4" fill="currentColor"/&gt;&lt;/svg&gt;
+  Deployed
+&lt;/span&gt;
+&lt;span class="badge badge-warn"&gt;
+  &lt;svg width="8" height="8"&gt;&lt;circle cx="4" cy="4" r="4" fill="currentColor"/&gt;&lt;/svg&gt;
+  Pending Review
+&lt;/span&gt;</code></pre>
+        </div>
+
+        <details>
+          <summary>Show Solution</summary>
+          <div class="code-example">
+            <div class="example-label">Solution</div>
+            <pre><code class="language-html">&lt;style&gt;
+  body { font-family: system-ui, sans-serif; padding: 16px; display: flex; gap: 10px; }
+  .badge {
+    --tone: #334155;
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 6px 12px; border-radius: 999px; font-weight: 600; font-size: 14px;
+    color: var(--tone);
+    background: color-mix(in srgb, var(--tone) 14%, white);
+    border: 1px solid color-mix(in srgb, var(--tone) 30%, white);
+  }
+  .badge-ok   { --tone: #047857; }
+  .badge-warn { --tone: #b45309; }
+&lt;/style&gt;
+
+&lt;span class="badge badge-ok"&gt;
+  &lt;svg width="8" height="8"&gt;&lt;circle cx="4" cy="4" r="4" fill="currentColor"/&gt;&lt;/svg&gt;
+  Deployed
+&lt;/span&gt;
+&lt;span class="badge badge-warn"&gt;
+  &lt;svg width="8" height="8"&gt;&lt;circle cx="4" cy="4" r="4" fill="currentColor"/&gt;&lt;/svg&gt;
+  Pending Review
+&lt;/span&gt;</code></pre>
+          </div>
+        </details>
+
+        <!-- ========================
              SUMMARY
         ========================= -->
         <h2>Summary</h2>

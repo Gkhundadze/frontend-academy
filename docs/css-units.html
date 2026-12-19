@@ -595,6 +595,84 @@ p {
         </div>
 
         <!-- ========================
+             PRACTICE EXERCISE
+        ========================= -->
+        <h2><fa-icon name="wrench"></fa-icon> Practice Exercise: Replace Rigid Pixels with Fluid Units</h2>
+
+        <div class="info-box tip">
+          <div class="info-box-title"><fa-icon name="target"></fa-icon> Your Task</div>
+          <ol>
+            <li>Replace the rigid <code>width: 650px</code> on <code>.hero</code> with a fluid <code>max-width: 60ch</code> and <code>padding: 1.5rem</code>.</li>
+            <li>Make the <code>h2</code> scale smoothly using <code>font-size: clamp(1.35rem, 3vw + 0.75rem, 2rem)</code>.</li>
+            <li>Size <code>.btn</code> padding in <code>em</code> (<code>0.6em 1.2em</code>) so it scales proportionally if you change the button's <code>font-size</code>, while keeping the border a crisp <code>1px</code>!</li>
+          </ol>
+        </div>
+
+        <div class="code-example">
+          <div class="example-label">Starter — Click Edit &amp; Run</div>
+          <pre><code class="language-html">&lt;style&gt;
+  body { font-family: system-ui, sans-serif; margin: 0; padding: 1rem; }
+  .hero {
+    width: 650px; /* ❌ overflows narrow screens! */
+    padding: 24px;
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
+    background: #f8fafc;
+  }
+  .hero h2 { font-size: 32px; margin: 0 0 0.5rem; }
+  .hero p  { font-size: 16px; line-height: 1.6; margin: 0 0 1rem; color: #475569; }
+  .btn { font-size: 1rem; padding: 10px 18px; border: 1px solid #4f46e5; background: #4f46e5; color: #fff; border-radius: 8px; }
+&lt;/style&gt;
+
+&lt;section class="hero"&gt;
+  &lt;h2&gt;Design Once, Scale Everywhere&lt;/h2&gt;
+  &lt;p&gt;Choosing rem for text, ch for measure, em for local component padding, and px for hairline borders makes interfaces adapt naturally.&lt;/p&gt;
+  &lt;button class="btn"&gt;Start Lesson&lt;/button&gt;
+&lt;/section&gt;</code></pre>
+        </div>
+
+        <details>
+          <summary>Show Solution</summary>
+          <div class="code-example">
+            <div class="example-label">Solution</div>
+            <pre><code class="language-html">&lt;style&gt;
+  body { font-family: system-ui, sans-serif; margin: 0; padding: 1rem; }
+  .hero {
+    max-width: 60ch;
+    padding: 1.5rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
+    background: #f8fafc;
+  }
+  .hero h2 {
+    font-size: clamp(1.35rem, 3vw + 0.75rem, 2rem);
+    margin: 0 0 0.5rem;
+  }
+  .hero p {
+    font-size: 1rem;
+    line-height: 1.6;
+    margin: 0 0 1rem;
+    color: #475569;
+  }
+  .btn {
+    font-size: 1rem;
+    padding: 0.6em 1.2em;
+    border: 1px solid #4f46e5;
+    background: #4f46e5;
+    color: #fff;
+    border-radius: 8px;
+  }
+&lt;/style&gt;
+
+&lt;section class="hero"&gt;
+  &lt;h2&gt;Design Once, Scale Everywhere&lt;/h2&gt;
+  &lt;p&gt;Choosing rem for text, ch for measure, em for local component padding, and px for hairline borders makes interfaces adapt naturally.&lt;/p&gt;
+  &lt;button class="btn"&gt;Start Lesson&lt;/button&gt;
+&lt;/section&gt;</code></pre>
+          </div>
+        </details>
+
+        <!-- ========================
              SUMMARY
         ========================= -->
         <h2>Summary</h2>

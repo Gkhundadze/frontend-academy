@@ -316,6 +316,86 @@ a {
           <li>Use real headings (<code>&lt;h1&gt;</code>–<code>&lt;h6&gt;</code>) for structure, not just bold text (see <a href="semantic-html.html">Semantic HTML</a>).</li>
         </ul>
 
+        <h2><fa-icon name="wrench"></fa-icon> Practice Exercise: Typeset an Article Intro</h2>
+
+        <div class="info-box tip">
+          <div class="info-box-title"><fa-icon name="target"></fa-icon> Your Task</div>
+          <ol>
+            <li>Give <code>.article</code> a clean <code>system-ui, sans-serif</code> font stack and constrain line length to <code>max-width: 62ch</code>.</li>
+            <li>Style <code>.eyebrow</code> as uppercase with <code>letter-spacing: 0.08em</code> and <code>font-size: 0.75rem</code>.</li>
+            <li>Set unitless <code>line-height: 1.2</code> + <code>text-wrap: balance</code> on <code>h1</code>, unitless <code>line-height: 1.65</code> on <code>p</code>, and <code>font: inherit</code> on <code>button</code>!</li>
+          </ol>
+        </div>
+
+        <div class="code-example">
+          <div class="example-label">Starter — Click Edit &amp; Run</div>
+          <pre><code class="language-html">&lt;style&gt;
+  .article { padding: 12px; /* TODO: font-family and max-width */ }
+  .eyebrow { color: #4f46e5; font-weight: 700; margin: 0 0 6px; /* TODO: uppercase + tracking */ }
+  .article h1 { font-size: 1.75rem; margin: 0 0 10px; color: #0f172a; /* TODO: line-height + text-wrap */ }
+  .article p  { margin: 0 0 14px; color: #334155; /* TODO: readable unitless line-height */ }
+  .article button { padding: 8px 14px; border-radius: 6px; border: 1px solid #cbd5e1; background: #fff; /* TODO: inherit font! */ }
+&lt;/style&gt;
+
+&lt;article class="article"&gt;
+  &lt;p class="eyebrow"&gt;Frontend Typography&lt;/p&gt;
+  &lt;h1&gt;Why Good Line Height and Measure Make Long Articles Effortless to Read&lt;/h1&gt;
+  &lt;p&gt;When lines stretch across an entire monitor with cramped spacing, readers lose their place moving from the end of one line to the start of the next.&lt;/p&gt;
+  &lt;button&gt;Save for Later&lt;/button&gt;
+&lt;/article&gt;</code></pre>
+        </div>
+
+        <details>
+          <summary>Show Solution</summary>
+          <div class="code-example">
+            <div class="example-label">Solution</div>
+            <pre><code class="language-html">&lt;style&gt;
+  .article {
+    font-family: system-ui, -apple-system, sans-serif;
+    max-width: 62ch;
+    padding: 12px;
+  }
+  .eyebrow {
+    color: #4f46e5;
+    font-weight: 700;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin: 0 0 6px;
+  }
+  .article h1 {
+    font-size: 1.75rem;
+    line-height: 1.2;
+    text-wrap: balance;
+    margin: 0 0 10px;
+    color: #0f172a;
+  }
+  .article p {
+    font-size: 1rem;
+    line-height: 1.65;
+    margin: 0 0 14px;
+    color: #334155;
+  }
+  .article button {
+    font: inherit;
+    font-weight: 600;
+    padding: 8px 14px;
+    border-radius: 6px;
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    cursor: pointer;
+  }
+&lt;/style&gt;
+
+&lt;article class="article"&gt;
+  &lt;p class="eyebrow"&gt;Frontend Typography&lt;/p&gt;
+  &lt;h1&gt;Why Good Line Height and Measure Make Long Articles Effortless to Read&lt;/h1&gt;
+  &lt;p&gt;When lines stretch across an entire monitor with cramped spacing, readers lose their place moving from the end of one line to the start of the next.&lt;/p&gt;
+  &lt;button&gt;Save for Later&lt;/button&gt;
+&lt;/article&gt;</code></pre>
+          </div>
+        </details>
+
         <h2>Summary</h2>
 
         <div class="info-box note">

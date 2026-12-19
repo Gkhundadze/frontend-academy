@@ -648,6 +648,77 @@ main {
           </tbody>
         </table>
 
+        <h2><fa-icon name="wrench"></fa-icon> Practice Exercise: Navbar Split &amp; Aligned Card Footers</h2>
+
+        <div class="info-box tip">
+          <div class="info-box-title"><fa-icon name="target"></fa-icon> Your Task</div>
+          <ol>
+            <li>Turn <code>.navbar</code> into a flex row with <code>align-items: center</code> and <code>gap: 14px</code>, and push <code>.cta</code> all the way to the right using <code>margin-left: auto</code>.</li>
+            <li>Make <code>.cards</code> a flex row (<code>gap: 12px</code>) and each <code>.card</code> a column flex container (<code>flex: 1; display: flex; flex-direction: column</code>) so <code>.card a</code> with <code>margin-top: auto</code> lines up along the bottom regardless of text length!</li>
+          </ol>
+        </div>
+
+        <div class="code-example">
+          <div class="example-label">Starter — Click Edit &amp; Run</div>
+          <pre><code class="language-html">&lt;style&gt;
+  body { font-family: system-ui, sans-serif; margin: 0; padding: 12px; }
+  .navbar { padding: 10px 14px; background: #1e293b; color: #fff; border-radius: 8px; margin-bottom: 12px; }
+  .navbar a { color: #cbd5e1; text-decoration: none; }
+  .cta { background: #4f46e5; color: #fff !important; padding: 6px 12px; border-radius: 6px; }
+  .cards { /* TODO: flex row */ }
+  .card { padding: 14px; border: 1px solid #cbd5e1; border-radius: 8px; background: #f8fafc; }
+  .card a { color: #4f46e5; font-weight: 600; text-decoration: none; }
+&lt;/style&gt;
+
+&lt;nav class="navbar"&gt;
+  &lt;strong&gt;Academy&lt;/strong&gt;
+  &lt;a href="#"&gt;Lessons&lt;/a&gt;
+  &lt;a href="#"&gt;Projects&lt;/a&gt;
+  &lt;a href="#" class="cta"&gt;Enroll&lt;/a&gt;
+&lt;/nav&gt;
+
+&lt;div class="cards"&gt;
+  &lt;div class="card"&gt;&lt;h4&gt;Flexbox&lt;/h4&gt;&lt;p&gt;1D rows or columns.&lt;/p&gt;&lt;a href="#"&gt;Open →&lt;/a&gt;&lt;/div&gt;
+  &lt;div class="card"&gt;&lt;h4&gt;CSS Grid&lt;/h4&gt;&lt;p&gt;2D rows and columns working together for full page regions.&lt;/p&gt;&lt;a href="#"&gt;Open →&lt;/a&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+        </div>
+
+        <details>
+          <summary>Show Solution</summary>
+          <div class="code-example">
+            <div class="example-label">Solution</div>
+            <pre><code class="language-html">&lt;style&gt;
+  body { font-family: system-ui, sans-serif; margin: 0; padding: 12px; }
+  .navbar {
+    display: flex; align-items: center; gap: 14px;
+    padding: 10px 14px; background: #1e293b; color: #fff; border-radius: 8px; margin-bottom: 12px;
+  }
+  .navbar a { color: #cbd5e1; text-decoration: none; }
+  .cta { margin-left: auto; background: #4f46e5; color: #fff !important; padding: 6px 12px; border-radius: 6px; }
+  .cards { display: flex; gap: 12px; }
+  .card {
+    flex: 1; display: flex; flex-direction: column;
+    padding: 14px; border: 1px solid #cbd5e1; border-radius: 8px; background: #f8fafc;
+  }
+  .card h4 { margin: 0 0 6px; }
+  .card p { margin: 0 0 12px; color: #475569; font-size: 14px; }
+  .card a { margin-top: auto; color: #4f46e5; font-weight: 600; text-decoration: none; }
+&lt;/style&gt;
+
+&lt;nav class="navbar"&gt;
+  &lt;strong&gt;Academy&lt;/strong&gt;
+  &lt;a href="#"&gt;Lessons&lt;/a&gt;
+  &lt;a href="#"&gt;Projects&lt;/a&gt;
+  &lt;a href="#" class="cta"&gt;Enroll&lt;/a&gt;
+&lt;/nav&gt;
+
+&lt;div class="cards"&gt;
+  &lt;div class="card"&gt;&lt;h4&gt;Flexbox&lt;/h4&gt;&lt;p&gt;1D rows or columns.&lt;/p&gt;&lt;a href="#"&gt;Open →&lt;/a&gt;&lt;/div&gt;
+  &lt;div class="card"&gt;&lt;h4&gt;CSS Grid&lt;/h4&gt;&lt;p&gt;2D rows and columns working together for full page regions.&lt;/p&gt;&lt;a href="#"&gt;Open →&lt;/a&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+        </details>
+
         <h2>Summary</h2>
 
         <div class="info-box note">

@@ -304,7 +304,7 @@ Each project includes:
 - Syntax-highlighted code blocks with copy-to-clipboard
 - Responsive layout (works on mobile)
 - Sidebar navigation that remembers its scroll position between lessons
-- Instant **Quick Search (`Ctrl+K` / `/`)** Command Palette across all 53 lessons, 973 sections, technical terms and 7 projects (with category filters, animated-lesson filter, keyboard navigation and recent history)
+- Instant **Quick Search (`Ctrl+K` / `/`)** Command Palette across all 53 lessons, 995 sections, technical terms and 7 projects (with category filters, animated-lesson filter, keyboard navigation and recent history)
 - Light and dark theme with zero-flash `<head>` initialization (no FOUC)
 - Social preview cards (Open Graph & Twitter meta tags) across all lessons and projects
 

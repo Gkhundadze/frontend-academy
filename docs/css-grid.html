@@ -505,6 +505,59 @@
           <p><strong>Often use both!</strong> Grid for overall layout, Flexbox for components.</p>
         </div>
 
+        <h2><fa-icon name="wrench"></fa-icon> Practice Exercise: Auto-Fitting Bento Dashboard</h2>
+
+        <div class="info-box tip">
+          <div class="info-box-title"><fa-icon name="target"></fa-icon> Your Task</div>
+          <ol>
+            <li>Make <code>.bento</code> a CSS Grid with <code>grid-template-columns: repeat(auto-fit, minmax(140px, 1fr))</code> and <code>gap: 12px</code>.</li>
+            <li>Make <code>.tile.wide</code> span two columns (<code>grid-column: span 2</code>) so it stands out as the primary metric card!</li>
+          </ol>
+        </div>
+
+        <div class="code-example">
+          <div class="example-label">Starter — Click Edit &amp; Run</div>
+          <pre><code class="language-html">&lt;style&gt;
+  body { font-family: system-ui, sans-serif; margin: 0; padding: 12px; }
+  .bento {
+    /* TODO: responsive grid with repeat(auto-fit, minmax(140px, 1fr)) */
+  }
+  .tile { padding: 16px; border-radius: 10px; background: #eef2ff; color: #1e1b4b; font-weight: 600; }
+  .tile.wide { background: #4f46e5; color: #fff; /* TODO: span 2 columns */ }
+&lt;/style&gt;
+
+&lt;div class="bento"&gt;
+  &lt;div class="tile wide"&gt;Active Learners: 1,280&lt;/div&gt;
+  &lt;div class="tile"&gt;53 Lessons&lt;/div&gt;
+  &lt;div class="tile"&gt;7 Projects&lt;/div&gt;
+  &lt;div class="tile"&gt;98% Completion&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+        </div>
+
+        <details>
+          <summary>Show Solution</summary>
+          <div class="code-example">
+            <div class="example-label">Solution</div>
+            <pre><code class="language-html">&lt;style&gt;
+  body { font-family: system-ui, sans-serif; margin: 0; padding: 12px; }
+  .bento {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 12px;
+  }
+  .tile { padding: 16px; border-radius: 10px; background: #eef2ff; color: #1e1b4b; font-weight: 600; }
+  .tile.wide { grid-column: span 2; background: #4f46e5; color: #fff; }
+&lt;/style&gt;
+
+&lt;div class="bento"&gt;
+  &lt;div class="tile wide"&gt;Active Learners: 1,280&lt;/div&gt;
+  &lt;div class="tile"&gt;53 Lessons&lt;/div&gt;
+  &lt;div class="tile"&gt;7 Projects&lt;/div&gt;
+  &lt;div class="tile"&gt;98% Completion&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+        </details>
+
         <h2>Summary</h2>
 
         <div class="info-box note">

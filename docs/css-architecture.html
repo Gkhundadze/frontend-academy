@@ -1626,6 +1626,77 @@ div.card {
           </tbody>
         </table>
 
+        <h2><fa-icon name="wrench"></fa-icon> Practice Exercise: Refactor Tangled CSS into BEM + <code>@layer</code></h2>
+
+        <div class="info-box tip">
+          <div class="info-box-title"><fa-icon name="target"></fa-icon> Your Task</div>
+          <ol>
+            <li>Declare <code>@layer base, components, utilities;</code> at the top so utilities always beat components without <code>!important</code> wars.</li>
+            <li>Style the BEM component using flat, single-class selectors: <code>.alert</code>, <code>.alert__title</code>, and modifier <code>.alert--success</code> inside <code>@layer components</code>, driven by <code>:root</code> tokens!</li>
+          </ol>
+        </div>
+
+        <div class="code-example">
+          <div class="example-label">Starter — Click Edit &amp; Run</div>
+          <pre><code class="language-html">&lt;style&gt;
+  /* TODO: declare @layer base, components, utilities; */
+  :root { --ok-bg: #ecfdf5; --ok-border: #10b981; --ok-text: #065f46; }
+  body { font-family: system-ui, sans-serif; padding: 12px; display: grid; gap: 10px; }
+
+  /* TODO: wrap in @layer components and add .alert--success modifier */
+  .alert { padding: 12px 16px; border: 1px solid #cbd5e1; border-radius: 8px; background: #f8fafc; }
+  .alert__title { margin: 0 0 4px; font-weight: 700; }
+&lt;/style&gt;
+
+&lt;div class="alert"&gt;
+  &lt;p class="alert__title"&gt;Default Notice&lt;/p&gt;
+  &lt;span&gt;Flat BEM selectors keep specificity at (0, 1, 0).&lt;/span&gt;
+&lt;/div&gt;
+&lt;div class="alert alert--success"&gt;
+  &lt;p class="alert__title"&gt;Build Succeeded&lt;/p&gt;
+  &lt;span&gt;Styled cleanly via a BEM modifier + custom properties.&lt;/span&gt;
+&lt;/div&gt;</code></pre>
+        </div>
+
+        <details>
+          <summary>Show Solution</summary>
+          <div class="code-example">
+            <div class="example-label">Solution</div>
+            <pre><code class="language-html">&lt;style&gt;
+  @layer base, components, utilities;
+
+  :root {
+    --ok-bg: #ecfdf5;
+    --ok-border: #10b981;
+    --ok-text: #065f46;
+  }
+
+  @layer base {
+    body { font-family: system-ui, sans-serif; padding: 12px; display: grid; gap: 10px; margin: 0; }
+  }
+
+  @layer components {
+    .alert { padding: 12px 16px; border: 1px solid #cbd5e1; border-radius: 8px; background: #f8fafc; }
+    .alert__title { margin: 0 0 4px; font-weight: 700; }
+    .alert--success {
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+      color: var(--ok-text);
+    }
+  }
+&lt;/style&gt;
+
+&lt;div class="alert"&gt;
+  &lt;p class="alert__title"&gt;Default Notice&lt;/p&gt;
+  &lt;span&gt;Flat BEM selectors keep specificity at (0, 1, 0).&lt;/span&gt;
+&lt;/div&gt;
+&lt;div class="alert alert--success"&gt;
+  &lt;p class="alert__title"&gt;Build Succeeded&lt;/p&gt;
+  &lt;span&gt;Styled cleanly via a BEM modifier + custom properties.&lt;/span&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+        </details>
+
         <div class="info-box important">
           <div class="info-box-title">Key takeaway</div>
           <p>

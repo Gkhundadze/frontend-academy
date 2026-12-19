@@ -678,6 +678,71 @@
           <li><strong>Ignoring <code>prefers-reduced-motion</code>.</strong></li>
         </ul>
 
+        <h2><fa-icon name="wrench"></fa-icon> Practice Exercise: 60fps Live Status Pill with Reduced-Motion Support</h2>
+
+        <div class="info-box tip">
+          <div class="info-box-title"><fa-icon name="target"></fa-icon> Your Task</div>
+          <ol>
+            <li>Add a smooth <code>transition: transform 0.2s ease-out</code> on the base <code>.status-btn</code> rule and lift it on hover with <code>transform: translateY(-2px)</code>.</li>
+            <li>Create a <code>@keyframes pulse</code> animation using <code>transform: scale(...)</code> and <code>opacity</code> on <code>.dot</code>.</li>
+            <li>Wrap a <code>@media (prefers-reduced-motion: reduce)</code> rule that disables both the animation and transform transition for motion-sensitive visitors!</li>
+          </ol>
+        </div>
+
+        <div class="code-example">
+          <div class="example-label">Starter — Click Edit &amp; Run</div>
+          <pre><code class="language-html">&lt;style&gt;
+  body { font-family: system-ui, sans-serif; padding: 20px; }
+  .status-btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 10px 16px; border-radius: 999px; border: 1px solid #cbd5e1;
+    background: #fff; font-weight: 600; cursor: pointer;
+    /* TODO: add smooth transform transition */
+  }
+  .dot {
+    width: 10px; height: 10px; border-radius: 50%; background: #10b981;
+    /* TODO: animate with @keyframes pulse */
+  }
+  /* TODO: respect @media (prefers-reduced-motion: reduce) */
+&lt;/style&gt;
+
+&lt;button class="status-btn"&gt;&lt;span class="dot"&gt;&lt;/span&gt; All Systems Operational&lt;/button&gt;</code></pre>
+        </div>
+
+        <details>
+          <summary>Show Solution</summary>
+          <div class="code-example">
+            <div class="example-label">Solution</div>
+            <pre><code class="language-html">&lt;style&gt;
+  body { font-family: system-ui, sans-serif; padding: 20px; }
+  .status-btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 10px 16px; border-radius: 999px; border: 1px solid #cbd5e1;
+    background: #fff; font-weight: 600; cursor: pointer;
+    transition: transform 0.2s ease-out, border-color 0.2s ease-out;
+  }
+  .status-btn:hover {
+    transform: translateY(-2px);
+    border-color: #10b981;
+  }
+  .dot {
+    width: 10px; height: 10px; border-radius: 50%; background: #10b981;
+    animation: pulse 1.6s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50%      { transform: scale(1.35); opacity: 0.55; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .status-btn { transition: none; }
+    .dot { animation: none; }
+  }
+&lt;/style&gt;
+
+&lt;button class="status-btn"&gt;&lt;span class="dot"&gt;&lt;/span&gt; All Systems Operational&lt;/button&gt;</code></pre>
+          </div>
+        </details>
+
         <h2>Summary</h2>
 
         <div class="info-box note">

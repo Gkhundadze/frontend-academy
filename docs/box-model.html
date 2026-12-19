@@ -449,6 +449,66 @@
           <p>This is the BEST way to understand the box model!</p>
         </div>
 
+        <h2><fa-icon name="wrench"></fa-icon> Practice Exercise: Fix an Overflowing Two-Column Row</h2>
+
+        <div class="info-box tip">
+          <div class="info-box-title"><fa-icon name="target"></fa-icon> Your Task</div>
+          <p>In the starter below, two <code>width: 50%</code> cards break onto two lines because <code>padding</code> and <code>border</code> add to <code>50%</code> under the default <code>content-box</code> model:</p>
+          <ol>
+            <li>Apply <code>box-sizing: border-box</code> universally (<code>*, *::before, *::after</code>) so both <code>50%</code> cards fit side-by-side inside <code>.row</code>!</li>
+            <li>Give <code>.plan</code> comfortable inner <code>padding: 16px</code> and add a focus ring on <code>.plan button:focus-visible</code> using <code>outline: 2px solid #4f46e5; outline-offset: 2px</code> (takes zero layout space!).</li>
+          </ol>
+        </div>
+
+        <div class="code-example">
+          <div class="example-label">Starter — Click Edit &amp; Run</div>
+          <pre><code class="language-html">&lt;style&gt;
+  body { font-family: system-ui, sans-serif; padding: 12px; margin: 0; }
+  /* TODO: add universal box-sizing: border-box */
+  .row { display: flex; flex-wrap: wrap; border: 2px dashed #94a3b8; padding: 8px; }
+  .plan {
+    width: 50%;
+    padding: 16px;
+    border: 2px solid #cbd5e1;
+    background: #f8fafc;
+  }
+  .plan button { padding: 6px 12px; cursor: pointer; }
+&lt;/style&gt;
+
+&lt;div class="row"&gt;
+  &lt;div class="plan"&gt;&lt;strong&gt;Starter&lt;/strong&gt;&lt;p&gt;Free forever&lt;/p&gt;&lt;button&gt;Choose&lt;/button&gt;&lt;/div&gt;
+  &lt;div class="plan"&gt;&lt;strong&gt;Pro&lt;/strong&gt;&lt;p&gt;₾19 / month&lt;/p&gt;&lt;button&gt;Choose&lt;/button&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+        </div>
+
+        <details>
+          <summary>Show Solution</summary>
+          <div class="code-example">
+            <div class="example-label">Solution</div>
+            <pre><code class="language-html">&lt;style&gt;
+  *, *::before, *::after { box-sizing: border-box; }
+  body { font-family: system-ui, sans-serif; padding: 12px; margin: 0; }
+  .row { display: flex; flex-wrap: wrap; border: 2px dashed #94a3b8; padding: 8px; }
+  .plan {
+    width: 50%;
+    padding: 16px;
+    border: 2px solid #cbd5e1;
+    background: #f8fafc;
+  }
+  .plan button { padding: 6px 12px; cursor: pointer; }
+  .plan button:focus-visible {
+    outline: 2px solid #4f46e5;
+    outline-offset: 2px;
+  }
+&lt;/style&gt;
+
+&lt;div class="row"&gt;
+  &lt;div class="plan"&gt;&lt;strong&gt;Starter&lt;/strong&gt;&lt;p&gt;Free forever&lt;/p&gt;&lt;button&gt;Choose&lt;/button&gt;&lt;/div&gt;
+  &lt;div class="plan"&gt;&lt;strong&gt;Pro&lt;/strong&gt;&lt;p&gt;₾19 / month&lt;/p&gt;&lt;button&gt;Choose&lt;/button&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+        </details>
+
         <h2>Summary</h2>
 
         <div class="info-box note">

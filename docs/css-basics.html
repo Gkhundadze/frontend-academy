@@ -885,6 +885,78 @@ button {
           the <strong>Styles</strong> panel shows every matching rule, with the losing declarations crossed out.</p>
         </div>
 
+        <h2><fa-icon name="wrench"></fa-icon> Practice Exercise: Style an Announcement Card</h2>
+
+        <div class="info-box tip">
+          <div class="info-box-title"><fa-icon name="target"></fa-icon> Your Task</div>
+          <p>Without changing the HTML below, write CSS selectors to:</p>
+          <ol>
+            <li>Give <code>.card</code> a light background (<code>#f8fafc</code>), <code>16px</code> padding, and a <code>2px solid #cbd5e1</code> border.</li>
+            <li>Override <code>.card.featured</code> so its border becomes indigo (<code>#4f46e5</code>) using natural cascade/specificity (no <code>!important</code>!).</li>
+            <li>Use the direct child combinator (<code>.card &gt; h3</code>) to remove top margin and color headings <code>#1e293b</code>, and the adjacent sibling combinator (<code>h3 + p</code>) to color the subtitle <code>#475569</code>.</li>
+          </ol>
+        </div>
+
+        <div class="code-example">
+          <div class="example-label">Starter — Click Edit &amp; Run</div>
+          <pre><code class="language-html">&lt;style&gt;
+  body { font-family: system-ui, sans-serif; padding: 12px; display: grid; gap: 12px; }
+  /* TODO: add .card, .card.featured, .card &gt; h3, and h3 + p rules */
+&lt;/style&gt;
+
+&lt;article class="card"&gt;
+  &lt;h3&gt;Week 3: CSS Basics&lt;/h3&gt;
+  &lt;p&gt;Selectors, combinators, and the cascade.&lt;/p&gt;
+&lt;/article&gt;
+
+&lt;article class="card featured"&gt;
+  &lt;h3&gt;Featured Workshop&lt;/h3&gt;
+  &lt;p&gt;Build clean stylesheets without !important.&lt;/p&gt;
+&lt;/article&gt;</code></pre>
+        </div>
+
+        <details>
+          <summary>Show Solution</summary>
+          <div class="code-example">
+            <div class="example-label">Solution</div>
+            <pre><code class="language-html">&lt;style&gt;
+  body { font-family: system-ui, sans-serif; padding: 12px; display: grid; gap: 12px; }
+
+  .card {
+    background: #f8fafc;
+    padding: 16px;
+    border: 2px solid #cbd5e1;
+    border-radius: 10px;
+  }
+
+  .card.featured {
+    border-color: #4f46e5;
+    background: #eef2ff;
+  }
+
+  .card &gt; h3 {
+    margin: 0 0 6px;
+    color: #1e293b;
+  }
+
+  h3 + p {
+    margin: 0;
+    color: #475569;
+  }
+&lt;/style&gt;
+
+&lt;article class="card"&gt;
+  &lt;h3&gt;Week 3: CSS Basics&lt;/h3&gt;
+  &lt;p&gt;Selectors, combinators, and the cascade.&lt;/p&gt;
+&lt;/article&gt;
+
+&lt;article class="card featured"&gt;
+  &lt;h3&gt;Featured Workshop&lt;/h3&gt;
+  &lt;p&gt;Build clean stylesheets without !important.&lt;/p&gt;
+&lt;/article&gt;</code></pre>
+          </div>
+        </details>
+
         <h2>Summary</h2>
 
         <div class="info-box note">

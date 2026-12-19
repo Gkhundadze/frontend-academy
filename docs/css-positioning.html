@@ -585,6 +585,85 @@ html {
           <li><strong>Covering content</strong> with fixed headers and banners without reserving space for them.</li>
         </ul>
 
+        <h2><fa-icon name="wrench"></fa-icon> Practice Exercise: Corner Sale Badge &amp; Sticky Toolbar</h2>
+
+        <div class="info-box tip">
+          <div class="info-box-title"><fa-icon name="target"></fa-icon> Your Task</div>
+          <ol>
+            <li>Make <code>.toolbar</code> stick to the top while scrolling (<code>position: sticky; top: 0; z-index: 10</code>).</li>
+            <li>Make <code>.product-card</code> the positioning anchor (<code>position: relative</code>) so <code>.badge</code> sits neatly in the top-right corner (<code>position: absolute; top: 10px; right: 10px</code>) instead of escaping to the page corner!</li>
+          </ol>
+        </div>
+
+        <div class="code-example">
+          <div class="example-label">Starter — Click Edit &amp; Run (then scroll the preview)</div>
+          <pre><code class="language-html">&lt;style&gt;
+  body { font-family: system-ui, sans-serif; margin: 0; height: 220px; overflow-y: auto; }
+  .toolbar {
+    background: #1e293b; color: #fff; padding: 10px 14px; font-weight: 600;
+    /* TODO: keep pinned at top while scrolling */
+  }
+  .list { padding: 14px; display: grid; gap: 14px; }
+  .product-card {
+    padding: 16px; border: 1px solid #cbd5e1; border-radius: 10px; background: #f8fafc;
+    /* TODO: anchor the absolute badge */
+  }
+  .badge {
+    position: absolute; top: 10px; right: 10px;
+    background: #e11d48; color: #fff; font-size: 12px; font-weight: 700;
+    padding: 3px 8px; border-radius: 999px;
+  }
+&lt;/style&gt;
+
+&lt;div class="toolbar"&gt;Catalog — 2 items&lt;/div&gt;
+&lt;div class="list"&gt;
+  &lt;div class="product-card"&gt;
+    &lt;span class="badge"&gt;-20%&lt;/span&gt;
+    &lt;strong&gt;Mechanical Keyboard&lt;/strong&gt;&lt;p&gt;Compact 75% wireless layout.&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;div class="product-card"&gt;
+    &lt;strong&gt;USB-C Desk Lamp&lt;/strong&gt;&lt;p&gt;Warm &amp; cool color temperatures.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+        </div>
+
+        <details>
+          <summary>Show Solution</summary>
+          <div class="code-example">
+            <div class="example-label">Solution</div>
+            <pre><code class="language-html">&lt;style&gt;
+  body { font-family: system-ui, sans-serif; margin: 0; height: 220px; overflow-y: auto; }
+  .toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: #1e293b; color: #fff; padding: 10px 14px; font-weight: 600;
+  }
+  .list { padding: 14px; display: grid; gap: 14px; }
+  .product-card {
+    position: relative;
+    padding: 16px; border: 1px solid #cbd5e1; border-radius: 10px; background: #f8fafc;
+  }
+  .badge {
+    position: absolute; top: 10px; right: 10px;
+    background: #e11d48; color: #fff; font-size: 12px; font-weight: 700;
+    padding: 3px 8px; border-radius: 999px;
+  }
+&lt;/style&gt;
+
+&lt;div class="toolbar"&gt;Catalog — 2 items&lt;/div&gt;
+&lt;div class="list"&gt;
+  &lt;div class="product-card"&gt;
+    &lt;span class="badge"&gt;-20%&lt;/span&gt;
+    &lt;strong&gt;Mechanical Keyboard&lt;/strong&gt;&lt;p&gt;Compact 75% wireless layout.&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;div class="product-card"&gt;
+    &lt;strong&gt;USB-C Desk Lamp&lt;/strong&gt;&lt;p&gt;Warm &amp; cool color temperatures.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+        </details>
+
         <h2>Summary</h2>
 
         <div class="info-box note">

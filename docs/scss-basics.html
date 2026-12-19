@@ -589,6 +589,73 @@ $desktop: 1200px;</code></pre>
           </ul>
         </div>
 
+        <h2><fa-icon name="wrench"></fa-icon> Practice Exercise: Convert SCSS Variables &amp; Nesting to Native CSS</h2>
+
+        <div class="info-box tip">
+          <div class="info-box-title"><fa-icon name="target"></fa-icon> Your Task</div>
+          <p>
+            You often inherit SCSS codebases and modernize them—or use native CSS nesting and custom properties without a build step!
+            Translate this SCSS snippet into runnable native CSS below:
+          </p>
+          <ul>
+            <li>Replace <code>$brand: #4f46e5;</code> and <code>$radius: 10px;</code> with <code>:root</code> custom properties (<code>--brand</code>, <code>--radius</code>).</li>
+            <li>Use native CSS nesting (<code>&amp;:hover</code> and <code>&amp;.callout-highlight</code>) inside <code>.callout</code>!</li>
+          </ul>
+        </div>
+
+        <div class="code-example">
+          <div class="example-label">Starter — Click Edit &amp; Run</div>
+          <pre><code class="language-html">&lt;style&gt;
+  /* Convert from SCSS:
+     $brand: #4f46e5; $radius: 10px;
+     .callout { border-radius: $radius; &:hover { border-color: $brand; } &.callout-highlight { background: #eef2ff; } }
+  */
+  :root {
+    /* TODO: define --brand and --radius */
+  }
+  body { font-family: system-ui, sans-serif; padding: 12px; display: grid; gap: 10px; }
+  .callout {
+    padding: 14px; border: 2px solid #cbd5e1;
+    /* TODO: use var(--radius) and native &amp;:hover / &amp;.callout-highlight nesting */
+  }
+&lt;/style&gt;
+
+&lt;div class="callout"&gt;Standard Note — hover me&lt;/div&gt;
+&lt;div class="callout callout-highlight"&gt;Highlighted Note — native CSS nesting!&lt;/div&gt;</code></pre>
+        </div>
+
+        <details>
+          <summary>Show Solution</summary>
+          <div class="code-example">
+            <div class="example-label">Solution</div>
+            <pre><code class="language-html">&lt;style&gt;
+  :root {
+    --brand: #4f46e5;
+    --radius: 10px;
+  }
+  body { font-family: system-ui, sans-serif; padding: 12px; display: grid; gap: 10px; }
+  .callout {
+    padding: 14px;
+    border: 2px solid #cbd5e1;
+    border-radius: var(--radius);
+    transition: border-color 0.2s;
+
+    &amp;:hover {
+      border-color: var(--brand);
+    }
+
+    &amp;.callout-highlight {
+      background: #eef2ff;
+      border-color: var(--brand);
+    }
+  }
+&lt;/style&gt;
+
+&lt;div class="callout"&gt;Standard Note — hover me&lt;/div&gt;
+&lt;div class="callout callout-highlight"&gt;Highlighted Note — native CSS nesting!&lt;/div&gt;</code></pre>
+          </div>
+        </details>
+
         <h2>Summary</h2>
 
         <div class="info-box note">

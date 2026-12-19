@@ -1487,6 +1487,72 @@ h2:has(+ p) {
 
 
         <!-- ========================
+             PRACTICE EXERCISE
+        ========================= -->
+        <h2><fa-icon name="wrench"></fa-icon> Practice Exercise: Pure-CSS Interactive Checklist with <code>:has()</code></h2>
+
+        <div class="info-box tip">
+          <div class="info-box-title"><fa-icon name="target"></fa-icon> Your Task</div>
+          <p>Build an interactive task checklist using zero JavaScript:</p>
+          <ol>
+            <li>Use <code>.task:has(input:checked)</code> to tint the whole task row green (<code>background: #ecfdf5; border-color: #10b981</code>).</li>
+            <li>Use <code>input:checked + span</code> to cross out completed text (<code>text-decoration: line-through; color: #64748b</code>).</li>
+            <li>Use <code>.task:has(input:checked)::after</code> with <code>content: "Done"</code> to show a green pill on the right!</li>
+          </ol>
+        </div>
+
+        <div class="code-example">
+          <div class="example-label">Starter — Click Edit &amp; Run</div>
+          <pre><code class="language-html">&lt;style&gt;
+  body { font-family: system-ui, sans-serif; padding: 12px; display: grid; gap: 8px; }
+  .task {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 14px; border: 1px solid #cbd5e1; border-radius: 8px; cursor: pointer;
+  }
+  /* TODO: add .task:has(input:checked), input:checked + span, and ::after badge */
+&lt;/style&gt;
+
+&lt;label class="task"&gt;&lt;input type="checkbox" checked&gt;&lt;span&gt;Learn :focus-visible&lt;/span&gt;&lt;/label&gt;
+&lt;label class="task"&gt;&lt;input type="checkbox"&gt;&lt;span&gt;Style parent cards with :has()&lt;/span&gt;&lt;/label&gt;</code></pre>
+        </div>
+
+        <details>
+          <summary>Show Solution</summary>
+          <div class="code-example">
+            <div class="example-label">Solution</div>
+            <pre><code class="language-html">&lt;style&gt;
+  body { font-family: system-ui, sans-serif; padding: 12px; display: grid; gap: 8px; }
+  .task {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 14px; border: 1px solid #cbd5e1; border-radius: 8px; cursor: pointer;
+    transition: background 0.2s, border-color 0.2s;
+  }
+  .task:has(input:checked) {
+    background: #ecfdf5;
+    border-color: #10b981;
+  }
+  .task input:checked + span {
+    text-decoration: line-through;
+    color: #64748b;
+  }
+  .task:has(input:checked)::after {
+    content: "Done";
+    margin-left: auto;
+    font-size: 12px;
+    font-weight: 700;
+    color: #047857;
+    background: #d1fae5;
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+&lt;/style&gt;
+
+&lt;label class="task"&gt;&lt;input type="checkbox" checked&gt;&lt;span&gt;Learn :focus-visible&lt;/span&gt;&lt;/label&gt;
+&lt;label class="task"&gt;&lt;input type="checkbox"&gt;&lt;span&gt;Style parent cards with :has()&lt;/span&gt;&lt;/label&gt;</code></pre>
+          </div>
+        </details>
+
+        <!-- ========================
              SUMMARY
         ========================= -->
         <h2>Summary</h2>
