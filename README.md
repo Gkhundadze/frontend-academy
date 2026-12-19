@@ -1,8 +1,8 @@
-# 🚀 Frontend Development Course
+# <img src="docs/assets/icons/rocket.svg" width="28" height="28" alt="" align="absmiddle"> Frontend Development Course
 
 A complete, hands-on learning path for modern frontend web development. This course takes you from absolute beginner to proficient frontend developer through 20 weeks of structured lessons and real-world projects.
 
-## 📚 Course Overview
+## <img src="docs/assets/icons/book.svg" width="22" height="22" alt="" align="absmiddle"> Course Overview
 
 This comprehensive course covers:
 - **HTML**: Structure, semantics, media, tables, SEO, forms and modern interactive elements
@@ -17,7 +17,7 @@ This comprehensive course covers:
 **Projects**: 7 hands-on practice projects (all with full source code), more coming
 **Format**: Web-based documentation with code examples
 
-## 🗂️ Repository Structure
+## <img src="docs/assets/icons/folder.svg" width="22" height="22" alt="" align="absmiddle"> Repository Structure
 
 ```
 frontend-academy/
@@ -26,6 +26,7 @@ frontend-academy/
 │   ├── assets/               # Shared CSS and JavaScript
 │   │   ├── style.css        # Documentation styling (Modern Indigo design system)
 │   │   ├── icons.js         # Custom Soft Flat Color SVG icon library (<fa-icon>)
+│   │   ├── icons/           # Standalone SVG exports for Markdown/README
 │   │   ├── sidebar.js       # Shared sidebar navigation (single source of truth)
 │   │   ├── search.js        # Quick Search Command Palette (Ctrl+K / /)
 │   │   ├── search-index.js  # Pre-built client-side search index (file:// safe)
@@ -74,11 +75,12 @@ frontend-academy/
 │   ├── quiz-app/
 │   └── react-tic-tac-toe/    # React + Vite (npm install && npm run dev)
 ├── scripts/
-│   └── build-search-index.js # Regenerates docs/assets/search-index.js
+│   ├── build-search-index.js # Regenerates docs/assets/search-index.js
+│   └── export-icons-svg.js   # Exports docs/assets/icons/*.svg from icons.js
 └── README.md                  # This file
 ```
 
-## 🎯 Getting Started
+## <img src="docs/assets/icons/target.svg" width="22" height="22" alt="" align="absmiddle"> Getting Started
 
 ### Option 1: View Locally
 
@@ -113,7 +115,7 @@ php -S localhost:8000
 
 Then open: `http://localhost:8000`
 
-## 📖 Course Curriculum
+## <img src="docs/assets/icons/book.svg" width="22" height="22" alt="" align="absmiddle"> Course Curriculum
 
 ### Part 1: HTML (Weeks 1-2)
 
@@ -171,7 +173,7 @@ Industry best practices:
 
 - **Week 20**: Performance optimization, web accessibility, Git & GitHub, team collaboration, deployment, portfolio
 
-## ✨ Interactive Visuals Coverage
+## <img src="docs/assets/icons/sparkle.svg" width="22" height="22" alt="" align="absmiddle"> Interactive Visuals Coverage
 
 Interactive animations and step-by-step illustrations (`docs/assets/visuals.js`) are being rolled out across the curriculum.
 Current progress: **9 / 53 lessons · 87 interactive widgets**.
@@ -255,9 +257,9 @@ Current progress: **9 / 53 lessons · 87 interactive widgets**.
 
 </details>
 
-## 💡 Key Features
+## <img src="docs/assets/icons/tip.svg" width="22" height="22" alt="" align="absmiddle"> Key Features
 
-### 📝 Detailed Documentation
+### <img src="docs/assets/icons/note.svg" width="19" height="19" alt="" align="absmiddle"> Detailed Documentation
 
 Every topic includes:
 - Clear explanations of concepts
@@ -266,27 +268,27 @@ Every topic includes:
 - Live demos (where applicable)
 - Common mistakes to avoid
 
-### ▶️ Runnable Code Examples
+### <img src="docs/assets/icons/play.svg" width="19" height="19" alt="" align="absmiddle"> Runnable Code Examples
 
 - Most HTML, JavaScript and React 19 (`19.3.1`) JSX examples have a **Run** button with a live preview
 - Click **Edit** to change the code and run it again, right in the lesson
 - Built-in loop protection guards both braced and braceless infinite loops (`while`, `for`, `do...while`)
 - Console output is shown under the example
 
-### 🎬 Interactive Animations & Illustrations
+### <img src="docs/assets/icons/video.svg" width="19" height="19" alt="" align="absmiddle"> Interactive Animations & Illustrations
 
 - Step-by-step animated diagrams powered by the shared `docs/assets/visuals.js` engine (see coverage table above)
 - Speed slider (`0.25×`–`5×`), Play / Pause / Next step controls and `prefers-reduced-motion` support
 - Localized examples (`.ge` domains, `₾` prices, Tbilisi → Frankfurt → Virginia internet traceroute, Georgian WebVTT captions)
 
-### 🆕 Modern HTML & CSS
+### <img src="docs/assets/icons/sparkle.svg" width="19" height="19" alt="" align="absmiddle"> Modern HTML & CSS
 
 New platform features are taught next to the classic way, so you can read older code and write modern code:
 - **HTML**: `<dialog>`, popover, invoker commands (`command`/`commandfor`), exclusive accordions, `inert`, `<search>`, customizable `<select>`
 - **CSS**: container queries, `:has()`, native nesting, `@layer`, `@scope`, subgrid, `color-mix()`, `light-dark()`, anchor positioning, `@starting-style`, scroll-driven animations, View Transitions
-- Every modern feature has a **🧭 Browser support** note with a caniuse.com link
+- Every modern feature has a **<img src="docs/assets/icons/compass.svg" width="16" height="16" alt="" align="absmiddle"> Browser support** note with a caniuse.com link
 
-### 🛠️ Practice Projects
+### <img src="docs/assets/icons/wrench.svg" width="19" height="19" alt="" align="absmiddle"> Practice Projects
 
 Each project includes:
 - Complete, working code
@@ -295,7 +297,7 @@ Each project includes:
 - README with learning objectives
 - Extension ideas for practice
 
-### 🎨 Beautiful UI
+### <img src="docs/assets/icons/palette.svg" width="19" height="19" alt="" align="absmiddle"> Beautiful UI
 
 - Modern Indigo documentation design system (`docs/assets/style.css`)
 - Custom **Soft Flat Color SVG Icon Library** (`docs/assets/icons.js`, 77 `<fa-icon>` icons — works offline and on `file://` with zero external dependencies)
@@ -306,7 +308,7 @@ Each project includes:
 - Light and dark theme with zero-flash `<head>` initialization (no FOUC)
 - Social preview cards (Open Graph & Twitter meta tags) across all lessons and projects
 
-### 👨‍🎓 Teaching-Focused Comments
+### <img src="docs/assets/icons/brain.svg" width="19" height="19" alt="" align="absmiddle"> Teaching-Focused Comments
 
 All project code includes extensive comments explaining:
 - **What** the code does
@@ -315,7 +317,7 @@ All project code includes extensive comments explaining:
 - **When** to use similar patterns
 - Common mistakes and how to avoid them
 
-## 🚦 How to Use This Course
+## <img src="docs/assets/icons/compass.svg" width="22" height="22" alt="" align="absmiddle"> How to Use This Course
 
 ### For Self-Study
 
@@ -340,11 +342,11 @@ All project code includes extensive comments explaining:
 3. **Best Practices**: Review comments for coding standards
 4. **Troubleshooting**: See common mistakes sections
 
-## 🎓 Learning Tips
+## <img src="docs/assets/icons/trophy.svg" width="22" height="22" alt="" align="absmiddle"> Learning Tips
 
 ### Effective Study Strategies
 
-✅ **Do:**
+<img src="docs/assets/icons/check.svg" width="17" height="17" alt="" align="absmiddle"> **Do:**
 - Write code by hand (don't just copy-paste)
 - Take breaks every 25-30 minutes
 - Explain concepts to someone else
@@ -352,7 +354,7 @@ All project code includes extensive comments explaining:
 - Use browser DevTools to inspect and debug
 - Join coding communities for support
 
-❌ **Don't:**
+<img src="docs/assets/icons/cross.svg" width="17" height="17" alt="" align="absmiddle"> **Don't:**
 - Rush through topics to finish quickly
 - Skip the practice projects
 - Copy code without understanding it
@@ -368,7 +370,7 @@ All project code includes extensive comments explaining:
 5. **Take a break** - sometimes stepping away helps
 6. **Ask for help** - use forums, Discord, or study groups
 
-## 🔧 Prerequisites
+## <img src="docs/assets/icons/gear.svg" width="22" height="22" alt="" align="absmiddle"> Prerequisites
 
 - **Computer**: Windows, Mac, or Linux
 - **Browser**: Modern browser (Chrome, Firefox, Safari, Edge)
@@ -383,7 +385,7 @@ All project code includes extensive comments explaining:
 - **Auto Rename Tag**: Rename paired HTML tags
 - **Path Intellisense**: Autocomplete file paths
 
-## 📚 Additional Resources
+## <img src="docs/assets/icons/link.svg" width="22" height="22" alt="" align="absmiddle"> Additional Resources
 
 ### Documentation
 
@@ -406,7 +408,7 @@ All project code includes extensive comments explaining:
 - [Stack Overflow](https://stackoverflow.com/) - Q&A for developers
 - [Reddit r/learnprogramming](https://reddit.com/r/learnprogramming) - Learning community
 
-## 🤝 Contributing
+## <img src="docs/assets/icons/users.svg" width="22" height="22" alt="" align="absmiddle"> Contributing
 
 This is an educational resource. If you'd like to contribute:
 
@@ -416,7 +418,7 @@ This is an educational resource. If you'd like to contribute:
 4. Improve documentation
 5. Translate to other languages
 
-## 📄 License
+## <img src="docs/assets/icons/file.svg" width="22" height="22" alt="" align="absmiddle"> License
 
 This course is provided for educational purposes. You are free to:
 - Use it for personal learning
@@ -424,7 +426,7 @@ This course is provided for educational purposes. You are free to:
 - Modify it for teaching
 - Build upon it for your own projects
 
-## 🌟 Acknowledgments
+## <img src="docs/assets/icons/star.svg" width="22" height="22" alt="" align="absmiddle"> Acknowledgments
 
 This course combines best practices from:
 - Official documentation (MDN, React, etc.)
@@ -433,7 +435,7 @@ This course combines best practices from:
 - Educational pedagogy
 - Student feedback
 
-## 📬 Questions or Feedback?
+## <img src="docs/assets/icons/mail.svg" width="22" height="22" alt="" align="absmiddle"> Questions or Feedback?
 
 If you have questions or suggestions:
 - Open an issue on GitHub
@@ -442,7 +444,7 @@ If you have questions or suggestions:
 
 ---
 
-**Happy Coding! 🎉**
+**Happy Coding!** <img src="docs/assets/icons/sparkle.svg" width="17" height="17" alt="" align="absmiddle">
 
 Remember: Every expert was once a beginner. Take your time, practice regularly, and don't be afraid to make mistakes. That's how we learn!
 
@@ -450,7 +452,7 @@ Remember: Every expert was once a beginner. Take your time, practice regularly, 
 
 <div align="center">
 
-Made with ❤️ for aspiring frontend developers
+Made with <img src="docs/assets/icons/heart.svg" width="16" height="16" alt="love" align="absmiddle"> for aspiring frontend developers
 
 [Start Learning](./index.html) | [View Projects](./projects/) | [Documentation](./docs/)
 
