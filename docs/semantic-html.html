@@ -22,6 +22,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-okaidia.min.css" rel="stylesheet" />
   <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/visuals.css">
+  <link rel="stylesheet" href="assets/semantic-visuals.css">
   <link rel="icon" href="../favicon.ico">
 </head>
 <body>
@@ -108,6 +110,37 @@
 &lt;footer&gt;
   &lt;p&gt;© 2024 My Website&lt;/p&gt;
 &lt;/footer&gt;</code></pre>
+        </div>
+
+        <div class="wv wv-sxray" data-wv="sxray">
+          <div class="wv-head">
+            <div class="wv-title">🔍 Same look, different meaning</div>
+            <div class="wv-toolbar">
+              <button type="button" class="wv-btn" data-code="div" aria-pressed="true">div soup</button>
+              <button type="button" class="wv-btn" data-code="sem" aria-pressed="false">semantic</button>
+              <label class="wv-check"><input type="checkbox" data-opt="xray"> 🔍 X-ray</label>
+              <button type="button" class="wv-btn primary" data-act="morph">✨ Make it semantic</button>
+            </div>
+          </div>
+          <div class="wv-sx-grid">
+            <div>
+              <span class="wv-ps-label">In the browser</span>
+              <div class="wv-paper wv-sx-page"></div>
+              <span class="wv-ps-label wv-sx-codelabel">The HTML</span>
+              <pre class="wv-sx-code"></pre>
+            </div>
+            <div class="wv-sx-readers">
+              <div class="wv-sx-reader">
+                <span class="wv-ps-label">🔊 What a screen reader finds</span>
+                <ul class="wv-sx-lm"></ul>
+              </div>
+              <div class="wv-sx-reader">
+                <span class="wv-ps-label">🤖 What a search engine understands</span>
+                <ul class="wv-sx-seo"></ul>
+              </div>
+            </div>
+          </div>
+          <p class="wv-caption" aria-live="polite"></p>
         </div>
 
         <h2>Semantic HTML5 Elements</h2>
@@ -288,6 +321,31 @@
 &lt;/html&gt;</code></pre>
         </div>
 
+        <div class="wv wv-stag" data-wv="stag">
+          <div class="wv-head">
+            <div class="wv-title">🏷️ Tag the page <span class="wv-st-progress"></span></div>
+            <div class="wv-toolbar">
+              <button type="button" class="wv-btn" data-act="answers">Show answers</button>
+              <button type="button" class="wv-btn" data-act="reset">↺ Reset</button>
+            </div>
+          </div>
+          <p class="wv-muted">Click a part of the page, then the tag that fits it.</p>
+          <div class="wv-paper wv-st-page"></div>
+          <div class="wv-st-chips" role="group" aria-label="Tags">
+            <button type="button" class="wv-btn" data-tag="header">&lt;header&gt;</button>
+            <button type="button" class="wv-btn" data-tag="nav">&lt;nav&gt;</button>
+            <button type="button" class="wv-btn" data-tag="search">&lt;search&gt;</button>
+            <button type="button" class="wv-btn" data-tag="main">&lt;main&gt;</button>
+            <button type="button" class="wv-btn" data-tag="article">&lt;article&gt;</button>
+            <button type="button" class="wv-btn" data-tag="section">&lt;section&gt;</button>
+            <button type="button" class="wv-btn" data-tag="aside">&lt;aside&gt;</button>
+            <button type="button" class="wv-btn" data-tag="footer">&lt;footer&gt;</button>
+            <button type="button" class="wv-btn" data-tag="address">&lt;address&gt;</button>
+            <button type="button" class="wv-btn" data-tag="div">&lt;div&gt;</button>
+          </div>
+          <p class="wv-caption" aria-live="polite"></p>
+        </div>
+
         <h2>Content Semantic Elements</h2>
 
         <h3>&lt;article&gt; vs &lt;section&gt;</h3>
@@ -321,6 +379,25 @@
     &lt;p&gt;CSS selectors let you...&lt;/p&gt;
   &lt;/section&gt;
 &lt;/article&gt;</code></pre>
+        </div>
+
+        <div class="wv wv-sarticle" data-wv="sarticle">
+          <div class="wv-head">
+            <div class="wv-title">✂️ The test: does it make sense on its own?</div>
+            <div class="wv-toolbar">
+              <button type="button" class="wv-btn" data-act="reset">↺ Reset</button>
+            </div>
+          </div>
+          <div class="wv-sa-grid">
+            <div>
+              <span class="wv-ps-label">Click a block to take it out of its page</span>
+              <div class="wv-sa-list"></div>
+            </div>
+            <div>
+              <span class="wv-ps-label">Shared alone (a link preview, a feed, a newsletter)</span>
+              <div class="wv-sa-target" aria-live="polite"><p class="wv-sa-empty">Nothing here yet. Click a block on the left.</p></div>
+            </div>
+          </div>
         </div>
 
         <h3>Text-Level Semantics</h3>
@@ -446,6 +523,31 @@ function greet(name) {
 &lt;nav aria-label="Breadcrumb"&gt;...&lt;/nav&gt;</code></pre>
         </div>
 
+        <div class="wv wv-slandmarks" data-wv="slandmarks">
+          <div class="wv-head">
+            <div class="wv-title">🧭 Jump from landmark to landmark</div>
+            <div class="wv-toolbar">
+              <button type="button" class="wv-btn" data-code="div" aria-pressed="false">div soup</button>
+              <button type="button" class="wv-btn" data-code="sem" aria-pressed="true">semantic</button>
+              <label class="wv-check"><input type="checkbox" data-opt="labels"> <code>aria-label</code> on both <code>&lt;nav&gt;</code> elements</label>
+            </div>
+          </div>
+          <div class="wv-sl-grid">
+            <div class="wv-paper wv-sl-page"></div>
+            <div class="wv-sl-side">
+              <div class="wv-toolbar">
+                <button type="button" class="wv-btn" data-act="next">Next landmark ↓</button>
+                <button type="button" class="wv-btn primary" data-act="tour">▶ Tour</button>
+              </div>
+              <div class="wv-sl-sr"><span class="wv-sl-icon" aria-hidden="true">🔊</span><span class="wv-sl-say" aria-live="polite"></span></div>
+              <code class="wv-sl-code"></code>
+              <span class="wv-ps-label">Landmarks menu</span>
+              <ul class="wv-sl-menu"></ul>
+            </div>
+          </div>
+          <p class="wv-caption"></p>
+        </div>
+
         <div class="info-box tip">
           <div class="info-box-title">💡 Best Practice</div>
           <p>Use semantic HTML first. Only add ARIA attributes when semantic HTML isn't sufficient.
@@ -493,6 +595,26 @@ function greet(name) {
           The <code>position</code> trick is explained in <a href="css-positioning.html#absolute">Positioning</a>.
           The full keyboard and screen reader guide is <a href="accessibility.html">Web Accessibility</a>.
         </p>
+
+        <div class="wv wv-sskip" data-wv="sskip">
+          <div class="wv-head">
+            <div class="wv-title">⌨️ Count the key presses</div>
+            <div class="wv-toolbar">
+              <label class="wv-check"><input type="checkbox" data-opt="skip"> Skip link</label>
+              <button type="button" class="wv-btn" data-act="tab">Tab</button>
+              <button type="button" class="wv-btn" data-act="enter">Enter</button>
+              <button type="button" class="wv-btn primary" data-act="auto">▶ Get to the button</button>
+              <button type="button" class="wv-btn" data-act="reset">↺ Reset</button>
+            </div>
+          </div>
+          <div class="wv-paper wv-sk-page"></div>
+          <div class="wv-sk-bar">
+            <div class="wv-sk-keys" aria-hidden="true"></div>
+            <span class="wv-sk-count" aria-live="polite"></span>
+          </div>
+          <ul class="wv-sk-score"></ul>
+          <p class="wv-caption" aria-live="polite"></p>
+        </div>
 
         <h2>Common Mistakes to Avoid</h2>
 
@@ -637,6 +759,8 @@ function greet(name) {
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js"></script>
 
   <script src="assets/sidebar.js"></script>
+  <script src="assets/visuals.js"></script>
+  <script src="assets/semantic-visuals.js"></script>
   <script src="assets/script.js"></script>
 </body>
 </html>

@@ -7,7 +7,7 @@
  *   stageTools  – packets that fly between actors on a stage
  *   stepper     – Play / Next step / Reset controls for step-by-step animations
  *   initAnatomy – clickable, colored parts of a piece of code (also a widget: "anatomy")
- *   addSpeed    – a speed slider (0.25×–2×) for a widget's animations
+ *   addSpeed    – a speed slider (0.25×–5×) for a widget's animations
  *
  * With prefers-reduced-motion the movement is dropped, the steps stay.
  *
@@ -60,7 +60,7 @@
   /* Animation speed                                                      */
   /* ------------------------------------------------------------------ */
 
-  const SPEEDS = [0.25, 0.5, 0.75, 1, 1.5, 2];
+  const SPEEDS = [0.25, 0.5, 0.75, 1, 1.5, 2, 3, 4, 5];
   // hover and focus feedback on controls keeps its normal speed
   const CONTROLS = 'button, input, select, textarea, label, .wv-btn, .wv-part, .wv-chip';
 
