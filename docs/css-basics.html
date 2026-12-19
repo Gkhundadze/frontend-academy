@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>CSS Basics - Frontend Course</title>
-  <meta name="description" content="How CSS works: selectors, properties, the cascade, specificity and inheritance, and how to link styles to your HTML.">
+  <meta name="description" content="How CSS works: selectors, properties, the cascade, specificity and inheritance, and how to link styles to your HTML, with interactive animations.">
   <link rel="canonical" href="https://gkhundadze.github.io/frontend-academy/docs/css-basics.html">
   <meta name="theme-color" content="#4F46E5">
 
@@ -12,7 +12,7 @@
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Frontend Academy">
   <meta property="og:title" content="CSS Basics · Frontend Academy">
-  <meta property="og:description" content="How CSS works: selectors, properties, the cascade, specificity and inheritance, and how to link styles to your HTML.">
+  <meta property="og:description" content="How CSS works: selectors, properties, the cascade, specificity and inheritance, and how to link styles to your HTML, with interactive animations.">
   <meta property="og:url" content="https://gkhundadze.github.io/frontend-academy/docs/css-basics.html">
   <meta property="og:image" content="https://gkhundadze.github.io/frontend-academy/docs/assets/og/css.png">
   <meta property="og:image:width" content="1200">
@@ -22,6 +22,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-okaidia.min.css" rel="stylesheet" />
   <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/visuals.css">
+  <link rel="stylesheet" href="assets/css-basics-visuals.css">
   <link rel="icon" href="../favicon.ico">
 </head>
 <body>
@@ -73,6 +75,70 @@
           <pre><code class="language-html">&lt;h1 style="color: blue;"&gt;Title&lt;/h1&gt;</code></pre>
         </div>
 
+        <div class="wv wv-linkcss" data-wv="linkcss">
+          <div class="wv-head">
+            <div class="wv-title">🗂️ Why External CSS Wins: Change One Color Across 3 Pages</div>
+            <div class="wv-toolbar" role="group" aria-label="CSS placement method">
+              <button type="button" class="wv-btn" data-lc-mode="external" aria-pressed="true">1. External</button>
+              <button type="button" class="wv-btn" data-lc-mode="internal" aria-pressed="false">2. Internal</button>
+              <button type="button" class="wv-btn" data-lc-mode="inline" aria-pressed="false">3. Inline</button>
+            </div>
+          </div>
+
+          <div class="wv-toolbar">
+            <span class="wv-hint">Brand color:</span>
+            <div class="wv-lc-swatches" role="group" aria-label="Choose brand color">
+              <button type="button" class="wv-lc-swatch" data-color="indigo" style="background:#4f46e5" aria-label="Indigo" aria-pressed="false"></button>
+              <button type="button" class="wv-lc-swatch" data-color="emerald" style="background:#059669" aria-label="Emerald" aria-pressed="false"></button>
+              <button type="button" class="wv-lc-swatch" data-color="rose" style="background:#e11d48" aria-label="Rose" aria-pressed="true"></button>
+              <button type="button" class="wv-lc-swatch" data-color="amber" style="background:#d97706" aria-label="Amber" aria-pressed="false"></button>
+            </div>
+            <button type="button" class="wv-btn primary" data-act="play">▶ Apply Color Change</button>
+            <button type="button" class="wv-btn" data-act="reset">↺ Reset</button>
+          </div>
+
+          <div class="wv-lc-stage">
+            <div class="wv-lc-top">
+              <div class="wv-lc-sheet" data-actor="sheet">
+                <div class="wv-lc-sheet-title"><span>📄 style.css</span><span>Shared stylesheet</span></div>
+                <div data-lc-sheet-code></div>
+              </div>
+            </div>
+
+            <div class="wv-lc-pages">
+              <div class="wv-lc-page" data-actor="p1">
+                <div class="wv-lc-page-bar"><span>index.html</span><span class="wv-lc-edit-tag">Page 1</span></div>
+                <div class="wv-lc-page-code"></div>
+                <div class="wv-lc-page-preview">
+                  <div class="wv-lc-p-h1">Tbilisi Roasters</div>
+                  <span class="wv-lc-p-btn">Order now</span>
+                </div>
+              </div>
+
+              <div class="wv-lc-page" data-actor="p2">
+                <div class="wv-lc-page-bar"><span>about.html</span><span class="wv-lc-edit-tag">Page 2</span></div>
+                <div class="wv-lc-page-code"></div>
+                <div class="wv-lc-page-preview">
+                  <div class="wv-lc-p-h1">Our Story</div>
+                  <span class="wv-lc-p-btn">Meet team</span>
+                </div>
+              </div>
+
+              <div class="wv-lc-page" data-actor="p3">
+                <div class="wv-lc-page-bar"><span>contact.html</span><span class="wv-lc-edit-tag">Page 3</span></div>
+                <div class="wv-lc-page-code"></div>
+                <div class="wv-lc-page-preview">
+                  <div class="wv-lc-p-h1">Visit Us</div>
+                  <span class="wv-lc-p-btn">Send email</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="wv-lc-stats"></div>
+          <p class="wv-caption" aria-live="polite"></p>
+        </div>
+
         <h2>CSS Syntax</h2>
 
         <div class="demo-section">
@@ -87,6 +153,52 @@
           <li><strong>Property</strong>: What aspect to change (color, size, etc.)</li>
           <li><strong>Value</strong>: The specific styling</li>
         </ul>
+
+        <div class="wv wv-rule-anatomy" data-wv="rule-anatomy">
+          <div class="wv-title">🔬 Live CSS Rule Anatomy — Hover Parts &amp; Click Values to Edit</div>
+          <div class="wv-anat-grid">
+            <div>
+              <div class="wv-css-rule">
+                <div class="row">
+                  <button type="button" class="wv-part" data-k="selector">.card</button><button type="button" class="wv-part ws" data-k="brace">&nbsp;{</button>
+                </div>
+                <div class="row in">
+                  <button type="button" class="wv-part" data-k="prop">color</button><button type="button" class="wv-part ws" data-k="semi">:</button><button type="button" class="wv-part" data-k="val" data-target=".wv-ra-preview-card" data-prop="color" data-values="#4f46e5|#059669|#e11d48|#0f172a">#4f46e5</button><button type="button" class="wv-part ws" data-k="semi">;</button>
+                </div>
+                <div class="row in">
+                  <button type="button" class="wv-part" data-k="prop">background</button><button type="button" class="wv-part ws" data-k="semi">:</button><button type="button" class="wv-part" data-k="val" data-target=".wv-ra-preview-card" data-prop="background" data-values="#eef2ff|#ecfdf5|#fff1f2|#fef3c7">#eef2ff</button><button type="button" class="wv-part ws" data-k="semi">;</button>
+                </div>
+                <div class="row in">
+                  <button type="button" class="wv-part" data-k="prop">border-radius</button><button type="button" class="wv-part ws" data-k="semi">:</button><button type="button" class="wv-part" data-k="val" data-target=".wv-ra-preview-card" data-prop="border-radius" data-values="12px|0px|28px">12px</button><button type="button" class="wv-part ws" data-k="semi">;</button>
+                </div>
+                <div class="row in">
+                  <button type="button" class="wv-part" data-k="prop">padding</button><button type="button" class="wv-part ws" data-k="semi">:</button><button type="button" class="wv-part" data-k="val" data-target=".wv-ra-preview-card" data-prop="padding" data-values="16px|6px|28px">16px</button><button type="button" class="wv-part ws" data-k="semi">;</button>
+                </div>
+                <div class="row">
+                  <button type="button" class="wv-part ws" data-k="brace">}</button>
+                </div>
+              </div>
+              <p class="wv-ra-tip">💡 Click any dotted-underlined value (<code>#4f46e5</code>, <code>12px</code>…) to cycle it live!</p>
+            </div>
+
+            <div class="wv-anat-preview" data-preview>
+              <div class="pv-label">Live preview: &lt;div class="card"&gt;</div>
+              <div class="wv-ra-preview-card" style="color:#4f46e5;background:#eef2ff;border-radius:12px;padding:16px;">
+                <h4>☕ Tbilisi Roasters</h4>
+                <p>Fresh filter coffee &amp; pastries daily from 08:00.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="wv-explain" aria-live="polite">Hover any piece of the CSS rule to see its role — click the cyan values to watch the card update in real time.</div>
+          <div class="wv-explain-src" hidden>
+            <div data-for="selector"><strong>Selector</strong> (<code>.card</code>): tells the browser <em>which</em> HTML elements this rule applies to.</div>
+            <div data-for="brace"><strong>Curly braces</strong> (<code>{ … }</code>): wrap the declaration block belonging to the selector.</div>
+            <div data-for="prop"><strong>Property</strong> (e.g. <code>color</code>, <code>padding</code>): names <em>what</em> visual characteristic to change.</div>
+            <div data-for="val"><strong>Value</strong> (click to cycle!): sets the exact styling. Together, <code>property: value;</code> is called a <strong>declaration</strong>.</div>
+            <div data-for="semi"><strong>Colon &amp; semicolon</strong>: <code>:</code> separates property from value; <code>;</code> ends each declaration (forgetting it breaks the next line!).</div>
+          </div>
+        </div>
 
         <h2>CSS Selectors</h2>
 
@@ -167,6 +279,80 @@ p.highlight {
 
         <h3>Universal and Attribute Selectors</h3>
 
+        <div class="wv wv-selectors" data-wv="selectors">
+          <div class="wv-head">
+            <div class="wv-title">🎯 Live DOM Selector Lab — Click a Preset or Type Any Selector</div>
+            <div class="wv-toolbar">
+              <button type="button" class="wv-btn primary" data-act="play">▶ Animate Scan</button>
+            </div>
+          </div>
+
+          <div class="wv-sel-groups">
+            <div class="wv-sel-row">
+              <span class="wv-sel-group-lbl">Basic</span>
+              <button type="button" class="wv-chip" data-sel="p">p</button>
+              <button type="button" class="wv-chip" data-sel=".highlight">.highlight</button>
+              <button type="button" class="wv-chip" data-sel="#header">#header</button>
+              <button type="button" class="wv-chip" data-sel="p.highlight">p.highlight</button>
+            </div>
+            <div class="wv-sel-row">
+              <span class="wv-sel-group-lbl">Combinators</span>
+              <button type="button" class="wv-chip" data-sel="article p">article p</button>
+              <button type="button" class="wv-chip" data-sel="article > p">article &gt; p</button>
+              <button type="button" class="wv-chip" data-sel="h2 + p">h2 + p</button>
+              <button type="button" class="wv-chip" data-sel="h2 ~ p">h2 ~ p</button>
+            </div>
+            <div class="wv-sel-row">
+              <span class="wv-sel-group-lbl">Attributes</span>
+              <button type="button" class="wv-chip" data-sel='a[href^="https"]'>a[href^="https"]</button>
+              <button type="button" class="wv-chip" data-sel='a[href$=".pdf"]'>a[href$=".pdf"]</button>
+              <button type="button" class="wv-chip" data-sel="input[required]">input[required]</button>
+            </div>
+          </div>
+
+          <div class="wv-sel-input-bar">
+            <label for="wv-sel-live" class="wv-hint">Selector:</label>
+            <input id="wv-sel-live" type="text" data-sel-input spellcheck="false" autocomplete="off" aria-label="CSS selector to test">
+            <span class="wv-cb-pill ok" data-sel-count>2 matches</span>
+          </div>
+
+          <div class="wv-sel-grid">
+            <div class="wv-sel-tree" aria-label="HTML DOM Tree">
+              <div class="wv-sel-node" data-for-node="header"><span>&lt;<span class="t">header</span> <span class="a">id</span>=<span class="v">"header"</span>&gt;Header&lt;/<span class="t">header</span>&gt;</span></div>
+              <div class="wv-sel-node" data-for-node="article"><span>&lt;<span class="t">article</span> <span class="a">class</span>=<span class="v">"post"</span>&gt;</span></div>
+              <div class="wv-sel-node in1" data-for-node="h2"><span>&lt;<span class="t">h2</span>&gt;CSS Selectors&lt;/<span class="t">h2</span>&gt;</span></div>
+              <div class="wv-sel-node in1" data-for-node="p1"><span>&lt;<span class="t">p</span> <span class="a">class</span>=<span class="v">"highlight"</span>&gt;First paragraph&lt;/<span class="t">p</span>&gt;</span></div>
+              <div class="wv-sel-node in1" data-for-node="p2"><span>&lt;<span class="t">p</span>&gt;Second paragraph&lt;/<span class="t">p</span>&gt;</span></div>
+              <div class="wv-sel-node in1" data-for-node="aside"><span>&lt;<span class="t">aside</span>&gt;</span></div>
+              <div class="wv-sel-node in2" data-for-node="p3"><span>&lt;<span class="t">p</span>&gt;Nested inside aside&lt;/<span class="t">p</span>&gt;</span></div>
+              <div class="wv-sel-node in1" data-for-node="links"><span>&lt;<span class="t">a</span> <span class="a">href</span>=<span class="v">"https://mdn.io"</span>&gt;MDN&lt;/<span class="t">a</span>&gt;</span></div>
+              <div class="wv-sel-node in1" data-for-node="pdf"><span>&lt;<span class="t">a</span> <span class="a">href</span>=<span class="v">"#guide.pdf"</span>&gt;PDF&lt;/<span class="t">a</span>&gt;</span></div>
+              <div class="wv-sel-node in1" data-for-node="email"><span>&lt;<span class="t">input</span> <span class="a">type</span>=<span class="v">"email"</span> <span class="a">required</span>&gt;</span></div>
+              <div class="wv-sel-node" data-for-node="footer"><span>&lt;<span class="t">footer</span> <span class="a">class</span>=<span class="v">"highlight"</span>&gt;Footer&lt;/<span class="t">footer</span>&gt;</span></div>
+            </div>
+
+            <div class="wv-sel-page" aria-label="Sample rendered page">
+              <header id="header" data-node-id="header"><strong>#header</strong> — Site Navigation</header>
+              <article class="post" data-node-id="article">
+                <h2 data-node-id="h2">CSS Selectors</h2>
+                <p class="highlight" data-node-id="p1">First paragraph (<code>.highlight</code>, right after <code>&lt;h2&gt;</code>)</p>
+                <p data-node-id="p2">Second paragraph (direct child of <code>&lt;article&gt;</code>)</p>
+                <aside data-node-id="aside">
+                  <p data-node-id="p3">Nested paragraph (inside <code>&lt;aside&gt;</code>, NOT direct child of article)</p>
+                </aside>
+                <div>
+                  <a href="https://developer.mozilla.org/" data-node-id="links">MDN Docs (https)</a>
+                  <a href="#guide.pdf" data-node-id="pdf">Cheat sheet (.pdf)</a>
+                </div>
+                <input type="email" required placeholder="Required email input" aria-label="Sample required email" data-node-id="email">
+              </article>
+              <footer class="highlight" data-node-id="footer">Footer (<code>.highlight</code>, not a <code>&lt;p&gt;</code>)</footer>
+            </div>
+          </div>
+
+          <p class="wv-caption" aria-live="polite"></p>
+        </div>
+
         <div class="code-example">
           <pre><code class="language-css">/* Universal: every element */
 * {
@@ -235,6 +421,90 @@ img[alt*="logo"] { height: 40px; }</code></pre>
 
         <h2>Backgrounds</h2>
 
+        <div class="wv wv-backgrounds" data-wv="backgrounds">
+          <div class="wv-head">
+            <div class="wv-title">🖼️ Backgrounds Lab: Image Sizing vs Gradients</div>
+            <div class="wv-toolbar" role="group" aria-label="Background mode">
+              <button type="button" class="wv-btn" data-bg-mode="image" aria-pressed="true">🖼️ Image (cover / contain)</button>
+              <button type="button" class="wv-btn" data-bg-mode="gradient" aria-pressed="false">🌈 Linear Gradient</button>
+            </div>
+          </div>
+
+          <div class="wv-bg-grid">
+            <div class="wv-bg-controls">
+              <div data-bg-panel="image">
+                <div class="wv-bg-ctrl-row">
+                  <label class="wv-select">background-size
+                    <select data-bg="size">
+                      <option value="cover" selected>cover</option>
+                      <option value="contain">contain</option>
+                      <option value="120px">120px</option>
+                      <option value="auto">auto (320×200)</option>
+                    </select>
+                  </label>
+                </div>
+                <div class="wv-bg-ctrl-row" style="margin-top:8px;">
+                  <label class="wv-select">background-position
+                    <select data-bg="pos">
+                      <option value="center" selected>center</option>
+                      <option value="top left">top left</option>
+                      <option value="bottom right">bottom right</option>
+                    </select>
+                  </label>
+                </div>
+                <div class="wv-bg-ctrl-row" style="margin-top:8px;">
+                  <label class="wv-select">background-repeat
+                    <select data-bg="repeat">
+                      <option value="no-repeat" selected>no-repeat</option>
+                      <option value="repeat">repeat</option>
+                      <option value="repeat-x">repeat-x</option>
+                    </select>
+                  </label>
+                </div>
+              </div>
+
+              <div data-bg-panel="gradient" hidden>
+                <div class="wv-bg-ctrl-row">
+                  <div class="wv-bg-ctrl-head">
+                    <span>Gradient Angle</span>
+                    <output data-bg-out="angle">90°</output>
+                  </div>
+                  <input type="range" min="0" max="360" step="15" value="90" data-bg="angle" aria-label="Linear gradient angle">
+                </div>
+                <div class="wv-toolbar" style="margin-top:8px;" role="group" aria-label="Gradient palette">
+                  <button type="button" class="wv-chip" data-palette="sunset" aria-pressed="true">Indigo → Rose</button>
+                  <button type="button" class="wv-chip" data-palette="ocean" aria-pressed="false">Sky → Emerald</button>
+                  <button type="button" class="wv-chip" data-palette="gold" aria-pressed="false">Violet → Amber</button>
+                </div>
+              </div>
+
+              <div class="wv-bg-ctrl-row">
+                <div class="wv-bg-ctrl-head">
+                  <span>Resize Container Width</span>
+                  <output data-bg-out="width">340px</output>
+                </div>
+                <input type="range" min="140" max="420" step="10" value="340" data-bg="width" aria-label="Container box width">
+              </div>
+
+              <pre class="wv-bg-css"></pre>
+            </div>
+
+            <div class="wv-bg-stage">
+              <div class="wv-bg-box">
+                <div class="wv-bg-angle-dial" hidden aria-hidden="true">
+                  <svg viewBox="0 0 64 64">
+                    <line x1="32" y1="50" x2="32" y2="14" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+                    <polyline points="23,23 32,14 41,23" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+                <span class="wv-bg-dim-tag">340 × 175 px</span>
+              </div>
+            </div>
+          </div>
+
+          <p class="wv-caption" aria-live="polite"></p>
+        </div>
+
         <div class="code-example">
           <pre><code class="language-css">.box {
   /* Solid color */
@@ -277,6 +547,60 @@ img[alt*="logo"] { height: 40px; }</code></pre>
         </p>
 
         <h2>Display Property</h2>
+
+        <div class="wv wv-display" data-wv="display">
+          <div class="wv-head">
+            <div class="wv-title">📦 The <code>display</code> Property Lab — Test Width, Height &amp; Margins</div>
+            <div class="wv-toolbar" role="group" aria-label="Display mode">
+              <button type="button" class="wv-btn" data-dp="block" aria-pressed="false">block</button>
+              <button type="button" class="wv-btn" data-dp="inline" aria-pressed="false">inline</button>
+              <button type="button" class="wv-btn" data-dp="inline-block" aria-pressed="true">inline-block</button>
+              <button type="button" class="wv-btn" data-dp="none" aria-pressed="false">none</button>
+              <button type="button" class="wv-btn" data-dp="hidden" aria-pressed="false">visibility: hidden</button>
+            </div>
+          </div>
+
+          <div class="wv-dp-grid">
+            <div class="wv-dp-sliders">
+              <div>
+                <div class="wv-dp-slider-head">
+                  <span><code>width: <output data-dp-out="w">110px</output></code></span>
+                  <span class="wv-dp-ignored" data-dp-warn="w" hidden>⚠️ ignored on inline!</span>
+                </div>
+                <input type="range" min="70" max="200" step="10" value="110" data-dp-in="w" aria-label="Box width">
+              </div>
+
+              <div>
+                <div class="wv-dp-slider-head">
+                  <span><code>height: <output data-dp-out="h">42px</output></code></span>
+                  <span class="wv-dp-ignored" data-dp-warn="h" hidden>⚠️ ignored on inline!</span>
+                </div>
+                <input type="range" min="28" max="76" step="4" value="42" data-dp-in="h" aria-label="Box height">
+              </div>
+
+              <div>
+                <div class="wv-dp-slider-head">
+                  <span><code>margin: <output data-dp-out="m">10px 6px</output></code></span>
+                  <span class="wv-dp-ignored" data-dp-warn="m" hidden>⚠️ top/bottom ignored!</span>
+                </div>
+                <input type="range" min="0" max="26" step="2" value="10" data-dp-in="m" aria-label="Vertical margin">
+              </div>
+            </div>
+
+            <div>
+              <div class="wv-dp-preview-wrap">
+                Before text
+                <span class="wv-dp-box">Box A</span>
+                <span class="wv-dp-box b2">Box B</span>
+                <span class="wv-dp-box b3">Box C</span>
+                after text continues naturally here.
+              </div>
+              <div class="wv-dp-ghost" hidden aria-live="polite"></div>
+            </div>
+          </div>
+
+          <p class="wv-caption" aria-live="polite"></p>
+        </div>
 
         <div class="code-example">
           <pre><code class="language-css">/* Block: takes the full width, starts on a new line (div, p, h1) */
@@ -340,9 +664,86 @@ li:first-child {
           <li><strong>Source order</strong>: if specificity is equal, the rule written <em>last</em> wins.</li>
         </ol>
 
+        <div class="wv wv-cascade" data-wv="cascade">
+          <div class="wv-head">
+            <div class="wv-title">⚔️ The Cascade Arena — Which Rule Wins?</div>
+            <div class="wv-toolbar">
+              <button type="button" class="wv-btn primary" data-act="play">▶ Animate 3 Gates</button>
+              <button type="button" class="wv-btn" data-act="swap">↕ Swap .intro / .note</button>
+              <button type="button" class="wv-btn" data-act="reset">↺ Reset</button>
+            </div>
+          </div>
+
+          <div class="wv-cs-grid">
+            <div class="wv-cs-rules"></div>
+
+            <div class="wv-cs-right">
+              <div class="wv-cs-gates">
+                <span class="wv-ps-label">Browser's 3-Step Judge</span>
+                <div class="wv-cs-gate" data-gate="1"><span>1. Importance (<code>!important</code>)</span><span>checked</span></div>
+                <div class="wv-cs-gate" data-gate="2"><span>2. Highest Specificity</span><span>checked</span></div>
+                <div class="wv-cs-gate" data-gate="3"><span>3. Written Last (Order)</span><span>checked</span></div>
+              </div>
+
+              <div class="wv-cs-preview">
+                <div class="wv-cs-preview-tag">&lt;p id="hero" class="intro note"&gt;</div>
+                <p class="wv-cs-target">Which color wins?</p>
+              </div>
+            </div>
+          </div>
+
+          <p class="wv-caption" aria-live="polite"></p>
+        </div>
+
         <h3 id="specificity">Specificity</h3>
 
         <p>Specificity is counted as three numbers: <strong>(IDs, classes, elements)</strong>. Compare them from left to right.</p>
+
+        <div class="wv wv-specificity" data-wv="specificity">
+          <div class="wv-head">
+            <div class="wv-title">🧮 Specificity Duel — Type Any Two Selectors to Compare</div>
+            <div class="wv-toolbar">
+              <button type="button" class="wv-chip" data-duel="id-vs-classes">1 ID vs 10 classes</button>
+              <button type="button" class="wv-chip" data-duel="compound">p.intro vs .intro</button>
+              <button type="button" class="wv-chip" data-duel="nested">nav ul li a vs .nav-link:hover</button>
+              <button type="button" class="wv-chip" data-duel="tie">Exact tie</button>
+            </div>
+          </div>
+
+          <div class="wv-sp-duel">
+            <div class="wv-sp-card" data-sp-card="a">
+              <div class="wv-sp-card-head">
+                <span>Selector A</span>
+                <span class="wv-cb-pill ok" data-sp-win hidden>👑 Higher</span>
+              </div>
+              <input type="text" class="wv-sp-input" data-sp-in="a" spellcheck="false" aria-label="Selector A">
+              <div class="wv-sp-cols">
+                <div class="wv-sp-col id"><span class="wv-sp-num">0</span><span class="wv-sp-lbl">IDs</span></div>
+                <div class="wv-sp-col cls"><span class="wv-sp-num">0</span><span class="wv-sp-lbl">Classes</span></div>
+                <div class="wv-sp-col el"><span class="wv-sp-num">0</span><span class="wv-sp-lbl">Elements</span></div>
+              </div>
+              <div class="wv-sp-tokens"></div>
+            </div>
+
+            <div class="wv-sp-vs" aria-hidden="true">VS</div>
+
+            <div class="wv-sp-card" data-sp-card="b">
+              <div class="wv-sp-card-head">
+                <span>Selector B</span>
+                <span class="wv-cb-pill ok" data-sp-win hidden>👑 Higher</span>
+              </div>
+              <input type="text" class="wv-sp-input" data-sp-in="b" spellcheck="false" aria-label="Selector B">
+              <div class="wv-sp-cols">
+                <div class="wv-sp-col id"><span class="wv-sp-num">0</span><span class="wv-sp-lbl">IDs</span></div>
+                <div class="wv-sp-col cls"><span class="wv-sp-num">0</span><span class="wv-sp-lbl">Classes</span></div>
+                <div class="wv-sp-col el"><span class="wv-sp-num">0</span><span class="wv-sp-lbl">Elements</span></div>
+              </div>
+              <div class="wv-sp-tokens"></div>
+            </div>
+          </div>
+
+          <div class="wv-sp-verdict" aria-live="polite"></div>
+        </div>
 
         <table>
           <thead>
@@ -378,6 +779,85 @@ li:first-child {
           <code>text-align</code>. <strong>Box</strong> properties such as <code>margin</code>, <code>padding</code>,
           <code>border</code>, <code>width</code> and <code>background</code> are <em>not</em> inherited.
         </p>
+
+        <div class="wv wv-inheritance" data-wv="inheritance">
+          <div class="wv-head">
+            <div class="wv-title">🌳 Inheritance Tree — Watch What Flows Down from <code>&lt;body&gt;</code></div>
+            <label class="wv-check"><input type="checkbox" data-opt="btn-inherit"> ✨ Add <code>button { font: inherit; color: inherit; }</code></label>
+          </div>
+
+          <div class="wv-toolbar" role="group" aria-label="Choose CSS property on body">
+            <button type="button" class="wv-btn" data-inh="color" aria-pressed="true">color</button>
+            <button type="button" class="wv-btn" data-inh="font" aria-pressed="false">font-family</button>
+            <button type="button" class="wv-btn" data-inh="align" aria-pressed="false">text-align</button>
+            <button type="button" class="wv-btn" data-inh="border" aria-pressed="false">border</button>
+            <button type="button" class="wv-btn" data-inh="padding" aria-pressed="false">padding</button>
+            <button type="button" class="wv-btn" data-inh="bg" aria-pressed="false">background</button>
+          </div>
+
+          <div class="wv-toolbar">
+            <button type="button" class="wv-btn primary" data-act="play">▶ Replay Cascade</button>
+          </div>
+
+          <div class="wv-inh-grid">
+            <div class="wv-inh-diagram">
+              <svg class="wv-inh-svg" viewBox="0 0 420 265" role="img" aria-label="DOM tree showing body, article, and children h2, p, and button, illustrating which CSS properties inherit down the tree.">
+                <path class="branch" data-br="ba" d="M 210 54 L 210 92"/>
+                <path class="branch" data-br="ah" d="M 165 140 C 125 162, 74 166, 74 196"/>
+                <path class="branch" data-br="ap" d="M 210 140 L 210 196"/>
+                <path class="branch" data-br="ab" d="M 255 140 C 295 162, 346 166, 346 196"/>
+
+                <g class="inode is-source" data-inode="body">
+                  <rect x="115" y="6" width="190" height="48" rx="10"/>
+                  <text class="ilbl" x="210" y="26" text-anchor="middle">&lt;body&gt;</text>
+                  <text class="isub" x="210" y="43" text-anchor="middle">color: #4f46e5;</text>
+                </g>
+
+                <g class="inode" data-inode="article">
+                  <rect x="135" y="92" width="150" height="48" rx="10"/>
+                  <text class="ilbl" x="210" y="112" text-anchor="middle">&lt;article&gt;</text>
+                  <text class="isub" x="210" y="129" text-anchor="middle">waiting…</text>
+                </g>
+
+                <g class="inode" data-inode="h2">
+                  <rect x="14" y="196" width="120" height="54" rx="10"/>
+                  <text class="ilbl" x="74" y="218" text-anchor="middle">&lt;h2&gt;</text>
+                  <text class="isub" x="74" y="236" text-anchor="middle">waiting…</text>
+                </g>
+
+                <g class="inode" data-inode="p">
+                  <rect x="150" y="196" width="120" height="54" rx="10"/>
+                  <text class="ilbl" x="210" y="218" text-anchor="middle">&lt;p&gt;</text>
+                  <text class="isub" x="210" y="236" text-anchor="middle">waiting…</text>
+                </g>
+
+                <g class="inode" data-inode="button">
+                  <rect x="286" y="196" width="120" height="54" rx="10"/>
+                  <text class="ilbl" x="346" y="218" text-anchor="middle">&lt;button&gt;</text>
+                  <text class="isub" x="346" y="236" text-anchor="middle">waiting…</text>
+                </g>
+
+                <g class="drop" data-drop="1"><circle r="6" fill="#10b981" stroke="#ffffff" stroke-width="2"/></g>
+                <g class="drop" data-drop="2"><circle r="6" fill="#10b981" stroke="#ffffff" stroke-width="2"/></g>
+                <g class="drop" data-drop="3"><circle r="6" fill="#10b981" stroke="#ffffff" stroke-width="2"/></g>
+                <g class="drop" data-drop="4"><circle r="6" fill="#10b981" stroke="#ffffff" stroke-width="2"/></g>
+              </svg>
+            </div>
+
+            <div class="wv-inh-preview-box">
+              <span class="wv-ps-label">Live preview (&lt;body&gt; → &lt;article&gt;)</span>
+              <div class="wv-inh-body-sim">
+                <div class="wv-inh-card-sim">
+                  <h4>Hello from Tbilisi</h4>
+                  <p>Watch how text properties flow down automatically while box properties stay on the parent.</p>
+                  <button type="button">Native Button</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <p class="wv-caption" aria-live="polite"></p>
+        </div>
 
         <div class="code-example">
           <pre><code class="language-css">body {
@@ -433,5 +913,7 @@ button {
 
   <script src="assets/sidebar.js"></script>
   <script src="assets/script.js"></script>
+  <script src="assets/visuals.js"></script>
+  <script src="assets/css-basics-visuals.js"></script>
 </body>
 </html>
