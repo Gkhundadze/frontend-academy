@@ -315,3 +315,57 @@ The course site (dashboard and lessons) now uses the "Modern Indigo" palette. Pr
 - **Sandbox preview** default styles use the palette.
 - **Contrast:** no text below 3:1 in light or dark on any non-React page, except the six intentional CSS Colors swatches (white text on named colors such as `coral`). Lesson-specific colors in CSS Pseudo-Classes and CSS Architecture moved to tokens.
 - **Verified:** no horizontal scroll at 375px on 37 pages; Run buttons still work.
+
+---
+
+## React lessons & live JSX playground
+
+- Replaced all 8 placeholder React pages with full lessons (`react-introduction`, `react-components`, `react-props-state`, `react-events`, `react-lists`, `react-forms`, `react-hooks`, `react-context`) plus `react-hooks-usecontext` and `react-styling`.
+- Added in-browser JSX execution in `docs/assets/script.js` using React `19.3.1` (`esm.sh` importmap), `@babel/standalone`, and auto-detected Tailwind CSS v4 CDN support.
+
+## HTML & CSS curriculum expansion
+
+- Split HTML and CSS into dedicated parts and expanded **Part 1: HTML** to 8 lessons (adding `html-tables`, `html-head-seo`, `html-interactive`) and **Part 2: CSS** to 14 lessons (adding `css-colors`, `css-units`, `css-typography`, `css-positioning`, `css-pseudo-classes`, `responsive-images`, `css-architecture`) with modern platform features and `caniuse.com` browser support notes.
+- Added Open Graph / Twitter social preview meta tags and category OG images (`docs/assets/og/*.png`) across all lessons, dashboard and practice projects.
+
+## Interactive animations & illustrations (9 / 53 lessons · 87 widgets)
+
+Added a shared zero-build animation engine (`docs/assets/visuals.js`, `docs/assets/visuals.css`) with Play / Pause / Next step controls, speed slider (`0.25×`–`5×`), `prefers-reduced-motion` support and interactive lesson-specific visual modules:
+
+- **Part 1: HTML (7 / 8 lessons)**
+  - `docs/web-fundamentals.html` — 17 widgets (`web-visuals.css/.js`): request journey, DNS lookup & cache, HTTP status codes, HTML/CSS/JS layers, file paths, packets & cut cable, render pipeline, simulated DevTools, click events, Live Server & Emmet, internet trip map (Tbilisi → Frankfurt → Virginia).
+  - `docs/html-basics.html` — 14 widgets (`html-visuals.css/.js`): HTML template anatomy, tag tokenizer/stack/DOM parser, headings outline & screen reader, semantic emphasis, whitespace, list builder, block/inline flow, selectors & duplicate ID, character entities, comments, DOM tree repair, interactive validator.
+  - `docs/html-links-media.html` — 15 widgets (`media-visuals.css/.js`): href behaviors, fragment scroll & `scroll-margin-top`, `target="_blank"` tabnabbing, screen reader link list, keyboard focus (`<a>` vs `<button>` vs `<div>`), CLS image dimensions, `loading="lazy"`, `alt` text lab, image format sizes & vector zoom, `<video>` attributes, WebVTT captions, `<iframe>` sandbox, 16:9 ratio, SVG `viewBox`.
+  - `docs/html-tables.html` — 6 widgets (`table-visuals.css/.js`): table structure, `colspan`/`rowspan` grid builder, `border-collapse`, numeric alignment & `tabular-nums`, accessible headers/scope, responsive table wrapper.
+  - `docs/semantic-html.html` — 5 widgets (`semantic-visuals.css/.js`): `<div>` soup vs semantic X-ray, page landmark builder, screen reader landmark tour, `<article>` vs `<section>`, skip link keyboard navigation.
+  - `docs/html-head-seo.html` — 5 widgets (`head-visuals.css/.js`): `charset`/`viewport` & pinch-zoom, Google SERP title/description preview, Open Graph social card preview, `<script>` vs `defer` vs `async` loading waterfall, canonical & meta inspector.
+  - `docs/html-forms.html` — 9 widgets (`forms-visuals.css/.js`): `GET` vs `POST` submission & payload, mobile keyboard & `inputmode`/`enterkeyhint`, `<label>` hit target & accessibility, radio groups & values, `<button>` default submit trap, `readonly` vs `disabled` & `<fieldset disabled>`, `<meter>`/`<progress>`, Constraint Validation API & pseudo-classes, accessible error messages (`aria-invalid` / `aria-describedby`).
+- **Part 2: CSS (1 / 14 lessons)**
+  - `docs/css-basics.html` — 8 widgets (`css-basics-visuals.css/.js`): external vs internal vs inline maintainability, CSS rule anatomy, live selector playground, `display: block / inline / inline-block / none`, cascade priority & `!important`, interactive specificity calculator `(ID, Class, Element)`, CSS inheritance tree (`inherit` on `<button>`), DevTools Styles & Computed panel.
+- **Part 3: JavaScript (1 / 12 lessons)**
+  - `docs/async-javascript.html` — 8 widgets (`async-visuals.css/.js`): blocking sync vs non-blocking async UI freeze lab, Event Loop visualizer (Call Stack, Web APIs, Microtask Queue, Macrotask Queue), Callback Hell vs Promises vs `async/await` stepper, Promise state machine & immutability, `await` suspension & resumption trace, `Promise.all` / `allSettled` / `race` / `any` race lab, sequential vs parallel waterfall benchmark, retry with exponential backoff simulator.
+
+See the **Interactive Visuals Coverage** checklist in `README.md` for the full list of remaining 44 lessons.
+
+## Custom Soft Flat Color SVG icon library
+
+- Created `docs/assets/icons.js`: injects one hidden inline SVG `<symbol>` sprite (77 custom `24×24` Soft Flat Color icons, zero `url(#)` gradients for cross-browser and `file://` compatibility) and registers the `<fa-icon name="..." [badge]>` Custom Element plus `FaIcons.html()`.
+- Added icon and lesson `<h1>` badge styling in `docs/assets/style.css` and button flex alignment in `docs/assets/visuals.css`.
+- Migrated all UI emojis across `index.html`, all 53 `docs/*.html` lessons, `docs/assets/script.js`, `docs/assets/visuals.js`, and all 9 `docs/assets/*-visuals.js` modules while preserving `<pre><code>` examples, SVG `<text>` labels and plain-text console logs.
+- Verified all 54 pages in headless Chrome: 4,259+ rendered `<fa-icon>` instances, 0 broken symbols, 0 console errors, 0 horizontal overflow on desktop (`1280px`) and mobile (`375px`).
+
+## Audit cleanup, dark mode FOUC fix & tooling updates
+
+- **Dark mode FOUC fix:** injected a tiny synchronous `<head>` theme script before `style.css` on `index.html` and all 53 `docs/*.html` pages so `[data-theme="dark"]` applies before first paint.
+- **Content & link fixes:**
+  - `docs/advanced-javascript.html`: converted raw Markdown backticks (`` `this` ``, `` `let` ``, `` `const` ``, `` `window` ``, `` `clearInterval` ``) to `<code>` tags and added the missing `// 3. Microtask (Microtask Queue)` line to the Event Loop `// OUTPUT ORDER:` comment.
+  - `docs/flexbox.html` & `docs/css-grid.html`: added missing `rel="noopener"` to external `target="_blank"` links.
+  - Practice projects (`burger-menu`, `dark-mode`, `landing-page`, `memory-game`, `quiz-app`, `snake-game`): added `<link rel="icon" href="../../favicon.ico">`.
+  - Removed broken legacy scratch script `test_snippets.js` from repository root.
+- **Sandbox hardening (`docs/assets/script.js`):**
+  - Extended `instrumentLoops()` to guard braceless `while (...)`, `for (...;...;...)` and `do ... while (...)` loops via condition instrumentation without breaking `do...while` tails, nested loops, `if/else` or ASI (12/12 unit tests + 65 course JS snippets verified).
+  - Removed unused `data-code` attribute duplication from Copy buttons in `initCodeEditor()`.
+- **Dashboard, README & React 19 sync:**
+  - Split `index.html` into all 6 parts (**Part 5: Design Thinking** and **Part 6: Professional Skills**) matching `docs/assets/sidebar.js` 1:1.
+  - Upgraded `projects/react-tic-tac-toe` from React `18.3.1` + Vite `5` to **React `19.3.1`** + **Vite `6.4.6`** (`0 vulnerabilities`, verified production build & live gameplay in headless Chrome).
+  - Updated `README.md` with the 6-part curriculum, all 7 full-source projects, custom icon library, interactive visuals coverage table + 53-lesson checklist, and updated `CHANGES.md` through the latest release.

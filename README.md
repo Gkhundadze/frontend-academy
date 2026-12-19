@@ -167,6 +167,90 @@ Industry best practices:
 
 - **Week 20**: Performance optimization, web accessibility, Git & GitHub, team collaboration, deployment, portfolio
 
+## ✨ Interactive Visuals Coverage
+
+Interactive animations and step-by-step illustrations (`docs/assets/visuals.js`) are being rolled out across the curriculum.
+Current progress: **9 / 53 lessons · 87 interactive widgets**.
+
+| Part | Progress | Completed Lessons |
+|---|---|---|
+| **Part 1: HTML** | 7 / 8 | Web Fundamentals (17), HTML Basics (14), Links, Images & Media (15), Tables (6), Semantic HTML (5), Head, Meta & SEO (5), HTML Forms (9) |
+| **Part 2: CSS** | 1 / 14 | CSS Basics (8) |
+| **Part 3: JavaScript** | 1 / 12 | Async JavaScript (8) |
+| **Part 4: React** | 0 / 11 | — |
+| **Part 5: Design Thinking** | 0 / 3 | — |
+| **Part 6: Professional Skills** | 0 / 5 | — |
+
+<details>
+<summary>Full 53-lesson visuals checklist</summary>
+
+#### Part 1: HTML (7 / 8)
+- [x] [Web Fundamentals](docs/web-fundamentals.html) — 17 widgets (`web-visuals.js`)
+- [x] [HTML Basics](docs/html-basics.html) — 14 widgets (`html-visuals.js`)
+- [x] [Links, Images & Media](docs/html-links-media.html) — 15 widgets (`media-visuals.js`)
+- [x] [Tables](docs/html-tables.html) — 6 widgets (`table-visuals.js`)
+- [x] [Semantic HTML](docs/semantic-html.html) — 5 widgets (`semantic-visuals.js`)
+- [x] [Head, Meta & SEO](docs/html-head-seo.html) — 5 widgets (`head-visuals.js`)
+- [x] [HTML Forms](docs/html-forms.html) — 9 widgets (`forms-visuals.js`)
+- [ ] [Interactive Elements](docs/html-interactive.html)
+
+#### Part 2: CSS (1 / 14)
+- [x] [CSS Basics](docs/css-basics.html) — 8 widgets (`css-basics-visuals.js`)
+- [ ] [CSS Colors](docs/css-colors.html)
+- [ ] [CSS Units](docs/css-units.html)
+- [ ] [Typography & Web Fonts](docs/css-typography.html)
+- [ ] [Box Model](docs/box-model.html)
+- [ ] [Positioning & z-index](docs/css-positioning.html)
+- [ ] [Pseudo-Classes & Elements](docs/css-pseudo-classes.html)
+- [ ] [Flexbox](docs/flexbox.html)
+- [ ] [CSS Grid](docs/css-grid.html)
+- [ ] [Responsive Design](docs/responsive-design.html)
+- [ ] [Responsive Images](docs/responsive-images.html)
+- [ ] [Transitions & Animations](docs/css-transitions-animations.html)
+- [ ] [SCSS Basics](docs/scss-basics.html)
+- [ ] [CSS Architecture](docs/css-architecture.html)
+
+#### Part 3: JavaScript (1 / 12)
+- [ ] [JavaScript Basics](docs/javascript-basics.html)
+- [ ] [Objects & Arrays](docs/javascript-objects-arrays.html)
+- [ ] [Array Methods](docs/array-methods.html)
+- [ ] [DOM Manipulation](docs/dom-manipulation.html)
+- [ ] [Web Storage API](docs/web-storage.html)
+- [ ] [Event Handling](docs/event-handling.html)
+- [x] [Async JavaScript](docs/async-javascript.html) — 8 widgets (`async-visuals.js`)
+- [ ] [Fetch API & AJAX](docs/fetch-api.html)
+- [ ] [Advanced JavaScript](docs/advanced-javascript.html)
+- [ ] [Modern JS (ES6+)](docs/modern-javascript.html)
+- [ ] [JavaScript Classes](docs/javascript-classes.html)
+- [ ] [Canvas & Animation](docs/canvas-basics.html)
+
+#### Part 4: React (0 / 11)
+- [ ] [React Introduction](docs/react-introduction.html)
+- [ ] [Components & JSX](docs/react-components.html)
+- [ ] [Props & State](docs/react-props-state.html)
+- [ ] [Event Handling](docs/react-events.html)
+- [ ] [Lists & Keys](docs/react-lists.html)
+- [ ] [Forms in React](docs/react-forms.html)
+- [ ] [React Hooks](docs/react-hooks.html)
+- [ ] [Context API](docs/react-context.html)
+- [ ] [Context: Best Practices](docs/react-hooks-usecontext.html)
+- [ ] [Styling Approaches](docs/react-styling.html)
+- [ ] [Tailwind CSS](docs/tailwind-css.html)
+
+#### Part 5: Design Thinking (0 / 3)
+- [ ] [Introduction to Design Thinking](docs/design-thinking-intro.html)
+- [ ] [User Research & Personas](docs/user-research.html)
+- [ ] [Wireframing & Prototyping](docs/wireframing.html)
+
+#### Part 6: Professional Skills (0 / 5)
+- [ ] [Performance Optimization](docs/performance-optimization.html)
+- [ ] [Web Accessibility](docs/accessibility.html)
+- [ ] [Git & GitHub](docs/git-workflow.html)
+- [ ] [Team Collaboration](docs/team-collaboration.html)
+- [ ] [Deployment](docs/deployment.html)
+
+</details>
+
 ## 💡 Key Features
 
 ### 📝 Detailed Documentation
@@ -180,9 +264,16 @@ Every topic includes:
 
 ### ▶️ Runnable Code Examples
 
-- Most HTML, JavaScript and React examples have a **Run** button with a live preview
+- Most HTML, JavaScript and React 19 (`19.3.1`) JSX examples have a **Run** button with a live preview
 - Click **Edit** to change the code and run it again, right in the lesson
+- Built-in loop protection guards both braced and braceless infinite loops (`while`, `for`, `do...while`)
 - Console output is shown under the example
+
+### 🎬 Interactive Animations & Illustrations
+
+- Step-by-step animated diagrams powered by the shared `docs/assets/visuals.js` engine (see coverage table above)
+- Speed slider (`0.25×`–`5×`), Play / Pause / Next step controls and `prefers-reduced-motion` support
+- Localized examples (`.ge` domains, `₾` prices, Tbilisi → Frankfurt → Virginia internet traceroute, Georgian WebVTT captions)
 
 ### 🆕 Modern HTML & CSS
 
@@ -202,13 +293,13 @@ Each project includes:
 
 ### 🎨 Beautiful UI
 
-- Modern documentation design
-- Syntax-highlighted code blocks
+- Modern Indigo documentation design system (`docs/assets/style.css`)
+- Custom **Soft Flat Color SVG Icon Library** (`docs/assets/icons.js`, 77 `<fa-icon>` icons — works offline and on `file://` with zero external dependencies)
+- Syntax-highlighted code blocks with copy-to-clipboard
 - Responsive layout (works on mobile)
-- Sidebar navigation
-- Copy-to-clipboard for code
-- Light and dark theme
-- The sidebar remembers its scroll position between lessons
+- Sidebar navigation that remembers its scroll position between lessons
+- Light and dark theme with zero-flash `<head>` initialization (no FOUC)
+- Social preview cards (Open Graph & Twitter meta tags) across all lessons and projects
 
 ### 👨‍🎓 Teaching-Focused Comments
 
