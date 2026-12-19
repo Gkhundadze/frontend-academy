@@ -129,7 +129,7 @@
       const msgs = [];
       if (!charset) msgs.push('✗ Without <code>charset</code> the browser may guess the wrong encoding: every Georgian letter turns into 2–3 strange symbols.');
       if (!viewport) msgs.push('✗ Without <code>viewport</code> the phone pretends to be a 980px-wide desktop and shrinks everything: the text is far too small to read.');
-      else if (noZoom) msgs.push('✗ <code>user-scalable=no</code>: people who need bigger text can’t zoom in. Try 🤏.');
+      else if (noZoom) msgs.push('✗ <code>user-scalable=no</code>: people who need bigger text can’t zoom in. Try <fa-icon name="hand"></fa-icon>.');
       cap.innerHTML = msgs.length ? msgs.join(' ') : '✓ Correct text and a readable size. Try turning the tags off.';
     }
 
@@ -452,7 +452,7 @@
     async function play() {
       const my = ++token;
       playing = true;
-      btnPlay.textContent = '⏸ Pause';
+      btnPlay.innerHTML = '<fa-icon name="pause"></fa-icon> Pause';
       if (t >= p.end) draw(0);
       cap.innerHTML = '…';
       let last = performance.now();
@@ -465,7 +465,7 @@
       }
       if (my === token) {
         playing = false;
-        btnPlay.textContent = '↻ Replay';
+        btnPlay.innerHTML = '<fa-icon name="reset"></fa-icon> Replay';
       }
     }
 
@@ -473,15 +473,15 @@
       if (playing) {
         token++;
         playing = false;
-        btnPlay.textContent = '▶ Continue';
+        btnPlay.innerHTML = '<fa-icon name="play"></fa-icon> Continue';
       } else play();
     });
     $(root, '[data-act="reset"]').addEventListener('click', () => {
       token++;
       playing = false;
-      btnPlay.textContent = '▶ Play';
+      btnPlay.innerHTML = '<fa-icon name="play"></fa-icon> Play';
       draw(0);
-      cap.innerHTML = 'Press ▶ Play to load the page.';
+      cap.innerHTML = 'Press <fa-icon name="play"></fa-icon> Play to load the page.';
     });
     choice(root, 'mode', (m) => {
       token++;
@@ -491,7 +491,7 @@
     });
 
     build();
-    cap.innerHTML = 'Press ▶ Play to load the page.';
+    cap.innerHTML = 'Press <fa-icon name="play"></fa-icon> Play to load the page.';
   }
 
   window.Visuals.register({

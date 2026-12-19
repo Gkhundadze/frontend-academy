@@ -33,7 +33,7 @@
     <main class="main-content">
       <div class="content-wrapper">
 
-        <h1>🧩 Components &amp; JSX</h1>
+        <h1><fa-icon name="puzzle" badge></fa-icon> Components &amp; JSX</h1>
 
         <p>
           A <strong>component</strong> is a reusable piece of UI. In React, a component is simply
@@ -67,7 +67,7 @@ function App() {
         </ol>
 
         <div class="info-box warning">
-          <div class="info-box-title">⚠️ Component names must start with a capital letter</div>
+          <div class="info-box-title"><fa-icon name="warn"></fa-icon> Component names must start with a capital letter</div>
           <p>
             React uses the first letter to tell them apart: <code>&lt;div&gt;</code> (lowercase) is
             an HTML tag, <code>&lt;Greeting&gt;</code> (uppercase) is your component. If you name it
@@ -104,7 +104,7 @@ function App() {
         <p>A function can only return one value, so a component must return one root element:</p>
 
         <div class="code-example">
-          <div class="example-label">❌ Error: two elements side by side</div>
+          <div class="example-label"><fa-icon name="cross"></fa-icon> Error: two elements side by side</div>
           <pre><code class="language-jsx">function Profile() {
   return (
     &lt;h2&gt;Nino&lt;/h2&gt;
@@ -120,7 +120,7 @@ function App() {
         </p>
 
         <div class="code-example">
-          <div class="example-label">✅ Wrapped in a Fragment</div>
+          <div class="example-label"><fa-icon name="check"></fa-icon> Wrapped in a Fragment</div>
           <pre><code class="language-jsx">function Profile() {
   return (
     &lt;&gt;
@@ -136,7 +136,7 @@ function App() {
         </div>
 
         <div class="info-box tip">
-          <div class="info-box-title">💡 Why the parentheses?</div>
+          <div class="info-box-title"><fa-icon name="tip"></fa-icon> Why the parentheses?</div>
           <p>
             When JSX spans several lines, wrap it in <code>( )</code> after <code>return</code>.
             Without them, JavaScript would see <code>return</code> alone on its line and return
@@ -251,7 +251,7 @@ function App() {
         </p>
 
         <div class="info-box warning">
-          <div class="info-box-title">⚠️ Expressions yes, statements no</div>
+          <div class="info-box-title"><fa-icon name="warn"></fa-icon> Expressions yes, statements no</div>
           <p>
             <code>if</code>, <code>for</code> and variable declarations are <em>statements</em>:
             they don't produce a value, so they can't go inside <code>{ }</code>. Put them
@@ -296,7 +296,7 @@ function App() {
         <p>Try changing the three variables at the top and running again.</p>
 
         <div class="info-box warning">
-          <div class="info-box-title">⚠️ The <code>0</code> trap with <code>&amp;&amp;</code></div>
+          <div class="info-box-title"><fa-icon name="warn"></fa-icon> The <code>0</code> trap with <code>&amp;&amp;</code></div>
           <p>
             <code>{count &amp;&amp; &lt;p&gt;...&lt;/p&gt;}</code> shows a stray <strong>0</strong> on
             the page when <code>count</code> is 0, because React renders numbers. Always use a
@@ -375,7 +375,7 @@ function App() {
         </p>
 
         <div class="info-box warning">
-          <div class="info-box-title">⚠️ Never define a component inside another component</div>
+          <div class="info-box-title"><fa-icon name="warn"></fa-icon> Never define a component inside another component</div>
           <p>
             Always declare components at the top level of the file, side by side like above.
             A component defined <em>inside</em> another one is re-created on every render, which
@@ -447,14 +447,14 @@ export default App;</code></pre>
           </tbody>
         </table>
 
-        <h2>🏋️ Exercise: a profile card</h2>
+        <h2><fa-icon name="brain"></fa-icon> Exercise: a profile card</h2>
         <div class="info-box tip">
           <div class="info-box-title">Your task</div>
           <p>Build a <code>ProfileCard</code> component that shows:</p>
           <ul>
             <li>an avatar image (use <code>https://i.pravatar.cc/100</code>) with a proper <code>alt</code>,</li>
             <li>a name and a job title, stored in variables and displayed with <code>{ }</code>,</li>
-            <li>a "⭐ Available for work" line that appears only when <code>isAvailable</code> is <code>true</code>,</li>
+            <li>a "<fa-icon name="star"></fa-icon> Available for work" line that appears only when <code>isAvailable</code> is <code>true</code>,</li>
             <li>a rounded border, using either <code>style</code> or <code>className</code>.</li>
           </ul>
           <p>Then render two <code>ProfileCard</code>s in <code>App</code>.</p>
@@ -545,6 +545,7 @@ function App() {
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-jsx.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
+  <script src="assets/icons.js"></script>
   <script src="assets/script.js"></script>
 </body>
 </html>

@@ -33,7 +33,7 @@
     <main class="main-content">
       <div class="content-wrapper">
 
-        <h1>🌐 Context API</h1>
+        <h1><fa-icon name="globe" badge></fa-icon> Context API</h1>
 
         <p>
           Props pass data one level down. But what if a value is needed by <em>many</em>
@@ -43,7 +43,7 @@
         </p>
 
         <div class="info-box note">
-          <div class="info-box-title">📌 Before you start</div>
+          <div class="info-box-title"><fa-icon name="pin"></fa-icon> Before you start</div>
           <p>
             Make sure you're comfortable with <a href="react-props-state.html">props, state and
             lifting state up</a>. This lesson shows the whole pattern step by step; the next one,
@@ -132,7 +132,7 @@ const UserContext = createContext(null); // null = default value (used when ther
         </div>
 
         <div class="info-box note">
-          <div class="info-box-title">📌 <code>&lt;UserContext&gt;</code> or <code>&lt;UserContext.Provider&gt;</code>?</div>
+          <div class="info-box-title"><fa-icon name="pin"></fa-icon> <code>&lt;UserContext&gt;</code> or <code>&lt;UserContext.Provider&gt;</code>?</div>
           <p>
             Since React 19 you can use the context directly as a component, as above. In older
             code and tutorials you'll see <code>&lt;UserContext.Provider value={user}&gt;</code>.
@@ -154,7 +154,7 @@ function Avatar() {
         <p>Here's the whole thing together. Notice that <code>Layout</code>, <code>Header</code> and <code>UserMenu</code> no longer mention <code>user</code> at all:</p>
 
         <div class="code-example">
-          <div class="example-label">✅ No more prop drilling</div>
+          <div class="example-label"><fa-icon name="check"></fa-icon> No more prop drilling</div>
           <pre><code class="language-jsx">import { createContext, useContext } from 'react';
 
 // 1. Create
@@ -429,8 +429,8 @@ function App() {
         <table>
           <thead>
             <tr>
-              <th scope="col">✅ Good fit for context</th>
-              <th scope="col">❌ Probably just use props</th>
+              <th scope="col"><fa-icon name="check"></fa-icon> Good fit for context</th>
+              <th scope="col"><fa-icon name="cross"></fa-icon> Probably just use props</th>
             </tr>
           </thead>
           <tbody>
@@ -442,7 +442,7 @@ function App() {
         </table>
 
         <div class="info-box tip">
-          <div class="info-box-title">💡 Try props first</div>
+          <div class="info-box-title"><fa-icon name="tip"></fa-icon> Try props first</div>
           <p>
             Passing props a couple of levels is perfectly fine, and it makes data flow easy to
             follow. Reach for context when the same data is needed in many places at different
@@ -469,7 +469,7 @@ function App() {
           </tbody>
         </table>
 
-        <h2>🏋️ Exercise: a language switcher</h2>
+        <h2><fa-icon name="brain"></fa-icon> Exercise: a language switcher</h2>
         <div class="info-box tip">
           <div class="info-box-title">Your task</div>
           <p>Build a tiny bilingual (English / Georgian) page with context:</p>
@@ -582,7 +582,7 @@ function App() {
         </ul>
 
         <div class="info-box important">
-          <div class="info-box-title">🎓 You've finished the React fundamentals!</div>
+          <div class="info-box-title"><fa-icon name="book"></fa-icon> You've finished the React fundamentals!</div>
           <p>
             You can now build real React apps: components, props, state, events, lists, forms,
             effects and context. Put it all together in the
@@ -616,6 +616,7 @@ function App() {
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-jsx.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
+  <script src="assets/icons.js"></script>
   <script src="assets/script.js"></script>
 </body>
 </html>

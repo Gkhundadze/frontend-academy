@@ -87,7 +87,7 @@
     <main class="main-content">
       <div class="content-wrapper">
 
-        <h1>🖼️ Responsive Images</h1>
+        <h1><fa-icon name="image" badge></fa-icon> Responsive Images</h1>
 
         <p>
           Images are typically the <strong>heaviest assets</strong> on a web page.
@@ -97,7 +97,7 @@
         </p>
 
         <div class="info-box note">
-          <div class="info-box-title">📝 What "responsive images" covers</div>
+          <div class="info-box-title"><fa-icon name="note"></fa-icon> What "responsive images" covers</div>
           <ul>
             <li><strong>Resolution switching</strong> — serving a smaller file on small screens</li>
             <li><strong>Art direction</strong> — serving a different crop or composition on small screens</li>
@@ -143,7 +143,7 @@
         </table>
 
         <div class="info-box tip">
-          <div class="info-box-title">💡 width/height don't lock the size</div>
+          <div class="info-box-title"><fa-icon name="tip"></fa-icon> width/height don't lock the size</div>
           <p>
             Setting <code>width="800" height="600"</code> in HTML just tells the browser the
             <strong>aspect ratio</strong> so it can reserve the right space. You still control the
@@ -157,7 +157,7 @@
         </div>
 
         <div class="info-box warning">
-          <div class="info-box-title">⚠️ Empty alt for decorative images</div>
+          <div class="info-box-title"><fa-icon name="warn"></fa-icon> Empty alt for decorative images</div>
           <p>
             If an image is purely decorative (a background flourish, a divider icon),
             use <code>alt=""</code>. Screen readers will skip it entirely.
@@ -195,7 +195,7 @@
         </div>
 
         <div class="info-box note">
-          <div class="info-box-title">📝 How the browser chooses</div>
+          <div class="info-box-title"><fa-icon name="note"></fa-icon> How the browser chooses</div>
           <p>
             The <code>w</code> descriptor tells the browser the <strong>intrinsic width</strong>
             of each image file in pixels. The browser combines this with the display size and
@@ -208,7 +208,7 @@
         </div>
 
         <div class="info-box warning">
-          <div class="info-box-title">⚠️ src is the fallback</div>
+          <div class="info-box-title"><fa-icon name="warn"></fa-icon> src is the fallback</div>
           <p>
             Always include a <code>src</code> attribute. Browsers that don't support
             <code>srcset</code> fall back to it. Use a mid-size image as the fallback.
@@ -273,7 +273,7 @@
         </ul>
 
         <div class="info-box tip">
-          <div class="info-box-title">💡 srcset + sizes together</div>
+          <div class="info-box-title"><fa-icon name="tip"></fa-icon> srcset + sizes together</div>
           <p>
             <code>srcset</code> lists the available files and their widths.
             <code>sizes</code> tells the browser how wide the image will actually appear.
@@ -324,7 +324,7 @@
         </div>
 
         <div class="info-box note">
-          <div class="info-box-title">📝 How &lt;picture&gt; works</div>
+          <div class="info-box-title"><fa-icon name="note"></fa-icon> How &lt;picture&gt; works</div>
           <p>
             The browser checks each <code>&lt;source&gt;</code> in order and uses the
             <strong>first one that matches</strong>. The <code>&lt;img&gt;</code> at the end
@@ -436,7 +436,7 @@
         </div>
 
         <div class="info-box tip">
-          <div class="info-box-title">💡 loading="lazy" is a one-liner win</div>
+          <div class="info-box-title"><fa-icon name="tip"></fa-icon> loading="lazy" is a one-liner win</div>
           <p>
             Adding <code>loading="lazy"</code> to every below-the-fold image is one of the
             easiest performance improvements you can make. It is natively supported in all
@@ -445,7 +445,7 @@
         </div>
 
         <div class="info-box warning">
-          <div class="info-box-title">⚠️ Don't lazy-load hero images</div>
+          <div class="info-box-title"><fa-icon name="warn"></fa-icon> Don't lazy-load hero images</div>
           <p>
             The first visible image (hero, logo, above-the-fold photo) should <strong>never</strong>
             be lazy-loaded. Delaying it hurts LCP (Largest Contentful Paint), one of Google's
@@ -660,7 +660,7 @@
         <h2>Summary</h2>
 
         <div class="info-box note">
-          <div class="info-box-title">📚 What you learned</div>
+          <div class="info-box-title"><fa-icon name="book"></fa-icon> What you learned</div>
           <ul>
             <li>Always set <code>alt</code>, <code>width</code>, and <code>height</code> on every <code>&lt;img&gt;</code></li>
             <li><code>max-width: 100%; height: auto;</code> makes images fluid in CSS</li>
@@ -689,6 +689,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js"></script>
 
   <script src="assets/sidebar.js"></script>
+  <script src="assets/icons.js"></script>
   <script src="assets/script.js"></script>
 </body>
 </html>

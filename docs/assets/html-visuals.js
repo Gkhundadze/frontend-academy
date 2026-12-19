@@ -54,7 +54,7 @@
         el.textContent = dropped.has('charset') ? mojibake(el.dataset.text) : el.dataset.text;
       });
       const quirks = dropped.has('doctype');
-      mode.textContent = quirks ? 'document.compatMode = "BackCompat" ⚠️ quirks mode' : 'document.compatMode = "CSS1Compat" ✓ standards mode';
+      mode.innerHTML = quirks ? 'document.compatMode = "BackCompat" <fa-icon name="warn"></fa-icon> quirks mode' : 'document.compatMode = "CSS1Compat" <fa-icon name="check"></fa-icon> standards mode';
       mode.classList.toggle('bad', quirks);
       phone.classList.toggle('no-viewport', dropped.has('viewport'));
     }
@@ -118,12 +118,12 @@
     let stack;
 
     const STATES = {
-      text: ['📝', 'Reading text'],
-      start: ['🏷️', 'Start tag'],
-      void: ['🧱', 'Void element'],
-      end: ['🔚', 'End tag'],
-      done: ['✅', 'Finished'],
-      idle: ['⏳', 'Waiting'],
+      text: ['<fa-icon name="note"></fa-icon>', 'Reading text'],
+      start: ['<fa-icon name="tag"></fa-icon>', 'Start tag'],
+      void: ['<fa-icon name="box"></fa-icon>', 'Void element'],
+      end: ['<fa-icon name="tag"></fa-icon>', 'End tag'],
+      done: ['<fa-icon name="check"></fa-icon>', 'Finished'],
+      idle: ['<fa-icon name="clock"></fa-icon>', 'Waiting'],
     };
 
     function setState(kind) {
@@ -240,7 +240,7 @@
       stack = [];
       chars.forEach((c) => c.classList.remove('cur', 'read'));
       setState('idle');
-      cardEl.textContent = 'Press ▶ Play or Next step: the browser reads the code from left to right.';
+      cardEl.innerHTML = 'Press <strong><fa-icon name="play"></fa-icon> Play</strong> or Next step: the browser reads the code from left to right.';
       caption.textContent = '';
       renderStack();
       renderTree();
@@ -288,7 +288,7 @@
       const items = [];
       OUTLINE[version].forEach(([tag, text]) => {
         if (tag === 'fake') {
-          items.push(`<li class="warn missing">❓ "${text}" looks like a heading, but it is a <code>&lt;p&gt;</code>: it is <strong>missing</strong> from the outline.</li>`);
+          items.push(`<li class="warn missing"><fa-icon name="question"></fa-icon> "${text}" looks like a heading, but it is a <code>&lt;p&gt;</code>: it is <strong>missing</strong> from the outline.</li>`);
           return;
         }
         if (!/^h\d$/.test(tag)) return;
@@ -299,7 +299,7 @@
         prev = level;
         items.push(
           `<li class="${notes.length ? 'warn' : ''}" style="--lvl:${level - 1}" data-i="${items.filter((x) => !x.includes('missing')).length}"><span class="lv">h${level}</span> ${text}${
-            notes.length ? `<span class="note">⚠️ ${notes.join(', ')}</span>` : ''
+            notes.length ? `<span class="note"><fa-icon name="warn"></fa-icon> ${notes.join(', ')}</span>` : ''
           }</li>`
         );
       });
@@ -315,7 +315,7 @@
       at++;
       if (at >= heads.length) {
         at = -1;
-        bubble.textContent = '🔊 "No more headings." (Press again to start from the top.)';
+        bubble.innerHTML = '<fa-icon name="speaker"></fa-icon> "No more headings." (Press again to start from the top.)';
         pop(bubble);
         return;
       }
@@ -324,10 +324,10 @@
       const item = $(list, `li[data-i="${at}"]`);
       if (item) item.classList.add('is-focus');
       const text = h.firstChild.textContent;
-      bubble.textContent = `🔊 "Heading level ${h.dataset.level}, ${text}"`;
+      bubble.innerHTML = `<fa-icon name="speaker"></fa-icon> "Heading level ${esc(h.dataset.level)}, ${esc(text)}"`;
       bubble.classList.add('is-on');
       pop(bubble);
-      if (version === 'bad' && text === 'For the filling') bubble.textContent += ' (the fake heading "For the dough" was skipped: it is just a paragraph)';
+      if (version === 'bad' && text === 'For the filling') bubble.innerHTML += ' (the fake heading "For the dough" was skipped: it is just a paragraph)';
     });
 
     btns.forEach((b) =>
@@ -646,7 +646,7 @@
         found = all.slice(0, 1);
         text = `<code>document.getElementById("top")</code> → <strong>1 element</strong>: an id is a single, unique name.`;
         if (all.length > 1)
-          text += `<br>⚠️ But <strong>${all.length}</strong> elements have <code>id="top"</code>! JavaScript and <code>#top</code> links only find the first one, and the validator reports <em>Duplicate ID "top"</em>.`;
+          text += `<br><fa-icon name="warn"></fa-icon> But <strong>${all.length}</strong> elements have <code>id="top"</code>! JavaScript and <code>#top</code> links only find the first one, and the validator reports <em>Duplicate ID "top"</em>.`;
       } else {
         found = $$(page, q).filter((el) => el.classList.contains('wv-sl-el'));
         text = `<code>document.querySelectorAll("${q}")</code> → <strong>${found.length} element${found.length === 1 ? '' : 's'}</strong>`;
@@ -749,7 +749,7 @@
       const on = btn.getAttribute('aria-pressed') !== 'true';
       btn.setAttribute('aria-pressed', String(on));
       card.classList.toggle('is-source', on);
-      btn.textContent = on ? '🖥️ Back to the page' : '🔍 View page source (Ctrl+U)';
+      btn.innerHTML = on ? '<fa-icon name="monitor"></fa-icon> Back to the page' : '<fa-icon name="search"></fa-icon> View page source (Ctrl+U)';
       $(root, '.wv-pe-front').setAttribute('aria-hidden', String(on));
       $(root, '.wv-pe-back').setAttribute('aria-hidden', String(!on));
     });
@@ -857,8 +857,8 @@
       const note = example && input.value === example.code ? example.note : '';
       verdict.className = `wv-tr-verdict ${same ? 'ok' : 'changed'}`;
       verdict.innerHTML = same
-        ? `✅ <strong>The browser built exactly what you wrote.</strong> ${esc(note)}`
-        : `⚠️ <strong>The browser changed your code.</strong> ${esc(note || 'Compare your code with the tree: elements were closed or moved by the browser.')}`;
+        ? `<fa-icon name="check"></fa-icon> <strong>The browser built exactly what you wrote.</strong> ${esc(note)}`
+        : `<fa-icon name="warn"></fa-icon> <strong>The browser changed your code.</strong> ${esc(note || 'Compare your code with the tree: elements were closed or moved by the browser.')}`;
       fixed.hidden = same;
       fixed.innerHTML = same ? '' : `<div class="wv-tr-fixed-label">The browser's version</div><pre>${pretty(body, 0, []).join('\n')}</pre>`;
     }
@@ -965,7 +965,7 @@
       li.className = 'wv-vl-err';
       li.innerHTML = `<button type="button" class="wv-vl-goto"><span class="badge">Error</span> <span class="where">Line ${err.line}</span> ${esc(err.msg)}</button>
         <div class="why">${esc(err.why)}</div>
-        <button type="button" class="wv-btn wv-vl-fix">🔧 Fix it</button>`;
+        <button type="button" class="wv-btn wv-vl-fix"><fa-icon name="wrench"></fa-icon> Fix it</button>`;
       $(li, '.wv-vl-goto').addEventListener('click', () => focusLine(err.line));
       $(li, '.wv-vl-fix').addEventListener('click', () => {
         code[err.line - 1] = err.fix;
@@ -1010,7 +1010,7 @@
       summary.className = `wv-vl-summary ${left ? 'bad' : 'ok'}`;
       summary.innerHTML = left
         ? `${left} error${left === 1 ? '' : 's'} found. The page still "works" in the browser: that is exactly why you need a validator. Click a message to see its line, then fix it.`
-        : '✅ Document checking completed. No errors or warnings to show.';
+        : '<fa-icon name="check"></fa-icon> Document checking completed. No errors or warnings to show.';
       results.appendChild(summary);
     }
 

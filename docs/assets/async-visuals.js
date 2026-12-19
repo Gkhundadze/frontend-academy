@@ -141,7 +141,9 @@
 
     function setFps(isBlocked) {
       fpsPill.className = 'wv-as-pill ' + (isBlocked ? 'err' : 'ok');
-      fpsPill.textContent = isBlocked ? '⛔ 0 FPS · Frozen' : '● 60 FPS · Responsive';
+      fpsPill.innerHTML = isBlocked
+        ? '<fa-icon name="stop"></fa-icon> 0 FPS · Frozen'
+        : '● 60 FPS · Responsive';
     }
 
     function reset(clearLikes = false) {
@@ -159,13 +161,13 @@
       bgBar.style.width = '0%';
       mainLbl.textContent = 'Idle — ready for clicks, animations & events';
       bgLbl.textContent = 'Empty';
-      eventsEl.innerHTML = '<span class="wv-muted">Click the ❤️ button while a task runs…</span>';
+      eventsEl.innerHTML = '<span class="wv-muted">Click the <fa-icon name="heart"></fa-icon> button while a task runs…</span>';
       queueNote.className = 'wv-blk-queue-note';
-      queueNote.textContent = 'Try clicking ❤️ while each task is running.';
+      queueNote.innerHTML = 'Try clicking <fa-icon name="heart"></fa-icon> while each task is running.';
       setFps(false);
       btnSync.disabled = false;
       btnAsync.disabled = false;
-      caption.innerHTML = 'Start either task, then <strong>rapidly click the ❤️ button</strong> on the right to feel the difference between blocking and non-blocking JavaScript.';
+      caption.innerHTML = 'Start either task, then <strong>rapidly click the <fa-icon name="heart"></fa-icon> button</strong> on the right to feel the difference between blocking and non-blocking JavaScript.';
     }
 
     btnLike.addEventListener('click', () => {
@@ -200,7 +202,7 @@
       bgLbl.textContent = 'Unused (all work is on Main Thread)';
       setFps(true);
       queueNote.className = 'wv-blk-queue-note is-warn';
-      queueNote.textContent = 'Main thread is trapped in while() — click ❤️ now!';
+      queueNote.innerHTML = 'Main thread is trapped in while() — click <fa-icon name="heart"></fa-icon> now!';
       caption.innerHTML = '<strong>Synchronous blocking:</strong> <code>slowOperation()</code> hogs the single JavaScript thread. The spinner freezes and your clicks sit unhandled in the queue.';
 
       guarded(async () => {
@@ -230,8 +232,8 @@
           caption.innerHTML = `<strong>That freeze is why blocking hurts UX:</strong> ${burst} click${burst > 1 ? 's' : ''} had to wait the entire 2.6 s before the browser could even paint or respond.`;
         } else {
           queueNote.className = 'wv-blk-queue-note';
-          queueNote.textContent = 'Try clicking ❤️ while it runs to see clicks get queued!';
-          caption.innerHTML = '<strong>Synchronous task finished.</strong> Try running it again and clicking ❤️ mid-way to see the UI freeze.';
+          queueNote.innerHTML = 'Try clicking <fa-icon name="heart"></fa-icon> while it runs to see clicks get queued!';
+          caption.innerHTML = '<strong>Synchronous task finished.</strong> Try running it again and clicking <fa-icon name="heart"></fa-icon> mid-way to see the UI freeze.';
         }
         btnSync.disabled = false;
         btnAsync.disabled = false;
@@ -251,11 +253,11 @@
       setFps(false);
 
       mainBar.style.width = '0%';
-      mainLbl.textContent = 'Free! Handling spinner & ❤️ clicks normally';
+      mainLbl.innerHTML = 'Free! Handling spinner &amp; <fa-icon name="heart"></fa-icon> clicks normally';
       queueNote.className = 'wv-blk-queue-note';
-      queueNote.textContent = 'Click ❤️ right now — it responds instantly!';
+      queueNote.innerHTML = 'Click <fa-icon name="heart"></fa-icon> right now — it responds instantly!';
       pushChip('setTimeout(cb, 2600) → offloaded', '');
-      caption.innerHTML = '<strong>Asynchronous non-blocking:</strong> <code>setTimeout</code> hands the timer to the browser\'s <strong>Web APIs</strong>. The Main Thread stays free — keep clicking ❤️!';
+      caption.innerHTML = '<strong>Asynchronous non-blocking:</strong> <code>setTimeout</code> hands the timer to the browser\'s <strong>Web APIs</strong>. The Main Thread stays free — keep clicking <fa-icon name="heart"></fa-icon>!';
 
       guarded(async () => {
         await tween(root, 2600, (t) => {
@@ -524,7 +526,7 @@
         const div = document.createElement('div');
         div.className = 'wv-el-frame api';
         div.dataset.id = id;
-        div.innerHTML = `<span>⏱ ${esc(label)}</span><span>running</span>`;
+        div.innerHTML = `<span><fa-icon name="clock"></fa-icon> ${esc(label)}</span><span>running</span>`;
         apisEl.appendChild(div);
       },
       removeApi: (id) => {
@@ -569,7 +571,13 @@
 
     function sync() {
       const done = index >= steps.length;
-      btnPlay.textContent = playing ? '⏸ Pause' : done ? '↻ Replay' : index > 0 ? '▶ Continue' : '▶ Play';
+      btnPlay.innerHTML = playing
+        ? '<fa-icon name="pause"></fa-icon> Pause'
+        : done
+          ? '<fa-icon name="reset"></fa-icon> Replay'
+          : index > 0
+            ? '<fa-icon name="play"></fa-icon> Continue'
+            : '<fa-icon name="play"></fa-icon> Play';
       btnPlay.disabled = busy && !playing;
       btnNext.disabled = busy || playing || done;
     }
@@ -602,7 +610,7 @@
       ctx.active([]);
       ctx.rotor(false, 'Event Loop: waiting for Call Stack to empty');
       mark(-1);
-      ctx.say('Press <strong>▶ Play</strong> or <strong>Next step</strong> to trace how JavaScript schedules callbacks and promises.');
+      ctx.say('Press <strong><fa-icon name="play"></fa-icon> Play</strong> or <strong>Next step</strong> to trace how JavaScript schedules callbacks and promises.');
       sync();
     }
 
@@ -769,7 +777,13 @@
     function sync() {
       const maxSteps = failCheck.checked ? 4 : 4;
       const done = step >= maxSteps;
-      btnPlay.textContent = playing ? '⏸ Pause' : done ? '↻ Replay' : step > 0 ? '▶ Continue' : '▶ Play';
+      btnPlay.innerHTML = playing
+        ? '<fa-icon name="pause"></fa-icon> Pause'
+        : done
+          ? '<fa-icon name="reset"></fa-icon> Replay'
+          : step > 0
+            ? '<fa-icon name="play"></fa-icon> Continue'
+            : '<fa-icon name="play"></fa-icon> Play';
       btnPlay.disabled = busy && !playing;
       btnNext.disabled = busy || playing || done;
     }
@@ -783,7 +797,7 @@
       nodes.forEach((n) => setNode(n, ''));
       wires.forEach((w) => setWire(w, false));
       setErrWire(false);
-      caption.innerHTML = 'Switch between the 3 styles and press <strong>▶ Play</strong>. Toggle <strong>Fail at Step 3</strong> to see how errors travel.';
+      caption.innerHTML = 'Switch between the 3 styles and press <strong><fa-icon name="play"></fa-icon> Play</strong>. Toggle <strong>Fail at Step 3</strong> to see how errors travel.';
       sync();
     }
 
@@ -939,7 +953,7 @@
       if (state !== 'pending') {
         const fnName = next === 'fulfilled' ? 'resolve' : 'reject';
         lockMsg.hidden = false;
-        lockMsg.innerHTML = `🔒 <strong>Ignored!</strong> This Promise already settled as <code>"${state}"</code>. Calling <code>${fnName}()</code> again has zero effect — settled Promises are immutable.`;
+        lockMsg.innerHTML = `<fa-icon name="lock"></fa-icon> <strong>Ignored!</strong> This Promise already settled as <code>"${state}"</code>. Calling <code>${fnName}()</code> again has zero effect — settled Promises are immutable.`;
         lockMsg.style.animation = 'none';
         void lockMsg.offsetWidth;
         lockMsg.style.animation = '';
@@ -1056,7 +1070,13 @@
 
     function sync() {
       const done = step >= TOTAL_STEPS;
-      btnPlay.textContent = playing ? '⏸ Pause' : done ? '↻ Replay' : step > 0 ? '▶ Continue' : '▶ Play';
+      btnPlay.innerHTML = playing
+        ? '<fa-icon name="pause"></fa-icon> Pause'
+        : done
+          ? '<fa-icon name="reset"></fa-icon> Replay'
+          : step > 0
+            ? '<fa-icon name="play"></fa-icon> Continue'
+            : '<fa-icon name="play"></fa-icon> Play';
       btnPlay.disabled = busy && !playing;
       btnNext.disabled = busy || playing || done;
     }
@@ -1071,7 +1091,7 @@
       setSlot(parkedSlot, '<span class="wv-el-empty">None suspended</span>');
       setSlot(netSlot, '<span class="wv-el-empty">No active requests</span>');
       consoleBox.innerHTML = '';
-      caption.innerHTML = 'Press <strong>▶ Play</strong> to see how <code>await</code> pauses <em>only</em> <code>loadProfile()</code> while the rest of the page keeps running.';
+      caption.innerHTML = 'Press <strong><fa-icon name="play"></fa-icon> Play</strong> to see how <code>await</code> pauses <em>only</em> <code>loadProfile()</code> while the rest of the page keeps running.';
       sync();
     }
 
@@ -1090,8 +1110,8 @@
       } else if (step === 1) {
         highlightLines(codeBox, [4], 'is-paused');
         setSlot(threadSlot, '<span class="wv-aw-badge free">Main thread FREE!</span>');
-        setSlot(parkedSlot, '<span class="wv-aw-badge paused">⏸ loadProfile() paused at line 4</span>', 'is-suspended');
-        setSlot(netSlot, '<span class="wv-aw-badge net">🌐 fetchUser(1) pending…</span>');
+        setSlot(parkedSlot, '<span class="wv-aw-badge paused"><fa-icon name="pause"></fa-icon> loadProfile() paused at line 4</span>', 'is-suspended');
+        setSlot(netSlot, '<span class="wv-aw-badge net"><fa-icon name="globe"></fa-icon> fetchUser(1) pending…</span>');
         caption.innerHTML = '<strong>Step 2:</strong> <code>await fetchUser(1)</code> starts the request and <strong>parks</strong> <code>loadProfile()</code> off the Call Stack — returning a pending Promise to the caller.';
       } else if (step === 2) {
         highlightLines(codeBox, [14], 'is-active');
@@ -1104,8 +1124,8 @@
         if (stale()) return false;
         highlightLines(codeBox, [5], 'is-paused');
         setSlot(threadSlot, '<span class="wv-aw-badge free">Main thread FREE!</span>');
-        setSlot(parkedSlot, '<span class="wv-aw-badge paused">⏸ loadProfile() paused at line 5 (user = Nino)</span>', 'is-suspended');
-        setSlot(netSlot, '<span class="wv-aw-badge net">🌐 fetchPosts(1) pending…</span>');
+        setSlot(parkedSlot, '<span class="wv-aw-badge paused"><fa-icon name="pause"></fa-icon> loadProfile() paused at line 5 (user = Nino)</span>', 'is-suspended');
+        setSlot(netSlot, '<span class="wv-aw-badge net"><fa-icon name="globe"></fa-icon> fetchPosts(1) pending…</span>');
         caption.innerHTML = '<strong>Step 4:</strong> <code>fetchUser(1)</code> resolves! <code>loadProfile()</code> resumes with <code>user</code>, launches <code>fetchPosts(1)</code>, and parks again at line 5.';
       } else if (step === 4) {
         if (failPosts) {
@@ -1300,7 +1320,7 @@
         const l = lanes[i];
         const toggle = row.querySelector('.wv-cb-toggle');
         const sel = row.querySelector('.wv-cb-dur');
-        toggle.textContent = l.ok ? '✅ OK' : '❌ Fail';
+        toggle.innerHTML = l.ok ? '<fa-icon name="check"></fa-icon> OK' : '<fa-icon name="cross"></fa-icon> Fail';
         toggle.classList.toggle('is-fail', !l.ok);
         toggle.setAttribute('aria-pressed', String(!l.ok));
         sel.value = String(l.ms);
@@ -1315,7 +1335,7 @@
         return (
           `<div class="wv-cb-mcard ${m === method ? 'is-selected' : ''}">` +
             `<strong>Promise.${m}()</strong>` +
-            `<span class="outcome ${res.status === 'fulfilled' ? 'ok' : 'err'}">${res.status === 'fulfilled' ? '✅' : '❌'} ${res.summary}</span>` +
+            `<span class="outcome ${res.status === 'fulfilled' ? 'ok' : 'err'}"><fa-icon name="${res.status === 'fulfilled' ? 'check' : 'cross'}"></fa-icon> ${res.summary}</span>` +
           `</div>`
         );
       }).join('');
@@ -1333,8 +1353,8 @@
         f.textContent = '';
       });
       resultBox.className = 'wv-cb-result';
-      resultBox.textContent = `// Click "▶ Start Race" to run Promise.${method}([User, Posts, Comments])`;
-      caption.innerHTML = 'Toggle any lane between <strong>✅ OK</strong> and <strong>❌ Fail</strong>, change timings, or try a preset, then press <strong>▶ Start Race</strong>.';
+      resultBox.textContent = `// Click "Start Race" to run Promise.${method}([User, Posts, Comments])`;
+      caption.innerHTML = 'Toggle any lane between <strong><fa-icon name="check"></fa-icon> OK</strong> and <strong><fa-icon name="cross"></fa-icon> Fail</strong>, change timings, or try a preset, then press <strong><fa-icon name="play"></fa-icon> Start Race</strong>.';
       updateMatrix();
     }
 
@@ -1348,7 +1368,7 @@
 
       finishLine.className = 'wv-cb-finish-line';
       resultBox.className = 'wv-cb-result';
-      resultBox.textContent = `⏳ Promise.${method}(...) is pending…`;
+      resultBox.textContent = `Promise.${method}(...) is pending…`;
       caption.innerHTML = `Racing all 3 promises in parallel with <code>Promise.${method}()</code>…`;
 
       // Position the vertical settlement line inside the rails area
@@ -1435,14 +1455,14 @@
   const WF_MODES = {
     compare: {
       totalAxis: 2400,
-      topTitle: '❌ Sequential (await one by one)',
+      topTitle: '<fa-icon name="cross"></fa-icon> Sequential (await one by one)',
       topTasks: [
         { name: 'fetchUser()', start: 0, dur: 800, cls: 'user' },
         { name: 'fetchPosts()', start: 800, dur: 1000, cls: 'posts' },
         { name: 'fetchComments()', start: 1800, dur: 600, cls: 'comments' },
       ],
       topTotal: 2400,
-      botTitle: '✅ Parallel (Promise.all)',
+      botTitle: '<fa-icon name="check"></fa-icon> Parallel (Promise.all)',
       botTasks: [
         { name: 'fetchUser()', start: 0, dur: 800, cls: 'user' },
         { name: 'fetchPosts()', start: 0, dur: 1000, cls: 'posts' },
@@ -1453,7 +1473,7 @@
     },
     hybrid: {
       totalAxis: 2800,
-      topTitle: '❌ All Sequential (even independent calls)',
+      topTitle: '<fa-icon name="cross"></fa-icon> All Sequential (even independent calls)',
       topTasks: [
         { name: 'fetchUser()', start: 0, dur: 800, cls: 'user' },
         { name: 'fetchPosts(id)', start: 800, dur: 1000, cls: 'posts' },
@@ -1461,7 +1481,7 @@
         { name: 'fetchSettings(id)', start: 2400, dur: 400, cls: 'comments' },
       ],
       topTotal: 2800,
-      botTitle: '✅ Real-world Hybrid (user first, then Promise.all)',
+      botTitle: '<fa-icon name="check"></fa-icon> Real-world Hybrid (user first, then Promise.all)',
       botTasks: [
         { name: 'fetchUser()', start: 0, dur: 800, cls: 'user' },
         { name: 'fetchPosts(id)', start: 800, dur: 1000, cls: 'posts' },
@@ -1511,7 +1531,7 @@
         buildCard(cfg.topTitle, cfg.topTasks, 'top') +
         buildCard(cfg.botTitle, cfg.botTasks, 'bot');
       summaryEl.hidden = true;
-      caption.innerHTML = 'Press <strong>▶ Run Race</strong> to launch both strategies at <code>0 ms</code> on the exact same timeline.';
+      caption.innerHTML = 'Press <strong><fa-icon name="play"></fa-icon> Run Race</strong> to launch both strategies at <code>0 ms</code> on the exact same timeline.';
     }
 
     function run() {
@@ -1556,7 +1576,7 @@
         }, stale);
 
         if (stale()) return;
-        summaryEl.innerHTML = `<span>🚀 ${cfg.summary}</span>`;
+        summaryEl.innerHTML = `<span><fa-icon name="rocket"></fa-icon> ${cfg.summary}</span>`;
         summaryEl.hidden = false;
         caption.innerHTML = '<strong>Rule of thumb:</strong> if Request B does not need Request A\'s result, start them together with <code>Promise.all()</code>!';
       });
@@ -1602,7 +1622,7 @@
         c.querySelector('.wv-rt-attempt-sub').textContent = i === 0 ? 'Immediate' : `After ${Math.pow(2, i - 1)}s backoff`;
       });
       btnRun.disabled = false;
-      caption.innerHTML = 'Choose how many attempts fail, then press <strong>▶ Send Request</strong> to watch exponential backoff (<code>1s → 2s</code>) give the server breathing room.';
+      caption.innerHTML = 'Choose how many attempts fail, then press <strong><fa-icon name="play"></fa-icon> Send Request</strong> to watch exponential backoff (<code>1s → 2s</code>) give the server breathing room.';
     }
 
     function run() {
@@ -1659,7 +1679,7 @@
             caption.innerHTML = `<strong>Attempt ${attempt} failed (503).</strong> Exponential backoff waits <code>1000 × 2^${i} = ${delayMs} ms</code> before retrying so we don't overload the server.`;
             await tween(root, delayMs, (t) => {
               waitFill.style.width = `${(t * 100).toFixed(1)}%`;
-              waitText.textContent = `⏳ Backoff: ${Math.round(t * delayMs)} / ${delayMs} ms (2^${i} × 1s)`;
+              waitText.innerHTML = `<fa-icon name="clock"></fa-icon> Backoff: ${Math.round(t * delayMs)} / ${delayMs} ms (2^${i} × 1s)`;
             }, stale);
             if (stale()) return;
             waitBox.hidden = true;

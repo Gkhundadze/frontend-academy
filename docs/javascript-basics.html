@@ -32,7 +32,7 @@
     <main class="main-content">
       <div class="content-wrapper">
 
-        <h1>⚡ JavaScript Basics</h1>
+        <h1><fa-icon name="bolt" badge></fa-icon> JavaScript Basics</h1>
 
         <p>
           JavaScript is a programming language that brings interactivity to websites. While HTML provides
@@ -40,7 +40,7 @@
         </p>
 
         <div class="info-box note">
-          <div class="info-box-title">📝 Note</div>
+          <div class="info-box-title"><fa-icon name="note"></fa-icon> Note</div>
           <p>JavaScript runs in the browser (client-side) and can also run on servers (Node.js).
           In this course, we focus on browser JavaScript for frontend development.</p>
         </div>
@@ -57,7 +57,7 @@
         </div>
 
         <div class="info-box warning">
-          <div class="info-box-title">⚠️ Avoid Inline JavaScript</div>
+          <div class="info-box-title"><fa-icon name="warn"></fa-icon> Avoid Inline JavaScript</div>
           <p>Inline JavaScript mixes structure (HTML) with behavior (JavaScript), making code hard to maintain.
           Use this method only for quick tests.</p>
         </div>
@@ -99,7 +99,7 @@ button.<span class="function">addEventListener</span>(<span class="string">'clic
         </div>
 
         <div class="info-box tip">
-          <div class="info-box-title">💡 Best Practice</div>
+          <div class="info-box-title"><fa-icon name="tip"></fa-icon> Best Practice</div>
           <p>Place <code>&lt;script&gt;</code> tags at the end of the <code>&lt;body&gt;</code> to ensure
           the HTML loads before JavaScript runs. Alternatively, use the <code>defer</code> attribute.</p>
         </div>
@@ -123,19 +123,19 @@ button.<span class="function">addEventListener</span>(<span class="string">'clic
             <tr>
               <td><code>const</code></td>
               <td>Block</td>
-              <td>❌ No</td>
+              <td><fa-icon name="cross"></fa-icon> No</td>
               <td>Default choice (values that don't change)</td>
             </tr>
             <tr>
               <td><code>let</code></td>
               <td>Block</td>
-              <td>✅ Yes</td>
+              <td><fa-icon name="check"></fa-icon> Yes</td>
               <td>Values that will change</td>
             </tr>
             <tr>
               <td><code>var</code></td>
               <td>Function</td>
-              <td>✅ Yes</td>
+              <td><fa-icon name="check"></fa-icon> Yes</td>
               <td>Legacy code (avoid in new code)</td>
             </tr>
           </tbody>
@@ -158,7 +158,7 @@ console.log(name, age, city); // Alice 26 Boston</code></pre>
         </div>
 
         <div class="info-box tip">
-          <div class="info-box-title">💡 Best Practice</div>
+          <div class="info-box-title"><fa-icon name="tip"></fa-icon> Best Practice</div>
           <p>Always use <code>const</code> by default. Only use <code>let</code> when you know the value
           will change. Never use <code>var</code> in modern JavaScript.</p>
         </div>
@@ -256,7 +256,7 @@ console.log(3 &lt;= 5);     // true (less than or equal)</code></pre>
         </div>
 
         <div class="info-box important">
-          <div class="info-box-title">⚠️ Always Use === and !==</div>
+          <div class="info-box-title"><fa-icon name="warn"></fa-icon> Always Use === and !==</div>
           <p>Use strict equality (<code>===</code>) and strict inequality (<code>!==</code>) to avoid
           unexpected type conversions. The loose equality (<code>==</code>) can cause bugs.</p>
         </div>
@@ -428,7 +428,7 @@ console.<span class="function">clear</span>();</code></pre>
         </div>
 
         <div class="info-box tip">
-          <div class="info-box-title">💡 Developer Tools Console</div>
+          <div class="info-box-title"><fa-icon name="tip"></fa-icon> Developer Tools Console</div>
           <p>Press <code>F12</code> (or <code>Cmd+Option+I</code> on Mac) and click the "Console" tab to
           see your console.log output. This is essential for debugging!</p>
         </div>
@@ -436,7 +436,7 @@ console.<span class="function">clear</span>();</code></pre>
         <h2>Practice Exercise</h2>
 
         <div class="info-box note">
-          <div class="info-box-title">🎯 Try This</div>
+          <div class="info-box-title"><fa-icon name="target"></fa-icon> Try This</div>
           <p>Create a function that:</p>
           <ol>
             <li>Takes a person's name and age as parameters</li>
@@ -471,7 +471,7 @@ console.<span class="function">log</span>(<span class="function">checkAgeArrow</
         <h2>Summary</h2>
 
         <div class="info-box note">
-          <div class="info-box-title">📚 What you learned</div>
+          <div class="info-box-title"><fa-icon name="book"></fa-icon> What you learned</div>
           <ul>
             <li>How to add JavaScript to HTML (external files are best)</li>
             <li>Variables: use <code>const</code> by default, <code>let</code> when values change</li>
@@ -497,6 +497,7 @@ console.<span class="function">log</span>(<span class="function">checkAgeArrow</
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js"></script>
 
   <script src="assets/sidebar.js"></script>
+  <script src="assets/icons.js"></script>
   <script src="assets/script.js"></script>
 </body>
 </html>

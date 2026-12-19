@@ -33,7 +33,7 @@
     <main class="main-content">
       <div class="content-wrapper">
 
-        <h1>🖱️ Event Handling in React</h1>
+        <h1><fa-icon name="laptop" badge></fa-icon> Event Handling in React</h1>
 
         <p>
           Events make your app interactive: clicks, key presses, typing, hovering. If you've used
@@ -101,7 +101,7 @@
         <p>Run this and watch the console before you click anything:</p>
 
         <div class="code-example">
-          <div class="example-label">❌ Bug: the handler runs immediately</div>
+          <div class="example-label"><fa-icon name="cross"></fa-icon> Bug: the handler runs immediately</div>
           <pre><code class="language-jsx">function App() {
   function handleClick() {
     console.log('Clicked!');
@@ -122,7 +122,7 @@
         </p>
 
         <div class="info-box tip">
-          <div class="info-box-title">💡 How to remember</div>
+          <div class="info-box-title"><fa-icon name="tip"></fa-icon> How to remember</div>
           <p>
             Give React the function, like handing someone a remote control. Don't press the
             button yourself: <code>onClick={handleClick}</code>, no parentheses.
@@ -294,7 +294,7 @@ function App() {
         </div>
 
         <div class="info-box note">
-          <div class="info-box-title">📌 A better way for inputs is coming</div>
+          <div class="info-box-title"><fa-icon name="pin"></fa-icon> A better way for inputs is coming</div>
           <p>
             Clearing an input with <code>event.target.value = ''</code> works, but React has a
             cleaner pattern called <em>controlled inputs</em>, where the input's value lives in
@@ -332,7 +332,7 @@ function App() {
         </div>
 
         <div class="info-box warning">
-          <div class="info-box-title">⚠️ Return false doesn't work</div>
+          <div class="info-box-title"><fa-icon name="warn"></fa-icon> Return false doesn't work</div>
           <p>
             In old-style HTML, <code>return false</code> in a handler prevented the default. In
             React it does nothing: always call <code>event.preventDefault()</code> explicitly.
@@ -434,7 +434,7 @@ function App() {
         </table>
 
         <div class="info-box important">
-          <div class="info-box-title">♿ Accessibility tip</div>
+          <div class="info-box-title"><fa-icon name="a11y"></fa-icon> Accessibility tip</div>
           <p>
             If something is clickable and does an action, make it a <code>&lt;button&gt;</code>.
             Buttons work with the keyboard (<kbd>Tab</kbd>, <kbd>Enter</kbd>, <kbd>Space</kbd>)
@@ -443,12 +443,12 @@ function App() {
           </p>
         </div>
 
-        <h2>🏋️ Exercise: a reaction counter</h2>
+        <h2><fa-icon name="brain"></fa-icon> Exercise: a reaction counter</h2>
         <div class="info-box tip">
           <div class="info-box-title">Your task</div>
           <p>Build a row of reaction buttons, like the ones under a chat message:</p>
           <ol>
-            <li>Three buttons: 👍, ❤️ and 😂. Each shows its own count, e.g. <code>👍 3</code>.</li>
+            <li>Three buttons: <fa-icon name="thumbsup"></fa-icon>, <fa-icon name="heart"></fa-icon> and 😂. Each shows its own count, e.g. <code>👍 3</code>.</li>
             <li>Use <strong>one</strong> state object: <code>{ '👍': 0, '❤️': 0, '😂': 0 }</code>.</li>
             <li>Write <strong>one</strong> handler, <code>handleReact(emoji)</code>, used by all three buttons.</li>
             <li>Bonus: a "Reset" button, and pressing <kbd>Escape</kbd> in a text input also resets.</li>
@@ -544,6 +544,7 @@ function App() {
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-jsx.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
+  <script src="assets/icons.js"></script>
   <script src="assets/script.js"></script>
 </body>
 </html>

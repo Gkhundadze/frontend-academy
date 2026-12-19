@@ -33,7 +33,7 @@
     <main class="main-content">
       <div class="content-wrapper">
 
-        <h1>🌿 Git &amp; GitHub</h1>
+        <h1><fa-icon name="tree" badge></fa-icon> Git &amp; GitHub</h1>
 
         <p>
           <strong>Git</strong> is a <em>version control system</em>: it records snapshots of your
@@ -44,7 +44,7 @@
         </p>
 
         <div class="info-box note">
-          <div class="info-box-title">📌 Git ≠ GitHub</div>
+          <div class="info-box-title"><fa-icon name="pin"></fa-icon> Git ≠ GitHub</div>
           <p>
             Git runs on your computer and works fully offline. GitHub (like GitLab or Bitbucket)
             is one place to store a copy of your repository and share it with others.
@@ -142,7 +142,7 @@ git log --oneline             # a1b2c3d Add README</code></pre>
             <tr><td><code>git diff --staged</code></td><td>Shows what will go into the next commit</td></tr>
             <tr><td><code>git commit -m "msg"</code></td><td>Saves the staged changes as a commit</td></tr>
             <tr><td><code>git log --oneline --graph</code></td><td>Compact history with branch lines</td></tr>
-            <tr><td><code>git restore file.html</code></td><td>Discards unstaged changes in a file ⚠️</td></tr>
+            <tr><td><code>git restore file.html</code></td><td>Discards unstaged changes in a file <fa-icon name="warn"></fa-icon></td></tr>
             <tr><td><code>git restore --staged file.html</code></td><td>Unstages a file (keeps your edits)</td></tr>
           </tbody>
         </table>
@@ -170,7 +170,7 @@ Thumbs.db
         </div>
 
         <div class="info-box warning">
-          <div class="info-box-title">⚠️ Never commit secrets</div>
+          <div class="info-box-title"><fa-icon name="warn"></fa-icon> Never commit secrets</div>
           <p>
             API keys and passwords pushed to a public repository are found by bots within
             minutes. Deleting the file in a later commit is <strong>not</strong> enough: the key
@@ -202,7 +202,7 @@ Thumbs.db
         </p>
 
         <div class="info-box tip">
-          <div class="info-box-title">💡 Small, focused commits</div>
+          <div class="info-box-title"><fa-icon name="tip"></fa-icon> Small, focused commits</div>
           <p>
             One commit = one logical change. If your message needs the word "and", consider two
             commits. Small commits are easier to review, revert and understand.
@@ -263,7 +263,7 @@ Welcome to my portfolio
         </ol>
 
         <div class="info-box tip">
-          <div class="info-box-title">💡 VS Code helps</div>
+          <div class="info-box-title"><fa-icon name="tip"></fa-icon> VS Code helps</div>
           <p>
             VS Code highlights conflicts and offers buttons: <em>Accept Current</em>,
             <em>Accept Incoming</em>, <em>Accept Both</em>. If you get lost,
@@ -302,7 +302,7 @@ git push</code></pre>
         </table>
 
         <div class="info-box note">
-          <div class="info-box-title">📌 Authentication</div>
+          <div class="info-box-title"><fa-icon name="pin"></fa-icon> Authentication</div>
           <p>
             GitHub no longer accepts your account password on the command line. Sign in through
             <strong>GitHub Desktop</strong>, the <strong>GitHub CLI</strong>
@@ -363,7 +363,7 @@ git push -u origin fix/footer-links
             <tr>
               <td>Undo a commit by creating an opposite commit</td>
               <td><code>git revert &lt;commit&gt;</code></td>
-              <td>✅ Yes</td>
+              <td><fa-icon name="check"></fa-icon> Yes</td>
             </tr>
             <tr>
               <td>Undo the last commit but keep the changes</td>
@@ -371,20 +371,20 @@ git push -u origin fix/footer-links
               <td>Only if not pushed yet</td>
             </tr>
             <tr>
-              <td>Throw away all local changes ⚠️</td>
+              <td>Throw away all local changes <fa-icon name="warn"></fa-icon></td>
               <td><code>git reset --hard</code></td>
               <td>Destroys uncommitted work</td>
             </tr>
             <tr>
               <td>Put unfinished work aside temporarily</td>
               <td><code>git stash</code> / <code>git stash pop</code></td>
-              <td>✅ Yes (local only)</td>
+              <td><fa-icon name="check"></fa-icon> Yes (local only)</td>
             </tr>
           </tbody>
         </table>
 
         <div class="info-box important">
-          <div class="info-box-title">🚫 Don't rewrite shared history</div>
+          <div class="info-box-title"><fa-icon name="stop"></fa-icon> Don't rewrite shared history</div>
           <p>
             Never <code>--amend</code>, <code>reset</code> or <code>push --force</code> commits that
             teammates may already have pulled. Use <code>git revert</code> instead: it adds a new
@@ -394,7 +394,7 @@ git push -u origin fix/footer-links
 
         <h2>Practice exercise</h2>
         <div class="info-box note">
-          <div class="info-box-title">🏋️ Your first pull request</div>
+          <div class="info-box-title"><fa-icon name="brain"></fa-icon> Your first pull request</div>
           <ol>
             <li>Create a repository <code>git-practice</code> on GitHub and clone it.</li>
             <li>Add an <code>index.html</code> with a heading, commit and push to <code>main</code>.</li>
@@ -426,6 +426,7 @@ git push -u origin fix/footer-links
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
+  <script src="assets/icons.js"></script>
   <script src="assets/script.js"></script>
 </body>
 </html>

@@ -34,19 +34,19 @@
     <main class="main-content">
       <div class="content-wrapper">
 
-        <h1>🔄 Array Methods</h1>
+        <h1><fa-icon name="reset" badge></fa-icon> Array Methods</h1>
 
         <p>
           JavaScript provides powerful built-in methods for working with arrays. These methods allow you to transform, filter, search, and manipulate arrays in elegant and efficient ways. Mastering array methods is essential for modern JavaScript development.
         </p>
 
         <div class="info-box note">
-          <div class="info-box-title">💡 Key Concept</div>
+          <div class="info-box-title"><fa-icon name="tip"></fa-icon> Key Concept</div>
           <p>Array methods can be <strong>mutating</strong> (modify the original array) or <strong>non-mutating</strong> (return a new array). Understanding the difference is crucial to avoid bugs.</p>
         </div>
 
         <!-- forEach -->
-        <h2>🔁 forEach() - Iterate Over Elements</h2>
+        <h2><fa-icon name="reset"></fa-icon> forEach() - Iterate Over Elements</h2>
 
         <p>
           <code>forEach()</code> executes a provided function once for each array element. It's the most basic iteration method.
@@ -89,12 +89,12 @@ console.log(sum);  // 15</code></pre>
         </div>
 
         <div class="info-box warning">
-          <div class="info-box-title">⚠️ Important</div>
+          <div class="info-box-title"><fa-icon name="warn"></fa-icon> Important</div>
           <p><code>forEach()</code> does not return a value (returns undefined). If you need to transform or filter an array, use <code>map()</code> or <code>filter()</code> instead.</p>
         </div>
 
         <!-- map -->
-        <h2>🗺️ map() - Transform Elements</h2>
+        <h2><fa-icon name="compass"></fa-icon> map() - Transform Elements</h2>
 
         <p>
           <code>map()</code> creates a new array by applying a function to each element. It's one of the most commonly used array methods.
@@ -143,12 +143,12 @@ console.log(uppercase);  // ['HELLO', 'WORLD', 'JAVASCRIPT']</code></pre>
         </div>
 
         <div class="info-box tip">
-          <div class="info-box-title">💡 Tip</div>
+          <div class="info-box-title"><fa-icon name="tip"></fa-icon> Tip</div>
           <p><code>map()</code> always returns an array with the same length as the original. If you need to filter out elements, use <code>filter()</code> or combine <code>filter()</code> and <code>map()</code>.</p>
         </div>
 
         <!-- filter -->
-        <h2>🔍 filter() - Select Elements</h2>
+        <h2><fa-icon name="search"></fa-icon> filter() - Select Elements</h2>
 
         <p>
           <code>filter()</code> creates a new array containing only elements that pass a test (return true from the callback function).
@@ -193,7 +193,7 @@ console.log(truthy);  // [1, 2, 3, 4]</code></pre>
         </div>
 
         <!-- reduce -->
-        <h2>📊 reduce() - Accumulate Values</h2>
+        <h2><fa-icon name="chart"></fa-icon> reduce() - Accumulate Values</h2>
 
         <p>
           <code>reduce()</code> executes a reducer function on each element, resulting in a single output value. It's the most versatile array method.
@@ -254,12 +254,12 @@ console.log(groupedByAge);
         </div>
 
         <div class="info-box tip">
-          <div class="info-box-title">💡 Pro Tip</div>
+          <div class="info-box-title"><fa-icon name="tip"></fa-icon> Pro Tip</div>
           <p>Always provide an initial value to <code>reduce()</code> to avoid unexpected behavior with empty arrays and to make your code more predictable.</p>
         </div>
 
         <!-- find and findIndex -->
-        <h2>🎯 find() and findIndex() - Locate Elements</h2>
+        <h2><fa-icon name="target"></fa-icon> find() and findIndex() - Locate Elements</h2>
 
         <p>
           <code>find()</code> returns the first element that matches a condition. <code>findIndex()</code> returns its index.
@@ -305,7 +305,7 @@ console.log(products[productIndex]);  // { id: 2, name: 'Mouse', price: 25 }</co
         </div>
 
         <!-- some and every -->
-        <h2>✅ some() and every() - Test Conditions</h2>
+        <h2><fa-icon name="check"></fa-icon> some() and every() - Test Conditions</h2>
 
         <p>
           <code>some()</code> tests if at least one element passes a condition. <code>every()</code> tests if all elements pass.
@@ -357,7 +357,7 @@ console.log(allAdults);  // false</code></pre>
         </div>
 
         <!-- sort -->
-        <h2>🔀 sort() - Order Elements</h2>
+        <h2><fa-icon name="shuffle"></fa-icon> sort() - Order Elements</h2>
 
         <p>
           <code>sort()</code> sorts the elements of an array <strong>in place</strong> (mutates the original array).
@@ -419,12 +419,12 @@ console.log(sorted);    // [1, 1, 3, 4, 5, 9]</code></pre>
         </div>
 
         <div class="info-box warning">
-          <div class="info-box-title">⚠️ Mutating Method</div>
+          <div class="info-box-title"><fa-icon name="warn"></fa-icon> Mutating Method</div>
           <p><code>sort()</code> modifies the original array! Use the spread operator <code>[...array].sort()</code> if you need to preserve the original.</p>
         </div>
 
         <!-- reverse -->
-        <h2>↩️ reverse() - Reverse Order</h2>
+        <h2><fa-icon name="reset"></fa-icon> reverse() - Reverse Order</h2>
 
         <div class="code-example">
           <div class="example-label">reverse() - Reversing Arrays</div>
@@ -450,7 +450,7 @@ console.log(rev);  // [5, 4, 3, 2, 1]</code></pre>
         </div>
 
         <!-- join and split -->
-        <h2>🔗 join() - Array to String</h2>
+        <h2><fa-icon name="link"></fa-icon> join() - Array to String</h2>
 
         <div class="code-example">
           <div class="example-label">join() - Joining Array Elements</div>
@@ -486,7 +486,7 @@ console.log(words2);  // ['The', 'quick', 'brown', 'fox']</code></pre>
         </div>
 
         <!-- includes and indexOf -->
-        <h2>🔎 includes() and indexOf() - Check Existence</h2>
+        <h2><fa-icon name="search"></fa-icon> includes() and indexOf() - Check Existence</h2>
 
         <div class="code-example">
           <div class="example-label">includes() and indexOf()</div>
@@ -528,7 +528,7 @@ console.log(items);  // ['a', 'b', 'd']</code></pre>
         </div>
 
         <!-- slice and splice -->
-        <h2>✂️ slice() vs splice() - Extract and Modify</h2>
+        <h2><fa-icon name="layers"></fa-icon> slice() vs splice() - Extract and Modify</h2>
 
         <div class="code-example">
           <div class="example-label">slice() - Non-Mutating Extract</div>
@@ -578,7 +578,7 @@ console.log(numbers);  // [1, 2]</code></pre>
         </div>
 
         <!-- concat and flat -->
-        <h2>🔗 concat() and flat() - Combine Arrays</h2>
+        <h2><fa-icon name="link"></fa-icon> concat() and flat() - Combine Arrays</h2>
 
         <div class="code-example">
           <div class="example-label">concat() and flat()</div>
@@ -619,7 +619,7 @@ console.log(words);  // ['hello', 'world', 'foo', 'bar']</code></pre>
         </div>
 
         <!-- Chaining Methods -->
-        <h2>⛓️ Chaining Array Methods</h2>
+        <h2><fa-icon name="link"></fa-icon> Chaining Array Methods</h2>
 
         <p>
           Array methods can be chained together to perform complex operations in a readable way.
@@ -684,7 +684,7 @@ console.log(uniqueTags);  // ['css', 'javascript', 'react', 'web']</code></pre>
         </div>
 
         <div class="info-box tip">
-          <div class="info-box-title">💡 Chaining Best Practices</div>
+          <div class="info-box-title"><fa-icon name="tip"></fa-icon> Chaining Best Practices</div>
           <ul>
             <li>Format each method call on a new line for readability</li>
             <li>Use meaningful variable names for intermediate results if chain gets complex</li>
@@ -694,7 +694,7 @@ console.log(uniqueTags);  // ['css', 'javascript', 'react', 'web']</code></pre>
         </div>
 
         <!-- Performance Considerations -->
-        <h2>⚡ Performance Considerations</h2>
+        <h2><fa-icon name="bolt"></fa-icon> Performance Considerations</h2>
 
         <div class="code-example">
           <div class="example-label">Optimization Tips</div>
@@ -744,7 +744,7 @@ console.log(found);  // Stops at first match</code></pre>
         </div>
 
         <!-- Practical Examples -->
-        <h2>🎯 Practical Real-World Examples</h2>
+        <h2><fa-icon name="target"></fa-icon> Practical Real-World Examples</h2>
 
         <h3>Example 1: Shopping Cart Calculations</h3>
 
@@ -872,7 +872,7 @@ console.log('Top 3 words:', topWords);
         </div>
 
         <!-- Quick Reference -->
-        <h2>📋 Quick Reference Table</h2>
+        <h2><fa-icon name="copy"></fa-icon> Quick Reference Table</h2>
 
         <table>
           <thead>
@@ -985,7 +985,7 @@ console.log('Top 3 words:', topWords);
 
         <!-- Summary -->
         <div class="info-box note">
-          <div class="info-box-title">📝 Summary</div>
+          <div class="info-box-title"><fa-icon name="note"></fa-icon> Summary</div>
           <ul>
             <li><strong>forEach()</strong> iterates but doesn't return anything useful</li>
             <li><strong>map()</strong> transforms each element into a new array</li>
@@ -1014,6 +1014,7 @@ console.log('Top 3 words:', topWords);
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js"></script>
 
   <script src="assets/sidebar.js"></script>
+  <script src="assets/icons.js"></script>
   <script src="assets/script.js"></script>
 </body>
 </html>

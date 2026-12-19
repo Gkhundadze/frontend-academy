@@ -135,7 +135,7 @@
       cap.innerHTML =
         m === 'sem'
           ? 'Semantic tags: the same page, but browsers, screen readers and search engines now know what every part is.'
-          : 'Only <code>&lt;div&gt;</code>s. The page looks fine, but nothing tells a program which part is the menu or the article. Turn on 🔍 X-ray, then press ✨.';
+          : 'Only <code>&lt;div&gt;</code>s. The page looks fine, but nothing tells a program which part is the menu or the article. Turn on <fa-icon name="search"></fa-icon> X-ray, then press <fa-icon name="sparkle"></fa-icon>.';
     });
 
     btnMorph.addEventListener('click', async () => {
@@ -163,7 +163,7 @@
     $(root, '[data-opt="xray"]').addEventListener('change', (e) => root.classList.toggle('is-xray', e.target.checked));
     render();
     cap.innerHTML =
-      'Only <code>&lt;div&gt;</code>s. The page looks fine, but nothing tells a program which part is the menu or the article. Turn on 🔍 X-ray, then press ✨.';
+      'Only <code>&lt;div&gt;</code>s. The page looks fine, but nothing tells a program which part is the menu or the article. Turn on <fa-icon name="search"></fa-icon> X-ray, then press <fa-icon name="sparkle"></fa-icon>.';
   }
 
   /* ------------------------------------------------------------------ */
@@ -209,7 +209,7 @@
         ) + r('aside', 'Sidebar', '<b>Related posts</b>' + ph(3), 'wv-st-aside'),
         'wv-st-main'
       ) +
-      r('footer', 'Bottom bar', '<span>© 2026 DevBlog</span>' + r('address', 'Contact', '<span>✉ hello@devblog.ge</span>'), 'wv-st-footer');
+      r('footer', 'Bottom bar', '<span>© 2026 DevBlog</span>' + r('address', 'Contact', '<span><fa-icon name="mail"></fa-icon> hello@devblog.ge</span>'), 'wv-st-footer');
 
     const regions = $$(page, '.wv-st-r');
     let sel = null;
@@ -222,7 +222,7 @@
     function count() {
       const done = regions.filter((x) => x.dataset.done).length;
       progress.textContent = `${done} / ${regions.length}`;
-      if (done === regions.length) cap.innerHTML = '🎉 Every part has its tag. Compare with the “Complete Page Structure Example” above.';
+      if (done === regions.length) cap.innerHTML = '<fa-icon name="sparkle"></fa-icon> Every part has its tag. Compare with the “Complete Page Structure Example” above.';
     }
     function mark(el) {
       el.dataset.done = '1';
@@ -445,7 +445,7 @@
     page.innerHTML =
       '<div class="wv-sl-r" data-k="header"><span class="wv-sl-logo">◆ Shop</span>' +
       '<div class="wv-sl-r" data-k="navmain">Home · Phones · Laptops</div>' +
-      '<div class="wv-sl-r" data-k="search">🔍 Search…</div></div>' +
+      '<div class="wv-sl-r" data-k="search"><fa-icon name="search"></fa-icon> Search…</div></div>' +
       '<div class="wv-sl-r" data-k="navcrumb">Home › Phones › Model A</div>' +
       '<div class="wv-sl-row"><div class="wv-sl-r" data-k="main"><b>Model A</b><span class="wv-sl-ph"><i></i><i></i><i></i></span></div>' +
       '<div class="wv-sl-r" data-k="aside"><b>You may also like</b><span class="wv-sl-ph"><i></i><i></i></span></div></div>' +
@@ -463,7 +463,8 @@
 
     function render() {
       tour++;
-      btnTour.textContent = '▶ Tour';
+      btnTour.dataset.on = '';
+      btnTour.innerHTML = '<fa-icon name="play"></fa-icon> Tour';
       $$(page, '.wv-sl-r').forEach((el) => {
         const m = LMK.find((x) => x.k === el.dataset.k);
         el.dataset.tag = tagOf(m);
@@ -494,23 +495,27 @@
 
     $(root, '[data-act="next"]').addEventListener('click', () => {
       tour++;
-      btnTour.textContent = '▶ Tour';
+      btnTour.dataset.on = '';
+      btnTour.innerHTML = '<fa-icon name="play"></fa-icon> Tour';
       go(sem ? (cur + 1) % LMK.length : -1);
     });
     menu.addEventListener('click', (e) => {
       const b = e.target.closest('[data-i]');
       if (!b) return;
       tour++;
-      btnTour.textContent = '▶ Tour';
+      btnTour.dataset.on = '';
+      btnTour.innerHTML = '<fa-icon name="play"></fa-icon> Tour';
       go(Number(b.dataset.i));
     });
     btnTour.addEventListener('click', async () => {
       const my = ++tour;
-      if (btnTour.textContent.startsWith('⏸')) {
-        btnTour.textContent = '▶ Tour';
+      if (btnTour.dataset.on === '1') {
+        btnTour.dataset.on = '';
+        btnTour.innerHTML = '<fa-icon name="play"></fa-icon> Tour';
         return;
       }
-      btnTour.textContent = '⏸ Stop';
+      btnTour.dataset.on = '1';
+      btnTour.innerHTML = '<fa-icon name="pause"></fa-icon> Stop';
       if (!sem) {
         await go(-1);
       } else {
@@ -520,7 +525,10 @@
           await wait(root, 700);
         }
       }
-      if (my === tour) btnTour.textContent = '▶ Tour';
+      if (my === tour) {
+        btnTour.dataset.on = '';
+        btnTour.innerHTML = '<fa-icon name="play"></fa-icon> Tour';
+      }
     });
 
     choice(root, 'code', (m) => {
@@ -560,7 +568,7 @@
       '<div class="wv-sk-header"><a class="wv-sk-stop wv-sk-logo" data-s="logo">◆ Shop</a><nav class="wv-sk-nav">' +
       SK_LINKS.map((t, i) => `<a class="wv-sk-stop" data-s="l${i}">${t}</a>`).join('') +
       '</nav></div><div class="wv-sk-main" data-s="main"><b>Model A</b><span class="wv-sk-ph"><i></i><i></i></span>' +
-      '<a class="wv-sk-stop wv-sk-buy" data-s="buy">🛒 Add to cart</a></div>';
+      '<a class="wv-sk-stop wv-sk-buy" data-s="buy"><fa-icon name="cart"></fa-icon> Add to cart</a></div>';
 
     function reset() {
       token++;
@@ -574,7 +582,7 @@
       draw();
       cap.innerHTML = opt.checked
         ? 'The skip link is the <strong>first</strong> thing on the page. It stays hidden until it gets keyboard focus.'
-        : 'Goal: reach the 🛒 button with the keyboard only. Press <strong>Tab</strong> yourself, or let it run.';
+        : 'Goal: reach the <fa-icon name="cart"></fa-icon> button with the keyboard only. Press <strong>Tab</strong> yourself, or let it run.';
     }
 
     function draw() {
@@ -598,7 +606,7 @@
       score.innerHTML =
         `<li>Without a skip link: <strong>${results.without ?? '?'}</strong> key presses</li>` +
         `<li>With a skip link: <strong>${results.with ?? '?'}</strong> key presses</li>`;
-      cap.innerHTML = `🎯 Reached the button with <strong>${total}</strong> key presses.${
+      cap.innerHTML = `<fa-icon name="target"></fa-icon> Reached the button with <strong>${total}</strong> key presses.${
         opt.checked ? '' : ' Now turn on the skip link and try again.'
       } On a real site the menu often has 30+ links, and you go through them on <em>every</em> page.`;
       btnAuto.disabled = true;

@@ -33,7 +33,7 @@
     <main class="main-content">
       <div class="content-wrapper">
 
-        <h1>🚀 Deployment</h1>
+        <h1><fa-icon name="rocket" badge></fa-icon> Deployment</h1>
 
         <p>
           <strong>Deployment</strong> means putting your website on a server so anyone with the
@@ -42,7 +42,7 @@
         </p>
 
         <div class="info-box note">
-          <div class="info-box-title">📌 What you'll learn</div>
+          <div class="info-box-title"><fa-icon name="pin"></fa-icon> What you'll learn</div>
           <ul>
             <li>Static sites vs sites that need a build step</li>
             <li>Deploying with GitHub Pages, Netlify and Vercel</li>
@@ -101,7 +101,7 @@ npm run preview    # serve dist/ locally to check it before deploying</code></pr
         </div>
 
         <div class="info-box warning">
-          <div class="info-box-title">⚠️ Test the production build locally</div>
+          <div class="info-box-title"><fa-icon name="warn"></fa-icon> Test the production build locally</div>
           <p>
             Opening <code>index.html</code> by double-clicking (a <code>file://</code> URL) is not
             the same as a real server: modules, <code>fetch</code> and absolute paths behave
@@ -124,7 +124,7 @@ npm run preview    # serve dist/ locally to check it before deploying</code></pr
         </ol>
 
         <div class="info-box important">
-          <div class="info-box-title">🔗 The sub-path trap</div>
+          <div class="info-box-title"><fa-icon name="link"></fa-icon> The sub-path trap</div>
           <p>
             On GitHub Pages your site is served from <code>/repo-name/</code>, not from
             <code>/</code>. An absolute path like <code>/style.css</code> points to
@@ -205,20 +205,20 @@ export default defineConfig({
             <tr>
               <td>Netlify</td>
               <td>Any static site, forms, redirects</td>
-              <td>✅ Built in</td>
-              <td>✅</td>
+              <td><fa-icon name="check"></fa-icon> Built in</td>
+              <td><fa-icon name="check"></fa-icon></td>
             </tr>
             <tr>
               <td>Vercel</td>
               <td>React / Next.js apps</td>
-              <td>✅ Built in</td>
-              <td>✅</td>
+              <td><fa-icon name="check"></fa-icon> Built in</td>
+              <td><fa-icon name="check"></fa-icon></td>
             </tr>
             <tr>
               <td>Cloudflare Pages</td>
               <td>Fast global hosting, generous free tier</td>
-              <td>✅ Built in</td>
-              <td>✅</td>
+              <td><fa-icon name="check"></fa-icon> Built in</td>
+              <td><fa-icon name="check"></fa-icon></td>
             </tr>
           </tbody>
         </table>
@@ -248,7 +248,7 @@ fetch(`${apiUrl}/products`)
         <p>On Netlify/Vercel, add the same variables in the project's <strong>Environment variables</strong> settings, then redeploy.</p>
 
         <div class="info-box warning">
-          <div class="info-box-title">⚠️ Frontend code is public</div>
+          <div class="info-box-title"><fa-icon name="warn"></fa-icon> Frontend code is public</div>
           <p>
             Everything that ends up in your JavaScript bundle can be read by anyone with
             DevTools, including "env" variables. Only use them for <strong>public</strong> keys
@@ -343,7 +343,7 @@ jobs:
         </div>
 
         <div class="info-box tip">
-          <div class="info-box-title">💡 Add checks before the deploy</div>
+          <div class="info-box-title"><fa-icon name="tip"></fa-icon> Add checks before the deploy</div>
           <p>
             Add <code>- run: npm run lint</code> (and tests, if you have them) before the build
             step. If a check fails, the broken version never reaches your users.
@@ -352,7 +352,7 @@ jobs:
 
         <h2>Pre-launch checklist</h2>
         <div class="info-box note">
-          <div class="info-box-title">✅ Before you share the link</div>
+          <div class="info-box-title"><fa-icon name="check"></fa-icon> Before you share the link</div>
           <ul>
             <li>Every page has a unique <code>&lt;title&gt;</code> and a <code>&lt;meta name="description"&gt;</code></li>
             <li>A favicon is set</li>
@@ -421,7 +421,7 @@ jobs:
 
         <h2>Practice exercise</h2>
         <div class="info-box note">
-          <div class="info-box-title">🏋️ Ship your portfolio</div>
+          <div class="info-box-title"><fa-icon name="brain"></fa-icon> Ship your portfolio</div>
           <ol>
             <li>Deploy one of the course projects (for example the Snake Game) to GitHub Pages.</li>
             <li>Deploy the React Tic Tac Toe project to Netlify or Vercel (build command <code>npm run build</code>, publish directory <code>dist</code>).</li>
@@ -454,6 +454,7 @@ jobs:
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-yaml.min.js"></script>
+  <script src="assets/icons.js"></script>
   <script src="assets/script.js"></script>
 </body>
 </html>

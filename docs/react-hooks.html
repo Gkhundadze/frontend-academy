@@ -33,7 +33,7 @@
     <main class="main-content">
       <div class="content-wrapper">
 
-        <h1>🪝 React Hooks</h1>
+        <h1><fa-icon name="wrench" badge></fa-icon> React Hooks</h1>
 
         <p>
           <strong>Hooks</strong> are special functions that let your components "hook into"
@@ -50,7 +50,7 @@
         </p>
 
         <div class="info-box important">
-          <div class="info-box-title">❗ Rule 1: Only call hooks at the top level of a component</div>
+          <div class="info-box-title"><fa-icon name="warn"></fa-icon> Rule 1: Only call hooks at the top level of a component</div>
           <p>
             Not inside <code>if</code> statements, loops, or nested functions. React identifies
             each hook by its <strong>order</strong> of calls, so the order must be the same on
@@ -59,7 +59,7 @@
         </div>
 
         <div class="info-box important">
-          <div class="info-box-title">❗ Rule 2: Only call hooks from React functions</div>
+          <div class="info-box-title"><fa-icon name="warn"></fa-icon> Rule 2: Only call hooks from React functions</div>
           <p>
             Call them from components or from your own custom hooks, never from regular
             JavaScript functions.
@@ -67,7 +67,7 @@
         </div>
 
         <div class="code-example">
-          <div class="example-label">✅ Right vs ❌ wrong</div>
+          <div class="example-label"><fa-icon name="check"></fa-icon> Right vs <fa-icon name="cross"></fa-icon> wrong</div>
           <pre><code class="language-jsx">function Profile({ user }) {
   // ✅ top level, always in the same order
   const [isOpen, setIsOpen] = useState(false);
@@ -88,7 +88,7 @@
         </div>
 
         <div class="info-box tip">
-          <div class="info-box-title">💡 Let the tools check for you</div>
+          <div class="info-box-title"><fa-icon name="tip"></fa-icon> Let the tools check for you</div>
           <p>
             Vite's React template includes the <strong>ESLint</strong> plugin
             <code>eslint-plugin-react-hooks</code>, which underlines rule-breaking hooks in your
@@ -283,7 +283,7 @@ function App() {
         </div>
 
         <div class="info-box note">
-          <div class="info-box-title">📌 Why the inner <code>async</code> function?</div>
+          <div class="info-box-title"><fa-icon name="pin"></fa-icon> Why the inner <code>async</code> function?</div>
           <p>
             The function you pass to <code>useEffect</code> must not be <code>async</code>
             itself, because an async function returns a promise, and React expects either
@@ -337,7 +337,7 @@ function App() {
         </div>
 
         <div class="info-box warning">
-          <div class="info-box-title">⚠️ Effects run twice in development</div>
+          <div class="info-box-title"><fa-icon name="warn"></fa-icon> Effects run twice in development</div>
           <p>
             In a Vite project with <code>&lt;StrictMode&gt;</code>, React mounts every component,
             cleans it up and mounts it again, so each effect runs twice in development (never in
@@ -460,15 +460,15 @@ function App() {
             </tr>
           </thead>
           <tbody>
-            <tr><td>Remembers between renders</td><td>✅</td><td>✅</td></tr>
-            <tr><td>Changing it re-renders</td><td>✅ Yes</td><td>❌ No</td></tr>
+            <tr><td>Remembers between renders</td><td><fa-icon name="check"></fa-icon></td><td><fa-icon name="check"></fa-icon></td></tr>
+            <tr><td>Changing it re-renders</td><td><fa-icon name="check"></fa-icon> Yes</td><td><fa-icon name="cross"></fa-icon> No</td></tr>
             <tr><td>How to change</td><td><code>setValue(x)</code></td><td><code>ref.current = x</code></td></tr>
             <tr><td>Use for</td><td>Anything shown on screen</td><td>DOM elements, timer IDs, previous values</td></tr>
           </tbody>
         </table>
 
         <div class="info-box warning">
-          <div class="info-box-title">⚠️ Don't read or write <code>ref.current</code> during rendering</div>
+          <div class="info-box-title"><fa-icon name="warn"></fa-icon> Don't read or write <code>ref.current</code> during rendering</div>
           <p>
             Use refs inside event handlers and effects. If a value should appear on screen, it
             should be state.
@@ -540,13 +540,13 @@ function App() {
           </tbody>
         </table>
 
-        <h2>🏋️ Exercise: a countdown timer</h2>
+        <h2><fa-icon name="brain"></fa-icon> Exercise: a countdown timer</h2>
         <div class="info-box tip">
           <div class="info-box-title">Your task</div>
           <ol>
             <li>A number input where the user sets the seconds (default 10).</li>
             <li>A "Start" button that counts down to 0, once per second, using <code>useEffect</code> with <code>setInterval</code> or <code>setTimeout</code>.</li>
-            <li>When it reaches 0, stop and show "⏰ Time's up!".</li>
+            <li>When it reaches 0, stop and show "<fa-icon name="clock"></fa-icon> Time's up!".</li>
             <li>Update <code>document.title</code> with the remaining seconds.</li>
             <li>A "Pause" button. Make sure no interval keeps running when paused (cleanup!).</li>
           </ol>
@@ -670,6 +670,7 @@ function App() {
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-jsx.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
+  <script src="assets/icons.js"></script>
   <script src="assets/script.js"></script>
 </body>
 </html>

@@ -57,7 +57,7 @@
     <main class="main-content">
       <div class="content-wrapper">
 
-        <h1>📦 Flexbox Layout</h1>
+        <h1><fa-icon name="box" badge></fa-icon> Flexbox Layout</h1>
 
         <p>
           <strong>Flexbox</strong> (Flexible Box Layout) is a powerful CSS layout system for arranging
@@ -65,7 +65,7 @@
         </p>
 
         <div class="info-box tip">
-          <div class="info-box-title">🎮 Learn by Playing</div>
+          <div class="info-box-title"><fa-icon name="puzzle"></fa-icon> Learn by Playing</div>
           <p>
             Check out <a href="https://flexboxfroggy.com/" target="_blank">Flexbox Froggy</a> -
             a fun game that teaches Flexbox concepts interactively!
@@ -445,7 +445,7 @@
         </div>
 
         <div class="info-box note">
-          <div class="info-box-title">📝 align-content: for wrapped lines</div>
+          <div class="info-box-title"><fa-icon name="note"></fa-icon> align-content: for wrapped lines</div>
           <p>When <code>flex-wrap: wrap</code> creates several lines, <code>align-content</code> (on the container)
           distributes the <em>lines</em> along the cross axis, using the same values as
           <code>justify-content</code>. With a single line it does nothing.</p>
@@ -565,7 +565,7 @@ main {
         </div>
 
         <div class="info-box tip">
-          <div class="info-box-title">📐 Page layouts</div>
+          <div class="info-box-title"><fa-icon name="layers"></fa-icon> Page layouts</div>
           <p>A full page layout with header, sidebars and footer (the "holy grail") is easier in two dimensions:
           see <a href="css-grid.html#template-areas">CSS Grid → Template Areas</a>.</p>
         </div>
@@ -573,7 +573,7 @@ main {
         <h2 id="gotchas">Common Gotchas</h2>
 
         <div class="info-box warning">
-          <div class="info-box-title">⚠️ Long text overflows a flex item</div>
+          <div class="info-box-title"><fa-icon name="warn"></fa-icon> Long text overflows a flex item</div>
           <p>Flex items won't shrink below the width of their content by default (<code>min-width: auto</code>).
           A long URL or a <code>&lt;pre&gt;</code> block can push the whole layout wider than the screen. Fix:</p>
           <pre><code class="language-css">.item {
@@ -582,13 +582,13 @@ main {
         </div>
 
         <div class="info-box warning">
-          <div class="info-box-title">⚠️ Only direct children are flex items</div>
+          <div class="info-box-title"><fa-icon name="warn"></fa-icon> Only direct children are flex items</div>
           <p><code>display: flex</code> affects the container's <em>children</em>, not grandchildren.
           If a nested element doesn't line up, its parent probably needs <code>display: flex</code> too.</p>
         </div>
 
         <div class="info-box warning">
-          <div class="info-box-title">⚠️ <code>order</code> and <code>row-reverse</code> are visual only</div>
+          <div class="info-box-title"><fa-icon name="warn"></fa-icon> <code>order</code> and <code>row-reverse</code> are visual only</div>
           <p>Screen readers and the Tab key still follow the HTML order. If the visual order and the HTML order
           differ, keyboard users jump around unpredictably, so change the HTML instead whenever you can.</p>
         </div>
@@ -650,7 +650,7 @@ main {
         <h2>Summary</h2>
 
         <div class="info-box note">
-          <div class="info-box-title">📚 What you learned</div>
+          <div class="info-box-title"><fa-icon name="book"></fa-icon> What you learned</div>
           <ul>
             <li>Flexbox creates flexible, responsive layouts</li>
             <li>Container properties: flex-direction, justify-content, align-items, flex-wrap, gap</li>
@@ -662,7 +662,7 @@ main {
         </div>
 
         <div class="info-box tip">
-          <div class="info-box-title">🎮 Practice Time!</div>
+          <div class="info-box-title"><fa-icon name="puzzle"></fa-icon> Practice Time!</div>
           <p>Don't forget to play <a href="https://flexboxfroggy.com/" target="_blank">Flexbox Froggy</a>
           to master these concepts through practice!</p>
         </div>
@@ -681,6 +681,7 @@ main {
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js"></script>
 
   <script src="assets/sidebar.js"></script>
+  <script src="assets/icons.js"></script>
   <script src="assets/script.js"></script>
 </body>
 </html>

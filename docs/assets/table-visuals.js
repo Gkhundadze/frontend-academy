@@ -252,7 +252,7 @@
 
     function go(nr, nc) {
       reading++;
-      btnRead.textContent = '▶ Read the row';
+      btnRead.innerHTML = '<fa-icon name="play"></fa-icon> Read the row';
       r = Math.max(0, Math.min(rows.length - 1, nr));
       c = Math.max(0, Math.min(2, nc));
       mark();
@@ -282,11 +282,11 @@
       const my = ++reading;
       if (btnRead.dataset.on === '1') {
         btnRead.dataset.on = '';
-        btnRead.textContent = '▶ Read the row';
+        btnRead.innerHTML = '<fa-icon name="play"></fa-icon> Read the row';
         return;
       }
       btnRead.dataset.on = '1';
-      btnRead.textContent = '⏸ Stop';
+      btnRead.innerHTML = '<fa-icon name="pause"></fa-icon> Stop';
       if (r === 0) r = 1;
       for (let ci = 0; ci < 3; ci++) {
         c = ci;
@@ -296,7 +296,7 @@
         if (my !== reading) return;
       }
       btnRead.dataset.on = '';
-      btnRead.textContent = '▶ Read the row';
+      btnRead.innerHTML = '<fa-icon name="play"></fa-icon> Read the row';
     });
 
     choice(root, 'mode', (m) => {
@@ -572,7 +572,7 @@
 
     function setRunning(on) {
       running = on;
-      btn.textContent = on ? '⏸ Pause' : '▶ Live';
+      btn.innerHTML = on ? '<fa-icon name="pause"></fa-icon> Pause' : '<fa-icon name="play"></fa-icon> Live';
       btn.setAttribute('aria-pressed', String(on));
       loop();
     }
@@ -619,7 +619,7 @@
       '</tbody></table>';
 
     page.innerHTML =
-      '<div class="wv-ts-bar"><b>📱 PhoneShop</b><span>☰</span></div>' +
+      '<div class="wv-ts-bar"><b><fa-icon name="phone"></fa-icon> PhoneShop</b><span>☰</span></div>' +
       '<div class="wv-ts-body"><h4>Compare phones</h4><div class="wv-ts-ph"><i></i><i class="s"></i></div>' +
       '<div class="wv-ts-slot"></div><div class="wv-ts-ph"><i></i><i></i><i class="s"></i></div></div>';
     const slot = $(page, '.wv-ts-slot');
@@ -653,7 +653,7 @@
       status.innerHTML = lines.join('');
 
       cap.innerHTML = wrap
-        ? `Only the table scrolls; the page stays put. Press <strong>👉 Swipe</strong> or scroll the table yourself.${
+        ? `Only the table scrolls; the page stays put. Press <strong><fa-icon name="hand"></fa-icon> Swipe</strong> or scroll the table yourself.${
             stickyOpt.checked ? ' With <code>position: sticky</code> the first column stays, so you always know which phone a value belongs to.' : ''
           }`
         : '✗ Without a wrapper the table makes the <strong>whole page</strong> wider than the screen: the menu bar and the text slide sideways too, and the page looks broken.';

@@ -34,19 +34,19 @@
     <main class="main-content">
       <div class="content-wrapper">
 
-        <h1>🌐 Working with APIs</h1>
+        <h1><fa-icon name="globe" badge></fa-icon> Working with APIs</h1>
 
         <p>
           APIs (Application Programming Interfaces) allow your JavaScript code to communicate with servers and access data from external services. The Fetch API is the modern way to make HTTP requests in JavaScript.
         </p>
 
         <div class="info-box note">
-          <div class="info-box-title">💡 Key Concept</div>
+          <div class="info-box-title"><fa-icon name="tip"></fa-icon> Key Concept</div>
           <p>APIs enable your web app to fetch data from servers, send user data, and interact with third-party services like weather APIs, social media platforms, and payment processors.</p>
         </div>
 
         <!-- What is an API -->
-        <h2>🔌 What is an API?</h2>
+        <h2><fa-icon name="wrench"></fa-icon> What is an API?</h2>
 
         <p>
           An API is a set of rules that allows different software applications to communicate with each other. Web APIs use HTTP requests to exchange data, typically in JSON format.
@@ -55,7 +55,7 @@
         <h3>REST API Basics</h3>
 
         <div class="info-box note">
-          <div class="info-box-title">📝 REST API Concepts</div>
+          <div class="info-box-title"><fa-icon name="note"></fa-icon> REST API Concepts</div>
           <ul>
             <li><strong>Endpoint</strong> - A specific URL that represents a resource (e.g., <code>/api/users</code>)</li>
             <li><strong>HTTP Methods</strong> - Actions to perform (GET, POST, PUT, DELETE)</li>
@@ -167,7 +167,7 @@
         </table>
 
         <!-- Fetch API -->
-        <h2>📡 The Fetch API</h2>
+        <h2><fa-icon name="globe"></fa-icon> The Fetch API</h2>
 
         <p>
           The Fetch API provides a modern interface for making HTTP requests. It returns Promises, making it easy to use with async/await.
@@ -273,7 +273,7 @@ console.log('User:', user.name);</code></pre>
         </div>
 
         <!-- POST Requests -->
-        <h2>📤 POST Requests (Creating Data)</h2>
+        <h2><fa-icon name="mail"></fa-icon> POST Requests (Creating Data)</h2>
 
         <div class="code-example">
           <div class="example-label">POST Request with JSON</div>
@@ -337,7 +337,7 @@ async function createPost() {
         </div>
 
         <!-- PUT and PATCH -->
-        <h2>✏️ PUT and PATCH Requests (Updating Data)</h2>
+        <h2><fa-icon name="note"></fa-icon> PUT and PATCH Requests (Updating Data)</h2>
 
         <div class="code-example">
           <div class="example-label">PUT and PATCH Requests</div>
@@ -399,7 +399,7 @@ patchUser(1, {
         </div>
 
         <!-- DELETE -->
-        <h2>🗑️ DELETE Requests</h2>
+        <h2><fa-icon name="trash"></fa-icon> DELETE Requests</h2>
 
         <div class="code-example">
           <div class="example-label">DELETE Request</div>
@@ -452,7 +452,7 @@ async function deleteTodo(todoId) {
         </div>
 
         <!-- Headers -->
-        <h2>📋 Request Headers</h2>
+        <h2><fa-icon name="copy"></fa-icon> Request Headers</h2>
 
         <div class="code-example">
           <div class="example-label">Working with Headers</div>
@@ -503,7 +503,7 @@ fetch('https://api.example.com/data', {
         </div>
 
         <!-- Error Handling -->
-        <h2>⚠️ Error Handling</h2>
+        <h2><fa-icon name="warn"></fa-icon> Error Handling</h2>
 
         <div class="code-example">
           <div class="example-label">Comprehensive Error Handling</div>
@@ -588,7 +588,7 @@ document.getElementById('load').addEventListener('click', loadUsers);</code></pr
         </div>
 
         <!-- JSON -->
-        <h2>📄 Working with JSON</h2>
+        <h2><fa-icon name="file"></fa-icon> Working with JSON</h2>
 
         <div class="code-example">
           <div class="example-label">JSON Parsing and Stringifying</div>
@@ -646,10 +646,10 @@ async function fetchDifferentTypes() {
         </div>
 
         <!-- CORS -->
-        <h2>🔐 CORS (Cross-Origin Resource Sharing)</h2>
+        <h2><fa-icon name="shield"></fa-icon> CORS (Cross-Origin Resource Sharing)</h2>
 
         <div class="info-box warning">
-          <div class="info-box-title">⚠️ CORS Errors</div>
+          <div class="info-box-title"><fa-icon name="warn"></fa-icon> CORS Errors</div>
           <p>CORS errors occur when making requests to a different domain. The server must allow cross-origin requests. You cannot fix CORS errors from the client side alone.</p>
         </div>
 
@@ -686,7 +686,7 @@ fetch('https://api.example.com/data', {
         </div>
 
         <!-- Practical Examples -->
-        <h2>🎯 Practical Examples</h2>
+        <h2><fa-icon name="target"></fa-icon> Practical Examples</h2>
 
         <h3>Example 1: Complete CRUD Application</h3>
 
@@ -1031,10 +1031,10 @@ login('user@example.com', 'password123')
         </div>
 
         <!-- Best Practices -->
-        <h2>✅ Best Practices</h2>
+        <h2><fa-icon name="check"></fa-icon> Best Practices</h2>
 
         <div class="info-box tip">
-          <div class="info-box-title">💡 API Best Practices</div>
+          <div class="info-box-title"><fa-icon name="tip"></fa-icon> API Best Practices</div>
           <ul>
             <li>Always check <code>response.ok</code> before parsing response</li>
             <li>Use <code>async/await</code> with try/catch for cleaner error handling</li>
@@ -1052,7 +1052,7 @@ login('user@example.com', 'password123')
         </div>
 
         <!-- Common Patterns -->
-        <h2>🔧 Common API Patterns</h2>
+        <h2><fa-icon name="wrench"></fa-icon> Common API Patterns</h2>
 
         <div class="code-example">
           <div class="example-label">Reusable API Functions</div>
@@ -1136,7 +1136,7 @@ await api.delete('/users/1');</code></pre>
 
         <!-- Summary -->
         <div class="info-box note">
-          <div class="info-box-title">📝 Summary</div>
+          <div class="info-box-title"><fa-icon name="note"></fa-icon> Summary</div>
           <ul>
             <li><strong>APIs</strong> enable communication between client and server</li>
             <li><strong>REST APIs</strong> use HTTP methods (GET, POST, PUT, DELETE) for CRUD operations</li>
@@ -1167,6 +1167,7 @@ await api.delete('/users/1');</code></pre>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js"></script>
 
   <script src="assets/sidebar.js"></script>
+  <script src="assets/icons.js"></script>
   <script src="assets/script.js"></script>
 </body>
 </html>

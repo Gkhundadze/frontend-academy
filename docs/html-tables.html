@@ -34,7 +34,7 @@
     <main class="main-content">
       <div class="content-wrapper">
 
-        <h1>📊 Tables</h1>
+        <h1><fa-icon name="chart" badge></fa-icon> Tables</h1>
 
         <p>
           Tables show <strong>data in rows and columns</strong>: prices, timetables, results, comparisons. Anything you would
@@ -43,7 +43,7 @@
         </p>
 
         <div class="info-box warning">
-          <div class="info-box-title">⚠️ Tables are for data, not for layout</div>
+          <div class="info-box-title"><fa-icon name="warn"></fa-icon> Tables are for data, not for layout</div>
           <p>Before CSS was powerful, whole websites were built with tables to place columns side by side. Don't do this:
           screen readers read layout tables as data, and they can't adapt to small screens. For page layout use
           <a href="flexbox.html">Flexbox</a> and <a href="css-grid.html">CSS Grid</a>.</p>
@@ -135,11 +135,11 @@
 
         <div class="wv wv-tmap" data-wv="tmap">
           <div class="wv-head">
-            <div class="wv-title">🧱 From code to table, row by row</div>
+            <div class="wv-title"><fa-icon name="layers"></fa-icon> From code to table, row by row</div>
             <div class="wv-toolbar">
-              <button type="button" class="wv-btn primary" data-act="play">▶ Play</button>
+              <button type="button" class="wv-btn primary" data-act="play"><fa-icon name="play"></fa-icon> Play</button>
               <button type="button" class="wv-btn" data-act="next">Next step</button>
-              <button type="button" class="wv-btn" data-act="reset">↺ Reset</button>
+              <button type="button" class="wv-btn" data-act="reset"><fa-icon name="reset"></fa-icon> Reset</button>
             </div>
           </div>
           <pre class="wv-tm-code" aria-label="The HTML of the table"></pre>
@@ -157,11 +157,11 @@
               <li><code>&lt;tfoot&gt;</code>: the totals</li>
             </ol>
           </div>
-          <div class="wv-explain">Point at a piece of code or a part of the table, or press <strong>▶ Play</strong> to build it row by row.</div>
+          <div class="wv-explain">Point at a piece of code or a part of the table, or press <strong><fa-icon name="play"></fa-icon> Play</strong> to build it row by row.</div>
         </div>
 
         <div class="info-box tip">
-          <div class="info-box-title">💡 Why headers matter for accessibility</div>
+          <div class="info-box-title"><fa-icon name="tip"></fa-icon> Why headers matter for accessibility</div>
           <p>A screen reader moving to the cell "₾580" announces "<strong>Food, February</strong>, ₾580". It can only do this
           when headers are real <code>&lt;th&gt;</code> elements with the right <code>scope</code>. A bold <code>&lt;td&gt;</code>
           looks the same but says nothing.</p>
@@ -169,7 +169,7 @@
 
         <div class="wv wv-tsr" data-wv="tsr">
           <div class="wv-head">
-            <div class="wv-title">🔊 The same table, heard by a screen reader</div>
+            <div class="wv-title"><fa-icon name="speaker"></fa-icon> The same table, heard by a screen reader</div>
             <div class="wv-toolbar">
               <button type="button" class="wv-btn" data-mode="th" aria-pressed="true">&lt;th scope&gt;</button>
               <button type="button" class="wv-btn" data-mode="bold" aria-pressed="false">bold &lt;td&gt;</button>
@@ -188,9 +188,9 @@
                   <button type="button" class="wv-btn" data-move="down" aria-label="Down">↓</button>
                   <button type="button" class="wv-btn" data-move="right" aria-label="Right">→</button>
                 </div>
-                <button type="button" class="wv-btn primary" data-act="read">▶ Read the row</button>
+                <button type="button" class="wv-btn primary" data-act="read"><fa-icon name="play"></fa-icon> Read the row</button>
               </div>
-              <div class="wv-tsr-sr"><span class="wv-tsr-icon" aria-hidden="true">🔊</span><span class="wv-tsr-say" aria-live="polite"></span></div>
+              <div class="wv-tsr-sr"><span class="wv-tsr-icon" aria-hidden="true"><fa-icon name="speaker"></fa-icon></span><span class="wv-tsr-say" aria-live="polite"></span></div>
               <pre class="wv-tsr-code"></pre>
             </div>
           </div>
@@ -245,13 +245,13 @@
         </div>
 
         <div class="info-box note">
-          <div class="info-box-title">📝 Counting cells</div>
+          <div class="info-box-title"><fa-icon name="note"></fa-icon> Counting cells</div>
           <p>When a cell has <code>rowspan</code>, the rows below it have <em>one cell fewer</em>. If the table looks broken,
           count the cells in each row, remembering the spans.</p>
         </div>
 
         <div class="wv wv-tmerge" data-wv="tmerge">
-          <div class="wv-title">🧩 Merge cells, then count them</div>
+          <div class="wv-title"><fa-icon name="puzzle"></fa-icon> Merge cells, then count them</div>
           <div class="wv-toolbar">
             <span class="wv-tg-ctl wv-tg-ctl-row">HTML <code>rowspan</code>
               <button type="button" class="wv-btn" data-d="rs:-1" aria-label="Fewer rows">−</button><output data-o="rs">2</output><button type="button" class="wv-btn" data-d="rs:1" aria-label="More rows">+</button></span>
@@ -327,7 +327,7 @@
 
         <div class="wv wv-tcollapse" data-wv="tcollapse">
           <div class="wv-head">
-            <div class="wv-title">🔲 <code>border-collapse</code>: two borders or one?</div>
+            <div class="wv-title"><fa-icon name="box"></fa-icon> <code>border-collapse</code>: two borders or one?</div>
             <div class="wv-toolbar">
               <button type="button" class="wv-btn" data-bc="separate" aria-pressed="true">separate (default)</button>
               <button type="button" class="wv-btn" data-bc="collapse" aria-pressed="false">collapse</button>
@@ -354,11 +354,11 @@
 
         <div class="wv wv-tnum" data-wv="tnum">
           <div class="wv-head">
-            <div class="wv-title">🔢 Numbers that don't jump</div>
+            <div class="wv-title"><fa-icon name="tag"></fa-icon> Numbers that don't jump</div>
             <div class="wv-toolbar">
               <label class="wv-check"><input type="checkbox" data-opt="right"> <code>text-align: right</code></label>
               <label class="wv-check"><input type="checkbox" data-opt="tab"> <code>tabular-nums</code></label>
-              <button type="button" class="wv-btn" data-act="live">▶ Live</button>
+              <button type="button" class="wv-btn" data-act="live"><fa-icon name="play"></fa-icon> Live</button>
             </div>
           </div>
           <div class="wv-paper wv-tn-paper"><table class="wv-t wv-tn-table"></table></div>
@@ -415,17 +415,17 @@
 
         <div class="wv wv-tscroll" data-wv="tscroll">
           <div class="wv-head">
-            <div class="wv-title">📱 A wide table on a phone</div>
+            <div class="wv-title"><fa-icon name="phone"></fa-icon> A wide table on a phone</div>
             <div class="wv-toolbar">
               <label class="wv-check"><input type="checkbox" data-opt="wrap"> Wrapper with <code>overflow-x: auto</code></label>
               <label class="wv-check"><input type="checkbox" data-opt="sticky"> Sticky first column</label>
-              <button type="button" class="wv-btn primary" data-act="swipe">👉 Swipe</button>
+              <button type="button" class="wv-btn primary" data-act="swipe"><fa-icon name="hand"></fa-icon> Swipe</button>
             </div>
           </div>
           <div class="wv-ts-grid">
             <div class="wv-ts-phone">
               <div class="wv-ts-screen"><div class="wv-paper wv-ts-page"></div></div>
-              <span class="wv-ts-finger" aria-hidden="true" hidden>👆</span>
+              <span class="wv-ts-finger" aria-hidden="true" hidden><fa-icon name="hand"></fa-icon></span>
             </div>
             <ul class="wv-ts-status" aria-live="polite"></ul>
           </div>
@@ -457,7 +457,7 @@
 
         <h2>Practice Exercise</h2>
         <div class="info-box note">
-          <div class="info-box-title">🎯 Your weekly timetable</div>
+          <div class="info-box-title"><fa-icon name="target"></fa-icon> Your weekly timetable</div>
           <ol>
             <li>Build a table of your week: days as columns, hours as rows, with a <code>&lt;caption&gt;</code>.</li>
             <li>Use <code>&lt;thead&gt;</code>, <code>&lt;tbody&gt;</code> and <code>&lt;th&gt;</code> with the right <code>scope</code>.</li>
@@ -493,6 +493,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
   <script src="assets/visuals.js"></script>
   <script src="assets/table-visuals.js"></script>
+  <script src="assets/icons.js"></script>
   <script src="assets/script.js"></script>
 </body>
 </html>

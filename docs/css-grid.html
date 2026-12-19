@@ -55,7 +55,7 @@
     <main class="main-content">
       <div class="content-wrapper">
 
-        <h1>🔲 CSS Grid</h1>
+        <h1><fa-icon name="box" badge></fa-icon> CSS Grid</h1>
 
         <p>
           CSS Grid is a powerful 2-dimensional layout system for creating complex,
@@ -63,7 +63,7 @@
         </p>
 
         <div class="info-box tip">
-          <div class="info-box-title">🎮 Learn by Playing</div>
+          <div class="info-box-title"><fa-icon name="puzzle"></fa-icon> Learn by Playing</div>
           <p>
             Check out <a href="https://cssgridgarden.com/" target="_blank">Grid Garden</a> -
             a fun game that teaches CSS Grid concepts interactively!
@@ -347,13 +347,13 @@
         </div>
 
         <div class="info-box tip">
-          <div class="info-box-title">💡 Why areas are great for responsive layouts</div>
+          <div class="info-box-title"><fa-icon name="tip"></fa-icon> Why areas are great for responsive layouts</div>
           <p>The HTML never changes: only the "drawing" inside the media query does. On mobile the aside isn't
           listed in the areas, so it's placed automatically at the end. More breakpoint techniques are in
           <a href="responsive-design.html">Responsive Design</a>.</p>
         </div>
 
-        <h2 id="subgrid">🆕 Subgrid: Line Up Nested Content</h2>
+        <h2 id="subgrid"><fa-icon name="sparkle"></fa-icon> Subgrid: Line Up Nested Content</h2>
 
         <p>
           A classic problem: three cards in a row, each with a title, text and a button. Titles have different
@@ -406,7 +406,7 @@
         </div>
 
         <div class="info-box note">
-          <div class="info-box-title">📝 How it works</div>
+          <div class="info-box-title"><fa-icon name="note"></fa-icon> How it works</div>
           <ul>
             <li>The card must itself be a grid (<code>display: grid</code>) and span the rows it wants to share
             (<code>grid-row: span 3</code>).</li>
@@ -416,7 +416,7 @@
         </div>
 
         <div class="info-box note">
-          <div class="info-box-title">🧭 Browser support</div>
+          <div class="info-box-title"><fa-icon name="compass"></fa-icon> Browser support</div>
           <ul>
             <li><code>subgrid</code>: all modern browsers (Firefox 71+, Safari 16+, Chrome/Edge 117+, since 2023).</li>
             <li>The flex-column version is a good fallback: in an old browser the cards simply look like the classic version.</li>
@@ -486,7 +486,7 @@
         <h2>Grid vs Flexbox: When to Use What</h2>
 
         <div class="info-box tip">
-          <div class="info-box-title">💡 Choosing Between Grid and Flexbox</div>
+          <div class="info-box-title"><fa-icon name="tip"></fa-icon> Choosing Between Grid and Flexbox</div>
           <p><strong>Use Grid when:</strong></p>
           <ul>
             <li>You need 2D layout (rows AND columns)</li>
@@ -507,7 +507,7 @@
         <h2>Summary</h2>
 
         <div class="info-box note">
-          <div class="info-box-title">📚 What you learned</div>
+          <div class="info-box-title"><fa-icon name="book"></fa-icon> What you learned</div>
           <ul>
             <li>Grid is a 2D layout system (rows and columns)</li>
             <li>Use <code>display: grid</code> on container</li>
@@ -520,7 +520,7 @@
             <li><code>gap</code> adds space between items</li>
             <li>Items can span multiple columns/rows</li>
             <li>Template areas "draw" the layout and are easy to rearrange in media queries</li>
-            <li>🆕 <code>subgrid</code> lets nested elements reuse the parent grid's rows or columns, so card contents line up (<a href="#subgrid">Subgrid</a>).</li>
+            <li><fa-icon name="sparkle"></fa-icon> <code>subgrid</code> lets nested elements reuse the parent grid's rows or columns, so card contents line up (<a href="#subgrid">Subgrid</a>).</li>
           </ul>
         </div>
 
@@ -538,6 +538,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js"></script>
 
   <script src="assets/sidebar.js"></script>
+  <script src="assets/icons.js"></script>
   <script src="assets/script.js"></script>
 </body>
 </html>

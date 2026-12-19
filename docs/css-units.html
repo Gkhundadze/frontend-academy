@@ -67,7 +67,7 @@
     <main class="main-content">
       <div class="content-wrapper">
 
-        <h1>📏 CSS Units</h1>
+        <h1><fa-icon name="sliders" badge></fa-icon> CSS Units</h1>
 
         <p>
           Every size in CSS — font sizes, widths, margins, paddings — needs a unit.
@@ -76,7 +76,7 @@
         </p>
 
         <div class="info-box note">
-          <div class="info-box-title">📝 Two categories</div>
+          <div class="info-box-title"><fa-icon name="note"></fa-icon> Two categories</div>
           <p><strong>Absolute units</strong> — always the same physical size regardless of context (e.g. <code>px</code>).</p>
           <p><strong>Relative units</strong> — scale based on something else: a parent element, the root font size, or the viewport (e.g. <code>rem</code>, <code>%</code>, <code>vw</code>).</p>
         </div>
@@ -135,7 +135,7 @@
         </table>
 
         <div class="info-box tip">
-          <div class="info-box-title">💡 Practical tip</div>
+          <div class="info-box-title"><fa-icon name="tip"></fa-icon> Practical tip</div>
           <p>For screen design, <code>px</code> is the only absolute unit you will realistically use.
           The others (<code>pt</code>, <code>cm</code>, <code>mm</code>, <code>in</code>) exist mainly for <strong>print CSS</strong>.</p>
         </div>
@@ -217,7 +217,7 @@
         </div>
 
         <div class="info-box warning">
-          <div class="info-box-title">⚠️ Percentage height gotcha</div>
+          <div class="info-box-title"><fa-icon name="warn"></fa-icon> Percentage height gotcha</div>
           <p>
             <code>height: 50%</code> only works if the <strong>parent has a defined height</strong>.
             If the parent's height is <code>auto</code> (default), the percentage is ignored.
@@ -256,7 +256,7 @@
         </div>
 
         <div class="info-box note">
-          <div class="info-box-title">📝 Compounding effect</div>
+          <div class="info-box-title"><fa-icon name="note"></fa-icon> Compounding effect</div>
           <p>
             <code>em</code> <strong>compounds</strong> when nested. If a parent is <code>1.2em</code>
             and a child is also <code>1.2em</code>, the child ends up at <code>1.44em</code>
@@ -295,7 +295,7 @@
         </div>
 
         <div class="info-box tip">
-          <div class="info-box-title">💡 Accessibility benefit</div>
+          <div class="info-box-title"><fa-icon name="tip"></fa-icon> Accessibility benefit</div>
           <p>
             When a user increases their browser's default font size (e.g., from 16px to 20px),
             <code>rem</code> values scale with it — so your entire layout grows proportionally.
@@ -355,7 +355,7 @@
         </div>
 
         <div class="info-box warning">
-          <div class="info-box-title">⚠️ 100vh on mobile</div>
+          <div class="info-box-title"><fa-icon name="warn"></fa-icon> 100vh on mobile</div>
           <p>
             On mobile browsers, <code>100vh</code> includes the browser's address bar,
             which can cause content to be hidden behind it. Modern browsers added
@@ -418,7 +418,7 @@
         </div>
 
         <div class="info-box note">
-          <div class="info-box-title">📝 Other units you may meet</div>
+          <div class="info-box-title"><fa-icon name="note"></fa-icon> Other units you may meet</div>
           <p><code>ex</code> (height of the letter "x") exists but is rarely used. Newer units work the same
           way: <code>lh</code> is one line height, and container units such as <code>cqi</code> are relative to a
           parent container instead of the viewport (see <a href="responsive-design.html#container-queries">Container Queries</a>).</p>
@@ -599,7 +599,7 @@ p {
         <h2>Summary</h2>
 
         <div class="info-box note">
-          <div class="info-box-title">📚 What you learned</div>
+          <div class="info-box-title"><fa-icon name="book"></fa-icon> What you learned</div>
           <ul>
             <li><strong>px</strong> — fixed pixel; use for borders, shadows, icons</li>
             <li><strong>%</strong> — relative to parent; use for fluid layout widths</li>
@@ -628,6 +628,7 @@ p {
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js"></script>
 
   <script src="assets/sidebar.js"></script>
+  <script src="assets/icons.js"></script>
   <script src="assets/script.js"></script>
 </body>
 </html>

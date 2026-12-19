@@ -34,19 +34,19 @@
     <main class="main-content">
       <div class="content-wrapper">
 
-        <h1>⚡ Event Handling</h1>
+        <h1><fa-icon name="bolt" badge></fa-icon> Event Handling</h1>
 
         <p>
           Events are actions or occurrences that happen in the browser—like clicks, key presses, mouse movements, or page loads. Event handling allows you to respond to these user interactions and create dynamic, interactive web applications.
         </p>
 
         <div class="info-box note">
-          <div class="info-box-title">💡 Key Concept</div>
+          <div class="info-box-title"><fa-icon name="tip"></fa-icon> Key Concept</div>
           <p>Event handling is the foundation of interactivity on the web. Every button click, form submission, and animation trigger relies on events.</p>
         </div>
 
         <!-- What Are Events -->
-        <h2>🎯 What Are Events?</h2>
+        <h2><fa-icon name="target"></fa-icon> What Are Events?</h2>
 
         <p>
           Events are signals that something has happened in the browser. They can be triggered by the user (clicks, typing) or by the browser itself (page load, timer completion).
@@ -97,7 +97,7 @@
         </table>
 
         <!-- Adding Event Listeners -->
-        <h2>📌 Adding Event Listeners</h2>
+        <h2><fa-icon name="pin"></fa-icon> Adding Event Listeners</h2>
 
         <p>
           There are three ways to add event listeners in JavaScript. The modern, recommended approach is <code>addEventListener()</code>.
@@ -180,12 +180,12 @@ button.onclick = function() {
         </div>
 
         <div class="info-box tip">
-          <div class="info-box-title">💡 Best Practice</div>
+          <div class="info-box-title"><fa-icon name="tip"></fa-icon> Best Practice</div>
           <p>Always use <code>addEventListener()</code>. It allows multiple listeners, is more flexible, and provides better control over event handling.</p>
         </div>
 
         <!-- The Event Object -->
-        <h2>📦 The Event Object</h2>
+        <h2><fa-icon name="box"></fa-icon> The Event Object</h2>
 
         <p>
           When an event occurs, the browser creates an <strong>event object</strong> containing information about the event and passes it to the handler function.
@@ -238,7 +238,7 @@ input.addEventListener('keydown', (e) => {
         </div>
 
         <!-- Common Events -->
-        <h2>🖱️ Mouse Events</h2>
+        <h2><fa-icon name="laptop"></fa-icon> Mouse Events</h2>
 
         <div class="code-example">
           <div class="example-label">Mouse Event Examples</div>
@@ -290,7 +290,7 @@ box.addEventListener('contextmenu', (e) => {
         </div>
 
         <div class="code-example">
-          <div class="example-label">Try it: press ▶ Run, then move your mouse over the box in the preview</div>
+          <div class="example-label">Try it: press <fa-icon name="play"></fa-icon> Run, then move your mouse over the box in the preview</div>
           <div class="example-label">HTML</div>
           <pre><code class="language-html">&lt;div id="tracker" style="height:150px;display:grid;place-items:center;background:#eef2ff;border-radius:8px;"&gt;
   Move the mouse over this area
@@ -308,7 +308,7 @@ tracker.addEventListener('mousemove', (e) => {
 });</code></pre>
         </div>
 
-        <h2>⌨️ Keyboard Events</h2>
+        <h2><fa-icon name="keyboard"></fa-icon> Keyboard Events</h2>
 
         <div class="code-example">
           <div class="example-label">Keyboard Event Examples</div>
@@ -372,11 +372,11 @@ document.addEventListener('keydown', (e) => {
         </div>
 
         <div class="info-box warning">
-          <div class="info-box-title">⚠️ keypress is Deprecated</div>
+          <div class="info-box-title"><fa-icon name="warn"></fa-icon> keypress is Deprecated</div>
           <p>The <code>keypress</code> event is deprecated. Use <code>keydown</code> or <code>keyup</code> instead.</p>
         </div>
 
-        <h2>📝 Form Events</h2>
+        <h2><fa-icon name="note"></fa-icon> Form Events</h2>
 
         <div class="code-example">
           <div class="example-label">Form Event Examples</div>
@@ -451,7 +451,7 @@ checkbox.addEventListener('change', (e) => {
 });</code></pre>
         </div>
 
-        <h2>📄 Document Events</h2>
+        <h2><fa-icon name="file"></fa-icon> Document Events</h2>
 
         <div class="code-example">
           <div class="example-label">Document Lifecycle Events</div>
@@ -493,7 +493,7 @@ window.addEventListener('scroll', () => {
         </div>
 
         <!-- Event Propagation -->
-        <h2>🎈 Event Propagation (Bubbling & Capturing)</h2>
+        <h2><fa-icon name="sparkle"></fa-icon> Event Propagation (Bubbling & Capturing)</h2>
 
         <p>
           When an event occurs on an element, it propagates through the DOM in two phases: <strong>capturing</strong> (down) and <strong>bubbling</strong> (up).
@@ -591,12 +591,12 @@ parent.addEventListener('click', () => {
         </div>
 
         <div class="info-box note">
-          <div class="info-box-title">📝 Event Flow</div>
+          <div class="info-box-title"><fa-icon name="note"></fa-icon> Event Flow</div>
           <p>Complete event flow: <strong>Capturing Phase</strong> (window → target) → <strong>Target Phase</strong> → <strong>Bubbling Phase</strong> (target → window)</p>
         </div>
 
         <!-- Event Delegation -->
-        <h2>🎯 Event Delegation</h2>
+        <h2><fa-icon name="target"></fa-icon> Event Delegation</h2>
 
         <p>
           Event delegation uses event bubbling to handle events on multiple children with a single listener on a parent element. This is more efficient and works with dynamically added elements.
@@ -653,7 +653,7 @@ list.addEventListener('click', (e) => {
         </div>
 
         <!-- Removing Event Listeners -->
-        <h2>🗑️ Removing Event Listeners</h2>
+        <h2><fa-icon name="trash"></fa-icon> Removing Event Listeners</h2>
 
         <div class="code-example">
           <div class="example-label">removeEventListener()</div>
@@ -692,7 +692,7 @@ button.addEventListener('click', () => {
         </div>
 
         <!-- Preventing Default Behavior -->
-        <h2>🚫 Preventing Default Behavior</h2>
+        <h2><fa-icon name="stop"></fa-icon> Preventing Default Behavior</h2>
 
         <div class="code-example">
           <div class="example-label">preventDefault()</div>
@@ -741,7 +741,7 @@ element.addEventListener('click', (e) => {
         </div>
 
         <!-- Custom Events -->
-        <h2>🎨 Custom Events</h2>
+        <h2><fa-icon name="palette"></fa-icon> Custom Events</h2>
 
         <div class="code-example">
           <div class="example-label">Creating and Dispatching Custom Events</div>
@@ -799,7 +799,7 @@ cart.addItem('Coffee mug');</code></pre>
         </div>
 
         <!-- Practical Examples -->
-        <h2>🎯 Practical Examples</h2>
+        <h2><fa-icon name="target"></fa-icon> Practical Examples</h2>
 
         <h3>Example 1: Interactive Todo List</h3>
 
@@ -1017,10 +1017,10 @@ window.addEventListener('scroll', handleScroll);</code></pre>
         </div>
 
         <!-- Best Practices -->
-        <h2>✅ Best Practices</h2>
+        <h2><fa-icon name="check"></fa-icon> Best Practices</h2>
 
         <div class="info-box tip">
-          <div class="info-box-title">💡 Event Handling Best Practices</div>
+          <div class="info-box-title"><fa-icon name="tip"></fa-icon> Event Handling Best Practices</div>
           <ul>
             <li>Use <code>addEventListener()</code> instead of inline handlers</li>
             <li>Always use <code>preventDefault()</code> when handling form submissions</li>
@@ -1036,7 +1036,7 @@ window.addEventListener('scroll', handleScroll);</code></pre>
 
         <!-- Summary -->
         <div class="info-box note">
-          <div class="info-box-title">📝 Summary</div>
+          <div class="info-box-title"><fa-icon name="note"></fa-icon> Summary</div>
           <ul>
             <li><strong>Events</strong> allow you to respond to user interactions and browser actions</li>
             <li><strong>addEventListener()</strong> is the modern, flexible way to handle events</li>
@@ -1064,6 +1064,7 @@ window.addEventListener('scroll', handleScroll);</code></pre>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js"></script>
 
   <script src="assets/sidebar.js"></script>
+  <script src="assets/icons.js"></script>
   <script src="assets/script.js"></script>
 </body>
 </html>

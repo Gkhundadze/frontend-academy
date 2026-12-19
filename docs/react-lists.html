@@ -33,7 +33,7 @@
     <main class="main-content">
       <div class="content-wrapper">
 
-        <h1>📋 Lists &amp; Keys</h1>
+        <h1><fa-icon name="copy" badge></fa-icon> Lists &amp; Keys</h1>
 
         <p>
           Most apps show lists: products, messages, todos, search results. In React you don't
@@ -108,7 +108,7 @@ function App() {
         </div>
 
         <div class="info-box tip">
-          <div class="info-box-title">💡 <code>( )</code> vs <code>{ }</code> in the arrow function</div>
+          <div class="info-box-title"><fa-icon name="tip"></fa-icon> <code>( )</code> vs <code>{ }</code> in the arrow function</div>
           <p>
             <code>student =&gt; ( &lt;tr&gt;...&lt;/tr&gt; )</code> returns the JSX automatically.
             If you use curly braces, <code>student =&gt; { ... }</code>, you <strong>must</strong>
@@ -126,7 +126,7 @@ function App() {
         <p>Without keys, React warns you in the console. Run this:</p>
 
         <div class="code-example">
-          <div class="example-label">❌ Missing keys</div>
+          <div class="example-label"><fa-icon name="cross"></fa-icon> Missing keys</div>
           <pre><code class="language-jsx">function App() {
   const colors = ['red', 'green', 'blue'];
   return (
@@ -151,7 +151,7 @@ function App() {
         </p>
 
         <div class="code-example">
-          <div class="example-label">🔍 Index keys vs ID keys</div>
+          <div class="example-label"><fa-icon name="search"></fa-icon> Index keys vs ID keys</div>
           <pre><code class="language-jsx">import { useState } from 'react';
 
 let nextId = 3;
@@ -234,7 +234,7 @@ function App() {
         </div>
 
         <div class="info-box note">
-          <div class="info-box-title">📌 <code>key</code> is not a normal prop</div>
+          <div class="info-box-title"><fa-icon name="pin"></fa-icon> <code>key</code> is not a normal prop</div>
           <p>
             React uses <code>key</code> itself and does <strong>not</strong> pass it to your
             component. If <code>TodoItem</code> needs the ID too, pass it separately:
@@ -289,7 +289,7 @@ function App() {
         </div>
 
         <div class="info-box warning">
-          <div class="info-box-title">⚠️ <code>sort()</code> changes the original array</div>
+          <div class="info-box-title"><fa-icon name="warn"></fa-icon> <code>sort()</code> changes the original array</div>
           <p>
             <code>array.sort()</code> sorts <em>in place</em>, which mutates your data (or your
             state!). Use <code>toSorted()</code>, which returns a new array, or copy first:
@@ -336,8 +336,8 @@ function App() {
           <thead>
             <tr>
               <th scope="col">Goal</th>
-              <th scope="col">❌ Mutates</th>
-              <th scope="col">✅ New array</th>
+              <th scope="col"><fa-icon name="cross"></fa-icon> Mutates</th>
+              <th scope="col"><fa-icon name="check"></fa-icon> New array</th>
             </tr>
           </thead>
           <tbody>
@@ -427,16 +427,16 @@ function App() {
           </tbody>
         </table>
 
-        <h2>🏋️ Exercise: a playlist</h2>
+        <h2><fa-icon name="brain"></fa-icon> Exercise: a playlist</h2>
         <div class="info-box tip">
           <div class="info-box-title">Your task</div>
           <p>Starting from the song data below:</p>
           <ol>
             <li>Render every song as a list item: title, artist and duration.</li>
-            <li>Add a ❤️ button that toggles <code>liked</code> for that song (the "update one" pattern).</li>
-            <li>Add a 🗑️ button that removes the song.</li>
+            <li>Add a <fa-icon name="heart"></fa-icon> button that toggles <code>liked</code> for that song (the "update one" pattern).</li>
+            <li>Add a <fa-icon name="trash"></fa-icon> button that removes the song.</li>
             <li>Add a "Show only liked" toggle button that filters the list.</li>
-            <li>Show "No songs here 🎧" when the visible list is empty.</li>
+            <li>Show "No songs here <fa-icon name="speaker"></fa-icon>" when the visible list is empty.</li>
           </ol>
         </div>
 
@@ -553,6 +553,7 @@ function App() {
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-jsx.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
+  <script src="assets/icons.js"></script>
   <script src="assets/script.js"></script>
 </body>
 </html>

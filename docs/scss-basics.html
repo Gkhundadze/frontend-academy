@@ -32,7 +32,7 @@
     <main class="main-content">
       <div class="content-wrapper">
 
-        <h1>🎨 SCSS Basics</h1>
+        <h1><fa-icon name="palette" badge></fa-icon> SCSS Basics</h1>
 
         <p>
           <strong>SCSS</strong> (Sassy CSS) is a preprocessor that extends CSS with powerful features
@@ -53,7 +53,7 @@
         </div>
 
         <div class="info-box note">
-          <div class="info-box-title">📝 SCSS vs Sass</div>
+          <div class="info-box-title"><fa-icon name="note"></fa-icon> SCSS vs Sass</div>
           <p><strong>SCSS</strong> uses CSS-like syntax with curly braces <code>{}</code></p>
           <p><strong>Sass</strong> uses indentation (older syntax)</p>
           <p>Most developers prefer SCSS because it's closer to regular CSS.</p>
@@ -76,7 +76,7 @@ npx sass --watch scss:css</code></pre>
         </div>
 
         <div class="info-box tip">
-          <div class="info-box-title">💡 Using Vite?</div>
+          <div class="info-box-title"><fa-icon name="tip"></fa-icon> Using Vite?</div>
           <p>With <a href="https://vite.dev/" target="_blank" rel="noopener">Vite</a> you don't run the compiler yourself:
           install <code>sass</code>, then import a <code>.scss</code> file from your JavaScript
           (<code>import './style.scss'</code>) and Vite compiles it automatically. Avoid the old
@@ -123,7 +123,7 @@ body {
         </div>
 
         <div class="info-box note">
-          <div class="info-box-title">📝 Sass variables vs CSS variables</div>
+          <div class="info-box-title"><fa-icon name="note"></fa-icon> Sass variables vs CSS variables</div>
           <p><code>$primary-color</code> exists only while compiling: in the final CSS it's replaced by the value.
           A <a href="css-architecture.html#css-variables">CSS custom property</a> (<code>--primary-color</code>)
           lives in the browser, so it can change at runtime (dark mode, per component, from JavaScript).
@@ -185,7 +185,7 @@ body {
         </div>
 
         <div class="info-box note">
-          <div class="info-box-title">🆕 Plain CSS can nest too</div>
+          <div class="info-box-title"><fa-icon name="sparkle"></fa-icon> Plain CSS can nest too</div>
           <p>
             Nesting was the main reason many people used Sass. Today all modern browsers support
             <strong>native CSS nesting</strong> with the same syntax, without compiling. The one big difference:
@@ -221,7 +221,7 @@ body {
         </div>
 
         <div class="info-box warning">
-          <div class="info-box-title">⚠️ Don't Over-Nest</div>
+          <div class="info-box-title"><fa-icon name="warn"></fa-icon> Don't Over-Nest</div>
           <p>Avoid nesting more than 3 levels deep. Every level adds specificity and makes the CSS harder to override
           (see <a href="css-basics.html#specificity">Specificity</a>).</p>
         </div>
@@ -261,7 +261,7 @@ $font-stack: system-ui, sans-serif;</code></pre>
         </div>
 
         <div class="info-box warning">
-          <div class="info-box-title">⚠️ @import is deprecated</div>
+          <div class="info-box-title"><fa-icon name="warn"></fa-icon> @import is deprecated</div>
           <p>Older tutorials use <code>@import 'variables';</code>. It is deprecated in Dart Sass and will be removed
           in Dart Sass 3.0. Use <code>@use</code> instead. The differences:</p>
           <ul>
@@ -427,7 +427,7 @@ $base-color: #4a90e2;
         </table>
 
         <div class="info-box note">
-          <div class="info-box-title">📝 Old code you'll see online</div>
+          <div class="info-box-title"><fa-icon name="note"></fa-icon> Old code you'll see online</div>
           <p><code>darken($c, 10%)</code>, <code>lighten()</code> and <code>$a / $b</code> still compile but print
           deprecation warnings. In plain CSS you can now do similar things without Sass using
           <code>color-mix()</code> and <code>calc()</code>.</p>
@@ -451,7 +451,7 @@ $base-size: 16px;
         </div>
 
         <div class="info-box tip">
-          <div class="info-box-title">💡 Or let the browser do the math</div>
+          <div class="info-box-title"><fa-icon name="tip"></fa-icon> Or let the browser do the math</div>
           <p>Sass math only works with values known at compile time. To mix units (<code>100% - 2rem</code>) or
           CSS variables, use CSS <code>calc()</code>: <code>width: calc(100% - 2rem);</code></p>
         </div>
@@ -483,7 +483,7 @@ $base-size: 16px;
         </div>
 
         <div class="info-box tip">
-          <div class="info-box-title">💡 Mixin vs Extend</div>
+          <div class="info-box-title"><fa-icon name="tip"></fa-icon> Mixin vs Extend</div>
           <p><strong>Mixins:</strong> Copy code to each selector (more CSS, more flexible, can take arguments)</p>
           <p><strong>@extend:</strong> Groups selectors together (less CSS, but can create surprising selector chains)</p>
           <p>Generally prefer mixins for clarity and control.</p>
@@ -559,11 +559,11 @@ $desktop: 1200px;</code></pre>
           </thead>
           <tbody>
             <tr><td>Variables</td><td><code>$color</code></td><td><code>--color</code> + <code>var()</code> (and they change at runtime)</td></tr>
-            <tr><td>Nesting</td><td>✅</td><td>✅ native nesting with <code>&amp;</code> in all modern browsers</td></tr>
+            <tr><td>Nesting</td><td><fa-icon name="check"></fa-icon></td><td><fa-icon name="check"></fa-icon> native nesting with <code>&amp;</code> in all modern browsers</td></tr>
             <tr><td>Math</td><td><code>math.div()</code></td><td><code>calc()</code>, <code>clamp()</code>, <code>min()</code>, <code>max()</code></td></tr>
             <tr><td>Color functions</td><td><code>color.adjust()</code></td><td><code>color-mix()</code>, relative colors</td></tr>
             <tr><td>Splitting files</td><td><code>@use</code> (one output file)</td><td>several <code>&lt;link&gt;</code>s or a bundler like Vite</td></tr>
-            <tr><td>Mixins, loops, functions</td><td>✅</td><td>❌ still Sass only</td></tr>
+            <tr><td>Mixins, loops, functions</td><td><fa-icon name="check"></fa-icon></td><td><fa-icon name="cross"></fa-icon> still Sass only</td></tr>
           </tbody>
         </table>
 
@@ -575,23 +575,23 @@ $desktop: 1200px;</code></pre>
         <h2>Best Practices</h2>
 
         <div class="info-box tip">
-          <div class="info-box-title">💡 SCSS Best Practices</div>
+          <div class="info-box-title"><fa-icon name="tip"></fa-icon> SCSS Best Practices</div>
           <ul>
-            <li>✅ Use <code>@use</code> / <code>@forward</code>, never <code>@import</code></li>
-            <li>✅ Use variables for colors, sizes, and reusable values</li>
-            <li>✅ Keep nesting shallow (max 3 levels)</li>
-            <li>✅ Organize with partials (_variables, _mixins, etc.)</li>
-            <li>✅ Use mixins for repeated patterns; prefer them over <code>@extend</code></li>
-            <li>✅ Use meaningful variable names (<code>$primary-color</code>, not <code>$blue</code>)</li>
-            <li>✅ Comment complex logic</li>
-            <li>❌ Don't nest media queries too deep</li>
+            <li><fa-icon name="check"></fa-icon> Use <code>@use</code> / <code>@forward</code>, never <code>@import</code></li>
+            <li><fa-icon name="check"></fa-icon> Use variables for colors, sizes, and reusable values</li>
+            <li><fa-icon name="check"></fa-icon> Keep nesting shallow (max 3 levels)</li>
+            <li><fa-icon name="check"></fa-icon> Organize with partials (_variables, _mixins, etc.)</li>
+            <li><fa-icon name="check"></fa-icon> Use mixins for repeated patterns; prefer them over <code>@extend</code></li>
+            <li><fa-icon name="check"></fa-icon> Use meaningful variable names (<code>$primary-color</code>, not <code>$blue</code>)</li>
+            <li><fa-icon name="check"></fa-icon> Comment complex logic</li>
+            <li><fa-icon name="cross"></fa-icon> Don't nest media queries too deep</li>
           </ul>
         </div>
 
         <h2>Summary</h2>
 
         <div class="info-box note">
-          <div class="info-box-title">📚 What you learned</div>
+          <div class="info-box-title"><fa-icon name="book"></fa-icon> What you learned</div>
           <ul>
             <li>SCSS is a CSS preprocessor: it compiles to plain CSS</li>
             <li>Variables store reusable values at compile time</li>
@@ -624,6 +624,7 @@ $desktop: 1200px;</code></pre>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js"></script>
 
   <script src="assets/sidebar.js"></script>
+  <script src="assets/icons.js"></script>
   <script src="assets/script.js"></script>
 </body>
 </html>

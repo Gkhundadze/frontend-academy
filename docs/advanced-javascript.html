@@ -29,7 +29,7 @@
     <nav class="sidebar" data-current-title="Advanced JavaScript"></nav>
     <main class="main-content">
       <div class="content-wrapper">
-        <h1>🧠 Advanced JavaScript Concepts</h1>
+        <h1><fa-icon name="brain" badge></fa-icon> Advanced JavaScript Concepts</h1>
         <p>Understanding these core mechanisms of JavaScript will save you from countless bugs, especially when you move on to frameworks like React.</p>
 
         <h2>1. Scope and Hoisting</h2>
@@ -134,7 +134,7 @@ rabbit.walk(); // "Animal walk" (found on animal prototype)</code></pre>
         <h2>6. The Event Loop</h2>
         <p>JavaScript is single-threaded. It can only do one thing at a time. The <strong>Event Loop</strong> allows JavaScript to perform non-blocking operations by offloading tasks to the browser (Web APIs) and pushing callbacks to a queue.</p>
         <div class="info-box note">
-          <div class="info-box-title">📝 Execution Order</div>
+          <div class="info-box-title"><fa-icon name="note"></fa-icon> Execution Order</div>
           <p>The call stack executes synchronous code. Asynchronous callbacks are placed in the Task Queue (setTimeout) or Microtask Queue (Promises). The Event Loop checks if the call stack is empty; if so, it processes the Microtask Queue first, then the Task Queue.</p>
         </div>
         <div class="code-example">
@@ -219,7 +219,7 @@ console.log(double(10)); // 20</code></pre>
         <h2>10. Garbage Collection & Memory Leaks</h2>
         <p>JavaScript automatically allocates memory when objects are created and frees it when they are not used anymore (Garbage Collection). The algorithm used is "Mark-and-Sweep". It checks if an object is reachable from the global object.</p>
         <div class="info-box warning">
-          <div class="info-box-title">⚠️ Common Memory Leaks</div>
+          <div class="info-box-title"><fa-icon name="warn"></fa-icon> Common Memory Leaks</div>
           <ul>
             <li><strong>Global Variables:</strong> Accidentally declaring variables without `let` or `const` attaches them to the `window` object forever.</li>
             <li><strong>Forgotten Timers/Intervals:</strong> If you don't call `clearInterval`, the callback and its closures remain in memory.</li>
@@ -268,6 +268,7 @@ setTimeout(stop, 3500); // logs 3 times, then stops</code></pre>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-css.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js"></script>
   <script src="assets/sidebar.js"></script>
+  <script src="assets/icons.js"></script>
   <script src="assets/script.js"></script>
 </body>
 </html>

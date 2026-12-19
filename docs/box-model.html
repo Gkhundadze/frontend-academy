@@ -51,7 +51,7 @@
     <main class="main-content">
       <div class="content-wrapper">
 
-        <h1>📦 CSS Box Model</h1>
+        <h1><fa-icon name="box" badge></fa-icon> CSS Box Model</h1>
 
         <p>
           Every HTML element is a rectangular box. The <strong>box model</strong> describes
@@ -128,7 +128,7 @@
         </div>
 
         <div class="info-box note">
-          <div class="info-box-title">📐 Size Calculation</div>
+          <div class="info-box-title"><fa-icon name="layers"></fa-icon> Size Calculation</div>
           <p><strong>Total width</strong> = width + padding-left + padding-right + border-left + border-right</p>
           <p>= 200px + 20px + 20px + 5px + 5px = <strong>250px</strong></p>
           <p><strong>Total height</strong> = height + padding-top + padding-bottom + border-top + border-bottom</p>
@@ -164,7 +164,7 @@
         </div>
 
         <div class="info-box tip">
-          <div class="info-box-title">💡 Best Practice</div>
+          <div class="info-box-title"><fa-icon name="tip"></fa-icon> Best Practice</div>
           <p>Always set <code>box-sizing: border-box</code> globally:</p>
           <pre><code class="language-css">*,
 *::before,
@@ -214,7 +214,7 @@
         </div>
 
         <div class="info-box note">
-          <div class="info-box-title">📝 Note</div>
+          <div class="info-box-title"><fa-icon name="note"></fa-icon> Note</div>
           <p>Margin collapse only happens with <strong>vertical</strong> margins (top/bottom) of
           normal block elements. Horizontal margins never collapse, and margins of
           <strong>flex and grid items don't collapse either</strong>. That's one reason many
@@ -256,7 +256,7 @@
         </div>
 
         <div class="info-box warning">
-          <div class="info-box-title">⚠️ Common Mistake</div>
+          <div class="info-box-title"><fa-icon name="warn"></fa-icon> Common Mistake</div>
           <p>Padding affects the background! If you set a background color,
           it extends into the padding area (but not into margin).</p>
         </div>
@@ -316,7 +316,7 @@
         </div>
 
         <div class="info-box warning">
-          <div class="info-box-title">⚠️ Avoid fixed heights on text containers</div>
+          <div class="info-box-title"><fa-icon name="warn"></fa-icon> Avoid fixed heights on text containers</div>
           <p><code>height: 200px</code> on a box with text makes the text overflow as soon as it's longer than
           you expected (or the user enlarges the font). Prefer <code>min-height</code>.</p>
         </div>
@@ -333,10 +333,10 @@
             <tr><th>Property</th><th>Block (<code>div</code>, <code>p</code>)</th><th>Inline (<code>span</code>, <code>a</code>)</th></tr>
           </thead>
           <tbody>
-            <tr><td><code>width</code> / <code>height</code></td><td>✅ work</td><td>❌ ignored</td></tr>
-            <tr><td>vertical <code>margin</code></td><td>✅ works</td><td>❌ ignored</td></tr>
-            <tr><td>vertical <code>padding</code></td><td>✅ works</td><td>⚠️ painted, but doesn't push lines apart</td></tr>
-            <tr><td>horizontal margin / padding</td><td>✅ works</td><td>✅ works</td></tr>
+            <tr><td><code>width</code> / <code>height</code></td><td><fa-icon name="check"></fa-icon> work</td><td><fa-icon name="cross"></fa-icon> ignored</td></tr>
+            <tr><td>vertical <code>margin</code></td><td><fa-icon name="check"></fa-icon> works</td><td><fa-icon name="cross"></fa-icon> ignored</td></tr>
+            <tr><td>vertical <code>padding</code></td><td><fa-icon name="check"></fa-icon> works</td><td><fa-icon name="warn"></fa-icon> painted, but doesn't push lines apart</td></tr>
+            <tr><td>horizontal margin / padding</td><td><fa-icon name="check"></fa-icon> works</td><td><fa-icon name="check"></fa-icon> works</td></tr>
           </tbody>
         </table>
 
@@ -375,7 +375,7 @@
         </div>
 
         <div class="info-box tip">
-          <div class="info-box-title">💡 Horizontal scrollbar on your page?</div>
+          <div class="info-box-title"><fa-icon name="tip"></fa-icon> Horizontal scrollbar on your page?</div>
           <p>Usually one element is wider than the screen (a fixed width, a long word or URL, <code>100vw</code>).
           Find it in DevTools instead of hiding it with <code>overflow-x: hidden</code> on <code>body</code>.
           For long words use <code>overflow-wrap: anywhere;</code>.</p>
@@ -438,7 +438,7 @@
         <h2>Dev Tools Inspection</h2>
 
         <div class="info-box tip">
-          <div class="info-box-title">🔍 Using Browser DevTools</div>
+          <div class="info-box-title"><fa-icon name="search"></fa-icon> Using Browser DevTools</div>
           <p>Right-click any element and select "Inspect" to see:</p>
           <ul>
             <li>The box model diagram (margin, border, padding, content)</li>
@@ -451,7 +451,7 @@
         <h2>Summary</h2>
 
         <div class="info-box note">
-          <div class="info-box-title">📚 What you learned</div>
+          <div class="info-box-title"><fa-icon name="book"></fa-icon> What you learned</div>
           <ul>
             <li>The box model has 4 layers: content, padding, border, margin</li>
             <li>Total size = content + padding + border (not margin)</li>
@@ -487,6 +487,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js"></script>
 
   <script src="assets/sidebar.js"></script>
+  <script src="assets/icons.js"></script>
   <script src="assets/script.js"></script>
 </body>
 </html>

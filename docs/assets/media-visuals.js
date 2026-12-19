@@ -75,14 +75,14 @@
     rel: {
       page: 'about',
       url: 'https://my-site.ge/about.html',
-      net: '<li class="req">🌐 <strong>GET</strong> /about.html <span>→ my-site.ge (your own server)</span></li>' +
+      net: '<li class="req"><fa-icon name="globe"></fa-icon> <strong>GET</strong> /about.html <span>→ my-site.ge (your own server)</span></li>' +
         '<li class="resolve"><span class="b">https://my-site.ge/</span> + <span class="r">about.html</span> = <strong>https://my-site.ge/about.html</strong></li>',
       cap: 'A <strong>relative path</strong>: the browser adds it to the folder of the current page and loads the new page from your own server.',
     },
     abs: {
       page: 'mdn',
       url: 'https://developer.mozilla.org/',
-      net: '<li class="req">🌐 <strong>GET</strong> / <span>→ developer.mozilla.org (another server)</span></li>',
+      net: '<li class="req"><fa-icon name="globe"></fa-icon> <strong>GET</strong> / <span>→ developer.mozilla.org (another server)</span></li>',
       cap: 'An <strong>absolute URL</strong> starts with <code>https://</code>: the full address. The browser leaves your site and asks another server for the page.',
     },
     frag: {
@@ -90,25 +90,25 @@
     },
     mail: {
       app: 'mail',
-      html: '<div class="t">✉️ New message</div><div class="f"><span>To</span> hello@example.com</div><div class="f"><span>Subject</span> Question</div><div class="body"></div><span class="send">Send</span>',
+      html: '<div class="t"><fa-icon name="mail"></fa-icon> New message</div><div class="f"><span>To</span> hello@example.com</div><div class="f"><span>Subject</span> Question</div><div class="body"></div><span class="send">Send</span>',
       cap: '<code>mailto:</code> opens the visitor\'s <strong>email app</strong> with the address filled in, and the subject from <code>?subject=</code>. Your page stays where it is. (No email app set up? Then nothing happens: show the address as text too.)',
     },
     tel: {
       app: 'dial',
-      html: '<div class="num">+995 555 12 34 56</div><div class="keys" aria-hidden="true">' + '<i></i>'.repeat(9) + '</div><span class="call">📞 Call</span>',
+      html: '<div class="num">+995 555 12 34 56</div><div class="keys" aria-hidden="true">' + '<i></i>'.repeat(9) + '</div><span class="call"><fa-icon name="phone"></fa-icon> Call</span>',
       cap: '<code>tel:</code> opens the <strong>phone dialer</strong> on phones (a computer asks which app to use). Write the number with the country code, without spaces: <code>tel:+995555123456</code>.',
     },
     dl: {
       app: 'dl',
-      net: '<li class="req">🌐 <strong>GET</strong> /files/price-list.pdf <span>→ my-site.ge</span></li>',
-      html: '<span class="ic">📄</span><div class="dlx"><div class="nm">price-list.pdf <span>240 KB</span></div><div class="prog"><i></i></div><div class="st">Downloading…</div></div>',
+      net: '<li class="req"><fa-icon name="globe"></fa-icon> <strong>GET</strong> /files/price-list.pdf <span>→ my-site.ge</span></li>',
+      html: '<span class="ic"><fa-icon name="file"></fa-icon></span><div class="dlx"><div class="nm">price-list.pdf <span>240 KB</span></div><div class="prog"><i></i></div><div class="st">Downloading…</div></div>',
       cap: '<code>download</code>: the file is requested and <strong>saved</strong> to the Downloads folder instead of being opened in the tab. The page stays.',
     },
   };
 
   const HR_PAGES = {
-    home: `<div class="wv-hr-top">🏠 my-site.ge</div><div class="wv-hr-h">Welcome!</div>${ph(3)}<div class="wv-hr-h2">Features</div>${ph(4)}${ph(3)}<div class="wv-hr-h2" data-id="pricing">Pricing</div><div class="wv-hr-price"><span>Basic<b>9 ₾</b></span><span>Pro<b>19 ₾</b></span></div>${ph(2)}`,
-    about: `<div class="wv-hr-top">🏠 my-site.ge</div><div class="wv-hr-h">About us</div>${ph(3)}${ph(2)}`,
+    home: `<div class="wv-hr-top"><fa-icon name="home"></fa-icon> my-site.ge</div><div class="wv-hr-h">Welcome!</div>${ph(3)}<div class="wv-hr-h2">Features</div>${ph(4)}${ph(3)}<div class="wv-hr-h2" data-id="pricing">Pricing</div><div class="wv-hr-price"><span>Basic<b>9 ₾</b></span><span>Pro<b>19 ₾</b></span></div>${ph(2)}`,
+    about: `<div class="wv-hr-top"><fa-icon name="home"></fa-icon> my-site.ge</div><div class="wv-hr-h">About us</div>${ph(3)}${ph(2)}`,
     mdn: `<div class="wv-hr-top other">developer.mozilla.org</div><div class="wv-hr-h">Resources for developers, by developers</div>${ph(3)}${ph(2)}`,
   };
 
@@ -187,9 +187,9 @@
     let token = 0;
 
     const sec = (id, title, extra = '') =>
-      `<div class="wv-fr-sec" data-id="${id}"><div class="wv-fr-h">${title}<span class="wv-fr-warn">⚠️ heading hidden under the header</span></div>${ph(4)}${ph(3)}${extra}</div>`;
+      `<div class="wv-fr-sec" data-id="${id}"><div class="wv-fr-h">${title}<span class="wv-fr-warn"><fa-icon name="warn"></fa-icon> heading hidden under the header</span></div>${ph(4)}${ph(3)}${extra}</div>`;
     view.innerHTML =
-      '<div class="wv-fr-header">🏔️ Tbilisi Tours <span>☰</span></div>' +
+      '<div class="wv-fr-header"><fa-icon name="compass"></fa-icon> Tbilisi Tours <span>☰</span></div>' +
       '<div class="wv-fr-nav"><button type="button" data-to="intro">Intro</button> · <button type="button" data-to="pricing">Pricing</button> · <button type="button" data-to="faq">FAQ</button></div>' +
       sec('intro', 'Intro') +
       sec('pricing', 'Pricing') +
@@ -219,7 +219,7 @@
       const head = $(t, '.wv-fr-h');
       const covered = opt('header') && head.getBoundingClientRect().top < header.getBoundingClientRect().bottom - 2;
       t.classList.toggle('is-covered', covered);
-      if (covered) caption.innerHTML = '⚠️ The browser scrolled exactly to the section, so its top is now <strong>under the fixed header</strong>. Switch on <code>scroll-margin-top</code>.';
+      if (covered) caption.innerHTML = '<fa-icon name="warn"></fa-icon> The browser scrolled exactly to the section, so its top is now <strong>under the fixed header</strong>. Switch on <code>scroll-margin-top</code>.';
       else if (opt('header')) caption.innerHTML = `✓ <code>scroll-margin-top</code> makes the browser stop 48px earlier, so "${head.firstChild.textContent}" shows up just below the header.`;
       else caption.innerHTML = `The browser scrolled until <code>id="${id}"</code> was at the top and added <code>#${id}</code> to the address.${smooth ? ' <code>scroll-behavior: smooth</code> animates the jump.' : ' Without <code>smooth</code> it jumps instantly.'}`;
     }
@@ -247,9 +247,9 @@
     const winB = $(B, '.wv-box');
     const tools = stageTools(stage);
 
-    const SHOP = `<div class="wv-tn-url">🔒 my-shop.ge/account</div><div class="wv-tn-page"><div class="wv-tn-h">👋 Hi, Nino</div>${ph(2)}<span class="wv-tn-link">🔥 Today's deals ↗</span></div>`;
-    const FAKE = `<div class="wv-tn-url bad">🔒 my-sh<mark>0</mark>p.ge/login</div><div class="wv-tn-page"><div class="wv-tn-h">Session expired</div><div class="wv-tn-field">Email</div><div class="wv-tn-field">Password</div><span class="wv-tn-btn">Log in</span></div>`;
-    const DEALS = `<div class="wv-tn-url">🔒 cool-deals.example</div><div class="wv-tn-page"><div class="wv-tn-h">-70% on everything!</div>${ph(3)}<div class="wv-tn-script"></div></div>`;
+    const SHOP = `<div class="wv-tn-url"><fa-icon name="lock"></fa-icon> my-shop.ge/account</div><div class="wv-tn-page"><div class="wv-tn-h"><fa-icon name="hand"></fa-icon> Hi, Nino</div>${ph(2)}<span class="wv-tn-link"><fa-icon name="flame"></fa-icon> Today's deals ↗</span></div>`;
+    const FAKE = `<div class="wv-tn-url bad"><fa-icon name="lock"></fa-icon> my-sh<mark>0</mark>p.ge/login</div><div class="wv-tn-page"><div class="wv-tn-h">Session expired</div><div class="wv-tn-field">Email</div><div class="wv-tn-field">Password</div><span class="wv-tn-btn">Log in</span></div>`;
+    const DEALS = `<div class="wv-tn-url"><fa-icon name="lock"></fa-icon> cool-deals.example</div><div class="wv-tn-page"><div class="wv-tn-h">-70% on everything!</div>${ph(3)}<div class="wv-tn-script"></div></div>`;
 
     const safe = () => chk.checked;
 
@@ -293,7 +293,7 @@
         setActive(stage, ['a']);
         caption.innerHTML = safe()
           ? '✓ You come back to tab 1: exactly as you left it. That\'s all <code>rel="noopener"</code> does, and it\'s enough.'
-          : '❌ You come back to tab 1: "Session expired, log in again". It looks like your shop, but the address is <strong>my-sh<mark>0</mark>p.ge</strong> (a zero). You type your password… for the attacker. Modern browsers now treat <code>_blank</code> as <code>noopener</code> by default, but older ones and <code>window.open()</code> don\'t: write it anyway.';
+          : '<fa-icon name="cross"></fa-icon> You come back to tab 1: "Session expired, log in again". It looks like your shop, but the address is <strong>my-sh<mark>0</mark>p.ge</strong> (a zero). You type your password… for the attacker. Modern browsers now treat <code>_blank</code> as <code>noopener</code> by default, but older ones and <code>window.open()</code> don\'t: write it anyway.';
         await tools.wait(300);
       },
     ];
@@ -305,7 +305,7 @@
       B.classList.remove('is-open', 'is-bg');
       setActive(stage, []);
       renderCode();
-      caption.innerHTML = 'Press ▶ Play. Then switch <code>rel="noopener"</code> on and play it again.';
+      caption.innerHTML = 'Press <strong><fa-icon name="play"></fa-icon> Play</strong>. Then switch <code>rel="noopener"</code> on and play it again.';
     }
 
     stepper(root, steps, tools, reset);
@@ -340,7 +340,7 @@
 
     function render() {
       page.innerHTML =
-        '<div class="wv-ll-h">☕ Café Sakhli</div>' +
+        '<div class="wv-ll-h"><fa-icon name="coffee"></fa-icon> Café Sakhli</div>' +
         LINK_TEXTS[version].map(([a, b, c], i) => `<p>${a}<span class="wv-ll-a" data-i="${i}">${b}</span>${c}</p>`).join('');
       list.innerHTML = '<li class="empty">Press the button to hear only the links, without the text around them.</li>';
       verdict.textContent = '';
@@ -353,8 +353,8 @@
       verdict.className = `wv-ll-verdict ${version}`;
       verdict.innerHTML =
         version === 'bad'
-          ? '❌ Four links to four different places, and the list says "click here, click here, Read more, here". Which one is the menu?'
-          : '✅ Every link says where it goes, even out of context. The file type and size warn users before a download.';
+          ? '<fa-icon name="cross"></fa-icon> Four links to four different places, and the list says "click here, click here, Read more, here". Which one is the menu?'
+          : '<fa-icon name="check"></fa-icon> Every link says where it goes, even out of context. The file type and size warn users before a download.';
     }
 
     function light(e) {
@@ -384,37 +384,37 @@
       look: '<span class="wv-fc-link">Pricing</span>',
       code: '<a href="/pricing">',
       focus: true,
-      enter: '➡️ Goes to /pricing: Enter follows a link.',
-      space: '⬇️ Space scrolls the page: it does <strong>not</strong> follow links.',
-      click: '➡️ Goes to /pricing.',
+      enter: '→ Goes to /pricing: Enter follows a link.',
+      space: '↓ Space scrolls the page: it does <strong>not</strong> follow links.',
+      click: '→ Goes to /pricing.',
     },
     {
-      look: '<span class="wv-fc-btn">🛒 Add to cart</span>',
+      look: '<span class="wv-fc-btn"><fa-icon name="cart"></fa-icon> Add to cart</span>',
       code: '<button>',
       focus: true,
-      enter: '🛒 Added to cart: Enter presses a button.',
-      space: '🛒 Added to cart: Space presses a button too.',
-      click: '🛒 Added to cart.',
+      enter: '<fa-icon name="cart"></fa-icon> Added to cart: Enter presses a button.',
+      space: '<fa-icon name="cart"></fa-icon> Added to cart: Space presses a button too.',
+      click: '<fa-icon name="cart"></fa-icon> Added to cart.',
     },
     {
       look: '<span class="wv-fc-link">Menu</span>',
       code: '<a onclick="…"> (no href)',
       focus: false,
-      click: '📂 Menu opened, but only with a mouse.',
+      click: '<fa-icon name="folder"></fa-icon> Menu opened, but only with a mouse.',
     },
     {
-      look: '<span class="wv-fc-btn">💳 Buy now</span>',
+      look: '<span class="wv-fc-btn"><fa-icon name="tag"></fa-icon> Buy now</span>',
       code: '<div onclick="…">',
       focus: false,
-      click: '💳 Checkout opened, but only with a mouse.',
+      click: '<fa-icon name="tag"></fa-icon> Checkout opened, but only with a mouse.',
     },
     {
       look: '<span class="wv-fc-btn ghost">☰ Open menu</span>',
       code: '<button>',
       focus: true,
-      enter: '📂 Menu opened.',
-      space: '📂 Menu opened.',
-      click: '📂 Menu opened.',
+      enter: '<fa-icon name="folder"></fa-icon> Menu opened.',
+      space: '<fa-icon name="folder"></fa-icon> Menu opened.',
+      click: '<fa-icon name="folder"></fa-icon> Menu opened.',
     },
   ];
 
@@ -485,7 +485,7 @@
     $(root, '[data-key="space"]').addEventListener('click', () => press('space'));
     items.forEach((el, i) =>
       el.addEventListener('click', () => {
-        say(`🖱️ Mouse click on <code>${esc(FOCUS_ITEMS[i].code)}</code> → ${FOCUS_ITEMS[i].click}`);
+        say(`<fa-icon name="hand"></fa-icon> Mouse click on <code>${esc(FOCUS_ITEMS[i].code)}</code> → ${FOCUS_ITEMS[i].click}`);
         pop(el);
       })
     );
@@ -530,7 +530,7 @@
         meter.innerHTML = '<div class="wv-cls-score"><span>Layout shift score (CLS)</span><strong>…</strong></div><div class="wv-cls-scale"><i style="left:0%"></i></div>';
         return;
       }
-      const rate = score <= 0.1 ? ['good', '✓ Good'] : score <= 0.25 ? ['mid', '⚠ Needs improvement'] : ['poor', '✕ Poor'];
+      const rate = score <= 0.1 ? ['good', '✓ Good'] : score <= 0.25 ? ['mid', '<fa-icon name="warn"></fa-icon> Needs improvement'] : ['poor', '✕ Poor'];
       meter.innerHTML = `<div class="wv-cls-score"><span>Layout shift score (CLS)</span><strong>${score.toFixed(2)}</strong><span class="rate ${rate[0]}">${rate[1]}</span></div><div class="wv-cls-scale"><i style="left:${Math.min(score / 0.5, 1) * 100}%"></i></div><div class="wv-cls-ticks"><span>0</span><span>0.1</span><span>0.25</span><span>0.5+</span></div>`;
     }
 
@@ -582,7 +582,7 @@
           boom.classList.add('is-on');
           const impact = Math.min(1, (pageH - before + h) / pageH);
           renderMeter(impact * Math.min(1, h / pageH));
-          caption.innerHTML = `❌ The browser didn't know how tall the photo would be, so it gave it <strong>0px</strong>. When it arrived, everything below jumped <strong>${Math.round(h)}px</strong> down, and you clicked the photo instead of the button.`;
+          caption.innerHTML = `<fa-icon name="cross"></fa-icon> The browser didn't know how tall the photo would be, so it gave it <strong>0px</strong>. When it arrived, everything below jumped <strong>${Math.round(h)}px</strong> down, and you clicked the photo instead of the button.`;
         }
       });
     }
@@ -596,7 +596,7 @@
     cursor.style.opacity = '0';
     $(root, '[data-act="reload"]').addEventListener('click', () => (cursor.style.opacity = ''), { once: true });
     dims.addEventListener('change', () => (cursor.style.opacity = ''), { once: true });
-    caption.innerHTML = 'Press <strong>↻ Reload the page</strong> and watch the button, then switch <code>width</code>/<code>height</code> on and reload again.';
+    caption.innerHTML = 'Press <strong><fa-icon name="reset"></fa-icon> Reload the page</strong> and watch the button, then switch <code>width</code>/<code>height</code> on and reload again.';
   }
 
   /* ------------------------------------------------------------------ */
@@ -759,7 +759,7 @@
       const [w, h] = c.size;
       if (!broken.checked) return `<img src="${ALT_PICS[key]}" alt="${esc(ch.alt || '')}" width="${w}" height="${h}">`;
       if (ch.alt === '') return `<span class="wv-alt-gone" style="width:${w}px;height:${h}px" title="Nothing is shown"></span>`;
-      return `<span class="wv-alt-broken" style="width:${w}px;height:${h}px"><span class="ic" aria-hidden="true">🖼️</span>${ch.alt ? esc(ch.alt) : ''}</span>`;
+      return `<span class="wv-alt-broken" style="width:${w}px;height:${h}px"><span class="ic" aria-hidden="true"><fa-icon name="image"></fa-icon></span>${ch.alt ? esc(ch.alt) : ''}</span>`;
     }
 
     function render() {
@@ -769,10 +769,10 @@
       const attr = ch.alt === null ? '' : ` <mark>alt="${esc(ch.alt)}"</mark>`;
       const tag = `&lt;img src="${c.file}"${attr}&gt;`;
       code.innerHTML = c.link ? `&lt;a href="/"&gt;\n  ${tag}\n&lt;/a&gt;` : tag;
-      sr.innerHTML = `🔊 ${esc(ch.sr)}`;
+      sr.innerHTML = `<fa-icon name="speaker"></fa-icon> ${esc(ch.sr)}`;
       pop(sr);
       verdict.className = `wv-alt-verdict ${ch.v}`;
-      verdict.innerHTML = `${{ good: '✅', warn: '⚠️', bad: '❌' }[ch.v]} ${ch.why}`;
+      verdict.innerHTML = `${{ good: '<fa-icon name="check"></fa-icon>', warn: '<fa-icon name="warn"></fa-icon>', bad: '<fa-icon name="cross"></fa-icon>' }[ch.v]} ${ch.why}`;
       $$(choices, 'button').forEach((b, i) => b.setAttribute('aria-pressed', String(i === pick)));
     }
 
@@ -919,9 +919,9 @@
       screen.classList.toggle('has-controls', on('controls'));
       screen.classList.toggle('is-playing', playing);
       big.hidden = !on('controls') || playing;
-      playBtn.textContent = playing ? '⏸' : '▶';
+      playBtn.innerHTML = playing ? '<fa-icon name="pause"></fa-icon>' : '<fa-icon name="play"></fa-icon>';
       playBtn.setAttribute('aria-label', playing ? 'Pause' : 'Play');
-      muteBtn.textContent = on('muted') ? '🔇' : '🔊';
+      muteBtn.innerHTML = on('muted') ? '<fa-icon name="mute"></fa-icon>' : '<fa-icon name="speaker"></fa-icon>';
       muteBtn.setAttribute('aria-label', on('muted') ? 'Unmute' : 'Mute');
     }
 
@@ -956,7 +956,7 @@
 
     function say(text, kind) {
       clearTimeout(toastTimer);
-      toast.textContent = text;
+      toast.innerHTML = text;
       toast.className = `wv-vd-toast is-on ${kind}`;
       toastTimer = setTimeout(() => toast.classList.remove('is-on'), 3200);
     }
@@ -976,7 +976,7 @@
       if (preload.value === 'none') n.push(['', `<code>preload="none"</code>: nothing is downloaded before play.${on('poster') ? '' : ' Without a <code>poster</code> the box stays empty.'}`]);
       if (preload.value === 'metadata') n.push(['', '<code>preload="metadata"</code>: only the length, size and first frame (about 50 KB).']);
       if (preload.value === 'auto') n.push(['warn', '<code>preload="auto"</code>: the browser may download the whole 4.8 MB file, even if nobody watches.']);
-      n.push(['', on('playsinline') ? '📱 On iPhone it plays inside the page.' : '📱 On iPhone, playing may switch to fullscreen. Add <code>playsinline</code> to keep it in the page.']);
+      n.push(['', on('playsinline') ? '<fa-icon name="phone"></fa-icon> On iPhone it plays inside the page.' : '<fa-icon name="phone"></fa-icon> On iPhone, playing may switch to fullscreen. Add <code>playsinline</code> to keep it in the page.']);
       if (on('loop')) n.push(['', '<code>loop</code>: starts again from the beginning at the end.']);
       notes.innerHTML = n.map(([k, h]) => `<li class="${k}">${h}</li>`).join('');
     }
@@ -991,8 +991,8 @@
       if (on('autoplay')) {
         if (on('muted')) {
           play();
-          say('▶ Autoplay allowed: the video is muted', 'ok');
-        } else say('🚫 Autoplay blocked: browsers don\'t start a video with sound by themselves', 'bad');
+          say('<fa-icon name="play"></fa-icon> Autoplay allowed: the video is muted', 'ok');
+        } else say('<fa-icon name="stop"></fa-icon> Autoplay blocked: browsers don\'t start a video with sound by themselves', 'bad');
       }
     }
 
@@ -1081,7 +1081,7 @@
     function draw() {
       range.value = String(t);
       time.textContent = `${clock(t)} / ${clock(VTT_LEN)}`;
-      playBtn.textContent = playing ? '⏸ Pause' : t >= VTT_LEN ? '↻ Replay' : '▶ Play';
+      playBtn.innerHTML = playing ? '<fa-icon name="pause"></fa-icon> Pause' : t >= VTT_LEN ? '<fa-icon name="reset"></fa-icon> Replay' : '<fa-icon name="play"></fa-icon> Play';
       const talking = SPEECH.some(([a, b]) => t >= a && t < b);
       mouth.setAttribute('ry', talking ? String(2 + Math.abs(Math.sin(t * 14)) * 5) : '1.5');
       root.classList.toggle('is-music', t >= MUSIC[0] && t < MUSIC[1]);
@@ -1143,14 +1143,14 @@
       host: 'openstreetmap.org',
       title: 'Map of central Tbilisi',
       body: `<img src="${MAP}" alt="">`,
-      log: ['▶ Runs its own JavaScript, in its own box: it can\'t read or change your page'],
+      log: ['<fa-icon name="play"></fa-icon> Runs its own JavaScript, in its own box: it can\'t read or change your page'],
     },
     video: {
       src: 'https://www.youtube-nocookie.com/embed/VIDEO_ID',
       host: 'youtube-nocookie.com',
       title: 'How to build a landing page (video)',
-      body: `<div class="wv-if-video"><img src="${scene(2)}" alt=""><span>▶</span></div>`,
-      log: ['▶ The player runs inside the frame', '🍪 nocookie: no tracking cookies until the video is played'],
+      body: `<div class="wv-if-video"><img src="${scene(2)}" alt=""><span><fa-icon name="play"></fa-icon></span></div>`,
+      log: ['<fa-icon name="play"></fa-icon> The player runs inside the frame', '<fa-icon name="shield"></fa-icon> nocookie: no tracking cookies until the video is played'],
     },
     bank: {
       src: 'https://my-bank.ge/',
@@ -1159,8 +1159,8 @@
       refused: true,
       body: '<div class="wv-if-refused"><span>☹</span><strong>my-bank.ge refused to connect.</strong></div>',
       log: [
-        '🚫 The server answered with <code>X-Frame-Options: DENY</code> (or CSP <code>frame-ancestors</code>)',
-        '🛡️ Banks forbid embedding to stop "clickjacking": their real page hidden under your fake button',
+        '<fa-icon name="stop"></fa-icon> The server answered with <code>X-Frame-Options: DENY</code> (or CSP <code>frame-ancestors</code>)',
+        '<fa-icon name="shield"></fa-icon> Banks forbid embedding to stop "clickjacking": their real page hidden under your fake button',
         'Not a bug in your code: nothing you write can change it',
       ],
     },
@@ -1168,7 +1168,7 @@
       src: 'https://free-widgets.example/weather',
       host: 'free-widgets.example',
       title: 'Weather in Tbilisi',
-      body: '<div class="wv-if-weather"><span class="ic">☀️</span><strong>24°</strong><span>Tbilisi</span></div>',
+      body: '<div class="wv-if-weather"><span class="ic"><fa-icon name="sun"></fa-icon></span><strong>24°</strong><span>Tbilisi</span></div>',
       untrusted: true,
     },
   };
@@ -1194,7 +1194,7 @@
       const blocked = sandbox.checked && !e.refused;
       frame.classList.toggle('is-refused', !!e.refused);
       frame.classList.toggle('is-sandboxed', blocked);
-      inner.innerHTML = e.body + (blocked && !e.untrusted ? '<div class="wv-if-blocked">⚠️ This embed needs JavaScript, and <code>sandbox</code> blocked it.</div>' : '');
+      inner.innerHTML = e.body + (blocked && !e.untrusted ? '<div class="wv-if-blocked"><fa-icon name="warn"></fa-icon> This embed needs JavaScript, and <code>sandbox</code> blocked it.</div>' : '');
       pop(inner);
 
       const rows = ['&lt;iframe', `  src="${e.src}"`];
@@ -1203,20 +1203,20 @@
       rows.push('  loading="lazy"', '  width="480" height="300"&gt;', '&lt;/iframe&gt;');
       code.innerHTML = rows.join('\n');
 
-      sr.innerHTML = hasTitle.checked ? `🔊 "frame, ${e.title}"` : '🔊 "frame" <span class="q">…a frame of what? The user has to go inside to find out.</span>';
+      sr.innerHTML = hasTitle.checked ? `<fa-icon name="speaker"></fa-icon> "frame, ${e.title}"` : '<fa-icon name="speaker"></fa-icon> "frame" <span class="q">…a frame of what? The user has to go inside to find out.</span>';
 
       let items = e.log;
       if (e.untrusted) {
         items = blocked
-          ? ['✋ JavaScript blocked', '✋ No <code>alert()</code> pop-ups', '✋ No forms, no new windows', '✋ Can\'t send your page to another address']
-          : ['▶ Runs any JavaScript it wants', '💬 Can show <code>alert()</code> pop-ups over your page', '📝 Can submit forms and open new windows', '↪ After a click, can send your whole page to another address'];
+          ? ['<fa-icon name="hand"></fa-icon> JavaScript blocked', '<fa-icon name="hand"></fa-icon> No <code>alert()</code> pop-ups', '<fa-icon name="hand"></fa-icon> No forms, no new windows', '<fa-icon name="hand"></fa-icon> Can\'t send your page to another address']
+          : ['<fa-icon name="play"></fa-icon> Runs any JavaScript it wants', '<fa-icon name="chat"></fa-icon> Can show <code>alert()</code> pop-ups over your page', '<fa-icon name="note"></fa-icon> Can submit forms and open new windows', '↪ After a click, can send your whole page to another address'];
         if (!blocked) {
           timer = setTimeout(() => {
             alertBox.hidden = false;
             pop(alertBox);
           }, reduced() ? 50 : 900);
         }
-      } else if (blocked) items = ['✋ <code>sandbox</code> blocks scripts, so this embed breaks. Allow only what it needs: <code>sandbox="allow-scripts allow-same-origin"</code>'];
+      } else if (blocked) items = ['<fa-icon name="hand"></fa-icon> <code>sandbox</code> blocks scripts, so this embed breaks. Allow only what it needs: <code>sandbox="allow-scripts allow-same-origin"</code>'];
       log.innerHTML = items.map((x) => `<li>${x}</li>`).join('');
     }
 
@@ -1310,9 +1310,9 @@
         `  &lt;svg width="${s}" height="${s}" viewBox="0 0 24 24"\n       <mark>fill="currentColor"</mark> aria-hidden="true"&gt;\n    &lt;path d="M12 21s-7-4.5…z"/&gt;\n  &lt;/svg&gt;\n` +
         (only.checked ? '' : '  Like\n') +
         `&lt;/button&gt;\n\n<span class="c">/* CSS */</span>\nbutton { <mark>color: ${color}</mark>; }`;
-      if (!only.checked) sr.innerHTML = '🔊 "Like, button" <span class="ok">✓ the icon is hidden, the text names the button</span>';
-      else if (aria) sr.innerHTML = '🔊 "Like, button" <span class="ok">✓ aria-label gives the icon-only button a name</span>';
-      else sr.innerHTML = '🔊 "button" <span class="bad">✕ a button without a name: what does it do?</span>';
+      if (!only.checked) sr.innerHTML = '<fa-icon name="speaker"></fa-icon> "Like, button" <span class="ok">✓ the icon is hidden, the text names the button</span>';
+      else if (aria) sr.innerHTML = '<fa-icon name="speaker"></fa-icon> "Like, button" <span class="ok">✓ aria-label gives the icon-only button a name</span>';
+      else sr.innerHTML = '<fa-icon name="speaker"></fa-icon> "button" <span class="bad">✕ a button without a name: what does it do?</span>';
     }
 
     $$(root, '[data-color]').forEach((b) =>

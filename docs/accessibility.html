@@ -33,7 +33,7 @@
     <main class="main-content">
       <div class="content-wrapper">
 
-        <h1>♿ Web Accessibility</h1>
+        <h1><fa-icon name="a11y" badge></fa-icon> Web Accessibility</h1>
 
         <p>
           <strong>Accessibility (a11y)</strong> means building websites that everyone can use,
@@ -44,7 +44,7 @@
         </p>
 
         <div class="info-box note">
-          <div class="info-box-title">📌 What you'll learn</div>
+          <div class="info-box-title"><fa-icon name="pin"></fa-icon> What you'll learn</div>
           <ul>
             <li>How assistive technology (screen readers, keyboards) reads your page</li>
             <li>Why semantic HTML is the most important accessibility tool</li>
@@ -103,7 +103,7 @@
         </p>
 
         <div class="code-example">
-          <div class="example-label">❌ A "button" made from a div vs ✅ a real button</div>
+          <div class="example-label"><fa-icon name="cross"></fa-icon> A "button" made from a div vs <fa-icon name="check"></fa-icon> a real button</div>
           <pre><code class="language-html">&lt;!-- ❌ Not focusable, no role, Enter/Space do nothing --&gt;
 &lt;div class="btn" onclick="save()"&gt;Save&lt;/div&gt;
 
@@ -151,7 +151,7 @@
         </div>
 
         <div class="info-box tip">
-          <div class="info-box-title">💡 Skip link</div>
+          <div class="info-box-title"><fa-icon name="tip"></fa-icon> Skip link</div>
           <p>
             Keyboard users must Tab through every navigation link on every page. A
             <strong>skip link</strong> as the first focusable element lets them jump straight to
@@ -193,7 +193,7 @@
         </table>
 
         <div class="info-box warning">
-          <div class="info-box-title">⚠️ Don't start with "Image of…"</div>
+          <div class="info-box-title"><fa-icon name="warn"></fa-icon> Don't start with "Image of…"</div>
           <p>
             Screen readers already announce "image". Also never omit <code>alt</code>
             completely: then many screen readers read the <em>file name</em> instead,
@@ -315,7 +315,7 @@ button:focus-visible {
             <tr>
               <td><code>tabindex="1"</code> or higher</td>
               <td>Forces a custom order</td>
-              <td>❌ Almost never: it breaks the expected order</td>
+              <td><fa-icon name="cross"></fa-icon> Almost never: it breaks the expected order</td>
             </tr>
           </tbody>
         </table>
@@ -369,7 +369,7 @@ button:focus-visible {
         </p>
 
         <div class="info-box important">
-          <div class="info-box-title">🥇 The first rule of ARIA</div>
+          <div class="info-box-title"><fa-icon name="trophy"></fa-icon> The first rule of ARIA</div>
           <p>
             If a native HTML element already does what you need, use it instead of ARIA.
             "No ARIA is better than bad ARIA": incorrect roles make pages <em>less</em>
@@ -517,7 +517,7 @@ button:focus-visible {
         </p>
 
         <div class="info-box warning">
-          <div class="info-box-title">⚠️ Never use color alone</div>
+          <div class="info-box-title"><fa-icon name="warn"></fa-icon> Never use color alone</div>
           <p>
             About 1 in 12 men has a color vision deficiency. "Fields in red are required" or a
             red/green status dot means nothing to them. Add text, an icon or a pattern:
@@ -623,7 +623,7 @@ console.log('Inputs without a label:', unlabeled.length);</code></pre>
 
         <h2>Checklist</h2>
         <div class="info-box tip">
-          <div class="info-box-title">✅ Before you ship a page</div>
+          <div class="info-box-title"><fa-icon name="check"></fa-icon> Before you ship a page</div>
           <ul>
             <li><code>&lt;html lang="…"&gt;</code> is set and the page has a meaningful <code>&lt;title&gt;</code></li>
             <li>One <code>&lt;h1&gt;</code>, headings in order, landmarks used</li>
@@ -639,7 +639,7 @@ console.log('Inputs without a label:', unlabeled.length);</code></pre>
 
         <h2>Practice exercise</h2>
         <div class="info-box note">
-          <div class="info-box-title">🏋️ Fix the inaccessible card</div>
+          <div class="info-box-title"><fa-icon name="brain"></fa-icon> Fix the inaccessible card</div>
           <p>Run the snippet below and fix every problem you find. There are at least six.</p>
         </div>
 
@@ -694,6 +694,7 @@ console.log('Inputs without a label:', unlabeled.length);</code></pre>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-css.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
+  <script src="assets/icons.js"></script>
   <script src="assets/script.js"></script>
 </body>
 </html>

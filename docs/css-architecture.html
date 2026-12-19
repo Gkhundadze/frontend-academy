@@ -353,7 +353,7 @@
         </p>
 
         <div class="info-box note">
-          <div class="info-box-title">📌 What you'll learn</div>
+          <div class="info-box-title"><fa-icon name="pin"></fa-icon> What you'll learn</div>
           <ul>
             <li>What CSS architecture is and why it matters</li>
             <li>How to use BEM naming conventions</li>
@@ -505,7 +505,7 @@
 &lt;/article&gt;</code></pre>
 
         <div class="info-box tip">
-          <div class="info-box-title">💡 BEM rules to remember</div>
+          <div class="info-box-title"><fa-icon name="tip"></fa-icon> BEM rules to remember</div>
           <ul>
             <li>Block names should describe <em>what</em> the component is: <code>.navbar</code>, <code>.modal</code>, <code>.avatar</code></li>
             <li>Elements describe their role inside the block: <code>.navbar__link</code>, <code>.modal__close</code></li>
@@ -515,7 +515,7 @@
         </div>
 
         <div class="info-box warning">
-          <div class="info-box-title">⚠️ Common BEM mistakes</div>
+          <div class="info-box-title"><fa-icon name="warn"></fa-icon> Common BEM mistakes</div>
           <ul>
             <li><strong>Nesting BEM in CSS</strong> — BEM class names are already flat. Never write <code>.card .card__title</code>; just use <code>.card__title</code> alone.</li>
             <li><strong>Three-level elements</strong> — <code>.card__body__paragraph</code> is wrong. Create a new block or re-think the structure.</li>
@@ -889,13 +889,13 @@ body {
         </div>
 
         <div class="info-box tip">
-          <div class="info-box-title">💡 var() fallback values</div>
+          <div class="info-box-title"><fa-icon name="tip"></fa-icon> var() fallback values</div>
           <p>You can provide a fallback in case the variable is not set:</p>
           <pre style="margin:0;"><code class="language-css">color: var(--color-text, #333);</code></pre>
         </div>
 
         <div class="info-box warning">
-          <div class="info-box-title">⚠️ Common mistakes with variables</div>
+          <div class="info-box-title"><fa-icon name="warn"></fa-icon> Common mistakes with variables</div>
           <ul>
             <li>Defining a <em>global</em> token (brand color, spacing scale) inside a component selector: it only exists inside that component. Global values go in <code>:root</code>; variables scoped to a component (<code>.card { --card-padding: 1rem; }</code>) are fine on purpose.</li>
             <li>Forgetting that a variable only resolves when it's used: <code>var(--missing)</code> silently makes the declaration invalid. Give a fallback or check DevTools.</li>
@@ -989,7 +989,7 @@ body {
         </div>
 
         <div class="info-box note">
-          <div class="info-box-title">📌 Rule of thumb</div>
+          <div class="info-box-title"><fa-icon name="pin"></fa-icon> Rule of thumb</div>
           <p>
             Use <strong>component classes</strong> for the core structure and appearance of a UI element.
             Use <strong>utilities</strong> for spacing, typography, and alignment tweaks that vary from
@@ -1159,7 +1159,7 @@ h1 {
 }</code></pre>
 
         <div class="info-box note">
-          <div class="info-box-title">📌 Browser support</div>
+          <div class="info-box-title"><fa-icon name="pin"></fa-icon> Browser support</div>
           <p>
             <code>@layer</code> is supported in all modern browsers (Chrome 99+, Firefox 97+, Safari 15.4+).
             It is safe to use in new projects today.
@@ -1254,7 +1254,7 @@ h1 {
         </div>
 
         <div class="info-box warning">
-          <div class="info-box-title">⚠️ One difference from Sass</div>
+          <div class="info-box-title"><fa-icon name="warn"></fa-icon> One difference from Sass</div>
           <p>
             Sass can build new class names by gluing text to <code>&amp;</code>: <code>&amp;__title</code> becomes
             <code>.card__title</code>. Native CSS can't: <code>&amp;</code> always means the whole parent selector. Write
@@ -1299,7 +1299,7 @@ h1 {
         </p>
 
         <div class="info-box note">
-          <div class="info-box-title">🧭 Browser support</div>
+          <div class="info-box-title"><fa-icon name="compass"></fa-icon> Browser support</div>
           <ul>
             <li>Native CSS nesting: all modern browsers (Chrome/Edge 120+, Safari 17.2+, Firefox 117+, since 2023). <a href="https://caniuse.com/css-nesting" target="_blank" rel="noopener">caniuse</a></li>
             <li><code>@scope</code>: Chrome/Edge 118+ and Safari 17.4+; Firefox added it most recently. In a browser without support the scoped rules are ignored completely, so use it only when your audience's browsers support it.</li>
@@ -1329,7 +1329,7 @@ h1 {
         </div>
 
         <div class="info-box note">
-          <div class="info-box-title">🧭 Browser support</div>
+          <div class="info-box-title"><fa-icon name="compass"></fa-icon> Browser support</div>
           <ul>
             <li><code>@property</code>: all modern browsers (Chrome/Edge 85+, Safari 16.4+, Firefox 128+, since 2024).</li>
             <li>Current status: <a href="https://caniuse.com/mdn-css_at-rules_property" target="_blank" rel="noopener">caniuse.com</a></li>
@@ -1574,7 +1574,7 @@ div.card {
         </div>
 
         <div class="info-box tip">
-          <div class="info-box-title">💡 Starter CSS skeleton</div>
+          <div class="info-box-title"><fa-icon name="tip"></fa-icon> Starter CSS skeleton</div>
 <pre><code class="language-css">:root {
   /* your variables here */
 }
@@ -1654,6 +1654,7 @@ div.card {
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js"></script>
 
   <script src="assets/sidebar.js"></script>
+  <script src="assets/icons.js"></script>
   <script src="assets/script.js"></script>
 </body>
 </html>

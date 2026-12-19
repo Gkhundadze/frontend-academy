@@ -95,7 +95,7 @@
         `<span class="wv-cb-pill ${pillCls}">Edits needed: ${editsNeeded}</span>` +
         `<span class="wv-cb-pill brand">${cacheNote}</span>`;
 
-      caption.innerHTML = `Pick a new brand color and press <strong>▶ Apply Color Change</strong> to watch how many places must be edited in <strong>${mode}</strong> CSS.`;
+      caption.innerHTML = `Pick a new brand color and press <strong><fa-icon name="play"></fa-icon> Apply Color Change</strong> to watch how many places must be edited in <strong>${mode}</strong> CSS.`;
     }
 
     function runApply() {
@@ -516,9 +516,9 @@
 
       ghostNote.hidden = display !== 'none' && display !== 'hidden';
       if (display === 'none') {
-        ghostNote.innerHTML = '💨 <strong>Collapsed!</strong> With <code>display: none</code>, the 3 boxes are removed from layout — "after text." slides right next to "Before text".';
+        ghostNote.innerHTML = '<fa-icon name="ghost"></fa-icon> <strong>Collapsed!</strong> With <code>display: none</code>, the 3 boxes are removed from layout — "after text." slides right next to "Before text".';
       } else if (display === 'hidden') {
-        ghostNote.innerHTML = '👻 <strong>Space kept!</strong> Compare with <code>visibility: hidden</code>: the 3 boxes are invisible, yet their empty space stays reserved.';
+        ghostNote.innerHTML = '<fa-icon name="ghost"></fa-icon> <strong>Space kept!</strong> Compare with <code>visibility: hidden</code>: the 3 boxes are invisible, yet their empty space stays reserved.';
       }
 
       const captions = {
@@ -639,7 +639,7 @@
             `<div class="wv-cs-rule-meta">` +
               `<span class="wv-cs-spec">(${r.spec.join(', ')})</span>` +
               `<button type="button" class="wv-chip" data-imp="${r.id}" aria-pressed="${r.important}">${r.important ? '★ !important' : '+ !important'}</button>` +
-              (isWin ? `<span class="wv-cb-pill ok">👑 Winner</span>` : '') +
+              (isWin ? `<span class="wv-cb-pill ok"><fa-icon name="crown"></fa-icon> Winner</span>` : '') +
             `</div>` +
             (isLose && reasons[r.id] ? `<div class="wv-cs-reason">${esc(reasons[r.id])}</div>` : '') +
           `</div>`
@@ -830,13 +830,13 @@
 
       const colNames = ['Column 1 (IDs)', 'Column 2 (Classes / Attrs)', 'Column 3 (Elements)'];
       if (winner === 0) {
-        verdict.innerHTML = `🤝 <strong>Tie (${a.score.join(', ')})!</strong> Both selectors have identical specificity — the rule written <strong>later</strong> in the CSS file wins.`;
+        verdict.innerHTML = `<fa-icon name="users"></fa-icon> <strong>Tie (${a.score.join(', ')})!</strong> Both selectors have identical specificity — the rule written <strong>later</strong> in the CSS file wins.`;
       } else {
         const winSel = winner === -1 ? inputA.value : inputB.value;
         const winScore = winner === -1 ? a.score : b.score;
         const loseScore = winner === -1 ? b.score : a.score;
         verdict.innerHTML =
-          `🏆 <code>${esc(winSel)}</code> wins! Comparing left-to-right, <strong>${colNames[deciderIdx]}</strong> breaks the tie: ` +
+          `<fa-icon name="trophy"></fa-icon> <code>${esc(winSel)}</code> wins! Comparing left-to-right, <strong>${colNames[deciderIdx]}</strong> breaks the tie: ` +
           `<strong>${winScore[deciderIdx]} &gt; ${loseScore[deciderIdx]}</strong> (${winScore.join(', ')} beats ${loseScore.join(', ')}).`;
       }
     }

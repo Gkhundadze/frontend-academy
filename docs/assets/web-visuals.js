@@ -59,7 +59,7 @@
       async () => {
         setActive(stage, ['browser', 'server']);
         setLine(stage, 'server', true);
-        say('<strong>3.</strong> The browser connects to <code>93.184.215.14</code>. With HTTPS they first agree on encryption (that\'s the 🔒), then the browser sends an <strong>HTTP request</strong>: <code>GET /</code>.');
+        say('<strong>3.</strong> The browser connects to <code>93.184.215.14</code>. With HTTPS they first agree on encryption (that\'s the <fa-icon name="lock"></fa-icon>), then the browser sends an <strong>HTTP request</strong>: <code>GET /</code>.');
         await tools.packet('browser', 'server', 'hello 🤝', 'info');
         timeline('tcp');
         await tools.packet('server', 'browser', 'certificate 🔒', 'info');
@@ -112,7 +112,7 @@
       $$(root, '[data-wf]').forEach((el) => el.classList.remove('is-on'));
       setActive(stage, []);
       clearLines(stage);
-      say('Press <strong>▶ Play</strong> to watch the whole trip, or <strong>Next step</strong> to go one step at a time.');
+      say('Press <strong><fa-icon name="play"></fa-icon> Play</strong> to watch the whole trip, or <strong>Next step</strong> to go one step at a time.');
     });
   }
 
@@ -284,14 +284,14 @@
     }
 
     const PAGE = '<div class="wv-res"><b>About us</b><i></i><i class="short"></i><i></i></div>';
-    const HOME = '<div class="wv-res"><b>🏠 Home</b><i></i><i></i><i class="short"></i></div>';
+    const HOME = '<div class="wv-res"><b><fa-icon name="home"></fa-icon> Home</b><i></i><i></i><i class="short"></i></div>';
 
     const scenarios = {
       200: async () => {
         setUrl('example.com/about', true);
         say('The browser asks for <code>/about</code>…');
         await tools.packet('browser', 'server', 'GET /about');
-        note.textContent = '✔ found about.html';
+        note.innerHTML = '<fa-icon name="check"></fa-icon> found about.html';
         await tools.wait(300);
         await tools.packet('server', 'browser', '200 OK', 'ok');
         show(PAGE);
@@ -310,7 +310,7 @@
         await tools.wait(700);
         setUrl('https://example.com', true);
         await tools.packet('browser', 'server', 'GET https://…');
-        note.textContent = '✔ found index.html';
+        note.innerHTML = '<fa-icon name="check"></fa-icon> found index.html';
         await tools.packet('server', 'browser', '200 OK', 'ok');
         show(HOME);
         log('example.com', 200, '92 ms');
@@ -332,7 +332,7 @@
         setUrl('example.com/abuot', true);
         say('A typo in the address: <code>/abuot</code> instead of <code>/about</code>…');
         await tools.packet('browser', 'server', 'GET /abuot');
-        note.textContent = '🔎 searching…';
+        note.innerHTML = '<fa-icon name="search"></fa-icon> searching…';
         await tools.wait(900);
         note.textContent = '✘ no such file';
         await tools.packet('server', 'browser', '404 Not Found', 'err');
@@ -345,7 +345,7 @@
         say('The browser asks for the checkout page…');
         await tools.packet('browser', 'server', 'GET /checkout');
         server.classList.add('is-broken');
-        note.textContent = '🔥 the server code crashed';
+        note.innerHTML = '<fa-icon name="flame"></fa-icon> the server code crashed';
         await tools.wait(1000);
         await tools.packet('server', 'browser', '500 Server Error', 'err');
         show('<div class="wv-res err"><div class="big">500</div><small>Something went wrong</small></div>');
@@ -411,13 +411,13 @@
       if (!html) {
         text = 'Without HTML there is nothing at all: CSS has nothing to style and JavaScript has no button to listen to.';
       } else if (css && js) {
-        text = '⚡ <strong>HTML + CSS + JavaScript:</strong> content, looks and behavior. Click <strong>♥ Like</strong>!';
+        text = '<fa-icon name="bolt"></fa-icon> <strong>HTML + CSS + JavaScript:</strong> content, looks and behavior. Click <strong><fa-icon name="heart"></fa-icon> Like</strong>!';
       } else if (css) {
-        text = '🎨 <strong>HTML + CSS:</strong> the same content, now with colors, fonts, spacing and layout. But the ♥ button still does nothing.';
+        text = '<fa-icon name="palette"></fa-icon> <strong>HTML + CSS:</strong> the same content, now with colors, fonts, spacing and layout. But the <fa-icon name="heart"></fa-icon> button still does nothing.';
       } else if (js) {
-        text = '⚡ <strong>HTML + JavaScript:</strong> the button works, but the page still has the browser\'s plain default look.';
+        text = '<fa-icon name="bolt"></fa-icon> <strong>HTML + JavaScript:</strong> the button works, but the page still has the browser\'s plain default look.';
       } else {
-        text = '🦴 <strong>Only HTML:</strong> all the content is there, in the browser\'s default look: black serif text, blue underlined links, a plain button. Try clicking ♥ Like.';
+        text = '<fa-icon name="layers"></fa-icon> <strong>Only HTML:</strong> all the content is there, in the browser\'s default look: black serif text, blue underlined links, a plain button. Try clicking <fa-icon name="heart"></fa-icon> Like.';
       }
       caption.innerHTML = text;
     }
@@ -431,7 +431,7 @@
 
     like.addEventListener('click', () => {
       if (!mini.classList.contains('has-js')) {
-        caption.innerHTML = 'Nothing happens: without JavaScript, nobody is listening for the click. Switch on <strong>⚡ JavaScript</strong>.';
+        caption.innerHTML = 'Nothing happens: without JavaScript, nobody is listening for the click. Switch on <strong><fa-icon name="bolt"></fa-icon> JavaScript</strong>.';
         return;
       }
       likes++;
@@ -512,7 +512,7 @@
               }
               if (last) {
                 cursor(target, 'is-found');
-                say(`✅ Found <code>${target}</code>`, 'ok');
+                say(`<fa-icon name="check"></fa-icon> Found <code>${target}</code>`, 'ok');
               } else {
                 dir.push(seg);
                 cursor(target);
@@ -657,7 +657,7 @@
         (cut
           ? ' A cable was cut, yet everything arrived: the routers simply used another path. The internet was designed to keep working when parts of it break.'
           : ' Now tick <strong>Cut a cable</strong> and send again.');
-      btnSend.textContent = '↻ Send again';
+      btnSend.innerHTML = '<fa-icon name="reset"></fa-icon> Send again';
       btnSend.disabled = false;
       cutBox.disabled = false;
     });
@@ -745,7 +745,7 @@
       treeBtnText.textContent = '"Order"';
       screenBtn.textContent = 'Order';
       screenBtn.dataset.size = 'button · 72 × 30';
-      say('Press <strong>▶ Play</strong> to watch the browser turn this code into a page, or <strong>Next step</strong> to go one step at a time.');
+      say('Press <strong><fa-icon name="play"></fa-icon> Play</strong> to watch the browser turn this code into a page, or <strong>Next step</strong> to go one step at a time.');
     });
   }
 
@@ -767,7 +767,7 @@
     const el = (name) => $(site, `[data-el="${name}"]`);
 
     const INTRO = {
-      elements: '<strong>Elements</strong> shows the live DOM. Hover a line to highlight the element on the page, click it to see and <em>edit</em> its CSS. Or switch on 🔍 and click something in the page.',
+      elements: '<strong>Elements</strong> shows the live DOM. Hover a line to highlight the element on the page, click it to see and <em>edit</em> its CSS. Or switch on <fa-icon name="search"></fa-icon> and click something in the page.',
       console: '<strong>Console</strong> lists messages and errors from the page. Click a red error to see what it means, or type JavaScript and press Enter.',
       network: '<strong>Network</strong> shows every file the page downloads, with its status code, size and time. Click a row for details. Spot the red one?',
       sources: '<strong>Sources</strong> is the debugger. Click a line number (5 or 6) to set a <strong>breakpoint</strong>, then click <strong>Order</strong> in the page: the code stops there and you can run it line by line.',
@@ -1008,7 +1008,7 @@
         openTab('sources', true);
         highlight(n);
         pageBox.classList.add('is-paused');
-        status.textContent = `⏸ Paused before line ${n}`;
+        status.innerHTML = `<fa-icon name="pause"></fa-icon> Paused before line ${n}`;
         showScope();
         btnStep.disabled = false;
         btnResume.disabled = false;
@@ -1099,11 +1099,11 @@
       msg.textContent = '';
       vars.textContent = 'clicks: (not created yet)';
       btnLoad.disabled = false;
-      btnLoad.textContent = '▶ Load the page';
+      btnLoad.innerHTML = '<fa-icon name="play"></fa-icon> Load the page';
       clickBtn.disabled = false;
       setActive(stage, []);
       clearLines(stage);
-      say('The HTML is on the screen, but the JavaScript has not run yet. Try clicking <strong>Click me</strong>, then press <strong>▶ Load the page</strong>.');
+      say('The HTML is on the screen, but the JavaScript has not run yet. Try clicking <strong>Click me</strong>, then press <strong><fa-icon name="play"></fa-icon> Load the page</strong>.');
     }
 
     btnLoad.addEventListener('click', async () => {
@@ -1132,7 +1132,7 @@
         ear.hidden = false;
         run(0);
         loaded = true;
-        btnLoad.textContent = '✓ Loaded';
+        btnLoad.innerHTML = '<fa-icon name="check"></fa-icon> Loaded';
         say('Done. The script has finished, but the listener stays. Now click <strong>Click me</strong>.');
       } catch (e) {
         if (e !== STOP) throw e;
@@ -1145,7 +1145,7 @@
     clickBtn.addEventListener('click', async () => {
       if (busy) return;
       if (!loaded) {
-        say('Nothing happens: no JavaScript has run yet, so nobody is listening for the click. Press <strong>▶ Load the page</strong> first.');
+        say('Nothing happens: no JavaScript has run yet, so nobody is listening for the click. Press <strong><fa-icon name="play"></fa-icon> Load the page</strong> first.');
         clickBtn.classList.remove('nope');
         void clickBtn.offsetWidth;
         clickBtn.classList.add('nope');
@@ -1292,7 +1292,7 @@
       view.classList.remove('is-loading');
       setActive(stage, []);
       clearLines(stage);
-      say('Press <strong>▶ Play</strong> to see how you will work every day: edit, save, and the browser updates by itself.');
+      say('Press <strong><fa-icon name="play"></fa-icon> Play</strong> to see how you will work every day: edit, save, and the browser updates by itself.');
     });
   }
 
@@ -1379,8 +1379,8 @@
       });
       server.className = 'wv-case-result ' + (fixed ? 'ok' : 'bad');
       server.innerHTML = fixed
-        ? '✅ 200 OK: the names match exactly'
-        : '❌ 404 Not Found: <code>logo.png</code> is not <code>Logo.png</code>';
+        ? '<fa-icon name="check"></fa-icon> 200 OK: the names match exactly'
+        : '<fa-icon name="cross"></fa-icon> 404 Not Found: <code>logo.png</code> is not <code>Logo.png</code>';
       btn.textContent = fixed ? 'Undo: rename back to Logo.png' : 'Rename the file to logo.png';
     });
   }
@@ -1509,8 +1509,8 @@
         '</tbody></table>';
     }
     const ZOOM = {
-      intro: () => ['🔍 Zoom', '<p>As the packet travels, this panel shows what each part of the trip looks like up close.</p>'],
-      packet: () => ['🔍 A packet', `
+      intro: () => ['<fa-icon name="search"></fa-icon> Zoom', '<p>As the packet travels, this panel shows what each part of the trip looks like up close.</p>'],
+      packet: () => ['<fa-icon name="box"></fa-icon> A packet', `
         <svg class="zm-env" viewBox="0 0 260 110" aria-hidden="true">
           <rect x="4" y="6" width="252" height="98" rx="8" class="env"/>
           <rect x="4" y="6" width="252" height="40" rx="8" class="hdr"/>
@@ -1520,7 +1520,7 @@
           <text x="16" y="86" class="data">Host: ${dest().host}</text>
         </svg>
         <p>Like an envelope: the <strong>header</strong> on top holds the addresses, the <strong>data</strong> below is a piece of your request. A packet carries at most about 1,500 bytes.</p>`],
-      wifi: () => ['📶 Wi-Fi: radio waves', `
+      wifi: () => ['<fa-icon name="globe"></fa-icon> Wi-Fi: radio waves', `
         <svg class="zm-wifi" viewBox="0 0 260 90" aria-hidden="true">
           <text x="24" y="58" class="big">💻</text>
           <path class="arc a1" d="M78 30 Q90 45 78 60"/><path class="arc a2" d="M98 20 Q118 45 98 70"/><path class="arc a3" d="M118 10 Q146 45 118 80"/>
@@ -1528,7 +1528,7 @@
           <text x="200" y="58" class="big">📶</text>
         </svg>
         <p>The first few meters go through the air as <strong>radio waves</strong>. Wi-Fi is easy but slower and less stable than a cable: walls, distance and neighbours' networks all get in the way.</p>`],
-      fiber: () => ['💡 Fiber-optic cable', `
+      fiber: () => ['<fa-icon name="bolt"></fa-icon> Fiber-optic cable', `
         <svg class="zm-fiber" viewBox="0 0 260 80" aria-hidden="true">
           <rect x="4" y="22" width="252" height="36" rx="18" class="jacket"/>
           <rect x="4" y="34" width="252" height="12" rx="6" class="core"/>
@@ -1536,14 +1536,14 @@
           <text x="130" y="16" text-anchor="middle">1 0 1 1 0 0 1 0 1 1 0 0 1</text>
         </svg>
         <p>Data travels as <strong>flashes of light</strong> in a glass thread thinner than a hair: light on = 1, off = 0. Light in glass covers about <strong>200 km every millisecond</strong>.</p>`],
-      sea: () => ['🌊 Undersea cable', `
+      sea: () => ['<fa-icon name="globe"></fa-icon> Undersea cable', `
         <svg class="zm-sea" viewBox="0 0 260 110" aria-hidden="true">
           <circle cx="62" cy="55" r="46" class="l1"/><circle cx="62" cy="55" r="36" class="l2"/><circle cx="62" cy="55" r="26" class="l3"/><circle cx="62" cy="55" r="15" class="l4"/>
           <circle cx="58" cy="51" r="3" class="f"/><circle cx="66" cy="51" r="3" class="f"/><circle cx="58" cy="59" r="3" class="f"/><circle cx="66" cy="59" r="3" class="f"/>
           <text x="124" y="22">plastic cover</text><text x="124" y="44">steel wires (strength)</text><text x="124" y="66">copper (power)</text><text x="124" y="88">glass fibers (data)</text>
         </svg>
         <p>About as thick as a garden hose, lying on the sea floor, in places <strong>8 km deep</strong>. Every 50–100 km a <strong>repeater</strong> makes the light strong again. Ships lay these cables, and repair them when an anchor breaks one.</p>`],
-      landing: () => ['⚓ Cable landing station', `
+      landing: () => ['<fa-icon name="pin"></fa-icon> Cable landing station', `
         <svg class="zm-land" viewBox="0 0 260 90" aria-hidden="true">
           <rect x="0" y="50" width="260" height="40" class="water"/>
           <path d="M0 50 L120 50 L150 30 L260 30 L260 0 L0 0 Z" class="sky"/>
@@ -1552,7 +1552,7 @@
           <path d="M200 30 L200 40 Q190 58 140 70 L0 82" class="wire"/>
         </svg>
         <p>A building on the coast where an undersea cable comes out of the water and connects to the networks on land.</p>`],
-      nat: () => ['🔁 Your router swaps the address', `
+      nat: () => ['<fa-icon name="shuffle"></fa-icon> Your router swaps the address', `
         <table class="wv-rt"><tbody>
           <tr><td>inside your home</td><td><code>${PRIVATE_IP}</code></td></tr>
           <tr class="is-hit"><td>on the internet</td><td><code>${PUBLIC_IP}</code></td></tr>
@@ -1567,9 +1567,9 @@
           V: [[['93.184.215.x', 'data center Virginia'], ['198.51.100.x', 'Atlantic cable → Europe']], 0],
         };
         const [rows, hit] = TABLES[key];
-        return ['🔀 Inside a router', `${routerTable(rows, hit)}<p>A router looks only at the <strong>destination address</strong>, finds the matching line in its <strong>routing table</strong> and passes the packet on, in less than a millisecond. It also lowers the TTL by 1.</p>`];
+        return ['<fa-icon name="shuffle"></fa-icon> Inside a router', `${routerTable(rows, hit)}<p>A router looks only at the <strong>destination address</strong>, finds the matching line in its <strong>routing table</strong> and passes the packet on, in less than a millisecond. It also lowers the TTL by 1.</p>`];
       },
-      dc: () => ['🗄️ Inside a data center', `
+      dc: () => ['<fa-icon name="layers"></fa-icon> Inside a data center', `
         <svg class="zm-dc" viewBox="0 0 260 96" aria-hidden="true">
           ${[0, 1, 2, 3].map((r) => `<rect x="${10 + r * 64}" y="6" width="54" height="84" rx="4" class="rack"/>` +
             [0, 1, 2, 3, 4, 5].map((s) => `<rect x="${16 + r * 64}" y="${12 + s * 13}" width="42" height="9" rx="2" class="unit"/><circle cx="${52 + r * 64}" cy="${16.5 + s * 13}" r="2" class="led" style="animation-delay:${(r * 6 + s) * -0.17}s"/>`).join('')).join('')}
@@ -1578,7 +1578,7 @@
     };
     function zoom(kind, key) {
       const [title, html] = ZOOM[kind](key);
-      zoomTitle.textContent = title;
+      zoomTitle.innerHTML = title;
       zoomBody.innerHTML = html;
     }
 
@@ -1799,7 +1799,7 @@
       showCard();
       zoom('intro');
       scroller.scrollLeft = 0;
-      say(`Pick where the website's server is, then press <strong>▶ Play</strong> (or <strong>Next step</strong>). The highlighted line is the route the packet will take to ${d.cdn ? 'a CDN copy in Tbilisi' : d.where}.`);
+      say(`Pick where the website's server is, then press <strong><fa-icon name="play"></fa-icon> Play</strong> (or <strong>Next step</strong>). The highlighted line is the route the packet will take to ${d.cdn ? 'a CDN copy in Tbilisi' : d.where}.`);
     }
 
     stepper(root, steps, tools, onReset);

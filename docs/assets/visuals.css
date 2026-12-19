@@ -43,6 +43,9 @@
 .wv > .wv-toolbar { margin-bottom: 12px; }
 
 .wv-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
   font: inherit;
   font-size: 0.875rem;
   font-weight: 600;
@@ -206,6 +209,9 @@
 .wv-part:focus-visible { outline: 2px solid var(--border-focus); outline-offset: 2px; }
 
 .wv-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
   font: 600 0.75rem system-ui, sans-serif;
   padding: 2px 8px;
   border: 1px solid var(--border-secondary);

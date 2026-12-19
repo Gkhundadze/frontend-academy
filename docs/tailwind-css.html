@@ -33,7 +33,7 @@
     <main class="main-content">
       <div class="content-wrapper">
 
-        <h1>🌬️ Tailwind CSS</h1>
+        <h1><fa-icon name="ghost" badge></fa-icon> Tailwind CSS</h1>
 
         <p>
           <strong>Tailwind CSS</strong> is a <em>utility-first</em> CSS framework. Instead of
@@ -43,7 +43,7 @@
         </p>
 
         <div class="info-box note">
-          <div class="info-box-title">📌 Before you start</div>
+          <div class="info-box-title"><fa-icon name="pin"></fa-icon> Before you start</div>
           <p>
             Tailwind doesn't replace CSS knowledge: <code>flex</code> is still Flexbox and
             <code>grid-cols-3</code> is still CSS Grid. Make sure you're comfortable with
@@ -82,8 +82,8 @@
         <table>
           <thead>
             <tr>
-              <th scope="col">👍 Advantages</th>
-              <th scope="col">👎 Trade-offs</th>
+              <th scope="col"><fa-icon name="thumbsup"></fa-icon> Advantages</th>
+              <th scope="col"><fa-icon name="thumbsdown"></fa-icon> Trade-offs</th>
             </tr>
           </thead>
           <tbody>
@@ -125,7 +125,7 @@
         </div>
 
         <div class="info-box warning">
-          <div class="info-box-title">⚠️ CDN is for development only</div>
+          <div class="info-box-title"><fa-icon name="warn"></fa-icon> CDN is for development only</div>
           <p>
             The browser build compiles CSS at runtime on every page load. For real projects
             install Tailwind with a build tool, which generates a small static CSS file.
@@ -440,7 +440,7 @@ export default defineConfig({
         </div>
 
         <div class="info-box warning">
-          <div class="info-box-title">⚠️ Don't build class names dynamically</div>
+          <div class="info-box-title"><fa-icon name="warn"></fa-icon> Don't build class names dynamically</div>
           <p>
             Tailwind finds classes by scanning your files as plain text. <code>`bg-${color}-500`</code>
             is never found, so the CSS isn't generated. Write full class names:
@@ -553,7 +553,7 @@ function App() {
         </div>
 
         <div class="info-box tip">
-          <div class="info-box-title">💡 Helpers used in real projects</div>
+          <div class="info-box-title"><fa-icon name="tip"></fa-icon> Helpers used in real projects</div>
           <p>
             Building class strings by hand gets messy. Most projects use the tiny
             <a href="https://github.com/lukeed/clsx" target="_blank" rel="noopener"><code>clsx</code></a> library:
@@ -566,12 +566,12 @@ function App() {
 
         <h2>Practice exercise</h2>
         <div class="info-box note">
-          <div class="info-box-title">🏋️ Pricing section</div>
+          <div class="info-box-title"><fa-icon name="brain"></fa-icon> Pricing section</div>
           <p>Build a responsive pricing section with Tailwind only (no custom CSS):</p>
           <ul>
             <li>Three plan cards (Free, Pro, Team): stacked on mobile, side by side from <code>md:</code></li>
             <li>The middle card is highlighted (ring, slightly larger, "Popular" badge)</li>
-            <li>Each card has a title, price, feature list with ✔ icons and a button</li>
+            <li>Each card has a title, price, feature list with <fa-icon name="check"></fa-icon> icons and a button</li>
             <li>Buttons have hover and visible focus styles</li>
             <li>Bonus: support dark mode with <code>dark:</code></li>
           </ul>
@@ -614,6 +614,7 @@ function App() {
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-jsx.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
+  <script src="assets/icons.js"></script>
   <script src="assets/script.js"></script>
 </body>
 </html>

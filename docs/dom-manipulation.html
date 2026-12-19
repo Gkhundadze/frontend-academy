@@ -32,7 +32,7 @@
     <main class="main-content">
       <div class="content-wrapper">
 
-        <h1>🌳 DOM Manipulation</h1>
+        <h1><fa-icon name="tree" badge></fa-icon> DOM Manipulation</h1>
 
         <p>
           The <strong>DOM</strong> (Document Object Model) is a programming interface for HTML documents.
@@ -128,7 +128,7 @@ elements.forEach(element =&gt; {
         </div>
 
         <div class="info-box tip">
-          <div class="info-box-title">💡 Best Practice</div>
+          <div class="info-box-title"><fa-icon name="tip"></fa-icon> Best Practice</div>
           <p>Use <code>querySelector</code> and <code>querySelectorAll</code> - they're more flexible
           and use CSS selector syntax you already know!</p>
         </div>
@@ -202,7 +202,7 @@ input.value = 'New value';</code></pre>
         </div>
 
         <div class="info-box warning">
-          <div class="info-box-title">⚠️ Security Warning</div>
+          <div class="info-box-title"><fa-icon name="warn"></fa-icon> Security Warning</div>
           <p>Never use <code>innerHTML</code> with user input - it can execute scripts!
           Use <code>textContent</code> instead.</p>
         </div>
@@ -300,7 +300,7 @@ console.log(element.className); // "box active dark-mode class1 class2 class3"</
         </div>
 
         <div class="info-box tip">
-          <div class="info-box-title">💡 Best Practice</div>
+          <div class="info-box-title"><fa-icon name="tip"></fa-icon> Best Practice</div>
           <p>Prefer using <code>classList</code> over inline styles. Define styles in CSS,
           then add/remove classes with JavaScript. This keeps styling separate from logic.</p>
         </div>
@@ -342,7 +342,7 @@ button.addEventListener('click', () =&gt; {
         </div>
 
         <div class="info-box note">
-          <div class="info-box-title">📝 Learn More</div>
+          <div class="info-box-title"><fa-icon name="note"></fa-icon> Learn More</div>
           <p>How <code>transition</code>, timing functions and <code>@keyframes</code> work is covered in
           <a href="css-transitions-animations.html#transitions">Transitions &amp; Animations</a>.
           For a full real-world example of toggling a class, see the
@@ -530,7 +530,7 @@ addBtn.<span class="function">addEventListener</span>(<span class="string">'clic
         <h2>Summary</h2>
 
         <div class="info-box note">
-          <div class="info-box-title">📚 What you learned</div>
+          <div class="info-box-title"><fa-icon name="book"></fa-icon> What you learned</div>
           <ul>
             <li>DOM is a tree representation of HTML</li>
             <li>Select elements with <code>querySelector</code></li>
@@ -557,6 +557,7 @@ addBtn.<span class="function">addEventListener</span>(<span class="string">'clic
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js"></script>
 
   <script src="assets/sidebar.js"></script>
+  <script src="assets/icons.js"></script>
   <script src="assets/script.js"></script>
 </body>
 </html>

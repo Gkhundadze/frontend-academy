@@ -33,7 +33,7 @@
     <main class="main-content">
       <div class="content-wrapper">
 
-        <h1>🚀 Context: Best Practices</h1>
+        <h1><fa-icon name="rocket" badge></fa-icon> Context: Best Practices</h1>
 
         <p>
           Thinking strategically about architecture and optimization. This lesson continues
@@ -42,7 +42,7 @@
         </p>
 
         <div class="info-box note">
-          <div class="info-box-title">📌 Before you start</div>
+          <div class="info-box-title"><fa-icon name="pin"></fa-icon> Before you start</div>
           <p>
             You should know <code>createContext</code>, the Provider, <code>useContext</code> and the custom hook
             pattern (<a href="react-context.html">Context API</a>), as well as <code>useMemo</code> and
@@ -57,8 +57,8 @@
         <table>
           <thead>
             <tr>
-              <th>✅ Use Context for</th>
-              <th>❌ Don't use Context for</th>
+              <th><fa-icon name="check"></fa-icon> Use Context for</th>
+              <th><fa-icon name="cross"></fa-icon> Don't use Context for</th>
             </tr>
           </thead>
           <tbody>
@@ -78,7 +78,7 @@
         </table>
 
         <div class="info-box tip">
-          <div class="info-box-title">💡 Try composition before Context</div>
+          <div class="info-box-title"><fa-icon name="tip"></fa-icon> Try composition before Context</div>
           <p>
             Prop drilling often doesn't need Context at all: pass ready-made JSX to a component as
             <code>children</code>, and the components in between no longer have to forward props.
@@ -94,7 +94,7 @@
         </p>
 
         <div class="code-example">
-          <div class="example-label">✅ Best practice: wrap the value in useMemo</div>
+          <div class="example-label"><fa-icon name="check"></fa-icon> Best practice: wrap the value in useMemo</div>
           <pre><code class="language-jsx no-run">import { createContext, useState, useMemo, useContext } from 'react';
 
 const AppContext = createContext(null);
@@ -176,7 +176,7 @@ function App() {
         </div>
 
         <div class="info-box note">
-          <div class="info-box-title">📝 React Compiler</div>
+          <div class="info-box-title"><fa-icon name="note"></fa-icon> React Compiler</div>
           <p>
             If the project uses the <strong>React Compiler</strong>, it adds this kind of memoization automatically.
             Without it (and to understand <em>what</em> the compiler does for you), <code>useMemo</code> is essential.
@@ -191,7 +191,7 @@ function App() {
         </p>
 
         <div class="code-example">
-          <div class="example-label">❌ Coupled approach</div>
+          <div class="example-label"><fa-icon name="cross"></fa-icon> Coupled approach</div>
           <pre><code class="language-jsx no-run">const Button = () =&gt; {
   const ctx = useContext(AppContext);
   // The component is tied
@@ -205,7 +205,7 @@ function App() {
         </div>
 
         <div class="code-example">
-          <div class="example-label">✅ Clean approach</div>
+          <div class="example-label"><fa-icon name="check"></fa-icon> Clean approach</div>
           <pre><code class="language-jsx no-run">// The component is independent
 // and easy to test
 const Button = ({ onClick, label }) =&gt; (
@@ -229,7 +229,7 @@ const ThemeBtn = () =&gt; {
         <h2 id="css-variables">4. Why professionals use CSS variables for theming</h2>
 
         <div class="info-box important">
-          <div class="info-box-title">🎓 Key idea</div>
+          <div class="info-box-title"><fa-icon name="book"></fa-icon> Key idea</div>
           <p>
             Changing the inline styles of thousands of elements through React is slow. A <code>data-</code> attribute
             combined with CSS variables is handled natively by the browser.
@@ -444,6 +444,7 @@ function Banner({ show }) {
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-jsx.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
+  <script src="assets/icons.js"></script>
   <script src="assets/script.js"></script>
 </body>
 </html>

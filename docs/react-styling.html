@@ -33,7 +33,7 @@
     <main class="main-content">
       <div class="content-wrapper">
 
-        <h1>🎨 Styling React: Approaches</h1>
+        <h1><fa-icon name="palette" badge></fa-icon> Styling React: Approaches</h1>
 
         <p>
           React doesn't come with its own way to style components: it renders ordinary HTML elements, so
@@ -43,7 +43,7 @@
         </p>
 
         <div class="info-box note">
-          <div class="info-box-title">📌 Before you start</div>
+          <div class="info-box-title"><fa-icon name="pin"></fa-icon> Before you start</div>
           <p>
             You should know <a href="react-components.html">components &amp; JSX</a> and
             <a href="react-props-state.html">props &amp; state</a>. On the CSS side, the
@@ -140,7 +140,7 @@ export function Card({ title, children }) {
         </div>
 
         <div class="info-box warning">
-          <div class="info-box-title">⚠️ Imported CSS is still global</div>
+          <div class="info-box-title"><fa-icon name="warn"></fa-icon> Imported CSS is still global</div>
           <p>
             <code>import './Card.css'</code> doesn't limit the styles to <code>Card</code>: once loaded, a
             <code>.card</code> rule applies to <em>every</em> element with that class in the whole app. Two
@@ -286,7 +286,7 @@ function App() {
         </div>
 
         <div class="info-box tip">
-          <div class="info-box-title">💡 clsx</div>
+          <div class="info-box-title"><fa-icon name="tip"></fa-icon> clsx</div>
           <p>
             The <code>[...].filter(Boolean).join(' ')</code> pattern is so common that most projects use the tiny
             <code>clsx</code> package: <code>clsx('todo', { 'todo--done': todo.done, 'todo--urgent': todo.urgent })</code>.
@@ -343,7 +343,7 @@ export function Button({ variant = 'primary', children, ...props }) {
         </div>
 
         <div class="info-box note">
-          <div class="info-box-title">📝 Global styles still exist</div>
+          <div class="info-box-title"><fa-icon name="note"></fa-icon> Global styles still exist</div>
           <p>
             Keep resets, fonts and design tokens (<a href="css-architecture.html#css-variables">CSS variables</a>)
             in one global <code>index.css</code>, imported once in <code>main.jsx</code>. Modules then use those
@@ -410,7 +410,7 @@ const Button = styled.button`
         </div>
 
         <div class="info-box warning">
-          <div class="info-box-title">⚠️ Why new projects use it less</div>
+          <div class="info-box-title"><fa-icon name="warn"></fa-icon> Why new projects use it less</div>
           <p>
             Runtime CSS-in-JS generates styles in the browser while the app runs, which costs performance, and
             it doesn't work well with React Server Components (used by frameworks like Next.js). Teams starting
@@ -450,7 +450,7 @@ const Button = styled.button`
           <li>Using inline styles for everything and losing hover, focus and media queries.</li>
         </ul>
 
-        <h2>🏋️ Exercise: one component, three styles</h2>
+        <h2><fa-icon name="brain"></fa-icon> Exercise: one component, three styles</h2>
         <div class="info-box note">
           <div class="info-box-title">Practice</div>
           <p>Build the same <code>Alert</code> component (types: <code>info</code>, <code>success</code>, <code>error</code>) three times:</p>
@@ -496,6 +496,7 @@ const Button = styled.button`
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-jsx.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-scss.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
+  <script src="assets/icons.js"></script>
   <script src="assets/script.js"></script>
 </body>
 </html>

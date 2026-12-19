@@ -91,7 +91,9 @@ function initDarkMode() {
  */
 function updateToggleButton(button) {
   const isDarkMode = document.documentElement.getAttribute('data-theme') === 'dark';
-  button.textContent = isDarkMode ? '☀️ Light mode' : '🌙 Dark mode';
+  button.innerHTML = isDarkMode
+    ? '<fa-icon name="sun"></fa-icon> Light mode'
+    : '<fa-icon name="moon"></fa-icon> Dark mode';
   button.setAttribute('aria-pressed', String(isDarkMode));
   button.setAttribute('aria-label', 'Dark mode');
 }
@@ -259,7 +261,7 @@ function initCodeEditor() {
     // File title
     const title = document.createElement("div");
     title.className = "code-editor-title";
-    title.innerHTML = `<span>📄</span> <span>${getFileName(language)}</span>`;
+    title.innerHTML = `<fa-icon name="file"></fa-icon> <span>${getFileName(language)}</span>`;
 
     headerLeft.appendChild(dots);
     headerLeft.appendChild(title);
@@ -270,12 +272,12 @@ function initCodeEditor() {
 
     const copyBtn = document.createElement("button");
     copyBtn.className = "code-copy-btn";
-    copyBtn.innerHTML = "📋 Copy";
+    copyBtn.innerHTML = '<fa-icon name="copy"></fa-icon> Copy';
     copyBtn.setAttribute("data-code", codeText);
 
     const runCode = document.createElement("button");
     runCode.className = "run-code-btn";
-    runCode.innerHTML = "▶ Run";
+    runCode.innerHTML = '<fa-icon name="play"></fa-icon> Run';
     if (!runnable) {
       runCode.style.display = "none";
     }
@@ -377,7 +379,9 @@ function initCodeEditor() {
     
     const consoleHeader = document.createElement("div");
     consoleHeader.className = "inline-console-header";
-    const outputLabel = (language === "html" || language === "markup") ? "🖥️ HTML Preview" : "🖥️ Console Output";
+    const outputLabel = (language === "html" || language === "markup")
+      ? '<fa-icon name="monitor"></fa-icon> HTML Preview'
+      : '<fa-icon name="monitor"></fa-icon> Console Output';
     consoleHeader.innerHTML = `
       <span class="console-output-label">${outputLabel}</span>
       <button class="clear-console-btn" title="Clear Output">⊘ Clear</button>
@@ -426,17 +430,17 @@ function initEditorEvents() {
       const code = codeElement.textContent; // Fetch raw plain text string directly
 
       const showCopied = () => {
-        copyBtn.innerHTML = "✓ Copied!";
+        copyBtn.innerHTML = '<fa-icon name="check"></fa-icon> Copied!';
         copyBtn.classList.add("copied");
         setTimeout(() => {
-          copyBtn.innerHTML = "📋 Copy";
+          copyBtn.innerHTML = '<fa-icon name="copy"></fa-icon> Copy';
           copyBtn.classList.remove("copied");
         }, 2000);
       };
 
       const showFailed = () => {
-        copyBtn.innerHTML = "⚠ Failed";
-        setTimeout(() => { copyBtn.innerHTML = "📋 Copy"; }, 2000);
+        copyBtn.innerHTML = '<fa-icon name="warn"></fa-icon> Failed';
+        setTimeout(() => { copyBtn.innerHTML = '<fa-icon name="copy"></fa-icon> Copy'; }, 2000);
       };
 
       // Prefer modern Clipboard API, but it requires a secure context
@@ -476,18 +480,18 @@ function initEditorEvents() {
       if (language === "jsx") {
         // React: render the component in the preview, keep the console
         // visible too (console.log and React's own warnings show up there)
-        if (outputLabelEl) outputLabelEl.textContent = "⚛️ React Preview";
+        if (outputLabelEl) outputLabelEl.innerHTML = '<fa-icon name="atom"></fa-icon> React Preview';
         targetConsoleBody.style.display = "block";
         previewBody.style.display = "block";
         executeCode("", targetConsoleBody, buildReactPreview(rawCode), previewBody, true);
       } else if (language === "html" || language === "markup") {
-        if (outputLabelEl) outputLabelEl.textContent = "🖥️ HTML Preview";
+        if (outputLabelEl) outputLabelEl.innerHTML = '<fa-icon name="monitor"></fa-icon> HTML Preview';
         // Pure markup needs no console; a page with a <script> may log (e.g. on click)
         targetConsoleBody.style.display = /<script\b/i.test(rawCode) ? "block" : "none";
         previewBody.style.display = "block";
         executeCode("", targetConsoleBody, rawCode, previewBody, true);
       } else {
-        if (outputLabelEl) outputLabelEl.textContent = "🖥️ Console Output";
+        if (outputLabelEl) outputLabelEl.innerHTML = '<fa-icon name="monitor"></fa-icon> Console Output';
         targetConsoleBody.style.display = "block";
 
         // Run the user's JS as-is. The iframe sandbox is isolation enough —
@@ -516,7 +520,7 @@ function initEditorEvents() {
               break;
             }
           }
-          if (outputLabelEl) outputLabelEl.textContent = "🖥️ DOM Preview";
+          if (outputLabelEl) outputLabelEl.innerHTML = '<fa-icon name="monitor"></fa-icon> DOM Preview';
           previewBody.style.display = "block";
         }
         

@@ -36,27 +36,27 @@
     <main class="main-content">
       <div class="content-wrapper">
 
-        <h1>⏳ Asynchronous JavaScript</h1>
+        <h1><fa-icon name="clock" badge></fa-icon> Asynchronous JavaScript</h1>
 
         <p>
           JavaScript is single-threaded, meaning it executes one operation at a time. Asynchronous programming allows you to perform long-running operations (like fetching data, reading files, or waiting for timers) without blocking the execution of other code.
         </p>
 
         <div class="info-box note">
-          <div class="info-box-title">💡 Key Concept</div>
+          <div class="info-box-title"><fa-icon name="tip"></fa-icon> Key Concept</div>
           <p>Asynchronous code allows JavaScript to handle time-consuming tasks in the background while continuing to run other code. This is essential for building responsive web applications.</p>
         </div>
 
         <!-- Synchronous vs Asynchronous -->
-        <h2>🔄 Synchronous vs Asynchronous Code</h2>
+        <h2><fa-icon name="reset"></fa-icon> Synchronous vs Asynchronous Code</h2>
 
         <div class="wv wv-blocking" data-wv="blocking">
           <div class="wv-head">
-            <div class="wv-title">🧊 Feel the difference: Blocking vs Non-Blocking UI</div>
+            <div class="wv-title"><fa-icon name="box"></fa-icon> Feel the difference: Blocking vs Non-Blocking UI</div>
             <div class="wv-toolbar">
-              <button type="button" class="wv-btn" data-act="sync">🧱 Run Synchronous (2.6s)</button>
-              <button type="button" class="wv-btn primary" data-act="async">⚡ Run Asynchronous</button>
-              <button type="button" class="wv-btn" data-act="reset">↺ Reset</button>
+              <button type="button" class="wv-btn" data-act="sync"><fa-icon name="layers"></fa-icon> Run Synchronous (2.6s)</button>
+              <button type="button" class="wv-btn primary" data-act="async"><fa-icon name="bolt"></fa-icon> Run Asynchronous</button>
+              <button type="button" class="wv-btn" data-act="reset"><fa-icon name="reset"></fa-icon> Reset</button>
             </div>
           </div>
 
@@ -64,7 +64,7 @@
             <div class="wv-blk-lanes">
               <div>
                 <div class="wv-blk-lane-head">
-                  <span>🧵 Main Thread (JavaScript + UI Paint)</span>
+                  <span><fa-icon name="shuffle"></fa-icon> Main Thread (JavaScript + UI Paint)</span>
                   <span class="wv-as-pill ok" data-fps>● 60 FPS · Responsive</span>
                 </div>
                 <div class="wv-blk-track" data-track="main">
@@ -75,7 +75,7 @@
 
               <div>
                 <div class="wv-blk-lane-head">
-                  <span>🌐 Browser Web APIs (Background Timers / Network)</span>
+                  <span><fa-icon name="globe"></fa-icon> Browser Web APIs (Background Timers / Network)</span>
                 </div>
                 <div class="wv-blk-track">
                   <div class="wv-blk-bar async-bar" data-bar="bg"></div>
@@ -96,7 +96,7 @@
               </div>
               <div class="wv-blk-body">
                 <div class="wv-blk-frozen-banner" aria-hidden="true">
-                  <span class="wv-as-pill err">⛔ Main Thread Blocked!</span>
+                  <span class="wv-as-pill err"><fa-icon name="stop"></fa-icon> Main Thread Blocked!</span>
                 </div>
                 <div class="wv-blk-spinner-wrap">
                   <svg class="wv-blk-spinner" viewBox="0 0 48 48" role="img" aria-label="Live UI animation spinner">
@@ -104,7 +104,7 @@
                     <path class="ring-arc" d="M24 6 A18 18 0 0 1 42 24"/>
                   </svg>
                   <button type="button" class="wv-blk-like" data-act="like">
-                    ❤️ Like <strong data-like-count>0</strong>
+                    <fa-icon name="heart"></fa-icon> Like <strong data-like-count>0</strong>
                   </button>
                 </div>
                 <div class="wv-blk-queue-note" aria-live="polite"></div>
@@ -174,7 +174,7 @@ console.log('End (runs immediately)');
 
         <div class="wv wv-eventloop" data-wv="eventloop">
           <div class="wv-head">
-            <div class="wv-title">⚙️ Inside the Engine: How the Event Loop Runs Async Code</div>
+            <div class="wv-title"><fa-icon name="gear"></fa-icon> Inside the Engine: How the Event Loop Runs Async Code</div>
             <div class="wv-toolbar" role="group" aria-label="Choose scenario">
               <button type="button" class="wv-btn" data-scenario="timeout0" aria-pressed="true">1. setTimeout(0) Trap</button>
               <button type="button" class="wv-btn" data-scenario="micro" aria-pressed="false">2. Promise vs setTimeout</button>
@@ -182,9 +182,9 @@ console.log('End (runs immediately)');
           </div>
 
           <div class="wv-toolbar">
-            <button type="button" class="wv-btn primary" data-act="play">▶ Play</button>
+            <button type="button" class="wv-btn primary" data-act="play"><fa-icon name="play"></fa-icon> Play</button>
             <button type="button" class="wv-btn" data-act="next">Next step</button>
-            <button type="button" class="wv-btn" data-act="reset">↺ Reset</button>
+            <button type="button" class="wv-btn" data-act="reset"><fa-icon name="reset"></fa-icon> Reset</button>
           </div>
 
           <div class="wv-el-layout">
@@ -202,7 +202,7 @@ console.log('End (runs immediately)');
             <div class="wv-el-stage">
               <div class="wv-el-box" data-actor="stack">
                 <div class="wv-el-box-head">
-                  <span>📚 Call Stack</span>
+                  <span><fa-icon name="book"></fa-icon> Call Stack</span>
                   <span class="wv-el-tag lifo">1 at a time</span>
                 </div>
                 <div class="wv-el-stack" data-list="stack"></div>
@@ -210,7 +210,7 @@ console.log('End (runs immediately)');
 
               <div class="wv-el-box" data-actor="apis">
                 <div class="wv-el-box-head">
-                  <span>🌐 Web APIs</span>
+                  <span><fa-icon name="globe"></fa-icon> Web APIs</span>
                   <span class="wv-el-tag lifo">Browser</span>
                 </div>
                 <div class="wv-el-queue" data-list="apis"></div>
@@ -229,7 +229,7 @@ console.log('End (runs immediately)');
               <div class="wv-el-queues-row">
                 <div class="wv-el-box is-micro" data-actor="micro">
                   <div class="wv-el-box-head">
-                    <span>⚡ Microtasks</span>
+                    <span><fa-icon name="bolt"></fa-icon> Microtasks</span>
                     <span class="wv-el-tag micro">1st priority</span>
                   </div>
                   <div class="wv-el-queue" data-list="micro"></div>
@@ -237,7 +237,7 @@ console.log('End (runs immediately)');
 
                 <div class="wv-el-box is-macro" data-actor="macro">
                   <div class="wv-el-box-head">
-                    <span>📬 Task Queue</span>
+                    <span><fa-icon name="mail"></fa-icon> Task Queue</span>
                     <span class="wv-el-tag macro">2nd priority</span>
                   </div>
                   <div class="wv-el-queue" data-list="macro"></div>
@@ -251,7 +251,7 @@ console.log('End (runs immediately)');
         </div>
 
         <!-- Callbacks -->
-        <h2>📞 Callbacks</h2>
+        <h2><fa-icon name="phone"></fa-icon> Callbacks</h2>
 
         <p>
           A callback is a function passed as an argument to another function, to be executed later when an asynchronous operation completes.
@@ -337,13 +337,13 @@ fetchUser(userId, (user) => {
         </div>
 
         <div class="info-box warning">
-          <div class="info-box-title">⚠️ Callback Hell</div>
+          <div class="info-box-title"><fa-icon name="warn"></fa-icon> Callback Hell</div>
           <p>Deeply nested callbacks become difficult to read and maintain. This is why <strong>Promises</strong> and <strong>async/await</strong> were introduced.</p>
         </div>
 
         <div class="wv wv-hell" data-wv="hell">
           <div class="wv-head">
-            <div class="wv-title">🪜 Evolution of Async Code: Trace Steps &amp; Error Flow</div>
+            <div class="wv-title"><fa-icon name="layers"></fa-icon> Evolution of Async Code: Trace Steps &amp; Error Flow</div>
             <div class="wv-toolbar" role="group" aria-label="Code style">
               <button type="button" class="wv-btn" data-mode="callback" aria-pressed="true">1. Callback Hell</button>
               <button type="button" class="wv-btn" data-mode="promise" aria-pressed="false">2. Promise Chain</button>
@@ -352,10 +352,10 @@ fetchUser(userId, (user) => {
           </div>
 
           <div class="wv-toolbar">
-            <button type="button" class="wv-btn primary" data-act="play">▶ Play</button>
+            <button type="button" class="wv-btn primary" data-act="play"><fa-icon name="play"></fa-icon> Play</button>
             <button type="button" class="wv-btn" data-act="next">Next step</button>
-            <button type="button" class="wv-btn" data-act="reset">↺ Reset</button>
-            <label class="wv-check"><input type="checkbox" data-opt="fail"> 💥 Fail at Step 3</label>
+            <button type="button" class="wv-btn" data-act="reset"><fa-icon name="reset"></fa-icon> Reset</button>
+            <label class="wv-check"><input type="checkbox" data-opt="fail"> <fa-icon name="bolt"></fa-icon> Fail at Step 3</label>
           </div>
 
           <div class="wv-hell-metrics"></div>
@@ -407,7 +407,7 @@ fetchUser(userId, (user) => {
         </div>
 
         <!-- Promises -->
-        <h2>🤝 Promises</h2>
+        <h2><fa-icon name="users"></fa-icon> Promises</h2>
 
         <p>
           A Promise is an object representing the eventual completion (or failure) of an asynchronous operation. It's a cleaner way to handle async code than callbacks.
@@ -416,7 +416,7 @@ fetchUser(userId, (user) => {
         <h3>Promise States</h3>
 
         <div class="info-box note">
-          <div class="info-box-title">📝 Three States of a Promise</div>
+          <div class="info-box-title"><fa-icon name="note"></fa-icon> Three States of a Promise</div>
           <ul>
             <li><strong>Pending</strong> - Initial state, operation is ongoing</li>
             <li><strong>Fulfilled</strong> - Operation completed successfully</li>
@@ -426,11 +426,11 @@ fetchUser(userId, (user) => {
 
         <div class="wv wv-promise" data-wv="promise">
           <div class="wv-head">
-            <div class="wv-title">🔀 Interactive Promise State Machine</div>
+            <div class="wv-title"><fa-icon name="shuffle"></fa-icon> Interactive Promise State Machine</div>
             <div class="wv-toolbar">
-              <button type="button" class="wv-btn primary" data-act="resolve">✅ resolve("Nino")</button>
-              <button type="button" class="wv-btn" data-act="reject">❌ reject("404")</button>
-              <button type="button" class="wv-btn" data-act="reset">↺ New Promise</button>
+              <button type="button" class="wv-btn primary" data-act="resolve"><fa-icon name="check"></fa-icon> resolve("Nino")</button>
+              <button type="button" class="wv-btn" data-act="reject"><fa-icon name="cross"></fa-icon> reject("404")</button>
+              <button type="button" class="wv-btn" data-act="reset"><fa-icon name="reset"></fa-icon> New Promise</button>
             </div>
           </div>
 
@@ -650,7 +650,7 @@ getUserId()
         </div>
 
         <!-- Async/Await -->
-        <h2>⚡ Async/Await</h2>
+        <h2><fa-icon name="bolt"></fa-icon> Async/Await</h2>
 
         <p>
           <code>async/await</code> is modern syntax that makes asynchronous code look and behave more like synchronous code. It's built on top of Promises and makes code much more readable.
@@ -695,14 +695,14 @@ getUserData();</code></pre>
 
         <div class="wv wv-awaitflow" data-wv="awaitflow">
           <div class="wv-head">
-            <div class="wv-title">⏸️ What <code>await</code> Really Does: Pause the Function, Not the Browser</div>
-            <label class="wv-check"><input type="checkbox" data-opt="fail"> 💥 Reject <code>fetchPosts()</code></label>
+            <div class="wv-title"><fa-icon name="pause"></fa-icon> What <code>await</code> Really Does: Pause the Function, Not the Browser</div>
+            <label class="wv-check"><input type="checkbox" data-opt="fail"> <fa-icon name="bolt"></fa-icon> Reject <code>fetchPosts()</code></label>
           </div>
 
           <div class="wv-toolbar">
-            <button type="button" class="wv-btn primary" data-act="play">▶ Play</button>
+            <button type="button" class="wv-btn primary" data-act="play"><fa-icon name="play"></fa-icon> Play</button>
             <button type="button" class="wv-btn" data-act="next">Next step</button>
-            <button type="button" class="wv-btn" data-act="reset">↺ Reset</button>
+            <button type="button" class="wv-btn" data-act="reset"><fa-icon name="reset"></fa-icon> Reset</button>
           </div>
 
           <div class="wv-aw-grid">
@@ -710,19 +710,19 @@ getUserData();</code></pre>
 
             <div class="wv-aw-board">
               <div class="wv-aw-row">
-                <span class="wv-ps-label">🧵 Main Thread (Call Stack)</span>
+                <span class="wv-ps-label"><fa-icon name="shuffle"></fa-icon> Main Thread (Call Stack)</span>
                 <div class="wv-aw-slot" data-slot="thread"></div>
               </div>
               <div class="wv-aw-row">
-                <span class="wv-ps-label">⏸️ Suspended Async Frame (Parked)</span>
+                <span class="wv-ps-label"><fa-icon name="pause"></fa-icon> Suspended Async Frame (Parked)</span>
                 <div class="wv-aw-slot" data-slot="parked"></div>
               </div>
               <div class="wv-aw-row">
-                <span class="wv-ps-label">🌐 Background Network</span>
+                <span class="wv-ps-label"><fa-icon name="globe"></fa-icon> Background Network</span>
                 <div class="wv-aw-slot" data-slot="net"></div>
               </div>
               <div class="wv-aw-row">
-                <span class="wv-ps-label">🖥️ Console Output</span>
+                <span class="wv-ps-label"><fa-icon name="monitor"></fa-icon> Console Output</span>
                 <div class="wv-as-console" aria-live="polite"></div>
               </div>
             </div>
@@ -856,11 +856,11 @@ fetchWithCleanup().then(data => console.log('Result:', data));</code></pre>
         </div>
 
         <!-- Promise Methods -->
-        <h2>🔀 Promise Methods</h2>
+        <h2><fa-icon name="shuffle"></fa-icon> Promise Methods</h2>
 
         <div class="wv wv-combinators" data-wv="combinators">
           <div class="wv-head">
-            <div class="wv-title">🏁 Promise Combinators Race Track — Compare All 4</div>
+            <div class="wv-title"><fa-icon name="target"></fa-icon> Promise Combinators Race Track — Compare All 4</div>
             <div class="wv-toolbar" role="group" aria-label="Promise combinator">
               <button type="button" class="wv-btn" data-method="all" aria-pressed="true">Promise.all()</button>
               <button type="button" class="wv-btn" data-method="race" aria-pressed="false">Promise.race()</button>
@@ -870,21 +870,21 @@ fetchWithCleanup().then(data => console.log('Result:', data));</code></pre>
           </div>
 
           <div class="wv-toolbar">
-            <button type="button" class="wv-btn primary" data-act="play">▶ Start Race</button>
-            <button type="button" class="wv-btn" data-act="reset">↺ Reset</button>
+            <button type="button" class="wv-btn primary" data-act="play"><fa-icon name="play"></fa-icon> Start Race</button>
+            <button type="button" class="wv-btn" data-act="reset"><fa-icon name="reset"></fa-icon> Reset</button>
           </div>
 
           <div class="wv-cb-presets">
             <span class="wv-hint">Presets:</span>
-            <button type="button" class="wv-chip" data-preset="allOk">✅ All succeed</button>
-            <button type="button" class="wv-chip" data-preset="fastFail">⚡ Fast one fails</button>
-            <button type="button" class="wv-chip" data-preset="slowFail">🐢 Slow one fails</button>
-            <button type="button" class="wv-chip" data-preset="allFail">💥 All fail</button>
+            <button type="button" class="wv-chip" data-preset="allOk"><fa-icon name="check"></fa-icon> All succeed</button>
+            <button type="button" class="wv-chip" data-preset="fastFail"><fa-icon name="bolt"></fa-icon> Fast one fails</button>
+            <button type="button" class="wv-chip" data-preset="slowFail"><fa-icon name="turtle"></fa-icon> Slow one fails</button>
+            <button type="button" class="wv-chip" data-preset="allFail"><fa-icon name="bolt"></fa-icon> All fail</button>
           </div>
 
           <div class="wv-cb-track-wrap">
             <div class="wv-cb-header-bar">
-              <span>Click ✅/❌ or change ms on any lane, then race!</span>
+              <span>Click <fa-icon name="check"></fa-icon>/<fa-icon name="cross"></fa-icon> or change ms on any lane, then race!</span>
               <span class="wv-cb-clock">0 ms</span>
             </div>
 
@@ -894,7 +894,7 @@ fetchWithCleanup().then(data => console.log('Result:', data));</code></pre>
               <div class="wv-cb-lane">
                 <div class="wv-cb-lane-ctrl">
                   <span class="wv-cb-lane-name">User</span>
-                  <button type="button" class="wv-cb-toggle" aria-pressed="false">✅ OK</button>
+                  <button type="button" class="wv-cb-toggle" aria-pressed="false"><fa-icon name="check"></fa-icon> OK</button>
                   <select class="wv-cb-dur" aria-label="User API duration">
                     <option value="500">500ms</option>
                     <option value="600" selected>600ms</option>
@@ -911,7 +911,7 @@ fetchWithCleanup().then(data => console.log('Result:', data));</code></pre>
               <div class="wv-cb-lane">
                 <div class="wv-cb-lane-ctrl">
                   <span class="wv-cb-lane-name">Posts</span>
-                  <button type="button" class="wv-cb-toggle" aria-pressed="false">✅ OK</button>
+                  <button type="button" class="wv-cb-toggle" aria-pressed="false"><fa-icon name="check"></fa-icon> OK</button>
                   <select class="wv-cb-dur" aria-label="Posts API duration">
                     <option value="500">500ms</option>
                     <option value="600">600ms</option>
@@ -928,7 +928,7 @@ fetchWithCleanup().then(data => console.log('Result:', data));</code></pre>
               <div class="wv-cb-lane">
                 <div class="wv-cb-lane-ctrl">
                   <span class="wv-cb-lane-name">Comments</span>
-                  <button type="button" class="wv-cb-toggle" aria-pressed="false">✅ OK</button>
+                  <button type="button" class="wv-cb-toggle" aria-pressed="false"><fa-icon name="check"></fa-icon> OK</button>
                   <select class="wv-cb-dur" aria-label="Comments API duration">
                     <option value="500">500ms</option>
                     <option value="600">600ms</option>
@@ -1133,22 +1133,22 @@ const data = await fetchFromFastestServer(mirrors);</code></pre>
         </div>
 
         <!-- Practical Examples -->
-        <h2>🎯 Practical Examples</h2>
+        <h2><fa-icon name="target"></fa-icon> Practical Examples</h2>
 
         <h3>Example 1: Sequential vs Parallel Execution</h3>
 
         <div class="wv wv-waterfall" data-wv="waterfall">
           <div class="wv-head">
-            <div class="wv-title">⏱️ Network Waterfall Race: Sequential vs Parallel</div>
+            <div class="wv-title"><fa-icon name="clock"></fa-icon> Network Waterfall Race: Sequential vs Parallel</div>
             <div class="wv-toolbar" role="group" aria-label="Waterfall scenario">
-              <button type="button" class="wv-btn" data-wf-mode="compare" aria-pressed="true">⚔️ Independent (3 calls)</button>
-              <button type="button" class="wv-btn" data-wf-mode="hybrid" aria-pressed="false">🔀 Hybrid Pipeline (4 calls)</button>
+              <button type="button" class="wv-btn" data-wf-mode="compare" aria-pressed="true"><fa-icon name="shuffle"></fa-icon> Independent (3 calls)</button>
+              <button type="button" class="wv-btn" data-wf-mode="hybrid" aria-pressed="false"><fa-icon name="shuffle"></fa-icon> Hybrid Pipeline (4 calls)</button>
             </div>
           </div>
 
           <div class="wv-toolbar">
-            <button type="button" class="wv-btn primary" data-act="play">▶ Run Race</button>
-            <button type="button" class="wv-btn" data-act="reset">↺ Reset</button>
+            <button type="button" class="wv-btn primary" data-act="play"><fa-icon name="play"></fa-icon> Run Race</button>
+            <button type="button" class="wv-btn" data-act="reset"><fa-icon name="reset"></fa-icon> Reset</button>
           </div>
 
           <div class="wv-wf-panels"></div>
@@ -1201,7 +1201,7 @@ await fetchParallel();</code></pre>
 
         <div class="wv wv-retry" data-wv="retry">
           <div class="wv-head">
-            <div class="wv-title">🔁 Exponential Backoff: Surviving a Flaky Server</div>
+            <div class="wv-title"><fa-icon name="reset"></fa-icon> Exponential Backoff: Surviving a Flaky Server</div>
             <div class="wv-toolbar">
               <label class="wv-select">Network
                 <select data-act="failcount">
@@ -1214,8 +1214,8 @@ await fetchParallel();</code></pre>
           </div>
 
           <div class="wv-toolbar">
-            <button type="button" class="wv-btn primary" data-act="play">▶ Send Request</button>
-            <button type="button" class="wv-btn" data-act="reset">↺ Reset</button>
+            <button type="button" class="wv-btn primary" data-act="play"><fa-icon name="play"></fa-icon> Send Request</button>
+            <button type="button" class="wv-btn" data-act="reset"><fa-icon name="reset"></fa-icon> Reset</button>
           </div>
 
           <div class="wv-stage wv-rt-stage">
@@ -1225,7 +1225,7 @@ await fetchParallel();</code></pre>
 
             <div class="wv-actor wv-rt-client" data-actor="client">
               <div class="wv-box">
-                <div class="wv-rt-icon" aria-hidden="true">💻</div>
+                <div class="wv-rt-icon" aria-hidden="true"><fa-icon name="laptop"></fa-icon></div>
                 <div class="wv-rt-status" data-client-status>Ready</div>
               </div>
               <span class="wv-actor-label">Your App</span>
@@ -1233,7 +1233,7 @@ await fetchParallel();</code></pre>
 
             <div class="wv-actor wv-rt-server" data-actor="server">
               <div class="wv-box">
-                <div class="wv-rt-icon" aria-hidden="true">🖥️</div>
+                <div class="wv-rt-icon" aria-hidden="true"><fa-icon name="monitor"></fa-icon></div>
                 <div class="wv-rt-status" data-server-status>Flaky (503 / 200)</div>
               </div>
               <span class="wv-actor-label">API Server</span>
@@ -1425,10 +1425,10 @@ await loadUserDashboard(1);</code></pre>
         </div>
 
         <!-- Best Practices -->
-        <h2>✅ Best Practices</h2>
+        <h2><fa-icon name="check"></fa-icon> Best Practices</h2>
 
         <div class="info-box tip">
-          <div class="info-box-title">💡 Async JavaScript Best Practices</div>
+          <div class="info-box-title"><fa-icon name="tip"></fa-icon> Async JavaScript Best Practices</div>
           <ul>
             <li>Use <code>async/await</code> instead of promise chains for better readability</li>
             <li>Always use <code>try/catch</code> blocks with async/await</li>
@@ -1444,7 +1444,7 @@ await loadUserDashboard(1);</code></pre>
         </div>
 
         <!-- Common Mistakes -->
-        <h2>⚠️ Common Mistakes</h2>
+        <h2><fa-icon name="warn"></fa-icon> Common Mistakes</h2>
 
         <div class="code-example">
           <div class="example-label">Async Pitfalls to Avoid</div>
@@ -1527,7 +1527,7 @@ fetchData()
 
         <!-- Summary -->
         <div class="info-box note">
-          <div class="info-box-title">📝 Summary</div>
+          <div class="info-box-title"><fa-icon name="note"></fa-icon> Summary</div>
           <ul>
             <li><strong>Asynchronous code</strong> allows non-blocking operations</li>
             <li><strong>Callbacks</strong> are the original async pattern (can lead to callback hell)</li>
@@ -1556,6 +1556,7 @@ fetchData()
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js"></script>
 
   <script src="assets/sidebar.js"></script>
+  <script src="assets/icons.js"></script>
   <script src="assets/script.js"></script>
   <script src="assets/visuals.js"></script>
   <script src="assets/async-visuals.js"></script>

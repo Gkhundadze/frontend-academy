@@ -152,7 +152,7 @@
         })
         .join('');
       clear();
-      cap.innerHTML = 'Change anything you like, then press <strong>📤 Submit</strong>.';
+      cap.innerHTML = 'Change anything you like, then press <strong><fa-icon name="mail"></fa-icon> Submit</strong>.';
     }
 
     function clear() {
@@ -228,7 +228,7 @@
       token++;
       btnSend.disabled = false;
       clear();
-      cap.innerHTML = `<code>method="${m}"</code>. Press <strong>📤 Submit</strong>.`;
+      cap.innerHTML = `<code>method="${m}"</code>. Press <strong><fa-icon name="mail"></fa-icon> Submit</strong>.`;
     });
     btnSend.addEventListener('click', send);
     form.addEventListener('submit', (e) => {
@@ -326,7 +326,7 @@
       label.textContent = f.label;
       done.textContent = '';
       const ac = acBox.checked && f.ac;
-      suggest.innerHTML = ac ? `<button type="button" class="wv-fk-sug">🔑 ${f.ac[2] ? `<small>${f.ac[2]}</small> ` : ''}${esc(f.ac[1])}</button>` : '';
+      suggest.innerHTML = ac ? `<button type="button" class="wv-fk-sug"><fa-icon name="key"></fa-icon> ${f.ac[2] ? `<small>${f.ac[2]}</small> ` : ''}${esc(f.ac[1])}</button>` : '';
       acBox.disabled = !f.ac;
       drawKb();
       if (animate) flash(kbEl, 'is-swap');
@@ -554,7 +554,7 @@
       email.value = 'ana@example.com';
       pw.value = 'Tbilisi2026!';
       pw.type = 'password';
-      show.textContent = '👁 Show';
+      show.innerHTML = '<fa-icon name="eye"></fa-icon> Show';
     };
     const say = (html, cls = '') => {
       log.insertAdjacentHTML('afterbegin', `<li class="${cls}">${html}</li>`);
@@ -577,7 +577,7 @@
       await Promise.all([a.finished, b.finished]).catch(() => {});
       form.reset();
       pw.type = 'password';
-      show.textContent = '👁 Show';
+      show.innerHTML = '<fa-icon name="eye"></fa-icon> Show';
       await wait(root, 250);
       const c = veil.animate([{ opacity: 0.92 }, { opacity: 0 }], { duration: 300 / speedOf(root), fill: 'forwards' });
       await c.finished.catch(() => {});
@@ -593,8 +593,8 @@
       if (show.getAttribute('type') !== 'button') return; // a submit button: the form's submit handler takes over
       const visible = pw.type === 'password';
       pw.type = visible ? 'text' : 'password';
-      show.textContent = visible ? '🙈 Hide' : '👁 Show';
-      say('👁 Show → <code>type="button"</code>: nothing is sent, the script just shows the password.', 'ok');
+      show.innerHTML = visible ? '<fa-icon name="eyeOff"></fa-icon> Hide' : '<fa-icon name="eye"></fa-icon> Show';
+      say('<fa-icon name="eye"></fa-icon> Show → <code>type="button"</code>: nothing is sent, the script just shows the password.', 'ok');
       cap.innerHTML = '✓ With <code>type="button"</code> the button only does what its script says.';
     });
 
@@ -604,12 +604,12 @@
       const by = e.submitter;
       if (by === show) {
         reloads++;
-        say(`👁 Show → no <code>type</code>, so it is a <strong>submit</strong> button → the form is sent → page reloads (#${reloads})`, 'bad');
+        say(`<fa-icon name="eye"></fa-icon> Show → no <code>type</code>, so it is a <strong>submit</strong> button → the form is sent → page reloads (#${reloads})`, 'bad');
         cap.innerHTML = '…';
         await reload(`✗ The page reloaded and the typed email and password are gone. A <code>&lt;button&gt;</code> inside a form is <code>type="submit"</code> unless you say otherwise. Tick the checkbox to fix it.`);
       } else {
         say('Sign up → the form is sent ✓ (that is its job)', 'ok');
-        await reload('✓ “Sign up” is the real submit button. Press <strong>Fill in again</strong> or type something, then try 👁 Show.');
+        await reload('✓ “Sign up” is the real submit button. Press <strong>Fill in again</strong> or type something, then try <fa-icon name="eye"></fa-icon> Show.');
       }
     });
     form.addEventListener('reset', () => {
@@ -621,7 +621,7 @@
     typeBox.addEventListener('change', render);
     render();
     fill();
-    cap.innerHTML = 'Press <strong>👁 Show</strong> to see the password.';
+    cap.innerHTML = 'Press <strong><fa-icon name="eye"></fa-icon> Show</strong> to see the password.';
   }
 
   /* ------------------------------------------------------------------ */
@@ -708,7 +708,7 @@
     });
     // Keyboard users can also use the real Tab key: focusin keeps the table in step
     drawTable(null);
-    cap.innerHTML = 'Try ⇥ Tab and 📤 Submit, or click into the fields and type.';
+    cap.innerHTML = 'Try ⇥ Tab and <fa-icon name="mail"></fa-icon> Submit, or click into the fields and type.';
   }
 
   /* ------------------------------------------------------------------ */

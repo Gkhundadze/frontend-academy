@@ -33,7 +33,7 @@
     <main class="main-content">
       <div class="content-wrapper">
 
-        <h1>🔤 Typography &amp; Web Fonts</h1>
+        <h1><fa-icon name="tag" badge></fa-icon> Typography &amp; Web Fonts</h1>
 
         <p>
           Most of the web is text. Good typography (the right font, size, spacing and line length) makes a page
@@ -42,7 +42,7 @@
         </p>
 
         <div class="info-box note">
-          <div class="info-box-title">📌 Before you start</div>
+          <div class="info-box-title"><fa-icon name="pin"></fa-icon> Before you start</div>
           <p>Sizes in this lesson use <code>rem</code>, <code>em</code> and <code>ch</code>: see
           <a href="css-units.html">CSS Units</a> if they're new to you.</p>
         </div>
@@ -78,7 +78,7 @@ code {
         </table>
 
         <div class="info-box tip">
-          <div class="info-box-title">💡 The system font stack: zero download</div>
+          <div class="info-box-title"><fa-icon name="tip"></fa-icon> The system font stack: zero download</div>
           <p><code>font-family: system-ui, sans-serif;</code> uses the font of the user's device (Segoe UI on Windows,
           San Francisco on Apple devices, Roboto on Android). It looks native, supports many languages, and costs
           nothing to load. A great default for apps and dashboards.</p>
@@ -101,7 +101,7 @@ code {
         </div>
 
         <div class="info-box warning">
-          <div class="info-box-title">⚠️ Form controls don't inherit fonts</div>
+          <div class="info-box-title"><fa-icon name="warn"></fa-icon> Form controls don't inherit fonts</div>
           <p>Buttons, inputs and textareas use the browser's own font unless you say otherwise. Add this to every project:</p>
           <pre><code class="language-css">button, input, select, textarea {
   font: inherit;
@@ -182,14 +182,14 @@ body {
         </table>
 
         <div class="info-box tip">
-          <div class="info-box-title">💡 Variable fonts</div>
+          <div class="info-box-title"><fa-icon name="tip"></fa-icon> Variable fonts</div>
           <p>A <strong>variable font</strong> contains every weight in a single file. Declare it once with a range,
           <code>font-weight: 100 900;</code>, and use any value in between (<code>font-weight: 550</code>).
           Fewer files, smoother design. Many Google Fonts are variable.</p>
         </div>
 
         <div class="info-box warning">
-          <div class="info-box-title">⚠️ Fonts cost performance</div>
+          <div class="info-box-title"><fa-icon name="warn"></fa-icon> Fonts cost performance</div>
           <p>Every weight and style is a separate download. Two families with two weights each is plenty.
           Check the font supports the languages you need: many fonts have no Georgian (ქართული) glyphs, and the
           browser silently falls back to another font for those letters. More in
@@ -298,7 +298,7 @@ a {
         </div>
 
         <div class="info-box note">
-          <div class="info-box-title">📝 Truncating text</div>
+          <div class="info-box-title"><fa-icon name="note"></fa-icon> Truncating text</div>
           <p>One line with "…": <code>white-space: nowrap; overflow: hidden; text-overflow: ellipsis;</code>
           (see <a href="box-model.html#overflow">Overflow</a>). Several lines: <code>line-clamp: 3</code>
           (in most browsers still written as <code>-webkit-line-clamp: 3</code> together with <code>display: -webkit-box</code>
@@ -318,7 +318,7 @@ a {
         <h2>Summary</h2>
 
         <div class="info-box note">
-          <div class="info-box-title">📚 What you learned</div>
+          <div class="info-box-title"><fa-icon name="book"></fa-icon> What you learned</div>
           <ul>
             <li>A font stack lists fonts in order and always ends with a generic family</li>
             <li><code>system-ui</code> gives a native look with zero download</li>
@@ -345,6 +345,7 @@ a {
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js"></script>
 
   <script src="assets/sidebar.js"></script>
+  <script src="assets/icons.js"></script>
   <script src="assets/script.js"></script>
 </body>
 </html>

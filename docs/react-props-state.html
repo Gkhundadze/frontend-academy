@@ -33,7 +33,7 @@
     <main class="main-content">
       <div class="content-wrapper">
 
-        <h1>📦 Props &amp; State</h1>
+        <h1><fa-icon name="box" badge></fa-icon> Props &amp; State</h1>
 
         <p>
           Components need data. React gives them two kinds:
@@ -136,7 +136,7 @@ function App() {
         </div>
 
         <div class="info-box warning">
-          <div class="info-box-title">⚠️ <code>price="59.9"</code> vs <code>price={59.9}</code></div>
+          <div class="info-box-title"><fa-icon name="warn"></fa-icon> <code>price="59.9"</code> vs <code>price={59.9}</code></div>
           <p>
             With quotes, the prop is the <em>string</em> <code>"59.9"</code>, and
             <code>price.toFixed()</code> would crash because strings don't have that method. Use
@@ -213,7 +213,7 @@ function App() {
         </p>
 
         <div class="code-example">
-          <div class="example-label">❌ Don&#x27;t do this</div>
+          <div class="example-label"><fa-icon name="cross"></fa-icon> Don&#x27;t do this</div>
           <pre><code class="language-jsx">function Price({ amount }) {
   amount = amount * 1.18; // ❌ changing a prop
   return &lt;p&gt;{amount}&lt;/p&gt;;
@@ -221,7 +221,7 @@ function App() {
         </div>
 
         <div class="code-example">
-          <div class="example-label">✅ Compute a new value instead</div>
+          <div class="example-label"><fa-icon name="check"></fa-icon> Compute a new value instead</div>
           <pre><code class="language-jsx">function Price({ amount }) {
   const withTax = amount * 1.18; // ✅ a new variable
   return &lt;p&gt;{withTax.toFixed(2)}&lt;/p&gt;;
@@ -239,7 +239,7 @@ function App() {
         <p>Let's try to build a counter with a regular variable. Run it and click the button:</p>
 
         <div class="code-example">
-          <div class="example-label">❌ A broken counter</div>
+          <div class="example-label"><fa-icon name="cross"></fa-icon> A broken counter</div>
           <pre><code class="language-jsx">function App() {
   let count = 0;
 
@@ -270,7 +270,7 @@ function App() {
         <h3><code>useState</code></h3>
 
         <div class="code-example">
-          <div class="example-label">✅ A working counter</div>
+          <div class="example-label"><fa-icon name="check"></fa-icon> A working counter</div>
           <pre><code class="language-jsx">import { useState } from 'react';
 
 function App() {
@@ -311,7 +311,7 @@ function App() {
         </ol>
 
         <div class="info-box important">
-          <div class="info-box-title">❗ Never change state directly</div>
+          <div class="info-box-title"><fa-icon name="warn"></fa-icon> Never change state directly</div>
           <p>
             <code>count = 5</code> or <code>count++</code> won't work: React doesn't notice. Always
             use the setter: <code>setCount(5)</code>.
@@ -482,7 +482,7 @@ function App() {
           </thead>
           <tbody>
             <tr><td>Where it comes from</td><td>The parent component</td><td>The component itself</td></tr>
-            <tr><td>Can the component change it?</td><td>❌ No, read-only</td><td>✅ Yes, with the setter</td></tr>
+            <tr><td>Can the component change it?</td><td><fa-icon name="cross"></fa-icon> No, read-only</td><td><fa-icon name="check"></fa-icon> Yes, with the setter</td></tr>
             <tr><td>Analogy</td><td>Function arguments</td><td>The component's memory</td></tr>
             <tr><td>Example</td><td>A product's name and price</td><td>Is the "details" panel open?</td></tr>
           </tbody>
@@ -535,7 +535,7 @@ function App() {
         </div>
 
         <div class="info-box tip">
-          <div class="info-box-title">💡 Data flows down, events flow up</div>
+          <div class="info-box-title"><fa-icon name="tip"></fa-icon> Data flows down, events flow up</div>
           <p>
             This is the heart of React: data travels <strong>down</strong> the tree as props;
             children report events <strong>up</strong> by calling functions the parent gave them.
@@ -544,7 +544,7 @@ function App() {
           </p>
         </div>
 
-        <h2>🏋️ Exercise: a star rating</h2>
+        <h2><fa-icon name="brain"></fa-icon> Exercise: a star rating</h2>
         <div class="info-box tip">
           <div class="info-box-title">Your task</div>
           <ol>
@@ -650,6 +650,7 @@ function App() {
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-jsx.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
+  <script src="assets/icons.js"></script>
   <script src="assets/script.js"></script>
 </body>
 </html>

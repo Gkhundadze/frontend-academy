@@ -32,7 +32,7 @@
     <main class="main-content">
       <div class="content-wrapper">
 
-        <h1>🎛️ Interactive Elements</h1>
+        <h1><fa-icon name="gear" badge></fa-icon> Interactive Elements</h1>
 
         <p>
           Accordions, modal windows, pop-up menus and tooltips used to need JavaScript libraries. Today HTML has elements
@@ -41,7 +41,7 @@
         </p>
 
         <div class="info-box tip">
-          <div class="info-box-title">💡 Why built-in beats home-made</div>
+          <div class="info-box-title"><fa-icon name="tip"></fa-icon> Why built-in beats home-made</div>
           <p>A home-made modal has to trap focus, close on <kbd>Esc</kbd>, return focus to the button, hide the page behind
           it from screen readers and stack above everything else. <code>&lt;dialog&gt;</code> does all of this in one line.
           Less code also means fewer bugs.</p>
@@ -75,7 +75,7 @@
 &lt;/details&gt;</code></pre>
         </div>
 
-        <h3 id="exclusive-accordion">🆕 Exclusive accordion: only one open at a time</h3>
+        <h3 id="exclusive-accordion"><fa-icon name="sparkle"></fa-icon> Exclusive accordion: only one open at a time</h3>
 
         <p>
           <strong>Classic way:</strong> JavaScript listens for <code>toggle</code> and closes the other panels.
@@ -104,7 +104,7 @@
         </div>
 
         <div class="info-box note">
-          <div class="info-box-title">🧭 Browser support</div>
+          <div class="info-box-title"><fa-icon name="compass"></fa-icon> Browser support</div>
           <ul>
             <li><code>&lt;details&gt;</code>/<code>&lt;summary&gt;</code>: every browser.</li>
             <li><code>name</code> (exclusive accordion): all modern browsers (Chrome/Edge 120+, Safari 17.2+, Firefox 130+).</li>
@@ -172,7 +172,7 @@
           <li><code>show()</code> (without "Modal") opens a non-blocking dialog instead.</li>
         </ul>
 
-        <h3 id="closedby">🆕 Close on backdrop click: <code>closedby</code></h3>
+        <h3 id="closedby"><fa-icon name="sparkle"></fa-icon> Close on backdrop click: <code>closedby</code></h3>
 
         <p>
           <strong>Classic way:</strong> a click listener that checks whether the click landed outside the dialog's box.
@@ -196,7 +196,7 @@
         </div>
 
         <div class="info-box note">
-          <div class="info-box-title">🧭 Browser support</div>
+          <div class="info-box-title"><fa-icon name="compass"></fa-icon> Browser support</div>
           <ul>
             <li><code>&lt;dialog&gt;</code>, <code>showModal()</code>, <code>::backdrop</code>: all modern browsers (since 2022).</li>
             <li><code>closedby</code>: Chrome/Edge 134+ and Firefox 141+; not yet in Safari, where only <kbd>Esc</kbd> closes it. Keep a visible close button.</li>
@@ -205,7 +205,7 @@
         </div>
 
         <!-- ========================= INVOKERS ========================= -->
-        <h2 id="invokers">🆕 Buttons Without JavaScript: <code>command</code> and <code>commandfor</code></h2>
+        <h2 id="invokers"><fa-icon name="sparkle"></fa-icon> Buttons Without JavaScript: <code>command</code> and <code>commandfor</code></h2>
 
         <p>
           <strong>Classic way:</strong> every "open dialog" button needs a <code>click</code> listener (like the example above).
@@ -243,7 +243,7 @@
         </table>
 
         <div class="info-box note">
-          <div class="info-box-title">🧭 Browser support</div>
+          <div class="info-box-title"><fa-icon name="compass"></fa-icon> Browser support</div>
           <ul>
             <li>Invoker commands: Chrome/Edge 135+, Firefox 144+, Safari 26.2+.</li>
             <li>In older browsers the button does nothing. For important actions, add the classic <code>click</code> listener as a fallback.</li>
@@ -320,7 +320,7 @@
         </div>
 
         <div class="info-box note">
-          <div class="info-box-title">🧭 Browser support</div>
+          <div class="info-box-title"><fa-icon name="compass"></fa-icon> Browser support</div>
           <ul>
             <li><code>inert</code>: all modern browsers (Chrome/Edge 102+, Firefox 112+, Safari 15.5+).</li>
             <li>Current status: <a href="https://caniuse.com/mdn-api_htmlelement_inert" target="_blank" rel="noopener">caniuse.com</a></li>
@@ -328,7 +328,7 @@
         </div>
 
         <!-- ========================= UNTIL-FOUND ========================= -->
-        <h2 id="until-found">🆕 Hidden but Searchable: <code>hidden="until-found"</code></h2>
+        <h2 id="until-found"><fa-icon name="sparkle"></fa-icon> Hidden but Searchable: <code>hidden="until-found"</code></h2>
 
         <p>
           Content hidden with <code>display: none</code> or the plain <code>hidden</code> attribute can't be found with the
@@ -356,7 +356,7 @@
         </div>
 
         <div class="info-box note">
-          <div class="info-box-title">🧭 Browser support</div>
+          <div class="info-box-title"><fa-icon name="compass"></fa-icon> Browser support</div>
           <ul>
             <li><code>hidden="until-found"</code>: Chrome/Edge 102+ and Firefox 139+. Safari treats it like plain <code>hidden</code>: the content stays hidden and can't be searched.</li>
             <li>Content inside <code>&lt;details&gt;</code> is searchable this way in the same browsers.</li>
@@ -399,7 +399,7 @@
 
         <h2>Practice Exercise</h2>
         <div class="info-box note">
-          <div class="info-box-title">🎯 A product page</div>
+          <div class="info-box-title"><fa-icon name="target"></fa-icon> A product page</div>
           <ol>
             <li>An exclusive accordion with "Description", "Sizes" and "Delivery".</li>
             <li>A "Size guide" button that opens a modal <code>&lt;dialog&gt;</code> with a <a href="html-tables.html">table</a>, using <code>commandfor</code>.</li>
@@ -432,6 +432,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-css.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
+  <script src="assets/icons.js"></script>
   <script src="assets/script.js"></script>
 </body>
 </html>

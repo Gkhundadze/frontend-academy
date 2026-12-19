@@ -33,7 +33,7 @@
     <main class="main-content">
       <div class="content-wrapper">
 
-        <h1>📝 Forms in React</h1>
+        <h1><fa-icon name="note" badge></fa-icon> Forms in React</h1>
 
         <p>
           Forms are how users talk to your app: logging in, searching, writing a comment,
@@ -42,7 +42,7 @@
         </p>
 
         <div class="info-box note">
-          <div class="info-box-title">📌 Before you start</div>
+          <div class="info-box-title"><fa-icon name="pin"></fa-icon> Before you start</div>
           <p>
             You'll use <a href="react-props-state.html"><code>useState</code></a> and
             <a href="react-events.html"><code>onChange</code> / <code>onSubmit</code></a> a lot
@@ -121,7 +121,7 @@ function App() {
         <p>Try typing lowercase letters or symbols. The input simply refuses them.</p>
 
         <div class="info-box warning">
-          <div class="info-box-title">⚠️ <code>value</code> without <code>onChange</code> = a frozen input</div>
+          <div class="info-box-title"><fa-icon name="warn"></fa-icon> <code>value</code> without <code>onChange</code> = a frozen input</div>
           <p>
             If you set <code>value={name}</code> but forget <code>onChange</code>, the input
             always shows the state, which never changes, so you can't type. React also warns
@@ -417,7 +417,7 @@ function App() {
         </div>
 
         <div class="info-box tip">
-          <div class="info-box-title">💡 Client-side validation is for user experience</div>
+          <div class="info-box-title"><fa-icon name="tip"></fa-icon> Client-side validation is for user experience</div>
           <p>
             Validation in the browser helps users fix mistakes quickly, but anyone can bypass it.
             A real server must <strong>always</strong> validate the data again.
@@ -499,7 +499,7 @@ function App() {
           </tbody>
         </table>
 
-        <h2>🏋️ Exercise: a sign-up form</h2>
+        <h2><fa-icon name="brain"></fa-icon> Exercise: a sign-up form</h2>
         <div class="info-box tip">
           <div class="info-box-title">Your task</div>
           <p>Build a sign-up form with:</p>
@@ -509,7 +509,7 @@ function App() {
             <li>A checkbox "I accept the rules".</li>
             <li>Errors: username at least 3 characters, valid email, passwords must match.</li>
             <li>The submit button is disabled until the checkbox is ticked.</li>
-            <li>After a successful submit, show "Welcome, {username}! 🎉" instead of the form.</li>
+            <li>After a successful submit, show "Welcome, {username}! <fa-icon name="sparkle"></fa-icon>" instead of the form.</li>
           </ol>
           <p>Tip: start from the login form above and add fields one at a time.</p>
         </div>
@@ -656,6 +656,7 @@ function App() {
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-jsx.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
+  <script src="assets/icons.js"></script>
   <script src="assets/script.js"></script>
 </body>
 </html>

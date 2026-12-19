@@ -32,14 +32,14 @@
     <main class="main-content">
       <div class="content-wrapper">
 
-        <h1>🏗️ JavaScript Classes (OOP)</h1>
+        <h1><fa-icon name="layers" badge></fa-icon> JavaScript Classes (OOP)</h1>
 
         <p>
           Introduced in ECMAScript 2015 (ES6), JavaScript classes are primarily syntactical sugar over JavaScript's existing prototype-based inheritance. The class syntax does <strong>not</strong> introduce a new object-oriented inheritance model to JavaScript. However, it provides a much cleaner, clearer, and more familiar syntax to create objects and deal with inheritance.
         </p>
 
         <div class="info-box tip">
-          <div class="info-box-title">📖 The Story: Why do we need Classes?</div>
+          <div class="info-box-title"><fa-icon name="book"></fa-icon> The Story: Why do we need Classes?</div>
           <p>Imagine you're building a video game. You need to create 100 enemies. If you just use normal objects <code>{ name: "Goblin", hp: 50, attack: function() {...} }</code>, you would have to write out that object 100 times, and every enemy would have its own copy of the <code>attack</code> function, wasting a massive amount of memory.</p>
           <p><strong>Classes solve this problem.</strong> Think of a class as a <strong>blueprint</strong> or a cookie cutter. You define the blueprint once (the Class), and then use it to stamp out as many cookies (Instances) as you want. All instances share the same methods, saving memory, but they each have their own unique state (like current HP or position).</p>
         </div>
@@ -80,7 +80,7 @@ console.log(user2.loggedIn); // false</code></pre>
         </div>
 
         <div class="info-box note">
-          <div class="info-box-title">📝 Note on Hoisting</div>
+          <div class="info-box-title"><fa-icon name="note"></fa-icon> Note on Hoisting</div>
           <p>Unlike function declarations, class declarations are <strong>not hoisted</strong>. You must define a class before you can instantiate it with the <code>new</code> keyword, otherwise you will get a ReferenceError.</p>
         </div>
 
@@ -304,6 +304,7 @@ console.log(`Total ever shown: ${NotificationManager.totalShown}`);</code></pre>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js"></script>
 
   <script src="assets/sidebar.js"></script>
+  <script src="assets/icons.js"></script>
   <script src="assets/script.js"></script>
 </body>
 </html>

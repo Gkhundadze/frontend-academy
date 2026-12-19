@@ -550,7 +550,7 @@
     <main class="main-content">
       <div class="content-wrapper">
 
-        <h1>🎯 Pseudo-Classes &amp; Pseudo-Elements</h1>
+        <h1><fa-icon name="target" badge></fa-icon> Pseudo-Classes &amp; Pseudo-Elements</h1>
 
         <p>
           Pseudo-classes let you style elements based on their <strong>state</strong>,
@@ -599,7 +599,7 @@ button:disabled { opacity: 0.5; }</code></pre>
         </div>
 
         <div class="info-box note">
-          <div class="info-box-title">📝 Both syntaxes work — mostly</div>
+          <div class="info-box-title"><fa-icon name="note"></fa-icon> Both syntaxes work — mostly</div>
           <p>
             Older CSS allowed a single colon for pseudo-elements too (<code>:before</code>, <code>:after</code>).
             Browsers still accept it, but always use <code>::</code> for pseudo-elements in new code
@@ -660,7 +660,7 @@ nav a:hover {
           </div>
 
           <div class="info-box tip">
-            <div class="info-box-title">✅ Real project use</div>
+            <div class="info-box-title"><fa-icon name="check"></fa-icon> Real project use</div>
             <p>
               Always pair <code>:hover</code> with <code>transition</code> so state changes
               animate smoothly. A 150–200 ms ease is the sweet spot — fast enough to feel
@@ -695,7 +695,7 @@ nav a:hover {
           </div>
 
           <div class="info-box note">
-            <div class="info-box-title">📝 :active vs :hover order</div>
+            <div class="info-box-title"><fa-icon name="note"></fa-icon> :active vs :hover order</div>
             <p>
               When writing both, put <code>:hover</code> before <code>:active</code>.
               Both selectors have the same specificity, so the one written <em>last</em> wins.
@@ -729,7 +729,7 @@ nav a:hover {
           </div>
 
           <div class="info-box warning">
-            <div class="info-box-title">⚠️ Never remove focus without a replacement</div>
+            <div class="info-box-title"><fa-icon name="warn"></fa-icon> Never remove focus without a replacement</div>
             <p>
               <code>outline: none</code> without a replacement focus style breaks keyboard
               navigation for users who can't use a mouse. Always provide a visible focus
@@ -773,7 +773,7 @@ nav a:hover {
           </div>
 
           <div class="info-box tip">
-            <div class="info-box-title">✅ :focus-visible is the modern standard</div>
+            <div class="info-box-title"><fa-icon name="check"></fa-icon> :focus-visible is the modern standard</div>
             <p>
               Use <code>:focus-visible</code> for interactive controls (buttons, links, custom inputs).
               Use plain <code>:focus</code> for actual text inputs — those should always show
@@ -948,7 +948,7 @@ input:invalid:not(:placeholder-shown) {
           </div>
 
           <div class="info-box tip">
-            <div class="info-box-title">✅ The :not(:placeholder-shown) trick</div>
+            <div class="info-box-title"><fa-icon name="check"></fa-icon> The :not(:placeholder-shown) trick</div>
             <p>
               Without <code>:not(:placeholder-shown)</code>, empty required inputs show
               as invalid on page load before the user touches them — terrible UX.
@@ -1081,7 +1081,7 @@ article img:nth-of-type(2) { float: right; }
           </div>
 
           <div class="info-box note">
-            <div class="info-box-title">📝 :nth-child vs :nth-of-type</div>
+            <div class="info-box-title"><fa-icon name="note"></fa-icon> :nth-child vs :nth-of-type</div>
             <p>
               <code>:nth-child(2)</code> — "the element that is the 2nd child of its parent"<br>
               <code>:nth-of-type(2)</code> — "the 2nd element of this tag type inside its parent"<br><br>
@@ -1188,7 +1188,7 @@ a:active  { color: #e06c75; }             /* during click */</code></pre>
         </div>
 
         <div class="info-box tip">
-          <div class="info-box-title">✅ :visited privacy limits</div>
+          <div class="info-box-title"><fa-icon name="check"></fa-icon> :visited privacy limits</div>
           <p>
             For security reasons, browsers limit which CSS properties can be set
             in <code>:visited</code> — only color, background-color, border-color,
@@ -1273,7 +1273,7 @@ main h1,   main h2,   main h3 {
           </div>
 
           <div class="info-box note">
-            <div class="info-box-title">📝 :is() vs :where()</div>
+            <div class="info-box-title"><fa-icon name="note"></fa-icon> :is() vs :where()</div>
             <p>
               Use <code>:is()</code> when you want the selector to have normal specificity.
               Use <code>:where()</code> for resets and default styles where you need
@@ -1316,7 +1316,7 @@ h2:has(+ p) {
           </div>
 
           <div class="info-box tip">
-            <div class="info-box-title">✅ When to reach for :has()</div>
+            <div class="info-box-title"><fa-icon name="check"></fa-icon> When to reach for :has()</div>
             <ul>
               <li>Styling a container based on its children's state</li>
               <li>Disabling UI based on form validity</li>
@@ -1399,7 +1399,7 @@ h2:has(+ p) {
         </table>
 
         <div class="info-box warning">
-          <div class="info-box-title">⚠️ Decoration only</div>
+          <div class="info-box-title"><fa-icon name="warn"></fa-icon> Decoration only</div>
           <p>Text in <code>content</code> can't be selected or copied and may be skipped by assistive technology.
           Never put important information there: use it for icons, quotes, counters and shapes.
           <code>::before</code>/<code>::after</code> also don't work on elements that can't have children, such as
@@ -1491,7 +1491,7 @@ h2:has(+ p) {
         <h2>Summary</h2>
 
         <div class="info-box note">
-          <div class="info-box-title">📚 What you learned</div>
+          <div class="info-box-title"><fa-icon name="book"></fa-icon> What you learned</div>
           <ul>
             <li><strong>Pseudo-class</strong> — single colon, targets element <em>state</em>; <strong>pseudo-element</strong> — double colon, creates virtual content</li>
             <li><strong>:hover / :active</strong> — cursor interaction; always add <code>transition</code> for smooth animations</li>
@@ -1524,6 +1524,7 @@ h2:has(+ p) {
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js"></script>
 
   <script src="assets/sidebar.js"></script>
+  <script src="assets/icons.js"></script>
   <script src="assets/script.js"></script>
 </body>
 </html>

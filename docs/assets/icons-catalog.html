@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Frontend Academy — Soft Flat Color Icon Catalog</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      display: block;
+      margin: 0;
+      padding: 0;
+      background: var(--bg-body);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+    }
+
+    .cat-wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 4rem;
+    }
+
+    .cat-hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border-color);
+      margin-bottom: 1.75rem;
+    }
+
+    .cat-title-block h1 {
+      margin: 0 0 0.4rem;
+      font-size: clamp(1.5rem, 3vw, 2.1rem);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .cat-title-block p {
+      margin: 0;
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+    }
+
+    .cat-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .cat-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.55rem 0.95rem;
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-weight: 600;
+      font-size: 0.88rem;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .cat-btn:hover {
+      border-color: var(--primary-color);
+      background: var(--bg-hover);
+      transform: translateY(-1px);
+    }
+
+    .cat-btn[aria-pressed="true"] {
+      background: var(--primary-color);
+      border-color: var(--primary-color);
+      color: #ffffff;
+    }
+
+    .cat-controls {
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      gap: 0.85rem;
+      align-items: center;
+      padding: 1rem 1.15rem;
+      border-radius: 14px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-surface);
+      margin-bottom: 1.5rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    @media (max-width: 720px) {
+      .cat-controls {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .cat-search-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .cat-search-box fa-icon {
+      position: absolute;
+      left: 0.8rem;
+      pointer-events: none;
+      font-size: 1rem;
+    }
+
+    .cat-search {
+      width: 100%;
+      padding: 0.6rem 0.85rem 0.6rem 2.35rem;
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-body);
+      color: var(--text-primary);
+      font-size: 0.92rem;
+      font-family: inherit;
+    }
+
+    .cat-search:focus {
+      outline: 2px solid var(--primary-color);
+      outline-offset: 1px;
+    }
+
+    .cat-size-ctrl {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .cat-size-ctrl input[type="range"] {
+      width: 110px;
+      accent-color: var(--primary-color);
+    }
+
+    .cat-usage {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 0.85rem;
+      margin-bottom: 2rem;
+    }
+
+    .cat-usage-card {
+      padding: 0.9rem 1.05rem;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-surface);
+    }
+
+    .cat-usage-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-secondary);
+      margin-bottom: 0.45rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .cat-usage-card code {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      padding: 0.55rem 0.75rem;
+      border-radius: 8px;
+      background: var(--code-bg, #0F172A);
+      color: var(--code-text, #E2E8F0);
+      border: 1px solid var(--code-border, #1E293B);
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+
+    .cat-section {
+      margin-bottom: 2.25rem;
+    }
+
+    .cat-section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 0.9rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .cat-section-head h2 {
+      margin: 0;
+      padding: 0;
+      border-top: none;
+      font-size: 1.08rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .cat-count {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(128px, 1fr));
+      gap: 0.75rem;
+    }
+
+    .cat-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      padding: 1rem 0.65rem 0.8rem;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+      font-family: inherit;
+    }
+
+    .cat-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary-color);
+      box-shadow: var(--shadow-md);
+    }
+
+    .cat-card:active {
+      transform: translateY(0);
+    }
+
+    .cat-card.is-copied {
+      border-color: #10B981;
+      box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.25);
+    }
+
+    .cat-glyph {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      font-size: var(--icon-preview-size, 28px);
+    }
+
+    .cat-glyph fa-icon[badge] {
+      margin-right: 0;
+    }
+
+    .cat-name {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      word-break: break-all;
+    }
+
+    .cat-card:hover .cat-name {
+      color: var(--primary-color);
+    }
+
+    .cat-empty {
+      text-align: center;
+      padding: 2.5rem 1rem;
+      color: var(--text-secondary);
+      border: 1px dashed var(--border-color);
+      border-radius: 14px;
+      display: none;
+    }
+
+    .cat-toast {
+      position: fixed;
+      right: 1.25rem;
+      bottom: 1.25rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.7rem 1rem;
+      border-radius: 12px;
+      background: #0F172A;
+      color: #F8FAFC;
+      font-size: 0.86rem;
+      font-weight: 500;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.28);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+      z-index: 999;
+    }
+
+    .cat-toast.is-show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="cat-wrap">
+    <header class="cat-hero">
+      <div class="cat-title-block">
+        <h1><fa-icon name="palette" badge></fa-icon> Soft Flat Color Icon Library</h1>
+        <p id="cat-subtitle">Frontend Academy-ის საკუთარი SVG ბიბლიოთეკა — დააკლიკე ნებისმიერ აიქონს კოდის დასაკოპირებლად.</p>
+      </div>
+      <div class="cat-actions">
+        <a class="cat-btn" href="../../index.html"><fa-icon name="home"></fa-icon> მთავარი გვერდი</a>
+        <button type="button" class="cat-btn" id="btn-badge" aria-pressed="false">
+          <fa-icon name="sparkle"></fa-icon> H1 Badge რეჟიმი
+        </button>
+        <button type="button" class="cat-btn" id="btn-theme" aria-label="თემის შეცვლა">
+          <fa-icon name="moon"></fa-icon> Dark Mode
+        </button>
+      </div>
+    </header>
+
+    <section class="cat-controls" aria-label="ფილტრი და ზომა">
+      <div class="cat-search-box">
+        <fa-icon name="search"></fa-icon>
+        <input type="search" id="cat-search" class="cat-search" placeholder="მოძებნე სახელით (მაგ: bolt, check, play, rocket)..." autocomplete="off">
+      </div>
+      <label class="cat-size-ctrl">
+        <span>ზომა: <strong id="size-val">28px</strong></span>
+        <input type="range" id="cat-size" min="16" max="48" step="2" value="28">
+      </label>
+      <span class="cat-count" id="cat-visible-count">77 აიქონი</span>
+    </section>
+
+    <section class="cat-usage" aria-label="გამოყენების მაგალითები">
+      <div class="cat-usage-card">
+        <div class="cat-usage-label"><fa-icon name="file"></fa-icon> Inline HTML</div>
+        <code>&lt;fa-icon name="tip"&gt;&lt;/fa-icon&gt;</code>
+      </div>
+      <div class="cat-usage-card">
+        <div class="cat-usage-label"><fa-icon name="sparkle"></fa-icon> Lesson H1 Badge</div>
+        <code>&lt;fa-icon name="bolt" badge&gt;&lt;/fa-icon&gt;</code>
+      </div>
+      <div class="cat-usage-card">
+        <div class="cat-usage-label"><fa-icon name="wrench"></fa-icon> JavaScript Helper</div>
+        <code>FaIcons.html('play')</code>
+      </div>
+    </section>
+
+    <main id="cat-sections"></main>
+    <div id="cat-empty" class="cat-empty">
+      <fa-icon name="search"></fa-icon> ამ სახელით აიქონი ვერ მოიძებნა.
+    </div>
+  </div>
+
+  <div class="cat-toast" id="cat-toast" role="status" aria-live="polite"></div>
+
+  <script src="icons.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      const GROUPS = [
+        {
+          id: 'status',
+          title: 'სტატუსი, შეტყობინებები და უკუკავშირი',
+          icon: 'check',
+          items: [
+            'check', 'cross', 'tip', 'warn', 'stop', 'note', 'info', 'question',
+            'pin', 'compass', 'sparkle', 'star', 'flame', 'shield', 'lock', 'key',
+            'trophy', 'crown',
+          ],
+        },
+        {
+          id: 'controls',
+          title: 'კონტროლები, პლეერი და ედიტორი',
+          icon: 'sliders',
+          items: [
+            'play', 'pause', 'reset', 'copy', 'trash', 'sun', 'moon', 'turtle',
+            'rabbit', 'eye', 'eyeOff', 'clock', 'gear', 'wrench', 'sliders',
+          ],
+        },
+        {
+          id: 'devices',
+          title: 'ვები, მოწყობილობები და ფაილები',
+          icon: 'globe',
+          items: [
+            'globe', 'monitor', 'laptop', 'keyboard', 'phone', 'file', 'folder',
+            'link', 'mail', 'chat', 'image', 'video', 'speaker', 'mute', 'home',
+            'save', 'tag', 'cart',
+          ],
+        },
+        {
+          id: 'topics',
+          title: 'თემები, კონცეფციები და UI ელემენტები',
+          icon: 'palette',
+          items: [
+            'palette', 'bolt', 'rocket', 'atom', 'box', 'layers', 'target', 'search',
+            'book', 'puzzle', 'shuffle', 'chart', 'tree', 'brain', 'flask', 'users',
+            'a11y', 'heart', 'thumbsup', 'thumbsdown', 'hand', 'coffee', 'ghost',
+            'dotRed', 'dotYellow', 'dotGreen',
+          ],
+        },
+      ];
+
+      // Include any future symbols from icons.js automatically
+      const known = new Set(GROUPS.flatMap((g) => g.items));
+      const extras = (window.FaIcons ? window.FaIcons.names : []).filter((n) => !known.has(n));
+      if (extras.length) {
+        GROUPS.push({ id: 'other', title: 'სხვა აიქონები', icon: 'sparkle', items: extras });
+      }
+
+      const sectionsEl = document.getElementById('cat-sections');
+      const emptyEl = document.getElementById('cat-empty');
+      const searchEl = document.getElementById('cat-search');
+      const sizeEl = document.getElementById('cat-size');
+      const sizeVal = document.getElementById('size-val');
+      const countEl = document.getElementById('cat-visible-count');
+      const subtitleEl = document.getElementById('cat-subtitle');
+      const btnBadge = document.getElementById('btn-badge');
+      const btnTheme = document.getElementById('btn-theme');
+      const toastEl = document.getElementById('cat-toast');
+
+      const totalCount = window.FaIcons ? window.FaIcons.names.length : 0;
+      subtitleEl.textContent = `Frontend Academy-ის საკუთარი SVG ბიბლიოთეკა (${totalCount} Soft Flat Color აიქონი) — დააკლიკე ნებისმიერ ბარათს HTML კოდის დასაკოპირებლად.`;
+
+      let badgeMode = false;
+      let toastTimer;
+
+      function showToast(html) {
+        clearTimeout(toastTimer);
+        toastEl.innerHTML = html;
+        toastEl.classList.add('is-show');
+        toastTimer = setTimeout(() => toastEl.classList.remove('is-show'), 2200);
+      }
+
+      async function copySnippet(name, card) {
+        const snippet = badgeMode
+          ? `<fa-icon name="${name}" badge></fa-icon>`
+          : `<fa-icon name="${name}"></fa-icon>`;
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(snippet);
+          } else {
+            const ta = document.createElement('textarea');
+            ta.value = snippet;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            ta.remove();
+          }
+          card.classList.add('is-copied');
+          setTimeout(() => card.classList.remove('is-copied'), 900);
+          showToast(`<fa-icon name="check"></fa-icon> დაკოპირდა: <code>${snippet.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</code>`);
+        } catch (err) {
+          showToast(`<fa-icon name="warn"></fa-icon> კოპირება ვერ მოხერხდა`);
+        }
+      }
+
+      function render() {
+        const q = searchEl.value.trim().toLowerCase();
+        sectionsEl.innerHTML = '';
+        let visible = 0;
+
+        GROUPS.forEach((group) => {
+          const matches = group.items.filter(
+            (name) =>
+              window.FaIcons &&
+              window.FaIcons.symbols[name] &&
+              (!q || name.toLowerCase().includes(q) || group.title.toLowerCase().includes(q))
+          );
+          if (!matches.length) return;
+          visible += matches.length;
+
+          const sec = document.createElement('section');
+          sec.className = 'cat-section';
+          sec.innerHTML =
+            `<div class="cat-section-head">` +
+            `<h2><fa-icon name="${group.icon}"></fa-icon> ${group.title}</h2>` +
+            `<span class="cat-count">${matches.length}</span>` +
+            `</div>` +
+            `<div class="cat-grid"></div>`;
+
+          const grid = sec.querySelector('.cat-grid');
+          matches.forEach((name) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'cat-card';
+            btn.title = `დააკოპირე <fa-icon name="${name}"${badgeMode ? ' badge' : ''}></fa-icon>`;
+            btn.innerHTML =
+              `<span class="cat-glyph"><fa-icon name="${name}"${badgeMode ? ' badge' : ''}></fa-icon></span>` +
+              `<span class="cat-name">${name}</span>`;
+            btn.addEventListener('click', () => copySnippet(name, btn));
+            grid.appendChild(btn);
+          });
+
+          sectionsEl.appendChild(sec);
+        });
+
+        countEl.textContent = q ? `${visible} / ${totalCount} აიქონი` : `${totalCount} აიქონი`;
+        emptyEl.style.display = visible === 0 ? 'block' : 'none';
+      }
+
+      function syncThemeBtn() {
+        const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+        btnTheme.innerHTML = dark
+          ? '<fa-icon name="sun"></fa-icon> Light Mode'
+          : '<fa-icon name="moon"></fa-icon> Dark Mode';
+      }
+
+      const savedTheme = localStorage.getItem('theme');
+      if (savedTheme === 'dark') {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+      syncThemeBtn();
+
+      btnTheme.addEventListener('click', () => {
+        const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        if (next === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+        else document.documentElement.removeAttribute('data-theme');
+        localStorage.setItem('theme', next);
+        syncThemeBtn();
+      });
+
+      btnBadge.addEventListener('click', () => {
+        badgeMode = !badgeMode;
+        btnBadge.setAttribute('aria-pressed', String(badgeMode));
+        render();
+      });
+
+      sizeEl.addEventListener('input', () => {
+        sizeVal.textContent = `${sizeEl.value}px`;
+        document.documentElement.style.setProperty('--icon-preview-size', `${sizeEl.value}px`);
+      });
+
+      searchEl.addEventListener('input', render);
+      render();
+    })();
+  </script>
+</body>
+</html>

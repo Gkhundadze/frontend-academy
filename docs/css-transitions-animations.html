@@ -33,7 +33,7 @@
     <main class="main-content">
       <div class="content-wrapper">
 
-        <h1>✨ Transitions &amp; Animations</h1>
+        <h1><fa-icon name="sparkle" badge></fa-icon> Transitions &amp; Animations</h1>
 
         <p>
           Motion helps users understand what changed: a button reacts when pressed, a menu slides in, a card lifts
@@ -43,7 +43,7 @@
         </p>
 
         <div class="info-box note">
-          <div class="info-box-title">📌 Before you start</div>
+          <div class="info-box-title"><fa-icon name="pin"></fa-icon> Before you start</div>
           <p>Transitions usually react to state changes such as <code>:hover</code> and <code>:focus-visible</code>
           (see <a href="css-pseudo-classes.html">Pseudo-Classes &amp; Elements</a>). Every example with a
           <strong>Run</strong> button can be edited and run again.</p>
@@ -79,7 +79,7 @@
         </div>
 
         <div class="info-box tip">
-          <div class="info-box-title">💡 transform-origin and the individual properties</div>
+          <div class="info-box-title"><fa-icon name="tip"></fa-icon> transform-origin and the individual properties</div>
           <p><code>transform-origin</code> sets the point it rotates and scales around (default: the center), e.g.
           <code>transform-origin: top left;</code>. Modern CSS also has separate <code>translate</code>,
           <code>rotate</code> and <code>scale</code> properties, so one can change without overwriting the others:
@@ -134,7 +134,7 @@
         </table>
 
         <div class="info-box warning">
-          <div class="info-box-title">⚠️ Avoid <code>transition: all</code></div>
+          <div class="info-box-title"><fa-icon name="warn"></fa-icon> Avoid <code>transition: all</code></div>
           <p>It animates every property that changes, including ones you didn't intend (and layout properties that are
           slow to animate). List the properties you mean.</p>
         </div>
@@ -175,7 +175,7 @@
         </ul>
 
         <div class="info-box tip">
-          <div class="info-box-title">💡 How long?</div>
+          <div class="info-box-title"><fa-icon name="tip"></fa-icon> How long?</div>
           <p>Small UI feedback (hover, press): <strong>100–200ms</strong>. Elements entering or moving across the
           screen (menus, modals): <strong>200–400ms</strong>. Longer than half a second feels slow.</p>
         </div>
@@ -319,7 +319,7 @@
           (see the live demo in <a href="dom-manipulation.html#classlist-transitions">DOM Manipulation → classList + CSS Transitions</a>).
         </p>
 
-        <h2 id="modern-animation">🆕 Modern Animation Features</h2>
+        <h2 id="modern-animation"><fa-icon name="sparkle"></fa-icon> Modern Animation Features</h2>
 
         <p>
           Everything above works in every browser and remains the basis. The features below solve problems that used
@@ -385,7 +385,7 @@
         </p>
 
         <div class="info-box note">
-          <div class="info-box-title">🧭 Browser support</div>
+          <div class="info-box-title"><fa-icon name="compass"></fa-icon> Browser support</div>
           <ul>
             <li><code>@starting-style</code> and <code>transition-behavior: allow-discrete</code>: all modern browsers (Chrome/Edge 117+, Safari 17.5+, Firefox 129+, since 2024).</li>
             <li>In older browsers the element still appears and disappears correctly, just without the animation.</li>
@@ -437,7 +437,7 @@
         </div>
 
         <div class="info-box note">
-          <div class="info-box-title">🧭 Browser support</div>
+          <div class="info-box-title"><fa-icon name="compass"></fa-icon> Browser support</div>
           <ul>
             <li><code>interpolate-size</code>: Chrome/Edge 129+ only so far; Safari and Firefox don't support it yet.</li>
             <li>In other browsers the panel simply opens without animation, which is perfectly fine (progressive enhancement). For accordions also look at <code>&lt;details&gt;</code>/<code>&lt;summary&gt;</code>, which open and close without JavaScript.</li>
@@ -501,7 +501,7 @@
         </div>
 
         <div class="info-box note">
-          <div class="info-box-title">🧭 Browser support</div>
+          <div class="info-box-title"><fa-icon name="compass"></fa-icon> Browser support</div>
           <ul>
             <li><code>@property</code>: all modern browsers (Chrome/Edge 85+, Safari 16.4+, Firefox 128+, since 2024).</li>
             <li>Without it the variable still works, it just jumps to the new value instead of animating.</li>
@@ -562,7 +562,7 @@
         </div>
 
         <div class="info-box note">
-          <div class="info-box-title">🧭 Browser support</div>
+          <div class="info-box-title"><fa-icon name="compass"></fa-icon> Browser support</div>
           <ul>
             <li>Scroll-driven animations: Chrome/Edge 115+ and Safari 26+; Firefox only behind a flag so far.</li>
             <li>Wrap them in <code>@supports (animation-timeline: scroll()) { ... }</code> so other browsers show the content
@@ -626,7 +626,7 @@
         </p>
 
         <div class="info-box note">
-          <div class="info-box-title">🧭 Browser support</div>
+          <div class="info-box-title"><fa-icon name="compass"></fa-icon> Browser support</div>
           <ul>
             <li>Same-document view transitions (<code>document.startViewTransition()</code>): Chrome/Edge 111+, Safari 18+, Firefox 144+.</li>
             <li>Cross-document view transitions (<code>@view-transition</code>): Chrome/Edge 126+ and Safari 18.2+; not in Firefox yet.</li>
@@ -662,7 +662,7 @@
         </div>
 
         <div class="info-box tip">
-          <div class="info-box-title">💡 Reduce, don't remove meaning</div>
+          <div class="info-box-title"><fa-icon name="tip"></fa-icon> Reduce, don't remove meaning</div>
           <p>A subtle fade or color change is usually fine for everyone; big movements, parallax and anything that
           loops forever are what should go. More in <a href="accessibility.html">Web Accessibility</a>.</p>
         </div>
@@ -680,7 +680,7 @@
         <h2>Summary</h2>
 
         <div class="info-box note">
-          <div class="info-box-title">📚 What you learned</div>
+          <div class="info-box-title"><fa-icon name="book"></fa-icon> What you learned</div>
           <ul>
             <li><code>transform</code> (translate, scale, rotate) changes how an element is drawn, not the layout</li>
             <li><code>transition</code> animates a change between two states; put it on the base rule and list the properties</li>
@@ -689,7 +689,7 @@
             <li><code>@keyframes</code> + <code>animation</code> run multi-step, repeating sequences</li>
             <li><code>animation-fill-mode: both</code> keeps the first/last frame around delays</li>
             <li>Always respect <code>prefers-reduced-motion</code></li>
-            <li>🆕 <code>@starting-style</code>, <code>interpolate-size</code>, <code>@property</code>, scroll-driven animations and View Transitions replace many JavaScript animation tricks (<a href="#modern-animation">Modern Animation Features</a>).</li>
+            <li><fa-icon name="sparkle"></fa-icon> <code>@starting-style</code>, <code>interpolate-size</code>, <code>@property</code>, scroll-driven animations and View Transitions replace many JavaScript animation tricks (<a href="#modern-animation">Modern Animation Features</a>).</li>
           </ul>
         </div>
 
@@ -707,6 +707,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js"></script>
 
   <script src="assets/sidebar.js"></script>
+  <script src="assets/icons.js"></script>
   <script src="assets/script.js"></script>
 </body>
 </html>

@@ -33,7 +33,7 @@
     <main class="main-content">
       <div class="content-wrapper">
 
-        <h1>📍 Positioning &amp; z-index</h1>
+        <h1><fa-icon name="pin" badge></fa-icon> Positioning &amp; z-index</h1>
 
         <p>
           By default every element sits in the <strong>normal flow</strong>: block elements stack from top to
@@ -43,7 +43,7 @@
         </p>
 
         <div class="info-box note">
-          <div class="info-box-title">📌 Before you start</div>
+          <div class="info-box-title"><fa-icon name="pin"></fa-icon> Before you start</div>
           <p>You should be comfortable with the <a href="box-model.html">Box Model</a>. Every example with a
           <strong>Run</strong> button can be edited: change the values and run it again.</p>
         </div>
@@ -55,11 +55,11 @@
             <tr><th scope="col">Value</th><th scope="col">Stays in the flow?</th><th scope="col">Positioned relative to</th><th scope="col">Typical use</th></tr>
           </thead>
           <tbody>
-            <tr><td><code>static</code></td><td>✅ yes</td><td>— (offsets are ignored)</td><td>The default</td></tr>
-            <tr><td><code>relative</code></td><td>✅ yes</td><td>its own normal position</td><td>Anchor for absolute children, small nudges</td></tr>
-            <tr><td><code>absolute</code></td><td>❌ no</td><td>nearest <em>positioned</em> ancestor</td><td>Badges, dropdowns, icons inside inputs</td></tr>
-            <tr><td><code>fixed</code></td><td>❌ no</td><td>the viewport (browser window)</td><td>Modals, "back to top" buttons, cookie bars</td></tr>
-            <tr><td><code>sticky</code></td><td>✅ yes</td><td>its scroll container, within its parent</td><td>Sticky headers, table headers, sidebars</td></tr>
+            <tr><td><code>static</code></td><td><fa-icon name="check"></fa-icon> yes</td><td>— (offsets are ignored)</td><td>The default</td></tr>
+            <tr><td><code>relative</code></td><td><fa-icon name="check"></fa-icon> yes</td><td>its own normal position</td><td>Anchor for absolute children, small nudges</td></tr>
+            <tr><td><code>absolute</code></td><td><fa-icon name="cross"></fa-icon> no</td><td>nearest <em>positioned</em> ancestor</td><td>Badges, dropdowns, icons inside inputs</td></tr>
+            <tr><td><code>fixed</code></td><td><fa-icon name="cross"></fa-icon> no</td><td>the viewport (browser window)</td><td>Modals, "back to top" buttons, cookie bars</td></tr>
+            <tr><td><code>sticky</code></td><td><fa-icon name="check"></fa-icon> yes</td><td>its scroll container, within its parent</td><td>Sticky headers, table headers, sidebars</td></tr>
           </tbody>
         </table>
 
@@ -101,7 +101,7 @@
         </div>
 
         <div class="info-box tip">
-          <div class="info-box-title">💡 Offsets push <em>away</em> from the side they name</div>
+          <div class="info-box-title"><fa-icon name="tip"></fa-icon> Offsets push <em>away</em> from the side they name</div>
           <p><code>top: 20px</code> means "20px away from the top", so the element moves <strong>down</strong>.
           <code>left: 30px</code> moves it <strong>right</strong>.</p>
         </div>
@@ -150,7 +150,7 @@
         </div>
 
         <div class="info-box warning">
-          <div class="info-box-title">⚠️ The #1 positioning bug</div>
+          <div class="info-box-title"><fa-icon name="warn"></fa-icon> The #1 positioning bug</div>
           <p>An absolutely positioned element "escapes" to the wrong place because its parent isn't positioned.
           Rule of thumb: <strong>absolute child → <code>position: relative</code> on the parent</strong>.</p>
         </div>
@@ -222,7 +222,7 @@
         </div>
 
         <div class="info-box warning">
-          <div class="info-box-title">⚠️ Two fixed-position traps</div>
+          <div class="info-box-title"><fa-icon name="warn"></fa-icon> Two fixed-position traps</div>
           <ul>
             <li><strong>Hidden content:</strong> a fixed header covers the top of the page. Add
             <code>padding-top</code> to <code>body</code> equal to the header's height (and
@@ -275,7 +275,7 @@
         </div>
 
         <div class="info-box warning">
-          <div class="info-box-title">⚠️ Sticky not sticking? Check these</div>
+          <div class="info-box-title"><fa-icon name="warn"></fa-icon> Sticky not sticking? Check these</div>
           <ul>
             <li>You set an offset: <code>top</code> (or <code>bottom</code>, <code>left</code>…). Without it, nothing happens.</li>
             <li>An ancestor has <code>overflow: hidden</code> (or <code>auto</code>) and isn't the box you scroll: the element sticks inside <em>that</em> box instead.</li>
@@ -355,7 +355,7 @@
         </ul>
 
         <div class="info-box tip">
-          <div class="info-box-title">💡 Keep z-index values organized</div>
+          <div class="info-box-title"><fa-icon name="tip"></fa-icon> Keep z-index values organized</div>
           <p>Instead of random numbers (<code>99</code>, <code>9999</code>, <code>999999</code>), define a small scale once:</p>
           <pre><code class="language-css">:root {
   --z-dropdown: 10;
@@ -400,7 +400,7 @@
         </div>
 
         <div class="info-box note">
-          <div class="info-box-title">📝 In real projects, use &lt;dialog&gt;</div>
+          <div class="info-box-title"><fa-icon name="note"></fa-icon> In real projects, use &lt;dialog&gt;</div>
           <p>The HTML <code>&lt;dialog&gt;</code> element opened with <code>showModal()</code> is placed on a special
           <em>top layer</em> above every z-index, traps keyboard focus and closes with Esc. Style its backdrop with
           <code>dialog::backdrop</code>. See how it handles focus in <a href="accessibility.html">Web Accessibility</a>.</p>
@@ -459,7 +459,7 @@ html {
 }</code></pre>
         </div>
 
-        <h2 id="popover-anchor">🆕 Modern Alternatives: Popover API and Anchor Positioning</h2>
+        <h2 id="popover-anchor"><fa-icon name="sparkle"></fa-icon> Modern Alternatives: Popover API and Anchor Positioning</h2>
 
         <p>
           The dropdown and modal patterns above are the classic way, and you will see them in almost every existing
@@ -562,7 +562,7 @@ html {
         </div>
 
         <div class="info-box note">
-          <div class="info-box-title">🧭 Browser support</div>
+          <div class="info-box-title"><fa-icon name="compass"></fa-icon> Browser support</div>
           <ul>
             <li><strong>Popover API</strong>: all modern browsers (Chrome/Edge 114+, Safari 17+, Firefox 125+, since 2024).
             Safe to use today. <a href="https://caniuse.com/mdn-api_htmlelement_popover" target="_blank" rel="noopener">caniuse</a></li>
@@ -587,7 +587,7 @@ html {
         <h2>Summary</h2>
 
         <div class="info-box note">
-          <div class="info-box-title">📚 What you learned</div>
+          <div class="info-box-title"><fa-icon name="book"></fa-icon> What you learned</div>
           <ul>
             <li><code>static</code> is the default; offsets only work on positioned elements</li>
             <li><code>relative</code> keeps its space and is the anchor for absolute children</li>
@@ -596,12 +596,12 @@ html {
             <li><code>inset: 0</code> covers the whole anchor; great for overlays and backdrops</li>
             <li><code>z-index</code> orders positioned elements, but only inside their stacking context</li>
             <li>Raise the parent, or use <code>isolation: isolate</code>, instead of <code>z-index: 9999</code></li>
-            <li>🆕 The Popover API opens menus without JavaScript in the top layer; anchor positioning ties an element to another one (<a href="#popover-anchor">Modern Alternatives</a>).</li>
+            <li><fa-icon name="sparkle"></fa-icon> The Popover API opens menus without JavaScript in the top layer; anchor positioning ties an element to another one (<a href="#popover-anchor">Modern Alternatives</a>).</li>
           </ul>
         </div>
 
         <div class="info-box tip">
-          <div class="info-box-title">🛠️ Practice</div>
+          <div class="info-box-title"><fa-icon name="wrench"></fa-icon> Practice</div>
           <p>Build a card with a "Sale" badge in the corner and an overlay that appears on hover, then a page with a
           sticky header. Later, the <a href="../projects/burger-menu/index.html" target="_blank" rel="noopener">Burger Menu</a>
           project uses fixed positioning and z-index for a slide-in navigation.</p>
@@ -621,6 +621,7 @@ html {
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js"></script>
 
   <script src="assets/sidebar.js"></script>
+  <script src="assets/icons.js"></script>
   <script src="assets/script.js"></script>
 </body>
 </html>

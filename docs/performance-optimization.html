@@ -101,7 +101,7 @@
     <main class="main-content">
       <div class="content-wrapper">
 
-        <h1>⚡ Performance Optimization</h1>
+        <h1><fa-icon name="bolt" badge></fa-icon> Performance Optimization</h1>
 
         <p>
           A fast website isn't just a nice-to-have — it directly affects
@@ -144,7 +144,7 @@
         </div>
 
         <div class="info-box tip">
-          <div class="info-box-title">🔧 How to measure</div>
+          <div class="info-box-title"><fa-icon name="wrench"></fa-icon> How to measure</div>
           <ul>
             <li><strong>Chrome DevTools → Lighthouse</strong> — run an audit in one click, scores all three</li>
             <li><strong>DevTools → Performance tab</strong> — record and inspect frame-by-frame</li>
@@ -173,7 +173,7 @@
         </ol>
 
         <div class="info-box note">
-          <div class="info-box-title">📝 What "render-blocking" means</div>
+          <div class="info-box-title"><fa-icon name="note"></fa-icon> What "render-blocking" means</div>
           <p>
             By default, <code>&lt;script&gt;</code> and <code>&lt;link rel="stylesheet"&gt;</code>
             pause HTML parsing while they download and execute. The browser can't show anything
@@ -313,7 +313,7 @@
         </table>
 
         <div class="info-box warning">
-          <div class="info-box-title">⚠️ Don't overuse preload</div>
+          <div class="info-box-title"><fa-icon name="warn"></fa-icon> Don't overuse preload</div>
           <p>
             Preloading too many resources defeats the purpose — everything becomes
             "high priority" which means nothing is. Preload only 2–3 truly critical
@@ -340,17 +340,17 @@
           </thead>
           <tbody>
             <tr>
-              <td>🔴 High (reflow)</td>
+              <td><fa-icon name="dotRed"></fa-icon> High (reflow)</td>
               <td>Change geometry</td>
               <td><code>width</code>, <code>height</code>, <code>margin</code>, <code>padding</code>, <code>font-size</code>, <code>top</code>, <code>left</code></td>
             </tr>
             <tr>
-              <td>🟡 Medium (repaint)</td>
+              <td><fa-icon name="dotYellow"></fa-icon> Medium (repaint)</td>
               <td>Change appearance only</td>
               <td><code>color</code>, <code>background-color</code>, <code>border-color</code>, <code>box-shadow</code></td>
             </tr>
             <tr>
-              <td>🟢 Cheap (composite only)</td>
+              <td><fa-icon name="dotGreen"></fa-icon> Cheap (composite only)</td>
               <td>Move/fade layers</td>
               <td><code>transform</code>, <code>opacity</code></td>
             </tr>
@@ -399,7 +399,7 @@
         </div>
 
         <div class="info-box warning">
-          <div class="info-box-title">⚠️ Don't add will-change everywhere</div>
+          <div class="info-box-title"><fa-icon name="warn"></fa-icon> Don't add will-change everywhere</div>
           <p>
             Each <code>will-change</code> layer consumes GPU memory. Only use it on elements
             that actually animate, and only when you can measure a real improvement.
@@ -696,7 +696,7 @@ Cache-Control: public, max-age=604800</code></pre>
         </div>
 
         <div class="info-box tip">
-          <div class="info-box-title">💡 Content hashing</div>
+          <div class="info-box-title"><fa-icon name="tip"></fa-icon> Content hashing</div>
           <p>
             Build tools like Vite output files named <code>app.3f8a2c1d.js</code>
             where the hash changes whenever the code changes.
@@ -782,7 +782,7 @@ debounce(fn, <span class="number">300</span>);
         <p>See the <a href="responsive-images.html">Responsive Images</a> page for full detail (<code>srcset</code>, <code>sizes</code>, <code>&lt;picture&gt;</code>, lazy loading). Key points:</p>
 
         <div class="info-box note">
-          <div class="info-box-title">📋 Image performance checklist</div>
+          <div class="info-box-title"><fa-icon name="copy"></fa-icon> Image performance checklist</div>
           <ul>
             <li>Always set <code>width</code> and <code>height</code> attributes to prevent layout shift</li>
             <li>Serve <strong>AVIF → WebP → JPEG</strong> via <code>&lt;picture&gt;</code></li>
@@ -818,7 +818,7 @@ debounce(fn, <span class="number">300</span>);
         <h3>Performance tab — find the bottleneck</h3>
 
         <div class="info-box tip">
-          <div class="info-box-title">🔧 How to use the Performance tab</div>
+          <div class="info-box-title"><fa-icon name="wrench"></fa-icon> How to use the Performance tab</div>
           <ol>
             <li>Open DevTools → Performance tab</li>
             <li>Click the record button, interact with the page, stop recording</li>
@@ -831,7 +831,7 @@ debounce(fn, <span class="number">300</span>);
         <h3>Network tab — spot heavy resources</h3>
 
         <div class="info-box tip">
-          <div class="info-box-title">🔧 Network tab workflow</div>
+          <div class="info-box-title"><fa-icon name="wrench"></fa-icon> Network tab workflow</div>
           <ol>
             <li>Open DevTools → Network tab, reload the page</li>
             <li>Sort by <strong>Size</strong> — find unexpectedly large files</li>
@@ -847,7 +847,7 @@ debounce(fn, <span class="number">300</span>);
         <h2>Optimization Checklist</h2>
 
         <div class="info-box note">
-          <div class="info-box-title">📋 Before you ship — performance checklist</div>
+          <div class="info-box-title"><fa-icon name="copy"></fa-icon> Before you ship — performance checklist</div>
           <p><strong>HTML</strong></p>
           <ul>
             <li>All <code>&lt;script&gt;</code> tags use <code>defer</code> or <code>async</code></li>
@@ -896,6 +896,7 @@ debounce(fn, <span class="number">300</span>);
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js"></script>
 
   <script src="assets/sidebar.js"></script>
+  <script src="assets/icons.js"></script>
   <script src="assets/script.js"></script>
 </body>
 </html>

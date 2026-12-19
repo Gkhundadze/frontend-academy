@@ -92,9 +92,9 @@
     label.className = 'wv-speed';
     label.title = 'Animation speed';
     label.innerHTML =
-      '<span aria-hidden="true">🐢</span>' +
+      '<fa-icon name="turtle"></fa-icon>' +
       `<input type="range" min="0" max="${SPEEDS.length - 1}" step="1" value="${SPEEDS.indexOf(1)}" aria-label="Animation speed">` +
-      '<span aria-hidden="true">🐇</span><output>1×</output>';
+      '<fa-icon name="rabbit"></fa-icon><output>1×</output>';
     const input = $(label, 'input');
     const out = $(label, 'output');
     input.addEventListener('input', () => {
@@ -253,7 +253,13 @@
 
     const sync = () => {
       const done = index >= steps.length;
-      btnPlay.textContent = playing ? '⏸ Pause' : done ? '↻ Replay' : index > 0 ? '▶ Continue' : '▶ Play';
+      btnPlay.innerHTML = playing
+        ? '<fa-icon name="pause"></fa-icon> Pause'
+        : done
+          ? '<fa-icon name="reset"></fa-icon> Replay'
+          : index > 0
+            ? '<fa-icon name="play"></fa-icon> Continue'
+            : '<fa-icon name="play"></fa-icon> Play';
       btnPlay.disabled = busy && !playing;
       btnNext.disabled = busy || playing || done;
     };
