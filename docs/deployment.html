@@ -137,7 +137,7 @@ npm run preview    # serve dist/ locally to check it before deploying</code></pr
 
         <div class="code-example">
           <div class="example-label">vite.config.js for GitHub Pages</div>
-          <pre><code class="language-javascript">import { defineConfig } from 'vite';
+          <pre><code class="language-javascript no-run">import { defineConfig } from 'vite';
 
 export default defineConfig({
   // './' makes every asset path relative, so the build works in any sub-folder
@@ -239,11 +239,15 @@ VITE_MAPS_KEY=pk_public_123</code></pre>
 
         <div class="code-example">
           <div class="example-label">Reading them in Vite code</div>
-          <pre><code class="language-javascript">const apiUrl = import.meta.env.VITE_API_URL;
+          <pre><code class="language-javascript no-run">const apiUrl = import.meta.env.VITE_API_URL;
 
 fetch(`${apiUrl}/products`)
-  .then((response) =&gt; response.json())
-  .then((products) =&gt; console.log(products));</code></pre>
+  .then((response) =&gt; {
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    return response.json();
+  })
+  .then((products) =&gt; console.log(products))
+  .catch((err) =&gt; console.error('Failed to load products:', err));</code></pre>
         </div>
 
         <p>On Netlify/Vercel, add the same variables in the project's <strong>Environment variables</strong> settings, then redeploy.</p>

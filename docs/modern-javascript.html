@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Modern JS (ES6+) - Frontend Course</title>
-  <meta name="description" content="Modern JavaScript syntax used everywhere in React: let/const, arrow functions, template literals, destructuring and modules.">
+  <meta name="description" content="Modern JavaScript patterns and ES Modules for React: advanced destructuring, spread vs rest, nullish assignment, Map/Set, structuredClone and immutable helpers.">
   <link rel="canonical" href="https://gkhundadze.github.io/frontend-academy/docs/modern-javascript.html">
   <meta name="theme-color" content="#4F46E5">
 
@@ -12,7 +12,7 @@
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Frontend Academy">
   <meta property="og:title" content="Modern JS (ES6+) · Frontend Academy">
-  <meta property="og:description" content="Modern JavaScript syntax used everywhere in React: let/const, arrow functions, template literals, destructuring and modules.">
+  <meta property="og:description" content="Modern JavaScript patterns and ES Modules for React: advanced destructuring, spread vs rest, nullish assignment, Map/Set, structuredClone and immutable helpers.">
   <meta property="og:url" content="https://gkhundadze.github.io/frontend-academy/docs/modern-javascript.html">
   <meta property="og:image" content="https://gkhundadze.github.io/frontend-academy/docs/assets/og/js.png">
   <meta property="og:image:width" content="1200">
@@ -31,258 +31,379 @@
     <main class="main-content">
       <div class="content-wrapper">
         <h1><fa-icon name="rocket" badge></fa-icon> Modern JavaScript (ES6+)</h1>
-        <p>Modern JavaScript introduced powerful new syntax that makes code cleaner and more readable. These features are highly utilized in React.</p>
+        <p>
+          Throughout Part 3, you've already been using modern JavaScript essentials—<code>let</code>/<code>const</code>,
+          arrow functions, template literals, basic destructuring, and <code>async</code>/<code>await</code>. This lesson
+          synthesizes the deeper <strong>ES6–ES2024 idioms</strong> and introduces <strong>ES Modules
+          (<code>import</code>/<code>export</code>)</strong>—the exact patterns you will write on every line of React in Part 4.
+        </p>
 
-        <h2>1. Destructuring</h2>
-        <p>Destructuring allows you to unpack values from arrays or properties from objects into distinct variables.</p>
-        <div class="code-example">
-          <div class="example-label">Object and Array Destructuring</div>
-          <pre><code>// Object Destructuring
-const user = { name: 'Bob', age: 25, role: 'Admin' };
-const { name, role } = user;
-console.log(name, role); // "Bob" "Admin"
-
-// Array Destructuring
-const rgb = [255, 128, 0];
-const [red, green, blue] = rgb;
-console.log(green); // 128</code></pre>
+        <div class="info-box note">
+          <div class="info-box-title"><fa-icon name="compass"></fa-icon> How This Lesson Connects Part 3 to React</div>
+          <p>
+            For Promise combinators (<code>Promise.all</code>, <code>Promise.allSettled</code>, <code>Promise.race</code>),
+            review <a href="async-javascript.html">Async JavaScript</a>. For object-oriented <code>class</code> and
+            <code>extends</code> syntax, continue to the next lesson, <a href="javascript-classes.html">JavaScript Classes</a>.
+            Here we focus on immutable data patterns, modern operators, collections, and modular file architecture.
+          </p>
         </div>
 
-        <h2>2. Spread and Rest Operators (...)</h2>
+        <h2>1. Advanced Destructuring Patterns</h2>
+        <p>
+          Beyond basic unpacking (covered in <a href="javascript-objects-arrays.html">Objects &amp; Arrays</a>),
+          destructuring supports <strong>renaming aliases</strong>, <strong>fallback defaults</strong>,
+          <strong>nested extraction</strong>, and <strong>function parameter unpacking</strong> (used in almost every React component).
+        </p>
+        <div class="code-example">
+          <div class="example-label">Aliases, Defaults &amp; Parameter Destructuring</div>
+          <pre><code class="language-javascript">const apiUser = {
+  id: 42,
+  name: "Nino",
+  social: { github: "nino-dev" }
+};
+
+// Rename 'name' to 'fullName', provide default 'role', and unpack nested 'github'
+const {
+  name: fullName,
+  role = "member",
+  social: { github }
+} = apiUser;
+
+console.log(fullName, role, github); // "Nino" "member" "nino-dev"
+
+// Destructuring directly in function parameters (the React props pattern!)
+function renderBadge({ label, count = 0, urgent = false }) {
+  return `${urgent ? "[!] " : ""}${label}: ${count}`;
+}
+
+console.log(renderBadge({ label: "Messages", count: 3, urgent: true }));
+console.log(renderBadge({ label: "Drafts" }));</code></pre>
+        </div>
+
+        <h2>2. Spread vs Rest (<code>...</code>)</h2>
+        <p>
+          The same three dots <code>...</code> do opposite jobs depending on where they appear:
+          <strong>Spread</strong> unpacks an array or object into a new literal; <strong>Rest</strong> gathers remaining
+          items into a fresh array or object.
+        </p>
         <div class="info-box tip">
-          <div class="info-box-title"><fa-icon name="tip"></fa-icon> React Prerequisite</div>
-          <p>The Spread operator is used constantly in React for copying and updating State without mutating the original object.</p>
+          <div class="info-box-title"><fa-icon name="tip"></fa-icon> React State Essential</div>
+          <p>
+            In React, you never mutate state directly. You use <strong>spread</strong> to clone and override fields, and
+            <strong>rest</strong> to omit properties cleanly without <code>delete</code>.
+          </p>
         </div>
         <div class="code-example">
-          <div class="example-label">Spread Operator</div>
-          <pre><code class="language-javascript">// Copying Arrays
-const arr1 = [1, 2];
-const arr2 = [...arr1, 3, 4]; // [1, 2, 3, 4]
-console.log(arr2);
+          <div class="example-label">Immutable Updates &amp; Property Omission</div>
+          <pre><code class="language-javascript">const account = {
+  id: 7,
+  username: "giorgi",
+  passwordHash: "secret_991",
+  theme: "light"
+};
 
-// Copying and Updating Objects
-const person = { name: 'Sarah', age: 28 };
-const updatedPerson = { ...person, age: 29, location: 'NY' };
-console.log(updatedPerson); // { name: 'Sarah', age: 29, location: 'NY' }
-console.log(person.age);    // 28 — the original is unchanged</code></pre>
+// 1. REST in destructuring: strip sensitive fields without mutating 'account'
+const { passwordHash, ...publicProfile } = account;
+console.log("Safe profile:", publicProfile);
+
+// 2. SPREAD in literals: create an updated copy (later keys override earlier ones)
+const updatedProfile = {
+  ...publicProfile,
+  theme: "dark",
+  lastLogin: "2026-04-01"
+};
+console.log("Updated copy:", updatedProfile);
+console.log("Original untouched:", account.theme); // "light"
+
+// 3. REST in function parameters: accept any number of arguments as a real Array
+function average(...scores) {
+  return scores.reduce((sum, n) =&gt; sum + n, 0) / (scores.length || 1);
+}
+console.log("Average:", average(85, 90, 95)); // 90</code></pre>
         </div>
 
-        <h2>3. ES Modules (Import/Export)</h2>
-        <p>Modules allow you to split your code into multiple files.</p>
+        <h2>3. ES Modules (<code>import</code> &amp; <code>export</code>)</h2>
+        <p>
+          Real applications don't live in one giant <code>script.js</code>. <strong>ES Modules (ESM)</strong> let each
+          file declare its own private scope, explicitly <code>export</code> values, and <code>import</code> only what it needs.
+        </p>
         <div class="code-example">
-          <div class="example-label">math.js (Exporting)</div>
-          <pre><code>// Named export
-export const PI = 3.14159;
+          <div class="example-label">utils/currency.js — Named &amp; Default Exports</div>
+          <pre><code class="language-javascript no-run">// Named exports (a file can have many; imported with matching { curlyBraces })
+export const TAX_RATE = 0.18;
 
-// Default export (only one per file)
-export default function add(a, b) {
-  return a + b;
+export function addTax(price) {
+  return +(price * (1 + TAX_RATE)).toFixed(2);
+}
+
+// Default export (at most ONE per file; imported without curly braces)
+export default function formatGEL(amount) {
+  return `₾${amount.toFixed(2)}`;
 }</code></pre>
         </div>
 
         <div class="code-example">
-          <div class="example-label">app.js (Importing)</div>
-          <pre><code>// Import default and named exports
-import add, { PI } from './math.js';
+          <div class="example-label">app.js — Importing &amp; Lazy Dynamic Imports</div>
+          <pre><code class="language-javascript no-run">// Combine default + named imports (with optional 'as' alias)
+import formatGEL, { addTax, TAX_RATE as vat } from './utils/currency.js';
 
-console.log(PI); // 3.14159
-console.log(add(2, 3)); // 5</code></pre>
-        </div>
+console.log(`VAT (${vat * 100}%):`, formatGEL(addTax(100))); // "₾118.00"
 
-        <h2>4. Template Literals</h2>
-        <p>Template literals provide an easy way to interpolate variables and expressions into strings, as well as create multi-line strings without needing concatenation.</p>
-        <div class="code-example">
-          <div class="example-label">String Interpolation</div>
-          <pre><code class="language-javascript">const item = "apples";
-const price = 2.5;
-const quantity = 4;
-
-// Old way
-// const message = "You bought " + quantity + " " + item + " for a total of $" + (price * quantity) + ".";
-
-// Modern ES6 way (using backticks)
-const message = `You bought ${quantity} ${item} for a total of $${price * quantity}.`;
-console.log(message);
-
-// Multi-line strings
-const html = `
-  &lt;div class="card"&gt;
-    &lt;h2&gt;${item}&lt;/h2&gt;
-  &lt;/div&gt;
-`;
-console.log(html);</code></pre>
-        </div>
-
-        <h2>5. Optional Chaining (?.)</h2>
-        <p>Optional chaining allows you to read the value of a property located deep within a chain of connected objects without having to check that each reference in the chain is valid. It stops evaluation and returns <code>undefined</code> if a reference is nullish (<code>null</code> or <code>undefined</code>).</p>
-        <div class="code-example">
-          <div class="example-label">Safe Object Traversal</div>
-          <pre><code class="language-javascript">const user = {
-  name: "Alice",
-  address: {
-    city: "New York"
-  }
-};
-
-// Old way: Checking at every step to prevent "Cannot read properties of undefined"
-const zipCodeOld = user &amp;&amp; user.address &amp;&amp; user.address.zipCode;
-
-// Modern ES6+ way: Optional Chaining
-const zipCodeNew = user?.address?.zipCode; // Returns undefined (does not throw an error)
-const city = user?.address?.city; // "New York"
-console.log(zipCodeOld, zipCodeNew, city); // undefined undefined New York
-
-// Works with array indexing and functions too!
-const firstItem = user.hobbies?.[0];
-console.log(firstItem); // undefined (no hobbies array)
-user.getAvatar?.(); // Only calls getAvatar() if it exists — nothing happens here</code></pre>
-        </div>
-
-        <h2>6. Nullish Coalescing Operator (??)</h2>
-        <p>The nullish coalescing operator (<code>??</code>) returns its right-hand side operand when its left-hand side is <code>null</code> or <code>undefined</code>. This is safer than the logical OR (<code>||</code>) operator when you want to allow falsy values like <code>0</code> or <code>""</code>.</p>
-        <div class="code-example">
-          <div class="example-label">Setting Defaults Safely</div>
-          <pre><code class="language-javascript">const volume = 0;
-
-// Logical OR (||) considers 0 as falsy and overwrites it
-const volumeOr = volume || 50; // Results in 50 (Incorrect, we wanted 0)
-
-// Nullish Coalescing (??) only overwrites null or undefined
-const volumeNullish = volume ?? 50; // Results in 0 (Correct!)
-
-const undefinedValue = undefined;
-const defaultValue = undefinedValue ?? "Default String"; // "Default String"
-
-console.log(volumeOr, volumeNullish, defaultValue); // 50 0 Default String</code></pre>
-        </div>
-
-        <h2>7. Object Property Shorthand</h2>
-        <p>When assigning a variable to an object property with the exact same name, you can omit the property name.</p>
-        <div class="code-example">
-          <div class="example-label">Object Shorthand</div>
-          <pre><code class="language-javascript">const username = "frontend_guru";
-const theme = "dark";
-const accessLevel = "admin";
-
-// Old way
-const configOld = {
-  username: username,
-  theme: theme,
-  accessLevel: accessLevel
-};
-
-// Modern ES6 way
-const configNew = {
-  username,
-  theme,
-  accessLevel
-};
-
-console.log(configOld);
-console.log(configNew); // exactly the same object shape</code></pre>
-        </div>
-
-        <h2>8. Arrow Functions Deep Dive</h2>
-        <p>Arrow functions are more than just syntax sugar. They provide implicit returns and do not bind their own <code>this</code>, making them essential for callbacks and array methods.</p>
-        <div class="code-example">
-          <div class="example-label">Implicit Returns & Object Literals</div>
-          <pre><code class="language-javascript">const nums = [1, 2, 3];
-
-// Explicit return
-const doubled = nums.map((n) => {
-  return n * 2;
-});
-
-// Implicit return (no curly braces, no return keyword)
-const tripled = nums.map(n => n * 3);
-
-// Returning an object implicitly (REQUIRES parentheses)
-const createObj = (name, age) => ({ name, age });
-console.log(createObj("John", 30)); // { name: "John", age: 30 }</code></pre>
-        </div>
-
-        <h2>9. ES6 Classes</h2>
-        <p>Classes in ES6 provide a much cleaner, more object-oriented syntax over JavaScript's traditional prototypal inheritance. They are syntactical sugar over the existing prototype-based inheritance.</p>
-        <div class="code-example">
-          <div class="example-label">Classes, Getters, and Inheritance</div>
-          <pre><code class="language-javascript">class Animal {
-  constructor(name) {
-    this.name = name;
-  }
-  speak() {
-    console.log(`${this.name} makes a noise.`);
-  }
-}
-
-class Dog extends Animal {
-  constructor(name, breed) {
-    super(name); // Call the parent constructor
-    this.breed = breed;
-  }
-  
-  // Method overriding
-  speak() {
-    console.log(`${this.name} barks.`);
-  }
-  
-  // Getter method
-  get info() {
-    return `${this.name} is a ${this.breed}`;
-  }
-}
-
-const rex = new Dog("Rex", "German Shepherd");
-rex.speak(); // "Rex barks."
-console.log(rex.info); // "Rex is a German Shepherd" (Called without parentheses!)</code></pre>
-        </div>
-
-        <h2>10. Map and Set</h2>
-        <p>ES6 introduced new data structures. <strong>Map</strong> is a collection of keyed data items, similar to an Object, but it allows keys of any type. <strong>Set</strong> is a collection of unique values.</p>
-        <div class="code-example">
-          <div class="example-label">Using Map and Set</div>
-          <pre><code class="language-javascript">// SET: Storing unique values
-const uniqueNumbers = new Set([1, 1, 2, 3, 3, 3, 4]);
-console.log(uniqueNumbers); // Set(4) { 1, 2, 3, 4 }
-uniqueNumbers.add(5);
-console.log(uniqueNumbers.has(2)); // true
-
-// Quickly remove duplicates from an array
-const duplicates = [10, 10, 20, 30, 30];
-const noDuplicates = [...new Set(duplicates)]; // [10, 20, 30]
-
-// MAP: Key-Value pairs with any key type
-const map = new Map();
-const objKey = { id: 1 };
-
-map.set(objKey, "Secret Data");
-map.set("stringKey", "Normal Data");
-
-console.log(map.get(objKey)); // "Secret Data"
-console.log(map.size); // 2</code></pre>
-        </div>
-
-        <h2>11. Advanced Promise Combinators</h2>
-        <p>When working with multiple asynchronous operations, ES6+ provides several helper methods on the Promise object.</p>
-        <div class="code-example">
-          <div class="example-label">Promise.all vs Promise.race</div>
-          <pre><code class="language-javascript">const p1 = new Promise(res => setTimeout(() => res("A"), 1000));
-const p2 = new Promise(res => setTimeout(() => res("B"), 500));
-const p3 = new Promise((_, rej) => setTimeout(() => rej("Failed"), 800));
-
-// Promise.all(): Waits for ALL to succeed. Fails immediately if ONE fails.
-Promise.all([p1, p2])
-  .then(console.log) // ["A", "B"] (takes 1000ms total)
-  .catch(console.error);
-
-// Promise.race(): Returns the first one to finish, whether it succeeds or fails.
-Promise.race([p1, p2])
-  .then(console.log); // "B" (finished in 500ms)
-
-// Promise.allSettled(): Waits for all to finish, regardless of success or failure.
-Promise.allSettled([p1, p3]).then(results => {
-  console.log(results); 
-  // [{status: "fulfilled", value: "A"}, {status: "rejected", reason: "Failed"}]
+// Dynamic import(): loads a heavy module ONLY when the user needs it!
+document.getElementById('exportBtn')?.addEventListener('click', async () =&gt; {
+  const { generatePdf } = await import('./heavy-pdf-exporter.js');
+  generatePdf();
 });</code></pre>
+        </div>
+
+        <div class="info-box note">
+          <div class="info-box-title"><fa-icon name="note"></fa-icon> Browser <code>&lt;script type="module"&gt;</code> Rules</div>
+          <ul>
+            <li><strong>Automatic strict mode &amp; module scope:</strong> top-level variables don't pollute <code>window</code>.</li>
+            <li><strong>Deferred by default:</strong> module scripts download in parallel and execute after HTML is parsed.</li>
+            <li><strong>HTTP/HTTPS required:</strong> browsers block ES module imports over <code>file://</code> due to CORS security—use a local dev server (such as Live Server or Vite).</li>
+          </ul>
+        </div>
+
+        <h2>4. Computed Property Names &amp; Object Shorthand</h2>
+        <p>
+          ES6 lets you omit duplicate key/variable names (<code>{ name, age }</code>) and compute dynamic object keys
+          inside square brackets <code>[expression]: value</code>—a pattern used constantly in multi-field form state.
+        </p>
+        <div class="code-example">
+          <div class="example-label">Dynamic Form State Update Pattern</div>
+          <pre><code class="language-javascript">function updateFormField(prevState, fieldName, fieldValue) {
+  return {
+    ...prevState,
+    [fieldName]: fieldValue // Computed property name!
+  };
+}
+
+let form = { email: "", newsletter: false };
+form = updateFormField(form, "email", "nino@academy.ge");
+form = updateFormField(form, "newsletter", true);
+console.log(form); // { email: "nino@academy.ge", newsletter: true }</code></pre>
+        </div>
+
+        <h2>5. Optional Chaining (<code>?.</code>), Nullish Coalescing (<code>??</code>) &amp; Logical Assignment</h2>
+        <p>
+          Combine <strong>Optional Chaining</strong> (<code>?.</code>) to read deeply nested data safely with
+          <strong>Nullish Coalescing</strong> (<code>??</code>) to provide defaults <em>only</em> for <code>null</code>
+          or <code>undefined</code>—preserving valid falsy values like <code>0</code>, <code>false</code>, and <code>""</code>!
+        </p>
+        <div class="code-example">
+          <div class="example-label">Safe Lookups &amp; Logical Assignment (??=, ||=, &amp;&amp;=)</div>
+          <pre><code class="language-javascript">const lessonProgress = {
+  score: 0,
+  notes: "",
+  author: { getBadge: () =&gt; "Gold" }
+};
+
+// || treats 0 and "" as falsy (BUG!), whereas ?? only falls back on null/undefined
+console.log("With ||:", lessonProgress.score || 100); // 100 (overwrote valid 0!)
+console.log("With ??:", lessonProgress.score ?? 100); // 0   (preserved!)
+
+// Optional chaining on properties, arrays, and optional callbacks:
+console.log("City:", lessonProgress.author?.address?.city ?? "Unknown");
+console.log("Badge:", lessonProgress.author?.getBadge?.()); // "Gold"
+
+// Nullish assignment (??=) initializes ONLY if currently null or undefined
+const settings = { volume: 0 };
+settings.volume ??= 50;      // stays 0
+settings.playbackRate ??= 1; // becomes 1
+console.log(settings);       // { volume: 0, playbackRate: 1 }</code></pre>
+        </div>
+
+        <h2>6. Tagged Template Literals</h2>
+        <p>
+          You already use backtick strings <code>`Hello ${name}`</code> every day. A <strong>tagged template</strong>
+          places a function name right before the backticks so you can sanitize, format, or style interpolated values
+          automatically (this is how CSS-in-JS and SQL/HTML sanitizers work).
+        </p>
+        <div class="code-example">
+          <div class="example-label">Auto-Escaping HTML with a Tagged Template</div>
+          <pre><code class="language-javascript">function safeHtml(strings, ...values) {
+  const escape = (val) =&gt;
+    String(val)
+      .replace(/&amp;/g, "&amp;amp;")
+      .replace(/&lt;/g, "&amp;lt;")
+      .replace(/&gt;/g, "&amp;gt;");
+
+  return strings.reduce(
+    (out, str, i) =&gt; out + str + (i &lt; values.length ? escape(values[i]) : ""),
+    ""
+  );
+}
+
+const untrustedInput = "&lt;script&gt;alert('xss')&lt;/script&gt;";
+console.log(safeHtml`&lt;p&gt;User bio: ${untrustedInput}&lt;/p&gt;`);
+// "&lt;p&gt;User bio: &amp;lt;script&amp;gt;alert('xss')&amp;lt;/script&amp;gt;&lt;/p&gt;"</code></pre>
+        </div>
+
+        <h2>7. Arrow Function Nuances</h2>
+        <p>
+          Arrow functions shine for short callbacks and implicit returns, but remember two critical rules: wrap implicit
+          object literals in parentheses <code>() =&gt; ({ ... })</code>, and use rest parameters <code>(...args)</code>
+          because arrow functions don't have their own <code>arguments</code> object or <code>this</code>.
+        </p>
+        <div class="code-example">
+          <div class="example-label">Implicit Object Return</div>
+          <pre><code class="language-javascript">const names = ["Nino", "Luka"];
+
+// Parentheses around { id, name } tell JS it's an object literal, not a function block!
+const users = names.map((name, index) =&gt; ({ id: index + 1, name }));
+console.log(users);</code></pre>
+        </div>
+
+        <h2>8. Modern Collections: <code>Set</code> and <code>Map</code></h2>
+        <p>
+          Plain objects and arrays aren't always the best data structure:
+          <strong><code>Set</code></strong> stores unique values with instant <code>O(1)</code> membership checks
+          (<code>.has()</code>), while <strong><code>Map</code></strong> associates keys of <em>any</em> type (including
+          DOM nodes or objects) with values while preserving insertion order.
+        </p>
+        <div class="code-example">
+          <div class="example-label">Set Deduplication &amp; Map Lookups</div>
+          <pre><code class="language-javascript">// SET: Instant deduplication and fast lookups
+const rawTags = ["react", "css", "js", "react", "css"];
+const uniqueTags = [...new Set(rawTags)];
+console.log("Unique tags:", uniqueTags); // ["react", "css", "js"]
+
+const allowedRoles = new Set(["admin", "editor"]);
+console.log("Can publish?", allowedRoles.has("editor")); // true
+
+// MAP: Any key type + clean .size property
+const cache = new Map();
+const queryKey = { page: 1 };
+cache.set(queryKey, ["Post A", "Post B"]);
+
+console.log("Cached posts:", cache.get(queryKey));
+console.log("Cache entries:", cache.size); // 1</code></pre>
+        </div>
+
+        <h2>9. Deep Cloning &amp; Immutable Helpers (ES2022–ES2024)</h2>
+        <p>
+          Recent JavaScript releases added built-in helpers that eliminate old workarounds like
+          <code>JSON.parse(JSON.stringify(obj))</code> or mutating arrays before sorting:
+        </p>
+        <div class="code-example">
+          <div class="example-label">structuredClone(), .at(), toSorted(), and Object.hasOwn()</div>
+          <pre><code class="language-javascript">// 1. structuredClone(): native DEEP copy of nested objects, arrays, Dates, Maps &amp; Sets
+const state = { user: "Nino", scores: [90, 95] };
+const deepCopy = structuredClone(state);
+deepCopy.scores.push(100);
+console.log("Original scores untouched:", state.scores); // [90, 95]
+
+// 2. Array .at(-1): clean negative indexing from the end
+const steps = ["Cart", "Shipping", "Payment"];
+console.log("Last step:", steps.at(-1)); // "Payment"
+
+// 3. Non-mutating array methods: toSorted(), toReversed(), with()
+const prices = [30, 10, 20];
+const sortedPrices = prices.toSorted((a, b) =&gt; a - b);
+console.log("Sorted copy:", sortedPrices); // [10, 20, 30]
+console.log("Original prices:", prices);   // [30, 10, 20]
+
+// 4. Object.hasOwn(): safe replacement for obj.hasOwnProperty()
+console.log("Has user key?", Object.hasOwn(state, "user")); // true</code></pre>
+        </div>
+
+        <h2>Common Mistakes</h2>
+        <div class="code-example">
+          <div class="example-label">Frequent ES6+ Pitfalls</div>
+          <pre><code class="language-javascript">// ❌ Mistake 1: Missing parentheses when returning an object from an arrow function
+const brokenUser = (name) =&gt; { name: name }; // Parsed as a block label — returns undefined!
+const validUser = (name) =&gt; ({ name });
+console.log(brokenUser("Nino"), validUser("Nino")); // undefined { name: "Nino" }
+
+// ❌ Mistake 2: Mixing ?? and || without parentheses throws a SyntaxError
+// const x = a ?? b || c; // SyntaxError!
+// ✅ Always group explicitly:
+const a = null, b = "", c = "fallback";
+console.log((a ?? b) || c); // "fallback"
+
+// ❌ Mistake 3: Assuming spread { ...obj } deep-clones nested arrays/objects
+// Use structuredClone(obj) when nested levels will be mutated.</code></pre>
+        </div>
+
+        <h2><fa-icon name="wrench"></fa-icon> Practice Exercise: Normalize User Settings</h2>
+        <p>
+          Combine destructuring defaults, rest omission, nullish coalescing (<code>??</code>), and <code>Set</code>
+          deduplication to sanitize raw API user payloads into clean frontend state.
+        </p>
+        <div class="info-box tip">
+          <div class="info-box-title"><fa-icon name="tip"></fa-icon> Your Task</div>
+          <ol>
+            <li>Write <code>normalizeUser(raw)</code> that removes <code>apiToken</code> using rest destructuring so it never appears in the returned object.</li>
+            <li>Ensure <code>role</code> defaults to <code>"student"</code> if missing.</li>
+            <li>Preserve <code>notifications</code> even when its value is <code>0</code> (use <code>?? 5</code>, not <code>|| 5</code>!).</li>
+            <li>Deduplicate the <code>skills</code> array using <code>Set</code> (defaulting to <code>[]</code> if missing).</li>
+          </ol>
+        </div>
+
+        <div class="code-example">
+          <div class="example-label">Starter Code — Click Edit &amp; Run</div>
+          <pre><code class="language-javascript">function normalizeUser(raw) {
+  // TODO: strip apiToken, apply safe defaults, and deduplicate skills
+  return raw;
+}
+
+const rawPayload = {
+  id: 101,
+  name: "Mariam",
+  apiToken: "secret_xyz",
+  notifications: 0,
+  skills: ["html", "css", "js", "css", "react"]
+};
+
+console.log(normalizeUser(rawPayload));
+// Expected:
+// { id: 101, name: "Mariam", role: "student", notifications: 0, skills: ["html", "css", "js", "react"] }</code></pre>
+        </div>
+
+        <details>
+          <summary>Show Solution</summary>
+          <div class="code-example">
+            <div class="example-label">Solution</div>
+            <pre><code class="language-javascript">function normalizeUser(raw = {}) {
+  const {
+    apiToken,
+    role = "student",
+    notifications,
+    skills = [],
+    ...rest
+  } = raw;
+
+  return {
+    ...rest,
+    role,
+    notifications: notifications ?? 5,
+    skills: [...new Set(skills)]
+  };
+}
+
+const rawPayload = {
+  id: 101,
+  name: "Mariam",
+  apiToken: "secret_xyz",
+  notifications: 0,
+  skills: ["html", "css", "js", "css", "react"]
+};
+
+console.log(normalizeUser(rawPayload));</code></pre>
+          </div>
+        </details>
+
+        <h2>Summary</h2>
+        <div class="info-box note">
+          <div class="info-box-title"><fa-icon name="check"></fa-icon> Key Takeaways</div>
+          <ul>
+            <li>Use <strong>destructuring</strong> with aliases and defaults to unpack objects, arrays, and function/component props cleanly.</li>
+            <li><strong>Spread</strong> (<code>...</code>) copies and merges data immutably; <strong>Rest</strong> collects remaining items or strips unwanted keys.</li>
+            <li><strong>ES Modules</strong> (<code>export</code> / <code>import</code>) organize apps into isolated, reusable files and support lazy loading with <code>await import()</code>.</li>
+            <li>Pair <strong>Optional Chaining</strong> (<code>?.</code>) with <strong>Nullish Coalescing</strong> (<code>??</code>) so <code>0</code> and <code>""</code> aren't overwritten.</li>
+            <li>Reach for <code>Set</code> (unique items, fast <code>.has()</code>), <code>Map</code> (flexible key-value pairs), <code>structuredClone()</code> (deep copies), and <code>toSorted()</code> (non-mutating sorts).</li>
+          </ul>
         </div>
 
         <div class="page-navigation">

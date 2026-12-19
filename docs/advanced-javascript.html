@@ -31,231 +31,408 @@
     <main class="main-content">
       <div class="content-wrapper">
         <h1><fa-icon name="brain" badge></fa-icon> Advanced JavaScript Concepts</h1>
-        <p>Understanding these core mechanisms of JavaScript will save you from countless bugs, especially when you move on to frameworks like React.</p>
+        <p>
+          Understanding how JavaScript works under the hood—scope, closures, <code>this</code>, prototypes,
+          reference types, and memory management—will save you from subtle bugs and make React's rules feel intuitive.
+        </p>
 
-        <h2>1. Scope and Hoisting</h2>
-        <p><strong>Scope</strong> determines the accessibility (visibility) of variables.</p>
+        <h2>1. Scope, Hoisting, and the Temporal Dead Zone</h2>
+        <p>
+          <strong>Scope</strong> determines where variables are visible. <code>var</code> is <strong>function-scoped</strong>
+          and initialized to <code>undefined</code> at the top of its scope (hoisted). <code>let</code> and <code>const</code>
+          are <strong>block-scoped</strong> (<code>{ ... }</code>) and stay in the <strong>Temporal Dead Zone (TDZ)</strong>
+          from the start of the block until their declaration line runs.
+        </p>
         <div class="code-example">
-          <div class="example-label">Block Scope vs Function Scope</div>
-          <pre><code>function scopeTest() {
-  if (true) {
-    var functionScoped = "I am visible throughout the function";
-    let blockScoped = "I am only visible inside this if block";
-  }
-  
-  console.log(functionScoped); // Works!
-  // console.log(blockScoped); // ReferenceError: blockScoped is not defined
+          <div class="example-label">Block Scope, Function Hoisting &amp; TDZ</div>
+          <pre><code class="language-javascript">// Function declarations are hoisted completely:
+console.log(add(2, 3)); // 5
+
+function add(a, b) {
+  return a + b;
 }
+
+function scopeTest() {
+  console.log(legacyVar); // undefined (hoisted declaration, not value)
+  // console.log(modernLet); // ReferenceError: Cannot access 'modernLet' before initialization (TDZ)
+
+  if (true) {
+    var legacyVar = "Function-scoped (leaks out of if block)";
+    let modernLet = "Block-scoped (stays inside if block)";
+    console.log(modernLet);
+  }
+
+  console.log(legacyVar); // Works outside the if block!
+}
+
 scopeTest();</code></pre>
         </div>
 
         <h2>2. Closures</h2>
-        <p>A closure is a function that remembers its outer variables and can access them even after the outer function has finished executing.</p>
+        <p>
+          A <strong>closure</strong> is created whenever an inner function remembers and accesses variables from its
+          outer lexical scope—even after the outer function has finished executing. Closures power data privacy,
+          event handlers, debouncing, and React hooks.
+        </p>
         <div class="code-example">
-          <div class="example-label">Closure Example</div>
-          <pre><code>function createCounter() {
-  let count = 0; // This variable is protected by the closure
-  
-  return function() {
-    count++;
-    console.log(count);
-  }
+          <div class="example-label">Private State with Closures</div>
+          <pre><code class="language-javascript">function createCounter(initial = 0) {
+  let count = initial; // Private to each createCounter() call
+
+  return {
+    increment() {
+      count++;
+      return count;
+    },
+    getValue() {
+      return count;
+    }
+  };
 }
 
-const counterA = createCounter();
-counterA(); // 1
-counterA(); // 2
+const counterA = createCounter(10);
+console.log(counterA.increment()); // 11
+console.log(counterA.increment()); // 12
 
-const counterB = createCounter(); // Creates a completely separate scope
-counterB(); // 1</code></pre>
+const counterB = createCounter(0); // Completely independent closure
+console.log(counterB.increment()); // 1
+console.log(counterA.getValue());  // Still 12</code></pre>
         </div>
 
-        <h2>3. The 'this' Keyword</h2>
-        <p>In JavaScript, <code>this</code> refers to the object that is executing the current function.</p>
         <div class="code-example">
-          <div class="example-label">Understanding Context</div>
-          <pre><code>const user = {
-  name: 'Alice',
-  greet: function() {
-    console.log(`Hello, my name is ${this.name}`);
+          <div class="example-label">Classic Loop Closure Bug: var vs let</div>
+          <pre><code class="language-javascript">// ❌ var shares ONE binding across all iterations
+for (var i = 0; i &lt; 3; i++) {
+  setTimeout(() =&gt; console.log("var i:", i), 10);
+}
+
+// ✅ let creates a fresh binding for EACH iteration
+for (let j = 0; j &lt; 3; j++) {
+  setTimeout(() =&gt; console.log("let j:", j), 20);
+}</code></pre>
+        </div>
+
+        <h2>3. The <code>this</code> Keyword</h2>
+        <p>
+          For regular functions, <code>this</code> is determined dynamically at <strong>call time</strong> (look to the
+          left of the dot when the function is invoked). Arrow functions work differently: they have <strong>lexical
+          <code>this</code></strong>, meaning they inherit <code>this</code> from the surrounding scope where they were defined.
+        </p>
+        <div class="info-box note">
+          <div class="info-box-title"><fa-icon name="note"></fa-icon> Strict Mode &amp; ES Modules</div>
+          <p>
+            When a regular function is called without an owning object (<code>fn()</code>), <code>this</code> is
+            <code>undefined</code> in strict mode and ES modules (or <code>window</code> in legacy non-strict scripts).
+            An object literal <code>{ ... }</code> does <strong>not</strong> create a new lexical scope, so an arrow
+            function placed directly as an object method inherits the outer scope's <code>this</code>—not the object!
+          </p>
+        </div>
+        <div class="code-example">
+          <div class="example-label">Regular Methods vs Arrow Callbacks</div>
+          <pre><code class="language-javascript">const timerCard = {
+  label: "Pomodoro",
+
+  // ✅ Regular method: 'this' is timerCard when called as timerCard.start()
+  start() {
+    console.log(`Starting ${this.label}...`);
+
+    // ✅ Arrow callback inside a method: inherits 'this' from start()!
+    setTimeout(() =&gt; {
+      console.log(`${this.label} tick complete!`);
+    }, 50);
   },
-  // Arrow functions do NOT bind their own 'this'
-  greetArrow: () => {
-    console.log(`Hello, my name is ${this.name}`);
+
+  // ❌ Arrow as an object method: inherits outer scope's 'this' (not timerCard)
+  brokenMethod: () =&gt; {
+    console.log("brokenMethod label:", typeof this !== "undefined" ? this?.label : undefined);
   }
 };
 
-user.greet(); // "Hello, my name is Alice"
-user.greetArrow(); // "Hello, my name is undefined" (this points to window)</code></pre>
+timerCard.start();
+timerCard.brokenMethod(); // undefined</code></pre>
         </div>
 
-        <h2>4. Call, Apply, and Bind</h2>
-        <p>You can explicitly define what <code>this</code> should point to using these three methods, which are available on all functions.</p>
+        <h2>4. Explicit Binding: <code>call</code>, <code>apply</code>, and <code>bind</code></h2>
+        <p>
+          Every regular function has three methods that let you choose what <code>this</code> points to explicitly:
+        </p>
         <div class="code-example">
-          <div class="example-label">Manipulating 'this' context</div>
-          <pre><code class="language-javascript">const person1 = { name: "John" };
-const person2 = { name: "Jane" };
+          <div class="example-label">Controlling 'this' Explicitly</div>
+          <pre><code class="language-javascript">const student1 = { name: "Nino" };
+const student2 = { name: "Giorgi" };
 
 function introduce(greeting, punctuation) {
   console.log(`${greeting}, I am ${this.name}${punctuation}`);
 }
 
-// .call() passes arguments comma-separated
-introduce.call(person1, "Hello", "!"); // "Hello, I am John!"
+// .call(thisArg, arg1, arg2, ...) invokes immediately
+introduce.call(student1, "Hello", "!"); // "Hello, I am Nino!"
 
-// .apply() passes arguments as an array
-introduce.apply(person2, ["Hi", "."]); // "Hi, I am Jane."
+// .apply(thisArg, [argsArray]) invokes immediately with an array
+introduce.apply(student2, ["Gamarjoba", "."]); // "Gamarjoba, I am Giorgi."
 
-// .bind() returns a NEW function with the context permanently bound
-const introduceJohn = introduce.bind(person1, "Hey");
-introduceJohn("!!"); // "Hey, I am John!!"</code></pre>
+// .bind(thisArg, ...presetArgs) returns a NEW permanently bound function
+const greetNino = introduce.bind(student1, "Hey");
+greetNino("!!"); // "Hey, I am Nino!!"</code></pre>
         </div>
 
         <h2>5. Prototypal Inheritance</h2>
-        <p>JavaScript uses a prototype-based inheritance model. Every object in JavaScript has a built-in property, which is called its prototype. The prototype is itself an object, so the prototype will have its own prototype, making what's called a prototype chain.</p>
+        <p>
+          JavaScript uses <strong>prototype-based inheritance</strong>. Every object has an internal prototype link.
+          When you read a property that doesn't exist on the object itself, JavaScript walks up the <strong>prototype
+          chain</strong> until it finds the property or hits <code>null</code>.
+        </p>
         <div class="code-example">
-          <div class="example-label">The Prototype Chain</div>
-          <pre><code class="language-javascript">const animal = {
+          <div class="example-label">The Prototype Chain with Object.create()</div>
+          <pre><code class="language-javascript">const animalPrototype = {
   eats: true,
-  walk() {
-    console.log("Animal walk");
+  describe() {
+    console.log(`${this.name} eats: ${this.eats}`);
   }
 };
 
-const rabbit = {
-  jumps: true,
-  __proto__: animal // Sets animal as the prototype of rabbit (Legacy syntax, use Object.create() in production)
-};
+// Modern standard way to create an object linked to a prototype
+const rabbit = Object.create(animalPrototype);
+rabbit.name = "White Rabbit";
+rabbit.jumps = true;
 
-console.log(rabbit.jumps); // true (found on rabbit itself)
-console.log(rabbit.eats); // true (found on animal prototype)
-rabbit.walk(); // "Animal walk" (found on animal prototype)</code></pre>
+console.log(rabbit.jumps); // true (own property on rabbit)
+console.log(rabbit.eats);  // true (inherited from animalPrototype)
+rabbit.describe();         // "White Rabbit eats: true"
+console.log(Object.getPrototypeOf(rabbit) === animalPrototype); // true</code></pre>
         </div>
+        <p>
+          In <a href="javascript-classes.html">JavaScript Classes</a>, you'll see how ES6 <code>class</code> and
+          <code>extends</code> provide clean syntax on top of this exact prototype mechanism.
+        </p>
 
-        <h2>6. The Event Loop</h2>
-        <p>JavaScript is single-threaded. It can only do one thing at a time. The <strong>Event Loop</strong> allows JavaScript to perform non-blocking operations by offloading tasks to the browser (Web APIs) and pushing callbacks to a queue.</p>
+        <h2>6. The Event Loop: Microtasks vs Macrotasks</h2>
+        <p>
+          In <a href="async-javascript.html">Async JavaScript</a>, you learned how Promises and <code>async</code>/<code>await</code>
+          handle asynchronous work without freezing the page. Under the hood, the single-threaded <strong>Event Loop</strong>
+          prioritizes queues in a strict order whenever the Call Stack empties:
+        </p>
         <div class="info-box note">
-          <div class="info-box-title"><fa-icon name="note"></fa-icon> Execution Order</div>
-          <p>The call stack executes synchronous code. Asynchronous callbacks are placed in the Task Queue (setTimeout) or Microtask Queue (Promises). The Event Loop checks if the call stack is empty; if so, it processes the Microtask Queue first, then the Task Queue.</p>
+          <div class="info-box-title"><fa-icon name="note"></fa-icon> Queue Priority Rule</div>
+          <p>
+            <strong>1. Call Stack</strong> (all current synchronous code) →
+            <strong>2. Microtask Queue</strong> (<code>Promise.then</code>/<code>catch</code>/<code>finally</code>, <code>await</code> continuations, <code>queueMicrotask</code> — drained <em>completely</em>!) →
+            <strong>3. Rendering</strong> (if needed) →
+            <strong>4. Next Macrotask</strong> (<code>setTimeout</code>, <code>setInterval</code>, DOM events).
+          </p>
         </div>
         <div class="code-example">
-          <div class="example-label">Event Loop Demonstration</div>
-          <pre><code class="language-javascript">console.log("1. Synchronous Code (Call Stack)");
+          <div class="example-label">Microtask Priority in Action</div>
+          <pre><code class="language-javascript">console.log("1. Sync start (Call Stack)");
 
-setTimeout(() => {
-  console.log("4. Macrotask (Task Queue)");
+setTimeout(() =&gt; {
+  console.log("5. setTimeout callback (Macrotask Queue)");
 }, 0);
 
-Promise.resolve().then(() => {
-  console.log("3. Microtask (Microtask Queue)");
-});
+Promise.resolve()
+  .then(() =&gt; {
+    console.log("3. First Promise.then (Microtask Queue)");
+  })
+  .then(() =&gt; {
+    console.log("4. Chained Promise.then (still runs before setTimeout!)");
+  });
 
-console.log("2. Synchronous Code (Call Stack)");
-
-// OUTPUT ORDER:
-// 1. Synchronous Code (Call Stack)
-// 2. Synchronous Code (Call Stack)
-// 3. Microtask (Microtask Queue)
-// 4. Macrotask (Task Queue)</code></pre>
+console.log("2. Sync end (Call Stack)");</code></pre>
         </div>
 
         <h2>7. Value vs Reference Types</h2>
-        <p>In JavaScript, primitives (String, Number, Boolean, null, undefined) are passed by <strong>value</strong>. Objects and Arrays are passed by <strong>reference</strong>.</p>
+        <p>
+          Primitives (<code>string</code>, <code>number</code>, <code>boolean</code>, <code>null</code>,
+          <code>undefined</code>, <code>symbol</code>, <code>bigint</code>) are copied by <strong>value</strong>.
+          Objects, arrays, and functions are stored and copied by <strong>reference</strong>.
+        </p>
         <div class="code-example">
-          <div class="example-label">Mutation vs Reassignment</div>
-          <pre><code class="language-javascript">// Pass by Value (Primitives)
+          <div class="example-label">References, Shallow Copies &amp; Nested Trap</div>
+          <pre><code class="language-javascript">// Primitives copy by value
 let a = 10;
 let b = a;
 b = 20;
-console.log(a); // 10 (Original is untouched)
+console.log("a is still:", a); // 10
 
-// Pass by Reference (Objects/Arrays)
-const obj1 = { name: "Alice" };
-const obj2 = obj1;
-obj2.name = "Bob"; // We mutate the reference
-console.log(obj1.name); // "Bob" (Original IS changed!)
+// Objects copy the reference
+const original = { name: "Nino", prefs: { theme: "light" } };
+const alias = original;
+alias.name = "Luka";
+console.log("Mutated through alias:", original.name); // "Luka"
 
-// How to safely copy an object (Shallow Copy)
-const obj3 = { ...obj1 };
-obj3.name = "Charlie";
-console.log(obj1.name); // "Bob" (Safe!)</code></pre>
+// Spread { ...obj } makes a SHALLOW copy (top-level only!)
+const shallow = { ...original, name: "Mariam" };
+console.log("Top-level safe:", original.name); // "Luka"
+
+// Watch out: nested objects are still shared in a shallow copy!
+shallow.prefs.theme = "dark";
+console.log("Nested object mutated:", original.prefs.theme); // "dark"!
+// (In the next lesson, you'll use structuredClone() for full deep copies.)</code></pre>
         </div>
 
         <h2>8. Immediately Invoked Function Expressions (IIFE)</h2>
-        <p>An IIFE is a JavaScript function that runs as soon as it is defined. It's an old but important pattern to avoid polluting the global namespace.</p>
+        <p>
+          An <strong>IIFE</strong> runs immediately as soon as it is defined, creating an isolated private scope so
+          temporary variables never leak onto <code>window</code>. You'll recognize this pattern in inline
+          <code>&lt;head&gt;</code> theme scripts and legacy non-module bundles.
+        </p>
         <div class="code-example">
-          <div class="example-label">IIFE Syntax</div>
-          <pre><code class="language-javascript">(function() {
-  const privateVariable = "I cannot be accessed from outside";
-  console.log("IIFE ran automatically!");
+          <div class="example-label">IIFE Pattern</div>
+          <pre><code class="language-javascript">(function () {
+  const secretToken = "local-only";
+  console.log("IIFE initialized safely with token length:", secretToken.length);
 })();
 
-// console.log(privateVariable); // ReferenceError
-          </code></pre>
+// typeof secretToken here is "undefined" — nothing leaked globally!
+console.log("Global secretToken:", typeof secretToken);</code></pre>
         </div>
 
-        <h2>9. Currying</h2>
-        <p>Currying is the technique of translating the evaluation of a function that takes multiple arguments into evaluating a sequence of functions, each with a single argument.</p>
+        <h2>9. Higher-Order Functions &amp; Currying</h2>
+        <p>
+          <strong>Currying</strong> transforms a multi-argument function <code>f(a, b)</code> into a chain of single-argument
+          functions <code>f(a)(b)</code> using closures. It's widely used for reusable formatters, validators, and React event handlers.
+        </p>
         <div class="code-example">
-          <div class="example-label">Currying Example</div>
-          <pre><code class="language-javascript">// Standard function
-function multiply(a, b) {
-  return a * b;
-}
+          <div class="example-label">Practical Currying: Currency Formatter</div>
+          <pre><code class="language-javascript">const formatCurrency = (symbol) =&gt; (amount) =&gt; `${symbol}${amount.toFixed(2)}`;
 
-// Curried version
-function curriedMultiply(a) {
-  return function(b) {
-    return a * b;
-  };
-}
+const formatGEL = formatCurrency("₾");
+const formatUSD = formatCurrency("$");
 
-// Arrow function currying (Very common in React!)
-const curryMult = a =&gt; b =&gt; a * b;
-
-const double = curryMult(2);
-console.log(double(5)); // 10
-console.log(double(10)); // 20</code></pre>
+console.log(formatGEL(19.5)); // "₾19.50"
+console.log(formatUSD(42));   // "$42.00"</code></pre>
         </div>
 
-        <h2>10. Garbage Collection & Memory Leaks</h2>
-        <p>JavaScript automatically allocates memory when objects are created and frees it when they are not used anymore (Garbage Collection). The algorithm used is "Mark-and-Sweep". It checks if an object is reachable from the global object.</p>
+        <h2>10. Garbage Collection &amp; Memory Leaks</h2>
+        <p>
+          JavaScript frees memory automatically using a <strong>Mark-and-Sweep</strong> garbage collector: any object
+          that is no longer reachable from root references is reclaimed. Memory leaks happen when you accidentally keep
+          references alive forever.
+        </p>
         <div class="info-box warning">
-          <div class="info-box-title"><fa-icon name="warn"></fa-icon> Common Memory Leaks</div>
+          <div class="info-box-title"><fa-icon name="warn"></fa-icon> Three Classic Frontend Memory Leaks</div>
           <ul>
-            <li><strong>Global Variables:</strong> Accidentally declaring variables without <code>let</code> or <code>const</code> attaches them to the <code>window</code> object forever.</li>
-            <li><strong>Forgotten Timers/Intervals:</strong> If you don't call <code>clearInterval</code>, the callback and its closures remain in memory.</li>
-            <li><strong>Lingering DOM References:</strong> Keeping a JS reference to a DOM element that was removed from the HTML page.</li>
+            <li><strong>Forgotten Timers &amp; Listeners:</strong> Not calling <code>clearInterval</code> or <code>removeEventListener</code> when a view unmounts keeps its closure data alive indefinitely.</li>
+            <li><strong>Unbounded Caches:</strong> Pushing items into a module-level array or object forever without eviction.</li>
+            <li><strong>Detached DOM Nodes:</strong> Removing an element from the DOM while still holding a JavaScript variable pointing to it.</li>
           </ul>
         </div>
         <div class="code-example">
-          <div class="example-label">Memory Leak Example</div>
-          <pre><code class="language-javascript">// ❌ This timer will run forever in the background!
-function startLeaking() {
-  const hugeData = new Array(100000).fill("Data");
-
-  setInterval(() =&gt; {
-    // This closure keeps hugeData alive in memory indefinitely
-    console.log("Using data size: " + hugeData.length);
-  }, 1000);
-}
-
-// ✅ Solution: store the interval ID and call clearInterval() when done
-function startSafely() {
-  const hugeData = new Array(100000).fill("Data");
+          <div class="example-label">Returning a Cleanup Function (The React useEffect Pattern!)</div>
+          <pre><code class="language-javascript">function startHeartbeat(label) {
+  const payload = new Array(1000).fill(label);
 
   const intervalId = setInterval(() =&gt; {
-    console.log("Using data size: " + hugeData.length);
-  }, 1000);
+    console.log(`Heartbeat [${payload[0]}]`);
+  }, 400);
 
+  // Return a cleanup closure so the caller can stop the timer &amp; free payload
   return () =&gt; {
-    clearInterval(intervalId); // timer gone → closure gone → hugeData can be freed
-    console.log("Timer cleared — hugeData can now be garbage collected");
+    clearInterval(intervalId);
+    console.log("Cleaned up timer — closure memory can now be collected.");
   };
 }
 
-const stop = startSafely();
-setTimeout(stop, 3500); // logs 3 times, then stops</code></pre>
+const stopHeartbeat = startHeartbeat("session-1");
+setTimeout(stopHeartbeat, 1000);</code></pre>
+        </div>
+
+        <h2>Common Mistakes</h2>
+        <div class="code-example">
+          <div class="example-label">Mistakes to Watch For</div>
+          <pre><code class="language-javascript">const account = {
+  owner: "Nino",
+  showOwner() {
+    console.log("Owner:", this?.owner);
+  }
+};
+
+// ❌ Mistake 1: Detaching a method loses 'this'
+const detached = account.showOwner;
+detached(); // Owner: undefined
+
+// ✅ Fix: Bind the method or wrap it in an arrow function
+const boundShow = account.showOwner.bind(account);
+boundShow(); // Owner: Nino
+
+// ❌ Mistake 2: Comparing objects with === checks reference identity, not contents
+console.log({ id: 1 } === { id: 1 }); // false (two distinct objects in memory)</code></pre>
+        </div>
+
+        <h2><fa-icon name="wrench"></fa-icon> Practice Exercise: Build a <code>once(fn)</code> Utility</h2>
+        <p>
+          In real apps, initialization functions or payment submissions often need a guard so they can only run
+          <strong>once</strong>, returning the cached result on subsequent calls while preserving <code>this</code> and arguments.
+        </p>
+        <div class="info-box tip">
+          <div class="info-box-title"><fa-icon name="tip"></fa-icon> Your Task</div>
+          <ol>
+            <li>Complete <code>once(fn)</code> using a closure with two private variables: <code>called</code> (boolean) and <code>result</code>.</li>
+            <li>On the first call, invoke <code>fn.apply(this, args)</code>, store the return value in <code>result</code>, mark <code>called = true</code>, and return <code>result</code>.</li>
+            <li>On every later call, skip <code>fn</code> and return the saved <code>result</code> directly.</li>
+          </ol>
+        </div>
+
+        <div class="code-example">
+          <div class="example-label">Starter Code — Click Edit &amp; Run</div>
+          <pre><code class="language-javascript">function once(fn) {
+  // TODO: track whether fn has already run and cache its result
+  return function (...args) {
+    return fn.apply(this, args);
+  };
+}
+
+let serverCalls = 0;
+const initializeApp = once((env) =&gt; {
+  serverCalls++;
+  return `Initialized in ${env} mode`;
+});
+
+console.log(initializeApp("production")); // "Initialized in production mode"
+console.log(initializeApp("staging"));    // Should still return "Initialized in production mode"
+console.log("Total executions:", serverCalls); // Should be 1!</code></pre>
+        </div>
+
+        <details>
+          <summary>Show Solution</summary>
+          <div class="code-example">
+            <div class="example-label">Solution</div>
+            <pre><code class="language-javascript">function once(fn) {
+  let called = false;
+  let result;
+
+  return function (...args) {
+    if (!called) {
+      called = true;
+      result = fn.apply(this, args);
+    }
+    return result;
+  };
+}
+
+let serverCalls = 0;
+const initializeApp = once((env) =&gt; {
+  serverCalls++;
+  return `Initialized in ${env} mode`;
+});
+
+console.log(initializeApp("production")); // "Initialized in production mode"
+console.log(initializeApp("staging"));    // "Initialized in production mode"
+console.log("Total executions:", serverCalls); // 1</code></pre>
+          </div>
+        </details>
+
+        <h2>Summary</h2>
+        <div class="info-box note">
+          <div class="info-box-title"><fa-icon name="check"></fa-icon> Key Takeaways</div>
+          <ul>
+            <li>Prefer <code>const</code> and <code>let</code> (block-scoped with TDZ protection) over function-scoped <code>var</code>.</li>
+            <li><strong>Closures</strong> let inner functions remember outer variables privately across calls and async callbacks.</li>
+            <li>Regular functions bind <code>this</code> based on <em>how they are called</em>; arrow functions inherit <code>this</code> lexically from their enclosing scope.</li>
+            <li>JavaScript inheritance delegates property lookups up the <strong>prototype chain</strong> (<code>Object.create</code>).</li>
+            <li>The <strong>Event Loop</strong> drains the entire <strong>Microtask Queue</strong> (Promises) before running the next <strong>Macrotask</strong> (<code>setTimeout</code>).</li>
+            <li>Objects and arrays copy by <strong>reference</strong>; always clean up intervals and listeners so closures can be garbage collected.</li>
+          </ul>
         </div>
 
         <div class="page-navigation">

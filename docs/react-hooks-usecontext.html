@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Context: Best Practices - Frontend Course</title>
-  <meta name="description" content="Use React Context well in larger apps: splitting contexts, custom provider hooks and avoiding extra re-renders.">
+  <meta name="description" content="Use React Context well in larger apps: composition first, memoized values, CSS variable theming, splitting state from actions, and React 19 use().">
   <link rel="canonical" href="https://gkhundadze.github.io/frontend-academy/docs/react-hooks-usecontext.html">
   <meta name="theme-color" content="#4F46E5">
 
@@ -12,7 +12,7 @@
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Frontend Academy">
   <meta property="og:title" content="Context: Best Practices · Frontend Academy">
-  <meta property="og:description" content="Use React Context well in larger apps: splitting contexts, custom provider hooks and avoiding extra re-renders.">
+  <meta property="og:description" content="Use React Context well in larger apps: composition first, memoized values, CSS variable theming, splitting state from actions, and React 19 use().">
   <meta property="og:url" content="https://gkhundadze.github.io/frontend-academy/docs/react-hooks-usecontext.html">
   <meta property="og:image" content="https://gkhundadze.github.io/frontend-academy/docs/assets/og/react.png">
   <meta property="og:image:width" content="1200">
@@ -37,90 +37,108 @@
         <h1><fa-icon name="rocket" badge></fa-icon> Context: Best Practices</h1>
 
         <p>
-          Thinking strategically about architecture and optimization. This lesson continues
-          <a href="react-context.html">Context API</a>: there you learned <em>how</em> Context works, here you'll see
-          <em>how to use it well</em> in a larger application.
+          This lesson builds directly on <a href="react-context.html">Context API</a>. There you learned
+          <em>how</em> Context works (<code>createContext</code> → <code>&lt;MyContext value={...}&gt;</code> →
+          <code>useContext</code>). Here you'll learn how experienced React developers architect Context in larger
+          applications without triggering unnecessary re-renders or tightly coupling UI components.
         </p>
 
         <div class="info-box note">
           <div class="info-box-title"><fa-icon name="pin"></fa-icon> Before you start</div>
           <p>
-            You should know <code>createContext</code>, the Provider, <code>useContext</code> and the custom hook
-            pattern (<a href="react-context.html">Context API</a>), as well as <code>useMemo</code> and
-            <code>useCallback</code> (<a href="react-hooks.html">React Hooks</a>).
+            Make sure you're comfortable with <a href="react-context.html">Context API</a> (providers and custom
+            <code>useSomething()</code> hooks) and with <code>useMemo</code> / <code>useCallback</code> from
+            <a href="react-hooks.html">React Hooks</a>.
           </p>
         </div>
 
-        <h2 id="when">1. When (not) to use Context</h2>
-
-        <p>Context is not "global state magic". It's a tool for passing information through one part of the component tree.</p>
-
-        <table>
-          <thead>
-            <tr>
-              <th><fa-icon name="check"></fa-icon> Use Context for</th>
-              <th><fa-icon name="cross"></fa-icon> Don't use Context for</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>Themes (light/dark mode)</td>
-              <td>Data that changes many times per second (mouse position, animations)</td>
-            </tr>
-            <tr>
-              <td>The logged-in user (authentication)</td>
-              <td>Form input state</td>
-            </tr>
-            <tr>
-              <td>Localization (language)</td>
-              <td>Prop drilling that is only 2 levels deep: just pass the props</td>
-            </tr>
-          </tbody>
-        </table>
-
-        <div class="info-box tip">
-          <div class="info-box-title"><fa-icon name="tip"></fa-icon> Try composition before Context</div>
-          <p>
-            Prop drilling often doesn't need Context at all: pass ready-made JSX to a component as
-            <code>children</code>, and the components in between no longer have to forward props.
-          </p>
-        </div>
-
-        <h2 id="memo-value">2. A real example: Theme &amp; Auth in one Context</h2>
+        <h2 id="when">1. Try Component Composition Before Reaching for Context</h2>
 
         <p>
-          Let's look at a harder case: a Context whose value is an <strong>object</strong>. On every render
-          <code>{ user, theme, ... }</code> is a <em>new</em> object, so React thinks the value has changed and re-renders
-          <strong>every</strong> consumer, even when the data is the same.
+          In <a href="react-context.html">Context API</a>, we saw that Context shines for truly shared app-wide state
+          (theme, current user, language, cart) and isn't meant for rapidly changing values or 1–2 levels of props.
+          Even when data needs to reach a deeply nested child, <strong>component composition</strong> (passing JSX via
+          <code>children</code> or slot props) often eliminates prop drilling with <em>zero</em> Context!
         </p>
 
         <div class="code-example">
-          <div class="example-label"><fa-icon name="check"></fa-icon> Best practice: wrap the value in useMemo</div>
+          <div class="example-label">Eliminating Prop Drilling with Composition (No Context Needed)</div>
+          <pre><code class="language-jsx">function App() {
+  const user = { name: 'Nino', role: 'Admin' };
+
+  // App builds &lt;Avatar /&gt; directly and hands ready-made JSX down as children!
+  // Layout and TopBar don't need a 'user' prop OR a Context.
+  return (
+    &lt;Layout&gt;
+      &lt;TopBar&gt;
+        &lt;Avatar user={user} /&gt;
+      &lt;/TopBar&gt;
+    &lt;/Layout&gt;
+  );
+}
+
+function Layout({ children }) {
+  return &lt;div style={{ padding: 12, border: '1px solid #cbd5e1', borderRadius: 8 }}&gt;{children}&lt;/div&gt;;
+}
+
+function TopBar({ children }) {
+  return (
+    &lt;header style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}&gt;
+      &lt;strong&gt;Dashboard&lt;/strong&gt;
+      {children}
+    &lt;/header&gt;
+  );
+}
+
+function Avatar({ user }) {
+  return &lt;span&gt;{user.name} ({user.role})&lt;/span&gt;;
+}</code></pre>
+        </div>
+
+        <div class="info-box tip">
+          <div class="info-box-title"><fa-icon name="tip"></fa-icon> Rule of Thumb</div>
+          <p>
+            Use <strong>composition</strong> when one parent owns the data and renders the deep child JSX. Reach for
+            <strong>Context</strong> when <em>many independent components</em> across separate branches of the tree all
+            need to read or update the same state.
+          </p>
+        </div>
+
+        <h2 id="memo-value">2. Memoizing Object Context Values with <code>useMemo</code></h2>
+
+        <p>
+          In small demos, writing <code>&lt;ThemeContext value={{ theme, setTheme }}&gt;</code> inline is fine.
+          However, when the parent component re-renders for <em>unrelated</em> state, an inline object literal
+          <code>{ theme, setTheme }</code> creates a brand-new object reference in memory. React compares context values
+          with <code>Object.is</code>, sees a new reference, and re-renders <strong>every consumer</strong>—even when
+          <code>theme</code> hasn't changed!
+        </p>
+
+        <div class="code-example">
+          <div class="example-label"><fa-icon name="check"></fa-icon> Best practice: stabilize object values with useMemo</div>
           <pre><code class="language-jsx no-run">import { createContext, useState, useMemo, useContext } from 'react';
 
 const AppContext = createContext(null);
 
-export const AppProvider = ({ children }) =&gt; {
+export function AppProvider({ children }) {
   const [user, setUser] = useState(null);
   const [theme, setTheme] = useState('light');
 
-  // 🚀 Optimization: the value is only recreated when user or theme changes.
-  // This prevents unnecessary re-renders.
+  // 🚀 Optimization: 'value' keeps the exact same object reference unless user or theme changes
   const value = useMemo(() =&gt; ({
     user,
     theme,
     login: (data) =&gt; setUser(data),
-    toggleTheme: () =&gt; setTheme(t =&gt; t === 'light' ? 'dark' : 'light')
+    toggleTheme: () =&gt; setTheme(t =&gt; (t === 'light' ? 'dark' : 'light')),
   }), [user, theme]);
 
   return (
-    &lt;AppContext.Provider value={value}&gt;
+    &lt;AppContext value={value}&gt;
       {children}
-    &lt;/AppContext.Provider&gt;
+    &lt;/AppContext&gt;
   );
-};
+}
 
-// Custom hook: the one place that reads the Context
 export function useApp() {
   const ctx = useContext(AppContext);
   if (!ctx) throw new Error('useApp must be used inside &lt;AppProvider&gt;');
@@ -128,49 +146,48 @@ export function useApp() {
 }</code></pre>
         </div>
 
-        <p>See the difference live: click <strong>Parent re-render</strong> and watch how often each consumer renders.</p>
+        <p>See the difference live: click <strong>Unrelated parent re-render</strong> and watch each consumer's render counter.</p>
 
         <div class="code-example">
-          <div class="example-label">Live demo: with and without useMemo</div>
+          <div class="example-label">Live demo: inline object vs useMemo</div>
           <pre><code class="language-jsx">import { createContext, useContext, useMemo, useState, memo, useRef } from 'react';
 
 const RawContext = createContext(null);
 const MemoContext = createContext(null);
 
-// memo() — the component no longer re-renders because of props, only because of Context
 const RawConsumer = memo(function RawConsumer() {
   const { theme } = useContext(RawContext);
   const renders = useRef(0);
   renders.current++;
-  return &lt;p&gt;❌ value without useMemo — theme: {theme}, renders: &lt;strong&gt;{renders.current}&lt;/strong&gt;&lt;/p&gt;;
+  return &lt;p&gt;❌ Inline object — theme: {theme}, renders: &lt;strong&gt;{renders.current}&lt;/strong&gt;&lt;/p&gt;;
 });
 
 const MemoConsumer = memo(function MemoConsumer() {
   const { theme } = useContext(MemoContext);
   const renders = useRef(0);
   renders.current++;
-  return &lt;p&gt;✅ value with useMemo — theme: {theme}, renders: &lt;strong&gt;{renders.current}&lt;/strong&gt;&lt;/p&gt;;
+  return &lt;p&gt;✅ Memoized value — theme: {theme}, renders: &lt;strong&gt;{renders.current}&lt;/strong&gt;&lt;/p&gt;;
 });
 
 function App() {
   const [theme, setTheme] = useState('light');
-  const [, forceRender] = useState(0);
+  const [clicks, setClicks] = useState(0);
 
-  const rawValue = { theme, setTheme };                              // a new object every time
-  const memoValue = useMemo(() =&gt; ({ theme, setTheme }), [theme]);  // the same object until theme changes
+  const rawValue = { theme, setTheme };                              // new object every render
+  const memoValue = useMemo(() =&gt; ({ theme, setTheme }), [theme]);  // stable until theme changes
 
   return (
     &lt;div&gt;
-      &lt;button onClick={() =&gt; forceRender(n =&gt; n + 1)}&gt;Parent re-render&lt;/button&gt;{' '}
-      &lt;button onClick={() =&gt; setTheme(t =&gt; t === 'light' ? 'dark' : 'light')}&gt;Toggle theme&lt;/button&gt;
+      &lt;button onClick={() =&gt; setClicks(n =&gt; n + 1)}&gt;Unrelated parent re-render ({clicks})&lt;/button&gt;{' '}
+      &lt;button onClick={() =&gt; setTheme(t =&gt; (t === 'light' ? 'dark' : 'light'))}&gt;Toggle theme&lt;/button&gt;
 
-      &lt;RawContext.Provider value={rawValue}&gt;
+      &lt;RawContext value={rawValue}&gt;
         &lt;RawConsumer /&gt;
-      &lt;/RawContext.Provider&gt;
+      &lt;/RawContext&gt;
 
-      &lt;MemoContext.Provider value={memoValue}&gt;
+      &lt;MemoContext value={memoValue}&gt;
         &lt;MemoConsumer /&gt;
-      &lt;/MemoContext.Provider&gt;
+      &lt;/MemoContext&gt;
     &lt;/div&gt;
   );
 }</code></pre>
@@ -179,101 +196,74 @@ function App() {
         <div class="info-box note">
           <div class="info-box-title"><fa-icon name="note"></fa-icon> React Compiler</div>
           <p>
-            If the project uses the <strong>React Compiler</strong>, it adds this kind of memoization automatically.
-            Without it (and to understand <em>what</em> the compiler does for you), <code>useMemo</code> is essential.
+            Projects that enable the <strong>React Compiler</strong> get automatic memoization of object literals and
+            callbacks. Understanding <code>useMemo</code> tells you <em>why</em> reference stability matters and keeps
+            code fast in projects without the compiler.
           </p>
         </div>
 
-        <h2 id="clean-components">3. "Coupled" vs "clean" components</h2>
+        <h2 id="clean-components">3. Keep Reusable UI Components Decoupled from Context</h2>
 
         <p>
-          A component that reads Context directly only works inside that Provider. It's better to control UI
-          components with props and let a small "wrapper" component handle the connection to Context.
+          A generic <code>Button</code> or <code>Modal</code> that calls <code>useContext(AppContext)</code> directly
+          cannot be reused outside that provider. Keep base UI components pure (driven by props), and connect Context
+          in a thin feature wrapper:
         </p>
 
         <div class="code-example">
-          <div class="example-label"><fa-icon name="cross"></fa-icon> Coupled approach</div>
-          <pre><code class="language-jsx no-run">const Button = () =&gt; {
+          <div class="example-label"><fa-icon name="cross"></fa-icon> Tightly coupled UI component</div>
+          <pre><code class="language-jsx no-run">function Button() {
   const ctx = useContext(AppContext);
-  // The component is tied
-  // directly to the context
-  return (
-    &lt;button onClick={ctx.toggleTheme}&gt;
-      {ctx.theme}
-    &lt;/button&gt;
-  );
-};</code></pre>
+  // Reusable Button is now locked to AppContext!
+  return &lt;button onClick={ctx.toggleTheme}&gt;{ctx.theme}&lt;/button&gt;;
+}</code></pre>
         </div>
 
         <div class="code-example">
-          <div class="example-label"><fa-icon name="check"></fa-icon> Clean approach</div>
-          <pre><code class="language-jsx no-run">// The component is independent
-// and easy to test
-const Button = ({ onClick, label }) =&gt; (
-  &lt;button onClick={onClick}&gt;
-    {label}
-  &lt;/button&gt;
-);
+          <div class="example-label"><fa-icon name="check"></fa-icon> Decoupled UI component + thin Context wrapper</div>
+          <pre><code class="language-jsx no-run">// Pure, reusable anywhere (forms, dialogs, tests, Storybook)
+function Button({ onClick, label }) {
+  return &lt;button onClick={onClick}&gt;{label}&lt;/button&gt;;
+}
 
-// Only this small component knows about the Context
-const ThemeBtn = () =&gt; {
-  const { theme, toggleTheme } = useApp(); // custom hook from part 2 above
-  return &lt;Button onClick={toggleTheme} label={theme} /&gt;;
-};</code></pre>
+// Thin feature wrapper connects Context to the reusable Button
+function ThemeToggleButton() {
+  const { theme, toggleTheme } = useApp();
+  return &lt;Button onClick={toggleTheme} label={`Theme: ${theme}`} /&gt;;
+}</code></pre>
         </div>
 
-        <p>
-          You can now reuse the clean <code>Button</code> anywhere: with another Context, in a test or in Storybook,
-          without any Provider.
-        </p>
-
-        <h2 id="css-variables">4. Why professionals use CSS variables for theming</h2>
+        <h2 id="css-variables">4. Production Theming: Pair Context with CSS Custom Properties</h2>
 
         <div class="info-box important">
           <div class="info-box-title"><fa-icon name="book"></fa-icon> Key idea</div>
           <p>
-            Changing the inline styles of thousands of elements through React is slow. A <code>data-</code> attribute
-            combined with CSS variables is handled natively by the browser.
+            In our introductory theme example in <a href="react-context.html">Context API</a>, <code>Page</code> computed
+            colors in JavaScript inline styles. In a real app with hundreds of cards, buttons, and inputs, let React
+            toggle <strong>one <code>data-theme</code> attribute</strong> and let browser-native CSS Custom Properties
+            recolor the entire page without re-rendering every UI component!
           </p>
         </div>
 
         <div class="code-example">
-          <div class="example-label">Modern &amp; Performant CSS</div>
-          <pre><code class="language-css">/* Modern &amp; Performant CSS */
-[data-theme='dark'] {
-  --primary: #bb86fc;
-  --surface: #121212;
-}
-
-.card {
-  background: var(--surface);
-  color: var(--primary);
-  /* React only changes the attribute, the browser does the rest */
-}</code></pre>
-        </div>
-
-        <p>On the React side, changing one attribute on <code>&lt;html&gt;</code> is enough:</p>
-
-        <div class="code-example">
-          <div class="example-label">Live demo: Context only changes data-theme</div>
-          <pre><code class="language-jsx">import { createContext, useContext, useEffect, useMemo, useState } from 'react';
+          <div class="example-label">Live demo: Context updates data-theme, CSS variables paint the UI</div>
+          <pre><code class="language-jsx">import { createContext, useContext, useMemo, useState } from 'react';
 
 const ThemeContext = createContext(null);
 
 function ThemeProvider({ children }) {
   const [theme, setTheme] = useState('light');
 
-  // One attribute on &lt;html&gt; — the CSS variables change the colors
-  useEffect(() =&gt; {
-    document.documentElement.dataset.theme = theme;
-  }, [theme]);
-
   const value = useMemo(() =&gt; ({
     theme,
     toggleTheme: () =&gt; setTheme(t =&gt; (t === 'light' ? 'dark' : 'light')),
   }), [theme]);
 
-  return &lt;ThemeContext.Provider value={value}&gt;{children}&lt;/ThemeContext.Provider&gt;;
+  return (
+    &lt;ThemeContext value={value}&gt;
+      &lt;div data-theme={theme} className="theme-shell"&gt;{children}&lt;/div&gt;
+    &lt;/ThemeContext&gt;
+  );
 }
 
 function useTheme() {
@@ -283,23 +273,24 @@ function useTheme() {
 }
 
 const css = `
-  :root { --surface: #ffffff; --text: #0f172a; --primary: #4f46e5; }
-  [data-theme='dark'] { --surface: #121212; --text: #e2e8f0; --primary: #bb86fc; }
+  .theme-shell { --surface: #ffffff; --text: #0f172a; --primary: #4f46e5; padding: 12px; border-radius: 10px; background: var(--surface); color: var(--text); }
+  .theme-shell[data-theme='dark'] { --surface: #0f172a; --text: #e2e8f0; --primary: #818cf8; }
   .card {
-    padding: 16px; margin-top: 12px; border-radius: 8px;
+    padding: 14px; margin-top: 10px; border-radius: 8px;
     background: var(--surface); color: var(--text);
     border: 2px solid var(--primary);
-    transition: background 0.3s, color 0.3s;
+    transition: background 0.25s, color 0.25s;
   }
 `;
 
 function Card({ title }) {
-  return &lt;div className="card"&gt;{title} — this component doesn't care about the theme at all&lt;/div&gt;;
+  // Card doesn't call useTheme() — zero Context re-renders needed!
+  return &lt;div className="card"&gt;{title} — styled purely via CSS custom properties&lt;/div&gt;;
 }
 
 function ThemeBtn() {
   const { theme, toggleTheme } = useTheme();
-  return &lt;button onClick={toggleTheme}&gt;Theme: {theme}&lt;/button&gt;;
+  return &lt;button onClick={toggleTheme}&gt;Switch theme (current: {theme})&lt;/button&gt;;
 }
 
 function App() {
@@ -307,38 +298,31 @@ function App() {
     &lt;ThemeProvider&gt;
       &lt;style&gt;{css}&lt;/style&gt;
       &lt;ThemeBtn /&gt;
-      &lt;Card title="Card 1" /&gt;
-      &lt;Card title="Card 2" /&gt;
+      &lt;Card title="Analytics Card" /&gt;
+      &lt;Card title="Billing Card" /&gt;
     &lt;/ThemeProvider&gt;
   );
 }</code></pre>
         </div>
 
         <p>
-          The <code>Card</code> components don't read the Context, so they don't re-render when the theme changes: the
-          browser updates the colors. More about CSS variables:
-          <a href="css-architecture.html#css-variables">CSS Architecture → CSS Variables</a> and the
-          <a href="../projects/dark-mode/index.html" target="_blank" rel="noopener">Dark Mode Toggle</a> project.
+          In a full-page app, apply <code>document.documentElement.dataset.theme = theme</code> inside a
+          <code>useEffect</code> (and initialize it in <code>&lt;head&gt;</code>) just like the
+          <a href="../projects/dark-mode/index.html" target="_blank" rel="noopener">Dark Mode Toggle</a> project and
+          <a href="css-architecture.html">CSS Architecture</a>!
         </p>
 
-        <h2 id="pitfalls">5. Performance pitfalls</h2>
-
-        <p>If a component that consumes the context re-renders too often:</p>
-        <ul>
-          <li>Split the context into several smaller ones (e.g. <code>AuthContext</code> and <code>ThemeContext</code>).</li>
-          <li>Use <code>React.memo</code> on child components.</li>
-          <li>Remember: when the Context <code>value</code> changes, <strong>every</strong> component that calls <code>useContext(MyContext)</code> re-renders!</li>
-        </ul>
-
-        <h3>Splitting a Context: data and actions separately</h3>
+        <h2 id="pitfalls">5. Splitting State and Actions into Separate Contexts</h2>
 
         <p>
-          A common trick: one Context holds the <strong>state</strong>, another holds the <strong>functions</strong>, which
-          never change. A button that only needs a function is no longer re-rendered when the state changes.
+          Whenever a Context's <code>value</code> changes, <strong>every</strong> component calling
+          <code>useContext(ThatContext)</code> re-renders. By putting <strong>state</strong> in one Context and stable
+          <strong>actions</strong> in a second Context, buttons and forms that only trigger actions never re-render when
+          the state updates!
         </p>
 
         <div class="code-example">
-          <div class="example-label">Live demo: state and actions in separate Contexts</div>
+          <div class="example-label">Live demo: separate State and Actions Contexts</div>
           <pre><code class="language-jsx">import { createContext, useContext, useMemo, useState, memo, useRef } from 'react';
 
 const CountContext = createContext(0);
@@ -346,16 +330,17 @@ const CountActionsContext = createContext(null);
 
 function CounterProvider({ children }) {
   const [count, setCount] = useState(0);
-  // actions never change → their consumers don't re-render
+
+  // Actions use functional state updates, so this object is created ONCE
   const actions = useMemo(() =&gt; ({
     increment: () =&gt; setCount(c =&gt; c + 1),
     reset: () =&gt; setCount(0),
   }), []);
 
   return (
-    &lt;CountActionsContext.Provider value={actions}&gt;
-      &lt;CountContext.Provider value={count}&gt;{children}&lt;/CountContext.Provider&gt;
-    &lt;/CountActionsContext.Provider&gt;
+    &lt;CountActionsContext value={actions}&gt;
+      &lt;CountContext value={count}&gt;{children}&lt;/CountContext&gt;
+    &lt;/CountActionsContext&gt;
   );
 }
 
@@ -393,40 +378,188 @@ function App() {
 }</code></pre>
         </div>
 
-        <p>Click <strong>+1</strong> a few times: <code>Display</code> re-renders every time, while <code>Buttons</code> rendered only once.</p>
+        <p>Click <strong>+1</strong> several times: <code>Display</code> updates every click, while <code>Buttons</code> renders only once!</p>
 
-        <h2 id="react-19">6. React 19: shorter syntax</h2>
+        <h2 id="react-19">6. React 19: Conditional Context Reading with <code>use()</code></h2>
 
-        <p>React 19 simplified two details of working with Context. The old syntax still works:</p>
+        <p>
+          You've already been using React 19's provider shorthand <code>&lt;MyContext value={...}&gt;</code> (older React
+          18 codebases wrote <code>&lt;MyContext.Provider value={...}&gt;</code>, which still works). React 19 also
+          added the <strong><code>use(Context)</code></strong> API: unlike <code>useContext</code>, <code>use()</code>
+          can be called <strong>after early returns and inside <code>if</code> blocks</strong>!
+        </p>
 
         <div class="code-example">
-          <pre><code class="language-jsx no-run">// Provider: .Provider is no longer needed
-&lt;ThemeContext value={value}&gt;        {/* React 19 */}
-  {children}
-&lt;/ThemeContext&gt;
+          <div class="example-label">Live demo: reading Context inside an if block with use()</div>
+          <pre><code class="language-jsx">import { createContext, use, useState } from 'react';
 
-&lt;ThemeContext.Provider value={value}&gt; {/* old, but still works */}
-  {children}
-&lt;/ThemeContext.Provider&gt;
+const PromoContext = createContext('SPRING20 — 20% off all courses!');
 
-// use(): like useContext, but it can be called inside an if
-import { use } from 'react';
+function PromoBanner({ visible }) {
+  // With useContext(), an early return before the hook violates the Rules of Hooks!
+  if (!visible) return &lt;p style={{ color: '#64748b' }}&gt;Banner hidden (Context not even subscribed)&lt;/p&gt;;
 
-function Banner({ show }) {
-  if (!show) return null;
-  const theme = use(ThemeContext); // ✅ with useContext this would break the Rules of Hooks
-  return &lt;p&gt;Theme: {theme}&lt;/p&gt;;
+  // ✅ React 19 use() CAN be called conditionally after an early return:
+  const message = use(PromoContext);
+  return &lt;p style={{ padding: 10, background: '#eef2ff', color: '#3730a3', borderRadius: 8 }}&gt;{message}&lt;/p&gt;;
+}
+
+function App() {
+  const [show, setShow] = useState(true);
+  return (
+    &lt;PromoContext value="ACADEMY25 — 25% off Pro track!"&gt;
+      &lt;button onClick={() =&gt; setShow(s =&gt; !s)}&gt;{show ? 'Hide' : 'Show'} promo&lt;/button&gt;
+      &lt;PromoBanner visible={show} /&gt;
+    &lt;/PromoContext&gt;
+  );
 }</code></pre>
         </div>
 
+        <h2><fa-icon name="brain"></fa-icon> Exercise: Split a Notification Store</h2>
+        <div class="info-box tip">
+          <div class="info-box-title">Your task</div>
+          <p>Build a split-context toast store where adding a notification does <strong>not</strong> re-render the trigger buttons:</p>
+          <ol>
+            <li>Create <code>ToastListContext</code> (holds the <code>toasts</code> array) and <code>ToastActionsContext</code> (holds <code>addToast(text)</code> and <code>clearToasts()</code>).</li>
+            <li>Memoize the actions object with <code>useMemo(..., [])</code> using functional <code>setToasts(prev =&gt; ...)</code> updates so its reference never changes.</li>
+            <li>Verify that clicking <strong>Add Success Toast</strong> increments <code>ToastFeed</code>'s render count while <code>ToastControls</code> stays at <strong>1 render</strong>!</li>
+          </ol>
+        </div>
+
+        <div class="code-example">
+          <div class="example-label">Starter</div>
+          <pre><code class="language-jsx">import { createContext, useContext, useMemo, useState, memo, useRef } from 'react';
+
+const ToastListContext = createContext([]);
+const ToastActionsContext = createContext(null);
+
+function ToastProvider({ children }) {
+  const [toasts, setToasts] = useState(['Welcome back!']);
+
+  // TODO: memoize { addToast, clearToasts } with [] dependencies
+  const actions = {
+    addToast: (text) =&gt; setToasts(prev =&gt; [...prev, text]),
+    clearToasts: () =&gt; setToasts([]),
+  };
+
+  return (
+    &lt;ToastActionsContext value={actions}&gt;
+      &lt;ToastListContext value={toasts}&gt;{children}&lt;/ToastListContext&gt;
+    &lt;/ToastActionsContext&gt;
+  );
+}
+
+const ToastControls = memo(function ToastControls() {
+  const { addToast, clearToasts } = useContext(ToastActionsContext);
+  const renders = useRef(0);
+  renders.current++;
+
+  return (
+    &lt;div&gt;
+      &lt;button onClick={() =&gt; addToast(`Saved at ${new Date().toLocaleTimeString()}`)}&gt;Add Success Toast&lt;/button&gt;{' '}
+      &lt;button onClick={clearToasts}&gt;Clear&lt;/button&gt;{' '}
+      &lt;small&gt;(Controls renders: {renders.current})&lt;/small&gt;
+    &lt;/div&gt;
+  );
+});
+
+function ToastFeed() {
+  const toasts = useContext(ToastListContext);
+  return (
+    &lt;ul&gt;
+      {toasts.map((msg, i) =&gt; &lt;li key={i}&gt;{msg}&lt;/li&gt;)}
+    &lt;/ul&gt;
+  );
+}
+
+function App() {
+  return (
+    &lt;ToastProvider&gt;
+      &lt;ToastControls /&gt;
+      &lt;ToastFeed /&gt;
+    &lt;/ToastProvider&gt;
+  );
+}</code></pre>
+        </div>
+
+        <details>
+          <summary>Show a possible solution</summary>
+          <div class="code-example">
+            <div class="example-label">Solution</div>
+            <pre><code class="language-jsx">import { createContext, useContext, useMemo, useState, memo, useRef } from 'react';
+
+const ToastListContext = createContext([]);
+const ToastActionsContext = createContext(null);
+
+function ToastProvider({ children }) {
+  const [toasts, setToasts] = useState(['Welcome back!']);
+
+  const actions = useMemo(() =&gt; ({
+    addToast: (text) =&gt; setToasts(prev =&gt; [...prev, text]),
+    clearToasts: () =&gt; setToasts([]),
+  }), []);
+
+  return (
+    &lt;ToastActionsContext value={actions}&gt;
+      &lt;ToastListContext value={toasts}&gt;{children}&lt;/ToastListContext&gt;
+    &lt;/ToastActionsContext&gt;
+  );
+}
+
+const ToastControls = memo(function ToastControls() {
+  const { addToast, clearToasts } = useContext(ToastActionsContext);
+  const renders = useRef(0);
+  renders.current++;
+
+  return (
+    &lt;div&gt;
+      &lt;button onClick={() =&gt; addToast(`Saved at ${new Date().toLocaleTimeString()}`)}&gt;Add Success Toast&lt;/button&gt;{' '}
+      &lt;button onClick={clearToasts}&gt;Clear&lt;/button&gt;{' '}
+      &lt;small&gt;(Controls renders: {renders.current})&lt;/small&gt;
+    &lt;/div&gt;
+  );
+});
+
+function ToastFeed() {
+  const toasts = useContext(ToastListContext);
+  return (
+    &lt;ul&gt;
+      {toasts.map((msg, i) =&gt; &lt;li key={i}&gt;{msg}&lt;/li&gt;)}
+    &lt;/ul&gt;
+  );
+}
+
+function App() {
+  return (
+    &lt;ToastProvider&gt;
+      &lt;ToastControls /&gt;
+      &lt;ToastFeed /&gt;
+    &lt;/ToastProvider&gt;
+  );
+}</code></pre>
+          </div>
+        </details>
+
         <h2>Summary</h2>
         <ul>
-          <li>Context is for data that changes rarely and is needed by many components (theme, user, language).</li>
-          <li>Always wrap an object value in <code>useMemo</code>, and functions in <code>useMemo</code>/<code>useCallback</code>.</li>
-          <li>Control UI components with props; read Context in a small wrapper or a custom hook.</li>
-          <li>For theming, Context only changes a <code>data-theme</code> attribute and CSS variables change the colors.</li>
-          <li>Put frequently changing state and stable actions in separate Contexts.</li>
+          <li>Check whether <strong>component composition</strong> (<code>children</code>) solves prop drilling before creating a Context.</li>
+          <li>Stabilize object Context values with <code>useMemo</code> so unrelated parent renders don't re-render all consumers.</li>
+          <li>Keep reusable UI components pure (props-driven) and connect Context in thin feature wrappers or custom hooks.</li>
+          <li>For theming, let Context switch a <code>data-theme</code> attribute while CSS custom properties paint the colors natively.</li>
+          <li>Split rapidly read state and stable dispatch/action functions into separate Contexts when optimizing large trees.</li>
+          <li>In React 19, render providers directly as <code>&lt;MyContext value={...}&gt;</code> and use <code>use(MyContext)</code> when you need conditional reads after an <code>if</code>.</li>
         </ul>
+
+        <div class="info-box important">
+          <div class="info-box-title"><fa-icon name="trophy"></fa-icon> Core React Architecture Complete!</div>
+          <p>
+            You now have the complete React architecture toolkit: components, props, state, events, lists, forms,
+            hooks, and scalable Context patterns. Put them into practice with the
+            <a href="../projects/react-tic-tac-toe/index.html" target="_blank" rel="noopener">Tic Tac Toe</a> project,
+            then continue to <a href="react-styling.html">Styling Approaches</a> and
+            <a href="tailwind-css.html">Tailwind CSS</a>!
+          </p>
+        </div>
 
         <div class="page-navigation">
           <a href="react-context.html" class="nav-button">← Context API</a>

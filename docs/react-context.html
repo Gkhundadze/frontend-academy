@@ -260,6 +260,17 @@ function ThemeToggle() {
           neither knows the other exists. They only share the context.
         </p>
 
+        <div class="info-box note">
+          <div class="info-box-title"><fa-icon name="compass"></fa-icon> Scaling up in the next lesson</div>
+          <p>
+            To keep this first example simple, we passed an inline object
+            <code>value={{ theme, setTheme }}</code> and used inline <code>style</code> for colors.
+            In <a href="react-hooks-usecontext.html">Context: Best Practices</a>, you'll see how
+            wrapping object values in <code>useMemo</code> and pairing Context with CSS
+            <code>[data-theme]</code> variables keeps larger applications fast.
+          </p>
+        </div>
+
         <h2>The professional pattern: a provider component + a custom hook</h2>
         <p>
           In real apps, each context usually gets its own small file with three things: the
@@ -495,7 +506,7 @@ const LanguageContext = createContext(null);
 
 function LanguageProvider({ children }) {
   // your state and t() function here
-  return children; // TODO: wrap children in &lt;LanguageContext.Provider value={...}&gt;
+  return children; // TODO: wrap children in &lt;LanguageContext value={...}&gt;
 }
 
 function App() {
@@ -583,12 +594,12 @@ function App() {
         </ul>
 
         <div class="info-box important">
-          <div class="info-box-title"><fa-icon name="book"></fa-icon> You've finished the React fundamentals!</div>
+          <div class="info-box-title"><fa-icon name="compass"></fa-icon> Next: Scaling Context in Real Apps</div>
           <p>
-            You can now build real React apps: components, props, state, events, lists, forms,
-            effects and context. Put it all together in the
-            <a href="../projects/react-tic-tac-toe/index.html">Tic Tac Toe project</a>, then
-            continue with <a href="tailwind-css.html">Tailwind CSS</a> to style your apps faster.
+            Now that you know how Context works, continue to
+            <a href="react-hooks-usecontext.html">Context: Best Practices</a> to learn how to avoid
+            unnecessary re-renders with <code>useMemo</code>, split state from actions, drive dark mode
+            with CSS custom properties, and read Context conditionally with React 19's <code>use()</code> API.
           </p>
         </div>
 
