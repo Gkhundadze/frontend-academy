@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Async JavaScript - Frontend Course</title>
-  <meta name="description" content="Callbacks, promises and async/await: how JavaScript handles timers, network requests and other slow work.">
+  <meta name="description" content="Callbacks, promises and async/await: how JavaScript handles timers, network requests and other slow work, with interactive animations.">
   <link rel="canonical" href="https://gkhundadze.github.io/frontend-academy/docs/async-javascript.html">
   <meta name="theme-color" content="#4F46E5">
 
@@ -12,7 +12,7 @@
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Frontend Academy">
   <meta property="og:title" content="Async JavaScript · Frontend Academy">
-  <meta property="og:description" content="Callbacks, promises and async/await: how JavaScript handles timers, network requests and other slow work.">
+  <meta property="og:description" content="Callbacks, promises and async/await: how JavaScript handles timers, network requests and other slow work, with interactive animations.">
   <meta property="og:url" content="https://gkhundadze.github.io/frontend-academy/docs/async-javascript.html">
   <meta property="og:image" content="https://gkhundadze.github.io/frontend-academy/docs/assets/og/js.png">
   <meta property="og:image:width" content="1200">
@@ -22,6 +22,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-okaidia.min.css" rel="stylesheet" />
   <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/visuals.css">
+  <link rel="stylesheet" href="assets/async-visuals.css">
   <link rel="icon" href="../favicon.ico">
 </head>
 <body>
@@ -47,6 +49,71 @@
 
         <!-- Synchronous vs Asynchronous -->
         <h2>🔄 Synchronous vs Asynchronous Code</h2>
+
+        <div class="wv wv-blocking" data-wv="blocking">
+          <div class="wv-head">
+            <div class="wv-title">🧊 Feel the difference: Blocking vs Non-Blocking UI</div>
+            <div class="wv-toolbar">
+              <button type="button" class="wv-btn" data-act="sync">🧱 Run Synchronous (2.6s)</button>
+              <button type="button" class="wv-btn primary" data-act="async">⚡ Run Asynchronous</button>
+              <button type="button" class="wv-btn" data-act="reset">↺ Reset</button>
+            </div>
+          </div>
+
+          <div class="wv-blk-grid">
+            <div class="wv-blk-lanes">
+              <div>
+                <div class="wv-blk-lane-head">
+                  <span>🧵 Main Thread (JavaScript + UI Paint)</span>
+                  <span class="wv-as-pill ok" data-fps>● 60 FPS · Responsive</span>
+                </div>
+                <div class="wv-blk-track" data-track="main">
+                  <div class="wv-blk-bar" data-bar="main"></div>
+                  <span class="wv-blk-bar-label" data-lbl="main">Idle</span>
+                </div>
+              </div>
+
+              <div>
+                <div class="wv-blk-lane-head">
+                  <span>🌐 Browser Web APIs (Background Timers / Network)</span>
+                </div>
+                <div class="wv-blk-track">
+                  <div class="wv-blk-bar async-bar" data-bar="bg"></div>
+                  <span class="wv-blk-bar-label" data-lbl="bg">Empty</span>
+                </div>
+              </div>
+
+              <div>
+                <span class="wv-ps-label">Click Event Log</span>
+                <div class="wv-blk-events"></div>
+              </div>
+            </div>
+
+            <div class="wv-blk-browser">
+              <div class="wv-window-bar">
+                <span class="wv-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="wv-urlbar">https://my-app.ge/feed</span>
+              </div>
+              <div class="wv-blk-body">
+                <div class="wv-blk-frozen-banner" aria-hidden="true">
+                  <span class="wv-as-pill err">⛔ Main Thread Blocked!</span>
+                </div>
+                <div class="wv-blk-spinner-wrap">
+                  <svg class="wv-blk-spinner" viewBox="0 0 48 48" role="img" aria-label="Live UI animation spinner">
+                    <circle class="ring-bg" cx="24" cy="24" r="18"/>
+                    <path class="ring-arc" d="M24 6 A18 18 0 0 1 42 24"/>
+                  </svg>
+                  <button type="button" class="wv-blk-like" data-act="like">
+                    ❤️ Like <strong data-like-count>0</strong>
+                  </button>
+                </div>
+                <div class="wv-blk-queue-note" aria-live="polite"></div>
+              </div>
+            </div>
+          </div>
+
+          <p class="wv-caption" aria-live="polite"></p>
+        </div>
 
         <div class="code-example">
           <div class="example-label">Synchronous Code (Blocking)</div>
@@ -103,6 +170,84 @@ console.log('End (runs immediately)');
 // Start
 // End (runs immediately)
 // This runs after 1 second</code></pre>
+        </div>
+
+        <div class="wv wv-eventloop" data-wv="eventloop">
+          <div class="wv-head">
+            <div class="wv-title">⚙️ Inside the Engine: How the Event Loop Runs Async Code</div>
+            <div class="wv-toolbar" role="group" aria-label="Choose scenario">
+              <button type="button" class="wv-btn" data-scenario="timeout0" aria-pressed="true">1. setTimeout(0) Trap</button>
+              <button type="button" class="wv-btn" data-scenario="micro" aria-pressed="false">2. Promise vs setTimeout</button>
+            </div>
+          </div>
+
+          <div class="wv-toolbar">
+            <button type="button" class="wv-btn primary" data-act="play">▶ Play</button>
+            <button type="button" class="wv-btn" data-act="next">Next step</button>
+            <button type="button" class="wv-btn" data-act="reset">↺ Reset</button>
+          </div>
+
+          <div class="wv-el-layout">
+            <div class="wv-el-left">
+              <div>
+                <span class="wv-ps-label">Code</span>
+                <div class="wv-as-code"></div>
+              </div>
+              <div>
+                <span class="wv-ps-label">Console Output</span>
+                <div class="wv-as-console" aria-live="polite"></div>
+              </div>
+            </div>
+
+            <div class="wv-el-stage">
+              <div class="wv-el-box" data-actor="stack">
+                <div class="wv-el-box-head">
+                  <span>📚 Call Stack</span>
+                  <span class="wv-el-tag lifo">1 at a time</span>
+                </div>
+                <div class="wv-el-stack" data-list="stack"></div>
+              </div>
+
+              <div class="wv-el-box" data-actor="apis">
+                <div class="wv-el-box-head">
+                  <span>🌐 Web APIs</span>
+                  <span class="wv-el-tag lifo">Browser</span>
+                </div>
+                <div class="wv-el-queue" data-list="apis"></div>
+              </div>
+
+              <div class="wv-el-rotor-bar">
+                <svg class="wv-el-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+                  <path d="M3 3v5h5"/>
+                  <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/>
+                  <path d="M16 16h5v5"/>
+                </svg>
+                <span class="wv-el-rotor-text">Event Loop: waiting for Call Stack to empty</span>
+              </div>
+
+              <div class="wv-el-queues-row">
+                <div class="wv-el-box is-micro" data-actor="micro">
+                  <div class="wv-el-box-head">
+                    <span>⚡ Microtasks</span>
+                    <span class="wv-el-tag micro">1st priority</span>
+                  </div>
+                  <div class="wv-el-queue" data-list="micro"></div>
+                </div>
+
+                <div class="wv-el-box is-macro" data-actor="macro">
+                  <div class="wv-el-box-head">
+                    <span>📬 Task Queue</span>
+                    <span class="wv-el-tag macro">2nd priority</span>
+                  </div>
+                  <div class="wv-el-queue" data-list="macro"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <ol class="wv-steps"></ol>
+          <p class="wv-caption" aria-live="polite"></p>
         </div>
 
         <!-- Callbacks -->
@@ -196,6 +341,71 @@ fetchUser(userId, (user) => {
           <p>Deeply nested callbacks become difficult to read and maintain. This is why <strong>Promises</strong> and <strong>async/await</strong> were introduced.</p>
         </div>
 
+        <div class="wv wv-hell" data-wv="hell">
+          <div class="wv-head">
+            <div class="wv-title">🪜 Evolution of Async Code: Trace Steps &amp; Error Flow</div>
+            <div class="wv-toolbar" role="group" aria-label="Code style">
+              <button type="button" class="wv-btn" data-mode="callback" aria-pressed="true">1. Callback Hell</button>
+              <button type="button" class="wv-btn" data-mode="promise" aria-pressed="false">2. Promise Chain</button>
+              <button type="button" class="wv-btn" data-mode="await" aria-pressed="false">3. async / await</button>
+            </div>
+          </div>
+
+          <div class="wv-toolbar">
+            <button type="button" class="wv-btn primary" data-act="play">▶ Play</button>
+            <button type="button" class="wv-btn" data-act="next">Next step</button>
+            <button type="button" class="wv-btn" data-act="reset">↺ Reset</button>
+            <label class="wv-check"><input type="checkbox" data-opt="fail"> 💥 Fail at Step 3</label>
+          </div>
+
+          <div class="wv-hell-metrics"></div>
+
+          <div class="wv-hell-grid">
+            <div class="wv-as-code"></div>
+
+            <div class="wv-hell-flow">
+              <span class="wv-ps-label">Data &amp; Error Pipeline</span>
+              <svg class="wv-hell-svg" viewBox="0 0 340 285" role="img" aria-label="Four-step async pipeline: fetchUser, fetchPosts, fetchComments, fetchReplies, with an error bypass rail to the error handler.">
+                <line class="wire" data-wire="w1" x1="110" y1="42" x2="110" y2="62"/>
+                <line class="wire" data-wire="w2" x1="110" y1="100" x2="110" y2="120"/>
+                <line class="wire" data-wire="w3" x1="110" y1="158" x2="110" y2="178"/>
+                <path class="wire-err" data-wire="werr" d="M 208 139 C 282 139, 282 254, 208 254"/>
+                <text class="err-lbl" x="296" y="195" text-anchor="middle">skip &amp;</text>
+                <text class="err-lbl" x="296" y="208" text-anchor="middle">catch</text>
+                <g class="err-bead"><circle r="6" fill="#f43f5e" stroke="#ffffff" stroke-width="2"/></g>
+
+                <g class="node" data-node="n1">
+                  <rect class="node-rect" x="14" y="6" width="194" height="36" rx="8"/>
+                  <text class="node-title" x="26" y="23">1. fetchUser(id)</text>
+                  <text class="node-sub" x="26" y="36">returns user { id: 1 }</text>
+                </g>
+                <g class="node" data-node="n2">
+                  <rect class="node-rect" x="14" y="62" width="194" height="38" rx="8"/>
+                  <text class="node-title" x="26" y="79">2. fetchPosts(user.id)</text>
+                  <text class="node-sub" x="26" y="93">returns [posts]</text>
+                </g>
+                <g class="node" data-node="n3">
+                  <rect class="node-rect" x="14" y="120" width="194" height="38" rx="8"/>
+                  <text class="node-title" x="26" y="137">3. fetchComments()</text>
+                  <text class="node-sub" x="26" y="151">returns [comments]</text>
+                </g>
+                <g class="node" data-node="n4">
+                  <rect class="node-rect" x="14" y="178" width="194" height="38" rx="8"/>
+                  <text class="node-title" x="26" y="195">4. fetchReplies()</text>
+                  <text class="node-sub" x="26" y="209">logs final replies</text>
+                </g>
+                <g class="node" data-node="nerr">
+                  <rect class="node-rect" x="14" y="236" width="194" height="38" rx="8"/>
+                  <text class="node-title" x="26" y="253">🛡️ Error Handler</text>
+                  <text class="node-sub" x="26" y="267">.catch() / catch (err)</text>
+                </g>
+              </svg>
+            </div>
+          </div>
+
+          <p class="wv-caption" aria-live="polite"></p>
+        </div>
+
         <!-- Promises -->
         <h2>🤝 Promises</h2>
 
@@ -212,6 +422,82 @@ fetchUser(userId, (user) => {
             <li><strong>Fulfilled</strong> - Operation completed successfully</li>
             <li><strong>Rejected</strong> - Operation failed with an error</li>
           </ul>
+        </div>
+
+        <div class="wv wv-promise" data-wv="promise">
+          <div class="wv-head">
+            <div class="wv-title">🔀 Interactive Promise State Machine</div>
+            <div class="wv-toolbar">
+              <button type="button" class="wv-btn primary" data-act="resolve">✅ resolve("Nino")</button>
+              <button type="button" class="wv-btn" data-act="reject">❌ reject("404")</button>
+              <button type="button" class="wv-btn" data-act="reset">↺ New Promise</button>
+            </div>
+          </div>
+
+          <div class="wv-pm-grid">
+            <div class="wv-pm-diagram">
+              <svg class="wv-pm-svg" viewBox="0 0 500 225" role="img" aria-label="Promise state machine: Pending branches to either Fulfilled (.then) or Rejected (.catch), and both converge to .finally().">
+                <path class="st-path" data-path="ok" d="M 134 95 C 175 95, 180 48, 224 48"/>
+                <path class="st-path" data-path="err" d="M 134 125 C 175 125, 180 172, 224 172"/>
+                <path class="st-path" data-path="fin-ok" d="M 358 48 C 392 48, 394 95, 408 102"/>
+                <path class="st-path" data-path="fin-err" d="M 358 172 C 392 172, 394 125, 408 118"/>
+
+                <g class="st-node is-pending" data-st="pending">
+                  <rect class="st-pulse" x="14" y="76" width="120" height="68" rx="14"/>
+                  <rect x="14" y="76" width="120" height="68" rx="14"/>
+                  <text class="st-lbl" x="74" y="106" text-anchor="middle">⏳ Pending</text>
+                  <text class="st-sub" x="74" y="125" text-anchor="middle">unsettled</text>
+                </g>
+
+                <g class="st-node" data-st="fulfilled">
+                  <rect x="224" y="16" width="134" height="64" rx="14"/>
+                  <text class="st-lbl" x="291" y="44" text-anchor="middle">✅ Fulfilled</text>
+                  <text class="st-sub" x="291" y="62" text-anchor="middle">runs .then()</text>
+                </g>
+
+                <g class="st-node" data-st="rejected">
+                  <rect x="224" y="140" width="134" height="64" rx="14"/>
+                  <text class="st-lbl" x="291" y="168" text-anchor="middle">❌ Rejected</text>
+                  <text class="st-sub" x="291" y="186" text-anchor="middle">runs .catch()</text>
+                </g>
+
+                <g class="st-node" data-st="finally">
+                  <rect x="408" y="76" width="84" height="68" rx="14"/>
+                  <text class="st-lbl" x="450" y="105" text-anchor="middle">🧹</text>
+                  <text class="st-sub" x="450" y="125" text-anchor="middle">.finally()</text>
+                </g>
+
+                <g class="st-bead"><circle r="7" fill="#10b981" stroke="#ffffff" stroke-width="2"/></g>
+              </svg>
+            </div>
+
+            <div class="wv-pm-inspector">
+              <div class="wv-pm-card">
+                <div><strong>Promise</strong> {</div>
+                <div>  <span class="prop">[[PromiseState]]:</span> <span data-pm="state" class="val-pending">"pending"</span>,</div>
+                <div>  <span class="prop">[[PromiseResult]]:</span> <span data-pm="result" class="val-pending">undefined</span></div>
+                <div>}</div>
+              </div>
+              <div class="wv-pm-lock-msg" hidden aria-live="polite"></div>
+              <div class="wv-as-console" aria-live="polite"></div>
+            </div>
+          </div>
+
+          <div class="wv-pm-anat">
+            <span class="wv-ps-label">Hover or click each piece of a Promise chain</span>
+            <div class="wv-code-line">
+              <button type="button" class="wv-part" data-k="p-create">fetchUser(1)</button><button type="button" class="wv-part" data-k="p-then">.then(showUser)</button><button type="button" class="wv-part" data-k="p-catch">.catch(showError)</button><button type="button" class="wv-part" data-k="p-finally">.finally(hideSpinner)</button>
+            </div>
+            <div class="wv-explain" aria-live="polite">Hover any part above to see when it runs and what value it receives.</div>
+            <div class="wv-explain-src" hidden>
+              <div data-for="p-create"><code>fetchUser(1)</code> starts the async work and immediately returns a <strong>pending Promise</strong>.</div>
+              <div data-for="p-then"><code>.then(showUser)</code> runs <strong>only if fulfilled</strong>, receiving the resolved value (<code>user</code>). It also returns a new Promise so you can keep chaining!</div>
+              <div data-for="p-catch"><code>.catch(showError)</code> runs <strong>only if rejected</strong> anywhere earlier in the chain, receiving the error object.</div>
+              <div data-for="p-finally"><code>.finally(hideSpinner)</code> runs <strong>either way</strong> (fulfilled or rejected). It receives no arguments — perfect for cleanup.</div>
+            </div>
+          </div>
+
+          <p class="wv-caption" aria-live="polite"></p>
         </div>
 
         <h3>Creating Promises</h3>
@@ -407,6 +693,44 @@ getUserData();</code></pre>
 
         <h3>await - Waiting for Promises</h3>
 
+        <div class="wv wv-awaitflow" data-wv="awaitflow">
+          <div class="wv-head">
+            <div class="wv-title">⏸️ What <code>await</code> Really Does: Pause the Function, Not the Browser</div>
+            <label class="wv-check"><input type="checkbox" data-opt="fail"> 💥 Reject <code>fetchPosts()</code></label>
+          </div>
+
+          <div class="wv-toolbar">
+            <button type="button" class="wv-btn primary" data-act="play">▶ Play</button>
+            <button type="button" class="wv-btn" data-act="next">Next step</button>
+            <button type="button" class="wv-btn" data-act="reset">↺ Reset</button>
+          </div>
+
+          <div class="wv-aw-grid">
+            <div class="wv-as-code"></div>
+
+            <div class="wv-aw-board">
+              <div class="wv-aw-row">
+                <span class="wv-ps-label">🧵 Main Thread (Call Stack)</span>
+                <div class="wv-aw-slot" data-slot="thread"></div>
+              </div>
+              <div class="wv-aw-row">
+                <span class="wv-ps-label">⏸️ Suspended Async Frame (Parked)</span>
+                <div class="wv-aw-slot" data-slot="parked"></div>
+              </div>
+              <div class="wv-aw-row">
+                <span class="wv-ps-label">🌐 Background Network</span>
+                <div class="wv-aw-slot" data-slot="net"></div>
+              </div>
+              <div class="wv-aw-row">
+                <span class="wv-ps-label">🖥️ Console Output</span>
+                <div class="wv-as-console" aria-live="polite"></div>
+              </div>
+            </div>
+          </div>
+
+          <p class="wv-caption" aria-live="polite"></p>
+        </div>
+
         <div class="code-example">
           <div class="example-label">Using await</div>
           <pre><code>// Without async/await (Promise chain)
@@ -533,6 +857,101 @@ fetchWithCleanup().then(data => console.log('Result:', data));</code></pre>
 
         <!-- Promise Methods -->
         <h2>🔀 Promise Methods</h2>
+
+        <div class="wv wv-combinators" data-wv="combinators">
+          <div class="wv-head">
+            <div class="wv-title">🏁 Promise Combinators Race Track — Compare All 4</div>
+            <div class="wv-toolbar" role="group" aria-label="Promise combinator">
+              <button type="button" class="wv-btn" data-method="all" aria-pressed="true">Promise.all()</button>
+              <button type="button" class="wv-btn" data-method="race" aria-pressed="false">Promise.race()</button>
+              <button type="button" class="wv-btn" data-method="allSettled" aria-pressed="false">Promise.allSettled()</button>
+              <button type="button" class="wv-btn" data-method="any" aria-pressed="false">Promise.any()</button>
+            </div>
+          </div>
+
+          <div class="wv-toolbar">
+            <button type="button" class="wv-btn primary" data-act="play">▶ Start Race</button>
+            <button type="button" class="wv-btn" data-act="reset">↺ Reset</button>
+          </div>
+
+          <div class="wv-cb-presets">
+            <span class="wv-hint">Presets:</span>
+            <button type="button" class="wv-chip" data-preset="allOk">✅ All succeed</button>
+            <button type="button" class="wv-chip" data-preset="fastFail">⚡ Fast one fails</button>
+            <button type="button" class="wv-chip" data-preset="slowFail">🐢 Slow one fails</button>
+            <button type="button" class="wv-chip" data-preset="allFail">💥 All fail</button>
+          </div>
+
+          <div class="wv-cb-track-wrap">
+            <div class="wv-cb-header-bar">
+              <span>Click ✅/❌ or change ms on any lane, then race!</span>
+              <span class="wv-cb-clock">0 ms</span>
+            </div>
+
+            <div class="wv-cb-lanes">
+              <div class="wv-cb-finish-line"><span class="wv-cb-finish-tag"></span></div>
+
+              <div class="wv-cb-lane">
+                <div class="wv-cb-lane-ctrl">
+                  <span class="wv-cb-lane-name">User</span>
+                  <button type="button" class="wv-cb-toggle" aria-pressed="false">✅ OK</button>
+                  <select class="wv-cb-dur" aria-label="User API duration">
+                    <option value="500">500ms</option>
+                    <option value="600" selected>600ms</option>
+                    <option value="1100">1100ms</option>
+                    <option value="1200">1200ms</option>
+                    <option value="1600">1600ms</option>
+                    <option value="1700">1700ms</option>
+                    <option value="1800">1800ms</option>
+                  </select>
+                </div>
+                <div class="wv-cb-rail"><div class="wv-cb-fill"></div></div>
+              </div>
+
+              <div class="wv-cb-lane">
+                <div class="wv-cb-lane-ctrl">
+                  <span class="wv-cb-lane-name">Posts</span>
+                  <button type="button" class="wv-cb-toggle" aria-pressed="false">✅ OK</button>
+                  <select class="wv-cb-dur" aria-label="Posts API duration">
+                    <option value="500">500ms</option>
+                    <option value="600">600ms</option>
+                    <option value="1100">1100ms</option>
+                    <option value="1200" selected>1200ms</option>
+                    <option value="1600">1600ms</option>
+                    <option value="1700">1700ms</option>
+                    <option value="1800">1800ms</option>
+                  </select>
+                </div>
+                <div class="wv-cb-rail"><div class="wv-cb-fill"></div></div>
+              </div>
+
+              <div class="wv-cb-lane">
+                <div class="wv-cb-lane-ctrl">
+                  <span class="wv-cb-lane-name">Comments</span>
+                  <button type="button" class="wv-cb-toggle" aria-pressed="false">✅ OK</button>
+                  <select class="wv-cb-dur" aria-label="Comments API duration">
+                    <option value="500">500ms</option>
+                    <option value="600">600ms</option>
+                    <option value="1100">1100ms</option>
+                    <option value="1200">1200ms</option>
+                    <option value="1600">1600ms</option>
+                    <option value="1700">1700ms</option>
+                    <option value="1800" selected>1800ms</option>
+                  </select>
+                </div>
+                <div class="wv-cb-rail"><div class="wv-cb-fill"></div></div>
+              </div>
+            </div>
+
+            <div class="wv-cb-axis" aria-hidden="true">
+              <span>0 ms</span><span>500 ms</span><span>1000 ms</span><span>1500 ms</span><span>2000 ms</span>
+            </div>
+          </div>
+
+          <div class="wv-cb-result" aria-live="polite"></div>
+          <div class="wv-cb-matrix" aria-label="Comparison across all four Promise combinators"></div>
+          <p class="wv-caption" aria-live="polite"></p>
+        </div>
 
         <h3>Promise.all() - Wait for All</h3>
 
@@ -718,6 +1137,25 @@ const data = await fetchFromFastestServer(mirrors);</code></pre>
 
         <h3>Example 1: Sequential vs Parallel Execution</h3>
 
+        <div class="wv wv-waterfall" data-wv="waterfall">
+          <div class="wv-head">
+            <div class="wv-title">⏱️ Network Waterfall Race: Sequential vs Parallel</div>
+            <div class="wv-toolbar" role="group" aria-label="Waterfall scenario">
+              <button type="button" class="wv-btn" data-wf-mode="compare" aria-pressed="true">⚔️ Independent (3 calls)</button>
+              <button type="button" class="wv-btn" data-wf-mode="hybrid" aria-pressed="false">🔀 Hybrid Pipeline (4 calls)</button>
+            </div>
+          </div>
+
+          <div class="wv-toolbar">
+            <button type="button" class="wv-btn primary" data-act="play">▶ Run Race</button>
+            <button type="button" class="wv-btn" data-act="reset">↺ Reset</button>
+          </div>
+
+          <div class="wv-wf-panels"></div>
+          <div class="wv-wf-summary" hidden aria-live="polite"></div>
+          <p class="wv-caption" aria-live="polite"></p>
+        </div>
+
         <div class="code-example">
           <div class="example-label">Performance Comparison</div>
           <pre><code>// ❌ Sequential (slow - 3 seconds total)
@@ -760,6 +1198,70 @@ await fetchParallel();</code></pre>
         </div>
 
         <h3>Example 2: Retry Logic</h3>
+
+        <div class="wv wv-retry" data-wv="retry">
+          <div class="wv-head">
+            <div class="wv-title">🔁 Exponential Backoff: Surviving a Flaky Server</div>
+            <div class="wv-toolbar">
+              <label class="wv-select">Network
+                <select data-act="failcount">
+                  <option value="1">Fail 1st → succeed 2nd</option>
+                  <option value="2" selected>Fail 1st &amp; 2nd → succeed 3rd</option>
+                  <option value="3">Server down (all 3 fail)</option>
+                </select>
+              </label>
+            </div>
+          </div>
+
+          <div class="wv-toolbar">
+            <button type="button" class="wv-btn primary" data-act="play">▶ Send Request</button>
+            <button type="button" class="wv-btn" data-act="reset">↺ Reset</button>
+          </div>
+
+          <div class="wv-stage wv-rt-stage">
+            <svg class="wv-lines" aria-hidden="true">
+              <line data-line="wire" x1="18%" y1="44%" x2="82%" y2="44%"/>
+            </svg>
+
+            <div class="wv-actor wv-rt-client" data-actor="client">
+              <div class="wv-box">
+                <div class="wv-rt-icon" aria-hidden="true">💻</div>
+                <div class="wv-rt-status" data-client-status>Ready</div>
+              </div>
+              <span class="wv-actor-label">Your App</span>
+            </div>
+
+            <div class="wv-actor wv-rt-server" data-actor="server">
+              <div class="wv-box">
+                <div class="wv-rt-icon" aria-hidden="true">🖥️</div>
+                <div class="wv-rt-status" data-server-status>Flaky (503 / 200)</div>
+              </div>
+              <span class="wv-actor-label">API Server</span>
+            </div>
+
+            <div class="wv-rt-waitbox" hidden>
+              <div class="wv-rt-wait-text"></div>
+              <div class="wv-rt-wait-track"><div class="wv-rt-wait-fill"></div></div>
+            </div>
+          </div>
+
+          <div class="wv-rt-timeline">
+            <div class="wv-rt-attempt">
+              <div class="wv-rt-attempt-title">Attempt 1</div>
+              <div class="wv-rt-attempt-sub">Immediate</div>
+            </div>
+            <div class="wv-rt-attempt">
+              <div class="wv-rt-attempt-title">Attempt 2</div>
+              <div class="wv-rt-attempt-sub">After 1s backoff</div>
+            </div>
+            <div class="wv-rt-attempt">
+              <div class="wv-rt-attempt-title">Attempt 3</div>
+              <div class="wv-rt-attempt-sub">After 2s backoff</div>
+            </div>
+          </div>
+
+          <p class="wv-caption" aria-live="polite"></p>
+        </div>
 
         <div class="code-example">
           <div class="example-label">Retry Failed Requests</div>
@@ -1055,5 +1557,7 @@ fetchData()
 
   <script src="assets/sidebar.js"></script>
   <script src="assets/script.js"></script>
+  <script src="assets/visuals.js"></script>
+  <script src="assets/async-visuals.js"></script>
 </body>
 </html>
