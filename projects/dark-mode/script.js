@@ -2,185 +2,88 @@
   DARK MODE TOGGLE - JAVASCRIPT
 
   This script demonstrates:
-  - DOM selection (getElementById)
-  - Event listeners (click events)
-  - classList manipulation (add, remove, toggle)
-  - localStorage API (saving and retrieving data)
-  - Conditional logic
+  - DOM selection (getElementById & document.documentElement)
+  - Root data-attribute theming (<html data-theme="light|dark">)
+  - Accessible toggle state (aria-pressed)
+  - Safe localStorage persistence (try/catch for restricted storage modes)
 
-  The goal is to toggle dark mode and remember the user's preference.
+  Why <html data-theme="dark"> instead of body.classList?
+  1. <html> (document.documentElement) already exists while <head> is parsing,
+     so an inline script in <head> can apply the saved theme before first paint
+     (preventing a white flash on page reload).
+  2. Data attributes cleanly model multi-theme states ('light', 'dark', 'sepia')
+     without juggling mutually exclusive class names.
 */
 
 // ===================================
 // STEP 1: SELECT ELEMENTS
 // ===================================
 
-// Get the toggle button element by its ID
-// getElementById returns the first element with the matching ID
+const root = document.documentElement; // The <html> element
 const themeToggle = document.getElementById('themeToggle');
 
 // ===================================
-// STEP 2: CHECK FOR SAVED PREFERENCE
+// STEP 2: READ & APPLY SAVED THEME
 // ===================================
 
-/*
-  localStorage is a browser API that stores data permanently (until cleared).
-  We check if the user previously selected dark mode.
-
-  localStorage.getItem('key') retrieves a saved value.
-  Returns null if the key doesn't exist.
-*/
-
-const savedTheme = localStorage.getItem('theme');
-
-// If user previously chose dark mode, apply it immediately
-if (savedTheme === 'dark') {
-  // Add the 'dark-mode' class to body
-  // This triggers the CSS variables defined for dark mode
-  document.body.classList.add('dark-mode');
+function getSavedTheme() {
+  try {
+    return localStorage.getItem('theme') === 'dark' ? 'dark' : 'light';
+  } catch (e) {
+    // Storage may be blocked in private/sandboxed contexts
+    return 'light';
+  }
 }
 
-// aria-pressed tells screen readers whether the toggle is currently "on"
-themeToggle.setAttribute('aria-pressed', String(document.body.classList.contains('dark-mode')));
+function applyTheme(theme) {
+  const isDark = theme === 'dark';
+
+  // Set data-theme on <html> so CSS :root[data-theme="dark"] tokens take effect
+  root.setAttribute('data-theme', isDark ? 'dark' : 'light');
+
+  // aria-pressed tells screen readers whether the toggle button is currently "on"
+  themeToggle.setAttribute('aria-pressed', String(isDark));
+}
+
+// Sync initial button aria-pressed state with the theme loaded in <head>
+applyTheme(getSavedTheme());
 
 // ===================================
-// STEP 3: ADD EVENT LISTENER
+// STEP 3: HANDLE TOGGLE CLICKS
 // ===================================
 
-/*
-  addEventListener attaches a function to an event.
-  When the button is clicked, the function runs.
+themeToggle.addEventListener('click', function () {
+  const currentTheme = root.getAttribute('data-theme');
+  const nextTheme = currentTheme === 'dark' ? 'light' : 'dark';
 
-  Syntax: element.addEventListener('event', function)
-*/
+  // 1. Update UI and accessible state
+  applyTheme(nextTheme);
 
-themeToggle.addEventListener('click', function() {
-
-  // ===================================
-  // STEP 4: TOGGLE THE CLASS
-  // ===================================
-
-  /*
-    classList.toggle('class-name') does the following:
-    - If the class exists, remove it
-    - If the class doesn't exist, add it
-
-    This is perfect for switching between two states!
-  */
-
-  document.body.classList.toggle('dark-mode');
-
-  // Keep the accessible state in sync with the visual state
-  themeToggle.setAttribute('aria-pressed', String(document.body.classList.contains('dark-mode')));
-
-  // ===================================
-  // STEP 5: SAVE PREFERENCE
-  // ===================================
-
-  /*
-    Check if dark mode is currently active after toggling.
-    classList.contains('class-name') returns true if the class is present.
-  */
-
-  if (document.body.classList.contains('dark-mode')) {
-    // Dark mode is now active
-    // Save 'dark' to localStorage so it persists
-    localStorage.setItem('theme', 'dark');
-
-    // Optional: Log to console for debugging
-    console.log('Dark mode activated');
-
-  } else {
-    // Light mode is now active
-    // Save 'light' to localStorage
-    localStorage.setItem('theme', 'light');
-
-    console.log('Light mode activated');
+  // 2. Persist preference across reloads
+  try {
+    localStorage.setItem('theme', nextTheme);
+  } catch (e) {
+    // Choice still works for the current session even if storage is unavailable
   }
-
 });
-
-// ===================================
-// BONUS: ALTERNATIVE APPROACH
-// ===================================
-
-/*
-  Here's a more concise version using arrow functions and ternary operators.
-  This does the exact same thing as above, just more compact.
-
-  Uncomment this and comment out the above code to try it:
-*/
-
-/*
-themeToggle.addEventListener('click', () => {
-  // Toggle the class
-  document.body.classList.toggle('dark-mode');
-
-  // Save theme using ternary operator
-  // condition ? valueIfTrue : valueIfFalse
-  const theme = document.body.classList.contains('dark-mode') ? 'dark' : 'light';
-  localStorage.setItem('theme', theme);
-
-  console.log(`${theme} mode activated`);
-});
-*/
-
-// ===================================
-// EXPLANATION OF KEY CONCEPTS
-// ===================================
-
-/*
-  1. classList API:
-     - .add('class') - adds a class
-     - .remove('class') - removes a class
-     - .toggle('class') - adds if absent, removes if present
-     - .contains('class') - returns true/false
-
-  2. localStorage API:
-     - .setItem('key', 'value') - saves data
-     - .getItem('key') - retrieves data
-     - .removeItem('key') - deletes data
-     - Data persists until manually cleared
-
-  3. Event Listeners:
-     - Respond to user actions (click, keypress, scroll, etc.)
-     - addEventListener('event', callback)
-     - The callback function runs when the event occurs
-
-  4. Why this pattern works:
-     - CSS variables make theme switching easy (change one class, update all colors)
-     - localStorage remembers preference across sessions
-     - Toggle method simplifies switching between two states
-     - Transition property in CSS makes the change smooth
-*/
 
 // ===================================
 // COMMON MISTAKES TO AVOID
 // ===================================
 
 /*
-  ❌ WRONG: Forgetting to save to localStorage
-     Result: Theme resets on page reload
+  ❌ WRONG: Mutating inline styles directly in JS
+     document.body.style.backgroundColor = '#000';
+     Result: Hard to maintain, misses child cards/borders, overrides CSS cascade.
 
-  ❌ WRONG: Checking localStorage on every click
-     Result: Unnecessary operations, slower performance
+  ❌ WRONG: Waiting for DOMContentLoaded before applying the saved theme
+     Result: Returning dark-mode visitors see a bright white flash on every reload.
+     Fix: Restore data-theme synchronously in <head> before style.css paints.
 
-  ❌ WRONG: Using inline styles instead of classes
-     Result: Harder to maintain, no smooth transitions
+  ❌ WRONG: Calling localStorage without try/catch
+     Result: Uncaught SecurityError in strict privacy modes or sandboxed iframes
+     can crash the rest of your script.
 
-  ✅ CORRECT: Toggle class, save preference, let CSS handle styling
-*/
-
-// ===================================
-// EXTENSION IDEAS
-// ===================================
-
-/*
-  Want to practice more? Try adding these features:
-
-  1. Add a keyboard shortcut (e.g., Ctrl+D) to toggle dark mode
-  2. Detect system preference using: window.matchMedia('(prefers-color-scheme: dark)')
-  3. Add more themes (not just light/dark, but also blue, green, etc.)
-  4. Animate the toggle button with CSS transforms
-  5. Add a settings panel with multiple theme options
+  ✅ CORRECT: Toggle [data-theme] on document.documentElement, sync aria-pressed,
+     persist safely in localStorage, and let CSS custom properties handle colors.
 */

@@ -24,13 +24,13 @@ A classic card-matching memory game built with JavaScript.
 
 ## Features
 
-- Randomized card positions each game
-- Flip animations
-- Match detection
-- Scoring system (moves and time)
-- Win detection and celebration
-- High score tracking
-- Restart game functionality
+- Three difficulty tiers (`Easy`, `Medium`, `Hard`) with dynamic responsive card grids
+- Fisher-Yates randomized card positions on every game
+- Smooth 3D CSS card-flip animations
+- Match detection with board-lock guard during flip-back delays
+- Live move counter and elapsed timer
+- Per-difficulty best score persistence in `localStorage`
+- Win modal celebration and instant restart
 
 ## Project Structure
 
@@ -136,14 +136,12 @@ function checkMatch() {
 
 ## Extension Ideas
 
-- Different difficulty levels (more cards)
-- Themes (animals, flags, emojis)
-- Multiplayer mode (take turns)
-- Sound effects
-- Hint system
-- Leaderboard
-- Different grid sizes
-- Timer-based challenges
+- Custom card deck themes (animals, flags, programming icons, colors)
+- Two-player turn-based mode with per-player pair counters
+- Sound effects using the Web Audio API
+- Limited "Peek / Hint" power-up (e.g. 2 hints per round)
+- Countdown Blitz mode (beat the clock before time runs out)
+- Full keyboard grid navigation using arrow keys
 
 ## Resources
 

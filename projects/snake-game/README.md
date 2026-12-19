@@ -2,6 +2,8 @@
 
 A classic Snake game built with vanilla JavaScript and HTML5 Canvas. This project teaches fundamental game development concepts applicable to any interactive application.
 
+> **Reference solution included.** Open `index.html` in a browser to play the finished game (`index.html`, `style.css`, `script.js`). Try building your own version from the guide below first, then compare.
+
 ## Learning Objectives
 
 This project teaches:
@@ -15,13 +17,13 @@ This project teaches:
 
 ## Features
 
-- Classic Snake gameplay
-- Keyboard controls (arrow keys)
-- Score tracking with high score persistence
-- Pause/resume functionality
-- Game over detection
-- Responsive design
-- Clean, modern UI
+- Classic grid-based Snake gameplay on HTML5 Canvas
+- Keyboard controls (Arrow keys + `Space` to pause/resume) with single-turn-per-tick protection
+- Mobile & tablet touch-swipe steering via Pointer Events
+- Score tracking with `localStorage` high-score persistence
+- Pause, resume, and instant restart controls
+- Wall and self-collision detection
+- Responsive UI
 
 ## How It Works
 
@@ -102,13 +104,13 @@ const GAME_SPEED = 100;    // 100ms between moves
 
 ## Controls
 
-| Key | Action |
+| Input | Action |
 |-----|--------|
-| ↑ | Move Up |
-| ↓ | Move Down |
-| ← | Move Left |
-| → | Move Right |
-| Space | Pause/Resume |
+| `↑` / Swipe Up | Move Up |
+| `↓` / Swipe Down | Move Down |
+| `←` / Swipe Left | Move Left |
+| `→` / Swipe Right | Move Right |
+| `Space` | Pause / Resume |
 
 ## Running the Project
 
@@ -170,16 +172,15 @@ All games follow this pattern:
 
 Want to practice more? Try adding:
 
-1. **Difficulty Levels**: Increase speed as score increases
-2. **Power-ups**: Special food that gives bonuses
-3. **Obstacles**: Add walls in the playing field
-4. **Multiple Food**: Multiple food items at once
-5. **Snake AI**: Computer-controlled opponent
-6. **Mobile Controls**: Touch/swipe controls
-7. **Sound Effects**: Add audio feedback
-8. **Leaderboard**: Track top scores
-9. **Different Modes**: Wrap-around walls, different grid sizes
-10. **Visual Effects**: Particle effects, screen shake
+1. **Progressive Speed**: Shorten the tick interval slightly every 5 points scored
+2. **Power-ups**: Bonus food items with countdown timers or score multipliers
+3. **Obstacles**: Interior wall tiles or level layouts
+4. **Multiple Food**: Spawn several food items simultaneously
+5. **Wrap-Around Mode**: Toggle between solid walls and teleporting across opposite edges
+6. **On-Screen D-Pad**: Optional directional buttons alongside canvas swipe controls
+7. **Sound Effects**: Web Audio API beeps for eating food and game over
+8. **Leaderboard**: Store top 5 scores with player initials in `localStorage`
+9. **Visual Effects**: Smooth sub-tile interpolation or particle bursts when eating food
 
 ## Common Mistakes to Avoid
 
@@ -229,18 +230,15 @@ if (checkCollision()) {
 }
 ```
 
-## Performance Tips
+## Game Loop Timing Note
 
-- Use `requestAnimationFrame` instead of `setInterval` for smoother animation
-- Only redraw what changed (not necessary for this small game)
-- Use canvas transforms instead of recalculating coordinates
-- Cache canvas context references
+- Discrete grid-step games like classic Snake advance one tile every fixed tick (`100ms` via `setInterval`), which keeps movement deterministic across `60Hz` and `120Hz` displays.
+- If you add smooth continuous animations (such as particles or sub-tile interpolation), drive rendering with `requestAnimationFrame` while keeping game-state ticks on a fixed timestep accumulator.
+- Cache the 2D canvas context (`canvas.getContext('2d')`) once at startup rather than re-querying it every frame.
 
 ## Browser Support
 
-- Canvas API: All modern browsers
-- Arrow key events: All browsers
-- localStorage: IE 8+
+- Canvas 2D API, Keyboard Events, Pointer Events, and `localStorage`: supported in all modern desktop and mobile browsers (Chrome, Edge, Firefox, Safari).
 
 ## Resources
 

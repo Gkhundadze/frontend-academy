@@ -3,7 +3,7 @@
 
   This stylesheet demonstrates:
   - CSS Custom Properties (CSS Variables)
-  - Theme switching using a single class
+  - Theme switching via [data-theme="dark"] on <html> (:root)
   - Smooth transitions between themes
   - Responsive design principles
 */
@@ -38,11 +38,13 @@
 
 /*
   DARK MODE VARIABLES
-  When the body has class "dark-mode", these variables override the defaults.
-  We only need to change the colors - all other CSS stays the same!
+  When <html data-theme="dark"> is set, these variables override the :root defaults.
+  Putting data-theme on <html> (instead of <body>) lets a <head> script apply the
+  saved theme BEFORE <body> even exists, eliminating white flashes on reload!
 */
 
-body.dark-mode {
+:root[data-theme="dark"] {
+  color-scheme: dark;
   --bg-primary: #1a1a1a;
   --bg-secondary: #2d2d2d;
   --bg-card: #252525;
@@ -164,12 +166,12 @@ header h1 {
 }
 
 /* Dark mode: Hide moon, show sun */
-body.dark-mode .icon-moon {
+[data-theme="dark"] .icon-moon {
   opacity: 0;
   transform: rotate(-180deg);
 }
 
-body.dark-mode .icon-sun {
+[data-theme="dark"] .icon-sun {
   opacity: 1;
   transform: rotate(0deg);
 }

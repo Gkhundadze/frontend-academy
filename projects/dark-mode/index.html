@@ -21,6 +21,21 @@
   <meta property="og:locale" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="../../favicon.ico">
+  <!--
+    ZERO-FLASH THEME INITIALIZATION
+    Running this tiny synchronous check in <head> before style.css paints
+    prevents a bright white flash (FOUC) when a returning visitor reloads
+    in dark mode.
+  -->
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) { /* storage disabled: default to light theme */ }
+    })();
+  </script>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -28,14 +43,14 @@
     DARK MODE TOGGLE PROJECT
 
     Learning Objectives:
-    - DOM manipulation (selecting elements)
-    - Event handling (click events)
-    - classList methods (add, remove, toggle)
-    - localStorage (persisting user preferences)
-    - CSS custom properties (CSS variables)
+    - DOM manipulation (selecting elements & root attributes)
+    - Event handling (click events & aria-pressed state)
+    - Root data-theme attribute (<html data-theme="dark">)
+    - localStorage (persisting user preferences without flash on reload)
+    - CSS custom properties (semantic color tokens)
 
-    This project demonstrates how to implement a dark mode toggle
-    that remembers the user's preference even after page reload.
+    This project demonstrates the modern production pattern for dark mode
+    used across Frontend Academy itself.
   -->
 
   <div class="container">
@@ -65,26 +80,26 @@
         <h2>How It Works</h2>
 
         <div class="card">
-          <h3>1️⃣ CSS Variables</h3>
+          <h3>1. CSS Custom Properties</h3>
           <p>
-            We use CSS custom properties (variables) to define colors for both themes.
-            This makes it easy to switch themes by changing one class on the body element.
+            Semantic color tokens (<code>--bg-primary</code>, <code>--text-primary</code>) are defined once
+            on <code>:root</code> and overridden under <code>[data-theme="dark"]</code>.
           </p>
         </div>
 
         <div class="card">
-          <h3>2️⃣ JavaScript Toggle</h3>
+          <h3>2. Root <code>data-theme</code> Toggle</h3>
           <p>
-            When you click the button, JavaScript toggles a "dark-mode" class on the body element.
-            This changes all the CSS variables, updating the entire page instantly.
+            Clicking the button switches <code>data-theme</code> on <code>&lt;html&gt;</code>
+            (<code>document.documentElement</code>) and syncs <code>aria-pressed</code> for assistive technology.
           </p>
         </div>
 
         <div class="card">
-          <h3>3️⃣ LocalStorage</h3>
+          <h3>3. Zero-Flash Persistence</h3>
           <p>
-            Your theme preference is saved in localStorage, so it persists even after
-            you close the browser or refresh the page.
+            Your choice is saved in <code>localStorage</code> and restored in <code>&lt;head&gt;</code>
+            before first paint, preventing any white flash on reload.
           </p>
         </div>
       </section>

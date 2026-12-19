@@ -15,11 +15,11 @@ A responsive hamburger menu that toggles mobile navigation with smooth animation
 
 ## Features
 
-- Hamburger icon (☰) that animates to X when opened
-- Slide-in/slide-out navigation menu
-- Smooth transitions
-- Closes when clicking outside
-- Keyboard accessible (ESC key to close)
+- Hamburger icon (3 bars) that animates smoothly into an X when opened
+- Slide-in/slide-out mobile navigation drawer with backdrop overlay
+- Body scroll lock while the mobile menu is open
+- Closes automatically on overlay click, menu link selection, `Escape` key, or resizing to desktop (`matchMedia`)
+- Full keyboard accessibility (`aria-expanded`, dynamic `aria-label`, `Tab`/`Shift+Tab` focus trap, focus restoration)
 
 ## Project Structure
 
@@ -94,12 +94,11 @@ menuButton.addEventListener('click', () => {
 
 ## Extension Ideas
 
-- Add sub-menus with dropdowns
-- Animate menu items staggered entrance
-- Add scroll lock when menu is open
-- Implement swipe gesture to close
-- Add backdrop blur effect
-- Make menu closeable by clicking menu items
+- Add nested sub-menus / dropdowns with `ArrowDown` and `ArrowUp` keyboard navigation
+- Animate menu items with a staggered entrance transition
+- Implement a touch swipe-to-dismiss gesture on mobile
+- Add a subtle backdrop blur effect (respecting `prefers-reduced-motion`)
+- Rebuild the drawer with the native HTML `popover` API or `<dialog>` to compare how much focus/dismiss logic the browser handles for you
 
 ## Resources
 

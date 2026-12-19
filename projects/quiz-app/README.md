@@ -1,6 +1,8 @@
 # Quiz Application Project
 
-An interactive quiz application with multiple-choice questions, scoring, and results.
+An interactive timed quiz application with multiple-choice questions, live scoring, and full answer review.
+
+> **Reference solution included.** Open `index.html` in a browser to try the finished quiz (`index.html`, `style.css`, `script.js`). Try building your own version from the guide below first, then compare.
 
 ## Learning Objectives
 
@@ -14,24 +16,22 @@ An interactive quiz application with multiple-choice questions, scoring, and res
 
 ## Features
 
-- Multiple-choice questions
-- Progress indicator
-- Question navigation
-- Instant feedback on answers
-- Score tracking
-- Results page with breakdown
-- Restart functionality
-- Timer (optional)
+- Multiple-choice JavaScript quiz questions
+- Per-question countdown timer with automatic timeout handling
+- Visual progress bar and question counter
+- Instant correct/incorrect option feedback
+- Final score & percentage breakdown with performance message
+- Detailed end-of-quiz answer review comparing your choices with the right answers
+- Play-again restart flow
 
 ## Project Structure
 
 ```
 quiz-app/
-├── index.html    # HTML structure
-├── style.css     # Styles
-├── script.js     # Quiz logic
-├── questions.js  # Question data (optional separate file)
-└── README.md     # This file
+├── index.html    # Quiz screens (start, active question, results & review)
+├── style.css     # Responsive styles and option feedback states
+├── script.js     # Question bank, timer, scoring, and review rendering
+└── README.md     # Project brief and explanation
 ```
 
 ## Question Data Structure
@@ -123,8 +123,11 @@ function showResults() {
     <p>Your Score: ${score} / ${questions.length}</p>
     <p>Percentage: ${percentage.toFixed(1)}%</p>
     <p>${getGrade(percentage)}</p>
-    <button onclick="restartQuiz()">Try Again</button>
+    <button type="button" id="restartBtn">Try Again</button>
   `;
+
+  // Attach events with addEventListener rather than inline onclick=""
+  document.getElementById('restartBtn').addEventListener('click', restartQuiz);
 }
 
 function getGrade(percentage) {
@@ -190,18 +193,13 @@ function getGrade(percentage) {
 
 ## Extension Ideas
 
-- Add timer for each question
-- Implement difficulty levels
-- Category selection
-- Save scores to localStorage
-- Leaderboard
-- Fetch questions from API (OpenTDB, etc.)
-- Add images to questions
-- True/False questions
-- Multiple correct answers
-- Hint system
-- Review incorrect answers at end
-- Progress save/resume
+- Shuffle both question order and option order on each playthrough
+- Add difficulty levels and topic categories (HTML, CSS, JS, React)
+- Persist high scores and quiz history in `localStorage`
+- Fetch live trivia questions from an external REST API (OpenTDB, Trivia API) with loading and error states
+- Support multi-select ("select all that apply") and code-snippet questions
+- Add a 50/50 lifeline button that eliminates two wrong options
+- Save in-progress quiz state to `sessionStorage` so accidental refreshes don't lose progress
 
 ## API Resources
 

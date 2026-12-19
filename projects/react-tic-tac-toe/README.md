@@ -1,6 +1,8 @@
 # React Tic Tac Toe Game
 
-A classic Tic Tac Toe game built with React to demonstrate fundamental React concepts.
+A classic Tic Tac Toe game built with **React 19** and **Vite 6** to demonstrate fundamental React concepts including lifting state up and time-travel history.
+
+> **Reference solution included.** Run `npm install` and `npm run dev` inside this folder to launch the finished React app. Try building your own version from the steps below first, then compare.
 
 ## Learning Objectives
 
@@ -30,7 +32,7 @@ react-tic-tac-toe/
 
 ## Setup Instructions
 
-This folder is already a complete Vite project (`package.json`, `vite.config.js`, `src/main.jsx`).
+This folder is already a complete **React 19 + Vite 6** project (`package.json`, `vite.config.js`, `src/main.jsx`).
 You need [Node.js](https://nodejs.org/) 18 or newer.
 
 ### 1. Install dependencies
@@ -68,11 +70,11 @@ npm create vite@latest react-tic-tac-toe -- --template react
 
 ## Game Features
 
-- **Two-player gameplay**: X and O take turns
-- **Winner detection**: Highlights the winner
-- **Game history**: View and jump to previous moves
-- **Reset game**: Start a new game anytime
-- **Responsive design**: Works on mobile and desktop
+- **Two-player gameplay**: X and O alternate turns
+- **Winner & draw detection**: Announces the winner or `"It's a draw!"` when all 9 squares fill with no winner
+- **Time-travel history**: View and jump back to any previous move
+- **Reset game**: Start a fresh round anytime
+- **Responsive design**: Works cleanly on mobile and desktop
 
 ## React Concepts Explained
 
@@ -118,13 +120,12 @@ Clicks are handled through callback functions:
 
 Want to practice more? Try adding:
 
-- Highlight the winning line
-- Display location (row, col) for each move in history
-- Rewrite Board to use loops instead of hardcoding
-- Add a toggle to sort moves ascending or descending
-- When someone wins, highlight the three squares
-- When no one wins, display a draw message
-- Create an AI opponent
+- Return the winning 3-square line from `calculateWinner()` and visually highlight the three winning squares
+- Display the `(row, col)` coordinates for each move in the history list
+- Rewrite `Board` to render the `3×3` grid using two nested loops instead of hardcoded rows
+- Add a toggle button to sort the move history in ascending or descending order
+- Track a running scoreboard (`X wins`, `O wins`, `Draws`) across rounds
+- Build a single-player mode against an unbeatable Minimax AI opponent
 
 ## Resources
 

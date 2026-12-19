@@ -6,12 +6,12 @@ A responsive product landing page using HTML, CSS, Flexbox, and Grid.
 
 ## Learning Objectives
 
-- Semantic HTML structure
-- CSS Flexbox for navigation and sections
-- CSS Grid for layout
-- Responsive design with media queries
-- Modern CSS techniques
-- SCSS variables and nesting
+- Semantic HTML5 page structure and landmarks
+- CSS Flexbox for navigation and action bars
+- CSS Grid for responsive multi-column card layouts
+- Mobile-first responsive design with media queries
+- CSS Custom Properties (variables) and automatic dark-mode tokens
+- Interactive mobile navigation and accessible email sign-up validation
 
 ## Project Requirements
 
@@ -52,15 +52,15 @@ Create a complete landing page with:
 
 ## Technologies
 
-- HTML5 (semantic elements)
-- CSS3 (Flexbox, Grid, animations)
-- SCSS (optional but recommended)
+- HTML5 (semantic landmarks, accessible form attributes)
+- CSS3 (Flexbox, Grid, Custom Properties, `prefers-color-scheme`, smooth scroll)
+- Vanilla JavaScript (mobile menu toggle and email validation)
 
 ## Setup Instructions
 
 1. Create a new folder for your version (keep the reference solution for comparing)
 2. Create `index.html` file
-3. Create `style.css` (or `style.scss`)
+3. Create `style.css` and `script.js`
 4. Create `assets/` folder for images
 5. Open `index.html` in browser
 
@@ -76,12 +76,11 @@ landing-page/
 
 ## Extension Ideas
 
-- Add smooth scroll navigation
-- Implement a hamburger menu for mobile
-- Add form validation for email signup
-- Use CSS Grid for the entire layout
-- Add loading animations
-- Implement dark mode toggle
+- Add a Monthly / Annual billing toggle that updates the pricing cards dynamically
+- Add an interactive FAQ section using native `<details>` / `<summary>` accordions
+- Add a manual Light / Dark theme toggle override (on top of `prefers-color-scheme`)
+- Add scroll-triggered entrance animations (respecting `prefers-reduced-motion`)
+- Build an interactive feature comparison table or testimonial filter
 
 ## Resources
 
