@@ -21,6 +21,7 @@
   <meta property="og:locale" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
   <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-okaidia.min.css" rel="stylesheet" />
+  <script>(function(){try{if(localStorage.getItem('theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}})();</script>
   <link rel="stylesheet" href="assets/style.css">
   <link rel="icon" href="../favicon.ico">
 </head>
@@ -70,7 +71,7 @@ counterB(); // 1</code></pre>
         </div>
 
         <h2>3. The 'this' Keyword</h2>
-        <p>In JavaScript, `this` refers to the object that is executing the current function.</p>
+        <p>In JavaScript, <code>this</code> refers to the object that is executing the current function.</p>
         <div class="code-example">
           <div class="example-label">Understanding Context</div>
           <pre><code>const user = {
@@ -154,6 +155,7 @@ console.log("2. Synchronous Code (Call Stack)");
 // OUTPUT ORDER:
 // 1. Synchronous Code (Call Stack)
 // 2. Synchronous Code (Call Stack)
+// 3. Microtask (Microtask Queue)
 // 4. Macrotask (Task Queue)</code></pre>
         </div>
 
@@ -221,8 +223,8 @@ console.log(double(10)); // 20</code></pre>
         <div class="info-box warning">
           <div class="info-box-title"><fa-icon name="warn"></fa-icon> Common Memory Leaks</div>
           <ul>
-            <li><strong>Global Variables:</strong> Accidentally declaring variables without `let` or `const` attaches them to the `window` object forever.</li>
-            <li><strong>Forgotten Timers/Intervals:</strong> If you don't call `clearInterval`, the callback and its closures remain in memory.</li>
+            <li><strong>Global Variables:</strong> Accidentally declaring variables without <code>let</code> or <code>const</code> attaches them to the <code>window</code> object forever.</li>
+            <li><strong>Forgotten Timers/Intervals:</strong> If you don't call <code>clearInterval</code>, the callback and its closures remain in memory.</li>
             <li><strong>Lingering DOM References:</strong> Keeping a JS reference to a DOM element that was removed from the HTML page.</li>
           </ul>
         </div>

@@ -9,11 +9,12 @@ This comprehensive course covers:
 - **CSS**: Styling, layout, responsive design and animation, including modern CSS
 - **JavaScript**: Programming basics to advanced concepts
 - **React**: Modern component-based applications
-- **Professional Skills**: Git, deployment, collaboration
+- **Design Thinking**: User research, personas, wireframing and prototyping
+- **Professional Skills**: Performance, accessibility, Git, deployment, collaboration
 
 **Duration**: 20 weeks
 **Lessons**: 53 lessons in 6 parts
-**Projects**: 7 hands-on practice projects (4 with full source code, 3 build-it-yourself briefs), more coming
+**Projects**: 7 hands-on practice projects (all with full source code), more coming
 **Format**: Web-based documentation with code examples
 
 ## 🗂️ Repository Structure
@@ -23,8 +24,10 @@ frontend-academy/
 ├── index.html                 # Main course dashboard
 ├── docs/                      # Documentation pages
 │   ├── assets/               # Shared CSS and JavaScript
-│   │   ├── style.css        # Documentation styling
+│   │   ├── style.css        # Documentation styling (Modern Indigo design system)
+│   │   ├── icons.js         # Custom Soft Flat Color SVG icon library (<fa-icon>)
 │   │   ├── sidebar.js       # Shared sidebar navigation (single source of truth)
+│   │   ├── visuals.css/.js  # Shared interactive lesson animation engine
 │   │   └── script.js        # Code editor, Run sandbox, dark mode, mobile menu
 │   │
 │   │   # Part 1: HTML
@@ -152,12 +155,17 @@ Build modern single-page applications:
 
 **Projects**: Tic Tac Toe (Movie App and Mini E-commerce coming soon)
 
-### Part 5: Design & Professional Skills (Weeks 19-20)
+### Part 5: Design Thinking (Week 19)
+
+Design user-centered interfaces before writing code:
+
+- **Week 19**: Design thinking, user research & personas, wireframing & prototyping
+
+### Part 6: Professional Skills (Week 20)
 
 Industry best practices:
 
-- **Week 19**: Design thinking, user research, wireframing, performance, accessibility
-- **Week 20**: Git & GitHub, team collaboration, deployment, portfolio
+- **Week 20**: Performance optimization, web accessibility, Git & GitHub, team collaboration, deployment, portfolio
 
 ## 💡 Key Features
 
@@ -227,7 +235,7 @@ All project code includes extensive comments explaining:
 2. **Supplement Lessons**: Add live coding demonstrations
 3. **Assign Projects**: Use practice projects as homework
 4. **Extend Content**: Add your own examples and projects
-5. **Track Progress**: Students can check off completed topics
+5. **Review Progress**: Use the weekly curriculum and practice projects as milestones
 
 ### For Reference
 

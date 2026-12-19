@@ -273,7 +273,6 @@ function initCodeEditor() {
     const copyBtn = document.createElement("button");
     copyBtn.className = "code-copy-btn";
     copyBtn.innerHTML = '<fa-icon name="copy"></fa-icon> Copy';
-    copyBtn.setAttribute("data-code", codeText);
 
     const runCode = document.createElement("button");
     runCode.className = "run-code-btn";
@@ -894,6 +893,31 @@ function instrumentLoops(code) {
     return -1;
   }
 
+  // Find top-level ';' positions inside a for(...) header slice [start, end)
+  function findForSemis(start, end) {
+    const semis = [];
+    let k = start;
+    let pDepth = 0, bDepth = 0, cDepth = 0;
+    let prev = "";
+    while (k < end) {
+      const ch = code[k];
+      if (ch === "/" && code[k + 1] === "/") { const e = code.indexOf("\n", k); k = e === -1 || e > end ? end : e; continue; }
+      if (ch === "/" && code[k + 1] === "*") { const e = code.indexOf("*/", k + 2); k = e === -1 || e + 2 > end ? end : e + 2; continue; }
+      if (ch === '"' || ch === "'" || ch === "`") { k = skipString(k); prev = "v"; continue; }
+      if (ch === "/" && (prev === "" || "(,=:[!&|?{};+-*%<>~^".includes(prev))) { k = skipRegex(k); prev = "v"; continue; }
+      if (ch === "(") pDepth++;
+      else if (ch === ")") pDepth--;
+      else if (ch === "[") bDepth++;
+      else if (ch === "]") bDepth--;
+      else if (ch === "{") cDepth++;
+      else if (ch === "}") cDepth--;
+      else if (ch === ";" && pDepth === 0 && bDepth === 0 && cDepth === 0) semis.push(k);
+      if (!/\s/.test(ch)) prev = ch;
+      k++;
+    }
+    return semis;
+  }
+
   const guard = () => `if(__lp(${loopId++}))break;`;
 
   while (i < n) {
@@ -935,6 +959,28 @@ function instrumentLoops(code) {
             if (code[b] === "{") {
               out += code.slice(i, b + 1) + guard();
               i = b + 1; last = "{"; continue;
+            }
+            // Braceless loops (e.g. `while (true);`, `for (;;) x++;`, `do x++; while (true);`):
+            // inject the guard into the loop header condition so single-statement
+            // bodies, nested loops, ASI and `do...while` tails all stay valid JS.
+            if (word === "while") {
+              const cond = code.slice(k + 1, afterParen - 1);
+              if (cond.trim()) {
+                out += code.slice(i, k + 1) + `!__lp(${loopId++})&&(${cond}))`;
+                i = afterParen; last = ")"; continue;
+              }
+            } else {
+              const semis = findForSemis(k + 1, afterParen - 1);
+              if (semis.length === 2) {
+                const init = code.slice(k + 1, semis[0]);
+                const cond = code.slice(semis[0] + 1, semis[1]);
+                const step = code.slice(semis[1] + 1, afterParen - 1);
+                const guardedCond = cond.trim()
+                  ? `!__lp(${loopId++})&&(${cond})`
+                  : `!__lp(${loopId++})`;
+                out += code.slice(i, k + 1) + init + ";" + guardedCond + ";" + step + ")";
+                i = afterParen; last = ")"; continue;
+              }
             }
           }
         }
