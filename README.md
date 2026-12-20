@@ -10,12 +10,12 @@ This comprehensive course covers:
 - **CSS**: Styling, layout, responsive design and animation, including modern CSS
 - **JavaScript**: Programming basics to advanced concepts
 - **Tooling & TypeScript**: Node.js, npm, Vite, static types, interfaces, discriminated unions, generics, utility types and typed DOM apps
-- **React**: Modern component-based applications
+- **React**: Modern component-based applications, React + TypeScript, React Router, TanStack Query, full-stack Auth & DB (Supabase), and SSR/Next.js rendering modes
 - **Design Thinking**: User research, personas, wireframing and prototyping
 - **Professional Skills**: Performance, accessibility, Git, deployment, collaboration
 
-**Duration**: 24 weeks live (expanding toward 30-week full Junior Frontend Engineer track)
-**Lessons**: 64 lessons in 8 parts (`Part 0` – `Part 7`)
+**Duration**: 26 weeks live (expanding toward 30-week full Junior Frontend Engineer track)
+**Lessons**: 69 lessons in 8 parts (`Part 0` – `Part 7`)
 **Projects**: 7 hands-on practice projects (all with full source code), more coming
 **Format**: Web-based documentation with live interactive simulators and runnable code examples
 
@@ -68,7 +68,7 @@ frontend-academy/
 │   ├── scss-basics.html
 │   ├── css-architecture.html
 │   │
-│   │   # Parts 3-6: JavaScript, React, Design, Professional Skills
+│   │   # Parts 3-7: JavaScript, TypeScript, React, Design, Professional Skills
 │   ├── javascript-basics.html
 │   ├── dom-manipulation.html
 │   ├── react-introduction.html
@@ -171,35 +171,37 @@ Bridge browser sandboxes to production developer workflows and static typing:
 - **Week 15**: Terminal, npm & Vite Tooling (`package.json`, HMR, production builds, ESLint/Prettier), TypeScript Fundamentals, Interfaces, Unions & Type Narrowing (Discriminated Unions)
 - **Week 16**: Generics, Utility Types & APIs (`Partial`/`Pick`/`Omit`/`Record`, typed `fetch`, Zod runtime validation), TypeScript with the DOM & Project Setup
 
-### Part 5: React (Weeks 17-21)
+### Part 5: React (Weeks 17-23)
 
-Build modern single-page applications:
+Build modern, production-grade React & TypeScript applications:
 
 - **Week 17**: React Introduction, Components & JSX
 - **Week 18**: Props & State, Event Handling + **Project**: Tic Tac Toe
 - **Week 19**: Lists & Keys, Forms in React
 - **Week 20**: React Hooks (`useEffect`, `useRef`, custom hooks), Context API, Context: Best Practices (`useMemo`, React 19 `use()`)
-- **Week 21**: Styling Approaches (CSS Modules, CSS-in-JS, utility classes), Tailwind CSS
+- **Week 21**: React with TypeScript (typed props, events, hooks & generic components), Routing & Multi-Page Apps (React Router, dynamic params, nested layouts, protected routes)
+- **Week 22**: Server State & Data Fetching (TanStack Query, caching, `staleTime`, optimistic updates), Full-Stack React: Auth & Database (Supabase, PostgreSQL, Row-Level Security)
+- **Week 23**: Rendering & Next.js Overview (CSR vs SSR vs SSG vs RSC), Styling Approaches (CSS Modules, CSS-in-JS, utility classes), Tailwind CSS
 
 **Projects**: Tic Tac Toe (Movie Database App and Mini E-commerce coming soon)
 
-### Part 6: Design Thinking (Week 22)
+### Part 6: Design Thinking (Week 24)
 
 Design user-centered interfaces before writing code:
 
-- **Week 22**: Introduction to Design Thinking, User Research & Personas, Wireframing & Prototyping
+- **Week 24**: Introduction to Design Thinking, User Research & Personas, Wireframing & Prototyping
 
-### Part 7: Professional Skills (Weeks 23-24)
+### Part 7: Professional Skills (Weeks 25-26)
 
 Industry best practices for shipping production apps:
 
-- **Week 23**: Performance Optimization (Core Web Vitals), Web Accessibility (WCAG & ARIA), Git & GitHub
-- **Week 24**: Team Collaboration, Deployment & **Final Portfolio Showcase**
+- **Week 25**: Performance Optimization (Core Web Vitals), Web Accessibility (WCAG & ARIA), Git & GitHub
+- **Week 26**: Team Collaboration, Deployment & **Final Portfolio Showcase**
 
 ## <img src="docs/assets/icons/sparkle.svg" width="22" height="22" alt="" align="absmiddle"> Interactive Visuals Coverage
 
 Interactive animations and step-by-step illustrations (`docs/assets/visuals.js`) are being rolled out across the curriculum.
-Current progress: **17 / 64 lessons · 108 interactive widgets**.
+Current progress: **20 / 69 lessons · 111 interactive widgets**.
 
 | Part | Progress | Completed Lessons |
 |---|---|---|
@@ -208,12 +210,12 @@ Current progress: **17 / 64 lessons · 108 interactive widgets**.
 | **Part 2: CSS** | 1 / 14 | CSS Basics (8) |
 | **Part 3: JavaScript** | 2 / 13 | Async JavaScript (8), Debugging & Algorithmic Thinking (4) |
 | **Part 4: Tooling & TypeScript** | 2 / 5 | Terminal, npm & Vite Tooling (1), TypeScript Fundamentals (1) |
-| **Part 5: React** | 0 / 11 | — |
+| **Part 5: React** | 3 / 16 | Routing & Multi-Page Apps (1), Server State & Data Fetching (1), Rendering & Next.js Overview (1) |
 | **Part 6: Design Thinking** | 0 / 3 | — |
 | **Part 7: Professional Skills** | 0 / 5 | — |
 
 <details>
-<summary>Full 64-lesson visuals checklist</summary>
+<summary>Full 69-lesson visuals checklist</summary>
 
 #### Part 0: Computer & IT Foundations (5 / 5)
 - [x] [Inside the Machine: Hardware & Boot](docs/computer-hardware-boot.html) — 4 widgets (`foundations-visuals.js`)
@@ -270,7 +272,7 @@ Current progress: **17 / 64 lessons · 108 interactive widgets**.
 - [ ] [Generics, Utility Types & APIs](docs/typescript-generics-async.html)
 - [ ] [TypeScript with the DOM & Setup](docs/typescript-dom-migration.html)
 
-#### Part 5: React (0 / 11)
+#### Part 5: React (3 / 16)
 - [ ] [React Introduction](docs/react-introduction.html)
 - [ ] [Components & JSX](docs/react-components.html)
 - [ ] [Props & State](docs/react-props-state.html)
@@ -280,6 +282,11 @@ Current progress: **17 / 64 lessons · 108 interactive widgets**.
 - [ ] [React Hooks](docs/react-hooks.html)
 - [ ] [Context API](docs/react-context.html)
 - [ ] [Context: Best Practices](docs/react-hooks-usecontext.html)
+- [ ] [React with TypeScript](docs/react-typescript.html)
+- [x] [Routing & Multi-Page Apps](docs/react-router.html) — 1 widget (`react-ecosystem-visuals.js`)
+- [x] [Server State & Data Fetching](docs/react-data-fetching.html) — 1 widget (`react-ecosystem-visuals.js`)
+- [ ] [Full-Stack React: Auth & Database](docs/react-supabase-auth.html)
+- [x] [Rendering & Next.js Overview](docs/nextjs-rendering-overview.html) — 1 widget (`react-ecosystem-visuals.js`)
 - [ ] [Styling Approaches](docs/react-styling.html)
 - [ ] [Tailwind CSS](docs/tailwind-css.html)
 
@@ -344,7 +351,7 @@ Each project includes:
 - Syntax-highlighted code blocks with copy-to-clipboard
 - Responsive layout (works on mobile)
 - Sidebar navigation that remembers its scroll position between lessons
-- Instant **Quick Search (`Ctrl+K` / `/`)** Command Palette across all 64 lessons, 1078 sections, technical terms and 7 projects (with category filters, animated-lesson filter, keyboard navigation and recent history)
+- Instant **Quick Search (`Ctrl+K` / `/`)** Command Palette across all 69 lessons, 1111 sections, technical terms and 7 projects (with category filters, animated-lesson filter, keyboard navigation and recent history)
 - Light and dark theme with zero-flash `<head>` initialization (no FOUC)
 - Social preview cards (Open Graph & Twitter meta tags) across all lessons and projects
 
@@ -369,7 +376,7 @@ All project code includes extensive comments explaining:
 
 ### For Teaching
 
-1. **Use as Curriculum**: Follow the 20-week structure
+1. **Use as Curriculum**: Follow the weekly structure
 2. **Supplement Lessons**: Add live coding demonstrations
 3. **Assign Projects**: Use practice projects as homework
 4. **Extend Content**: Add your own examples and projects

@@ -423,3 +423,14 @@ See the **Interactive Visuals Coverage** checklist in `README.md` for the full l
   - `docs/typescript-generics-async.html` — generics (`<T>`), `Omit`/`Pick`/`Partial`/`Record`, typed `fetchJson<T>`, and runtime validation (Zod).
   - `docs/typescript-dom-migration.html` — typed DOM queries & events, strict `tsconfig.json`, and gradual JS→TS migration playbook.
 - Added `docs/assets/og/ts.png` (`1200×630`), renumbered React (`Part 5`), Design Thinking (`Part 6`), and Professional Skills (`Part 7`) consistently across `sidebar.js`, `index.html`, `README.md`, 19 OG metadata tags, and Quick Search (`TypeScript` filter tab → 64 lessons, 1,078 sections, 7 projects).
+
+## Part 5 Expansion: Production React Ecosystem (`feat/part5-react-ecosystem`)
+
+- Added 5 production React ecosystem lessons inside **Part 5: React**:
+  - `docs/react-typescript.html` — typed component props, `React.ReactNode`, typed DOM events (`ChangeEvent`/`FormEvent`), typed `useState`/`useRef`, and reusable generic components (`List<T>`).
+  - `docs/react-router.html` — SPA client-side routing (`BrowserRouter`, `Routes`, `Link`/`NavLink`, dynamic `:id` params, `useSearchParams`, nested `<Outlet />` layouts, and protected routes) + interactive **Live SPA Router & URL Inspector** (`routerLab`).
+  - `docs/react-data-fetching.html` — UI state vs Server state, TanStack Query (`useQuery`, `queryKey`, `staleTime`, `useMutation`, `invalidateQueries`, optimistic updates) + interactive **Server State Cache & Stale-While-Revalidate Simulator** (`cacheLab`).
+  - `docs/react-supabase-auth.html` — full-stack React with Supabase (PostgreSQL tables, auth sessions, Row-Level Security policies, `.env` security boundaries).
+  - `docs/nextjs-rendering-overview.html` — CSR vs SSR vs SSG vs React Server Components (`'use client'` boundary) + interactive **Rendering Mode Request Timeline Comparator** (`renderModes`).
+- Created `docs/assets/react-ecosystem-visuals.css` & `docs/assets/react-ecosystem-visuals.js` powering the 3 interactive labs (Light & Dark mode, mobile responsive).
+- Wired all 5 lessons into `docs/assets/sidebar.js`, `docs/react-hooks-usecontext.html`, `docs/react-styling.html`, `index.html`, `README.md`, and regenerated `docs/assets/search-index.js` (**69 lessons, 1,111 sections, 7 projects**; **20 / 69 animated lessons · 111 interactive widgets**).
