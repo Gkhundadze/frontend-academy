@@ -14,7 +14,7 @@ This comprehensive course covers:
 - **Professional Skills**: Performance, accessibility, Git, deployment, collaboration
 
 **Duration**: 22 weeks live (expanding toward 30-week full Junior Frontend Engineer track)
-**Lessons**: 58 lessons in 7 parts (`Part 0` – `Part 6`)
+**Lessons**: 59 lessons in 7 parts (`Part 0` – `Part 6`)
 **Projects**: 7 hands-on practice projects (all with full source code), more coming
 **Format**: Web-based documentation with live interactive simulators and runnable code examples
 
@@ -159,7 +159,7 @@ Master programming and interactivity:
 - **Week 11**: Web Storage API (`localStorage`, `sessionStorage`), Event Handling + **Projects**: Dark Mode Toggle & Burger Menu
 - **Week 12**: Async JavaScript (Promises, `async`/`await`), Fetch & Working with APIs
 - **Week 13**: Advanced JavaScript (closures, `this`, prototypes, Event Loop), Modern JS (ES6+ & ES Modules), JavaScript Classes
-- **Week 14**: Canvas & Animation + **Projects**: Snake Game, Memory Game & Quiz App
+- **Week 14**: Canvas & Animation, Debugging & Algorithmic Thinking (DevTools breakpoints, Stack traces, Big-O intuition, recursion) + **Projects**: Snake Game, Memory Game & Quiz App
 
 **Projects**: Dark Mode Toggle, Burger Menu, Snake Game, Memory Game, Quiz App
 
@@ -191,20 +191,20 @@ Industry best practices for shipping production apps:
 ## <img src="docs/assets/icons/sparkle.svg" width="22" height="22" alt="" align="absmiddle"> Interactive Visuals Coverage
 
 Interactive animations and step-by-step illustrations (`docs/assets/visuals.js`) are being rolled out across the curriculum.
-Current progress: **14 / 58 lessons · 102 interactive widgets**.
+Current progress: **15 / 59 lessons · 106 interactive widgets**.
 
 | Part | Progress | Completed Lessons |
 |---|---|---|
 | **Part 0: Computer & IT Foundations** | 5 / 5 | Inside the Machine: Hardware & Boot (4), Bits, Electricity & Digital Data (4), Operating Systems, Processes & Files (2), How Code Runs (3), The Modern IT Ecosystem (2) |
 | **Part 1: HTML** | 7 / 8 | Web Fundamentals (17), HTML Basics (14), Links, Images & Media (15), Tables (6), Semantic HTML (5), Head, Meta & SEO (5), HTML Forms (9) |
 | **Part 2: CSS** | 1 / 14 | CSS Basics (8) |
-| **Part 3: JavaScript** | 1 / 12 | Async JavaScript (8) |
+| **Part 3: JavaScript** | 2 / 13 | Async JavaScript (8), Debugging & Algorithmic Thinking (4) |
 | **Part 4: React** | 0 / 11 | — |
 | **Part 5: Design Thinking** | 0 / 3 | — |
 | **Part 6: Professional Skills** | 0 / 5 | — |
 
 <details>
-<summary>Full 58-lesson visuals checklist</summary>
+<summary>Full 59-lesson visuals checklist</summary>
 
 #### Part 0: Computer & IT Foundations (5 / 5)
 - [x] [Inside the Machine: Hardware & Boot](docs/computer-hardware-boot.html) — 4 widgets (`foundations-visuals.js`)
@@ -239,7 +239,7 @@ Current progress: **14 / 58 lessons · 102 interactive widgets**.
 - [ ] [SCSS Basics](docs/scss-basics.html)
 - [ ] [CSS Architecture](docs/css-architecture.html)
 
-#### Part 3: JavaScript (1 / 12)
+#### Part 3: JavaScript (2 / 13)
 - [ ] [JavaScript Basics](docs/javascript-basics.html)
 - [ ] [Objects & Arrays](docs/javascript-objects-arrays.html)
 - [ ] [Array Methods](docs/array-methods.html)
@@ -252,6 +252,7 @@ Current progress: **14 / 58 lessons · 102 interactive widgets**.
 - [ ] [Modern JS (ES6+)](docs/modern-javascript.html)
 - [ ] [JavaScript Classes](docs/javascript-classes.html)
 - [ ] [Canvas & Animation](docs/canvas-basics.html)
+- [x] [Debugging & Algorithmic Thinking](docs/debugging-algorithms.html) — 4 widgets (`debugging-visuals.js`)
 
 #### Part 4: React (0 / 11)
 - [ ] [React Introduction](docs/react-introduction.html)
@@ -327,7 +328,7 @@ Each project includes:
 - Syntax-highlighted code blocks with copy-to-clipboard
 - Responsive layout (works on mobile)
 - Sidebar navigation that remembers its scroll position between lessons
-- Instant **Quick Search (`Ctrl+K` / `/`)** Command Palette across all 58 lessons, 1035 sections, technical terms and 7 projects (with category filters, animated-lesson filter, keyboard navigation and recent history)
+- Instant **Quick Search (`Ctrl+K` / `/`)** Command Palette across all 59 lessons, 1044 sections, technical terms and 7 projects (with category filters, animated-lesson filter, keyboard navigation and recent history)
 - Light and dark theme with zero-flash `<head>` initialization (no FOUC)
 - Social preview cards (Open Graph & Twitter meta tags) across all lessons and projects
 

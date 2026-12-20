@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Debugging &amp; Algorithmic Thinking - Frontend Course</title>
+  <meta name="description" content="Debug JavaScript systematically with DevTools breakpoints and stack traces, understand Big-O complexity for responsive UIs, and traverse trees with recursion.">
+  <link rel="canonical" href="https://gkhundadze.github.io/frontend-academy/docs/debugging-algorithms.html">
+  <meta name="theme-color" content="#4F46E5">
+
+  <!-- Link previews (Discord, Facebook, Slack, X…) -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Frontend Academy">
+  <meta property="og:title" content="Debugging &amp; Algorithmic Thinking · Frontend Academy">
+  <meta property="og:description" content="Debug JavaScript systematically with DevTools breakpoints and stack traces, understand Big-O complexity for responsive UIs, and traverse trees with recursion.">
+  <meta property="og:url" content="https://gkhundadze.github.io/frontend-academy/docs/debugging-algorithms.html">
+  <meta property="og:image" content="https://gkhundadze.github.io/frontend-academy/docs/assets/og/js.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Frontend Academy, Part 3: JavaScript">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-okaidia.min.css" rel="stylesheet" />
+  <script>(function(){try{if(localStorage.getItem('theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}})();</script>
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/visuals.css">
+  <link rel="stylesheet" href="assets/foundations-visuals.css">
+  <link rel="stylesheet" href="assets/debugging-visuals.css">
+  <link rel="icon" href="../favicon.ico">
+</head>
+<body>
+  <div class="docs-container">
+
+    <nav class="sidebar" data-current-title="Debugging &amp; Algorithmic Thinking"></nav>
+
+    <main class="main-content">
+      <div class="content-wrapper">
+
+        <h1><fa-icon name="search" badge></fa-icon> Debugging &amp; Algorithmic Thinking</h1>
+
+        <p>
+          Writing code is only half of software engineering—the other half is <strong>finding why something broke</strong>
+          and <strong>choosing data structures that stay fast as real data grows</strong>. Before moving on to TypeScript
+          and React, let's build the two habits that immediately separate confident engineers from frustrated guessers.
+        </p>
+
+        <h2>1. The Systematic Debugging Loop</h2>
+
+        <p>
+          When a bug strikes, beginners often change three random lines at once and hope it disappears. Professional
+          engineers treat debugging like a science experiment:
+        </p>
+        <ol>
+          <li><strong>Reproduce reliably:</strong> Find the exact steps that trigger the bug every single time.</li>
+          <li><strong>Read the exact error &amp; stack trace:</strong> Never skim past red text—the browser usually gives you the exact file and line number.</li>
+          <li><strong>Inspect real runtime values:</strong> Don't assume what a variable holds—pause execution or log its exact type and value.</li>
+          <li><strong>Change ONE thing and verify:</strong> Confirm both that the bug is gone and that neighboring behavior didn't break.</li>
+        </ol>
+
+        <h2>2. Reading JavaScript Error Types &amp; Stack Traces</h2>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Error Type</th>
+              <th>What It Means</th>
+              <th>Classic Cause</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>SyntaxError</code></td>
+              <td>Engine couldn't parse your code before running it</td>
+              <td>Missing <code>}</code>, <code>)</code>, or invalid JSON in <code>JSON.parse()</code></td>
+            </tr>
+            <tr>
+              <td><code>ReferenceError</code></td>
+              <td>You used a variable name that doesn't exist in this scope</td>
+              <td>Typo (<code>userNmae</code>) or accessing <code>let</code>/<code>const</code> before declaration (TDZ)</td>
+            </tr>
+            <tr>
+              <td><code>TypeError</code></td>
+              <td>You did an operation on the wrong type of value</td>
+              <td>Reading <code>user.name</code> when <code>user</code> is <code>undefined</code>, or calling a non-function</td>
+            </tr>
+            <tr>
+              <td><code>RangeError</code></td>
+              <td>A numeric value or call depth exceeded allowed bounds</td>
+              <td>Infinite recursion (<code>Maximum call stack size exceeded</code>)</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="wv" data-wv="stackTrace">
+          <div class="wv-head">
+            <div class="wv-title"><fa-icon name="warn"></fa-icon> Stack Trace Detective — Click Any Line!</div>
+          </div>
+
+          <div class="wv-st-box" role="list">
+            <button type="button" class="wv-st-line err-head" data-st="err">Uncaught TypeError: Cannot read properties of undefined (reading 'toUpperCase')</button>
+            <button type="button" class="wv-st-line" data-st="f1">&nbsp;&nbsp;&nbsp;&nbsp;at formatName (profile.js:18:24)</button>
+            <button type="button" class="wv-st-line" data-st="f2">&nbsp;&nbsp;&nbsp;&nbsp;at renderHeader (app.js:42:12)</button>
+            <button type="button" class="wv-st-line" data-st="f3">&nbsp;&nbsp;&nbsp;&nbsp;at initPage (main.js:9:3)</button>
+          </div>
+
+          <div class="wv-fd-detail" aria-live="polite"></div>
+        </div>
+
+        <h2>3. Beyond <code>console.log()</code>: DevTools Breakpoints &amp; Network Tab</h2>
+
+        <p>
+          <code>console.log()</code> is handy for quick checks, but DevTools gives you superpowers:
+        </p>
+        <ul>
+          <li><strong><code>console.table(arrayOfObjects)</code>:</strong> Renders clean sortable tables in the Console instead of expandable nested arrows.</li>
+          <li><strong>Breakpoints (DevTools → Sources tab):</strong> Click any line number in Chrome DevTools (or write the keyword <code>debugger;</code>) to <em>freeze time</em> right inside a running function and inspect every variable in Scope!</li>
+          <li><strong>Network Tab:</strong> Whenever an API call fails, open <strong>Network → Fetch/XHR</strong> to see the exact HTTP Status (<code>401</code>, <code>404</code>, <code>500</code>), Request Payload, and raw Response JSON.</li>
+        </ul>
+
+        <div class="wv" data-wv="debuggerLab">
+          <div class="wv-head">
+            <div class="wv-title"><fa-icon name="terminal"></fa-icon> Simulated DevTools Breakpoint &amp; Scope Inspector</div>
+            <div class="wv-toolbar">
+              <button type="button" class="wv-btn primary" data-act="play"><fa-icon name="play"></fa-icon> Play</button>
+              <button type="button" class="wv-btn" data-act="next">Step Over (F10)</button>
+              <button type="button" class="wv-btn" data-act="reset"><fa-icon name="reset"></fa-icon> Reset</button>
+              <label style="display:inline-flex;align-items:center;gap:5px;font-size:0.8rem;font-weight:600;cursor:pointer">
+                <input type="checkbox" data-dbg-fix> Apply <code>Number()</code> Fix
+              </label>
+            </div>
+          </div>
+
+          <div class="wv-dbg-grid">
+            <div class="wv-dbg-code">
+              <div class="wv-dbg-line has-bp" data-dbg-line="0"><span class="ln">1</span><span class="bp" title="Breakpoint"></span><span class="code">function applyCheckout(prices, couponInput) {</span></div>
+              <div class="wv-dbg-line" data-dbg-line="1"><span class="ln">2</span><span class="bp"></span><span class="code">  const subtotal = prices.reduce((s, p) =&gt; s + p, 0);</span></div>
+              <div class="wv-dbg-line" data-dbg-line="2"><span class="ln">3</span><span class="bp"></span><span class="code">  const withFee = subtotal + couponInput; // bug hides here</span></div>
+              <div class="wv-dbg-line"><span class="ln">4</span><span class="bp"></span><span class="code">  return withFee;</span></div>
+              <div class="wv-dbg-line"><span class="ln">5</span><span class="bp"></span><span class="code">}</span></div>
+            </div>
+
+            <div class="wv-dbg-side">
+              <div class="wv-dbg-panel">
+                <div class="wv-dbg-panel-head">Scope Variables</div>
+                <div data-dbg-vars></div>
+              </div>
+              <div class="wv-dbg-panel">
+                <div class="wv-dbg-panel-head">Call Stack</div>
+                <div data-dbg-stack></div>
+              </div>
+            </div>
+          </div>
+
+          <p class="wv-caption" aria-live="polite"></p>
+        </div>
+
+        <h2>4. Practical Big-O Intuition for Frontend Engineers</h2>
+
+        <p>
+          You don't need university math proofs to benefit from <strong>Big-O notation</strong>—it's simply a shorthand
+          for answering: <em>"If my user's list grows from 20 items to 10,000 items, does my UI stay instant or freeze
+          the main thread?"</em>
+        </p>
+
+        <div class="wv" data-wv="bigORace">
+          <div class="wv-head">
+            <div class="wv-title"><fa-icon name="chart"></fa-icon> Big-O Growth Explorer</div>
+          </div>
+
+          <div class="wv-bigo-controls">
+            <label style="display:flex;align-items:center;gap:10px;font-weight:700;font-size:0.88rem">
+              List Size:
+              <input type="range" min="0" max="4" step="1" value="3" data-bigo-slider aria-label="Input list size N">
+              <span class="wv-fd-pill brand" data-bigo-n>N = 1,000 items</span>
+            </label>
+          </div>
+
+          <div class="wv-bigo-rows">
+            <div class="wv-bigo-row">
+              <div class="wv-bigo-top">
+                <strong><code>O(1)</code> — Constant (<code>Map.get()</code>, <code>Set.has()</code>, <code>arr[i]</code>)</strong>
+                <strong data-ops="o1">1 op</strong>
+              </div>
+              <div class="wv-bigo-track"><div class="wv-bigo-fill o1" data-bar="o1"></div></div>
+            </div>
+
+            <div class="wv-bigo-row">
+              <div class="wv-bigo-top">
+                <strong><code>O(log n)</code> — Logarithmic (Binary Search on sorted data)</strong>
+                <strong data-ops="olog">~10 ops</strong>
+              </div>
+              <div class="wv-bigo-track"><div class="wv-bigo-fill olog" data-bar="olog"></div></div>
+            </div>
+
+            <div class="wv-bigo-row">
+              <div class="wv-bigo-top">
+                <strong><code>O(n)</code> — Linear (Single <code>.filter()</code>, <code>.map()</code>, <code>for...of</code>)</strong>
+                <strong data-ops="on">1,000 ops</strong>
+              </div>
+              <div class="wv-bigo-track"><div class="wv-bigo-fill on" data-bar="on"></div></div>
+            </div>
+
+            <div class="wv-bigo-row">
+              <div class="wv-bigo-top">
+                <strong><code>O(n²)</code> — Quadratic (Loop inside a loop — e.g. <code>.find()</code> inside <code>.map()</code>)</strong>
+                <strong data-ops="on2">1,000,000 ops</strong>
+              </div>
+              <div class="wv-bigo-track"><div class="wv-bigo-fill on2" data-bar="on2"></div></div>
+            </div>
+          </div>
+
+          <p class="wv-caption" aria-live="polite"></p>
+        </div>
+
+        <h3>The #1 Real-World Frontend Speedup: Replacing Nested Lookups with a <code>Map</code></h3>
+        <p>
+          Suppose you fetch 2,000 orders and 2,000 users from an API, and want to attach each user's name to their
+          order. Calling <code>users.find()</code> inside <code>orders.map()</code> is <code>O(n²)</code>. Indexing
+          users into a <code>Map</code> once makes the exact same feature <code>O(n)</code>!
+        </p>
+
+        <div class="code-example">
+          <div class="example-label">O(n²) vs O(n) Join — Click Run to See Both</div>
+          <pre><code class="language-javascript">const users = [
+  { id: 1, name: "Nino" },
+  { id: 2, name: "Luka" },
+  { id: 3, name: "Mariam" }
+];
+const orders = [
+  { orderId: 101, userId: 2, total: 45 },
+  { orderId: 102, userId: 1, total: 18 },
+  { orderId: 103, userId: 2, total: 32 }
+];
+
+// ❌ O(n²): scans the entire users array on EVERY single order
+const slowJoin = orders.map((order) =&gt; ({
+  ...order,
+  customer: users.find((u) =&gt; u.id === order.userId)?.name
+}));
+
+// ✅ O(n): build a Map once (O(n)), then every lookup is O(1)!
+const userById = new Map(users.map((u) =&gt; [u.id, u.name]));
+const fastJoin = orders.map((order) =&gt; ({
+  ...order,
+  customer: userById.get(order.userId)
+}));
+
+console.log("Fast O(n) result:", fastJoin);</code></pre>
+        </div>
+
+        <h2>5. Recursion: Navigating Nested Trees (DOM, Menus &amp; Comments)</h2>
+
+        <p>
+          Why do frontend engineers actually use <strong>recursion</strong> (a function calling itself)? Because
+          <strong>the web is made of trees</strong>: HTML elements inside elements (the DOM), dropdown sub-menus inside
+          menus, folder trees in VS Code, and nested comment replies!
+        </p>
+        <p>
+          Every recursive function needs just two pieces:
+        </p>
+        <ol>
+          <li><strong>Base Case:</strong> The stopping condition (e.g., a comment with <code>replies.length === 0</code>). Without a base case, the Call Stack overflows!</li>
+          <li><strong>Recursive Step:</strong> Break the work into smaller identical sub-problems (call <code>countComments(reply)</code> on each child).</li>
+        </ol>
+
+        <div class="wv" data-wv="recursionTree">
+          <div class="wv-head">
+            <div class="wv-title"><fa-icon name="tree"></fa-icon> Nested Comment Tree Recursion Visualizer</div>
+            <div class="wv-toolbar">
+              <button type="button" class="wv-btn primary" data-act="play"><fa-icon name="play"></fa-icon> Play</button>
+              <button type="button" class="wv-btn" data-act="next">Next step</button>
+              <button type="button" class="wv-btn" data-act="reset"><fa-icon name="reset"></fa-icon> Reset</button>
+            </div>
+          </div>
+
+          <div class="wv-rec-layout">
+            <div class="wv-rec-tree">
+              <div class="wv-rec-node" data-rec="root"><span><strong>Post #1:</strong> "Great course!"</span><span class="wv-rec-badge">waiting</span></div>
+              <div class="wv-rec-node d1" data-rec="c1"><span>↳ <strong>Reply A:</strong> "Agreed!"</span><span class="wv-rec-badge">waiting</span></div>
+              <div class="wv-rec-node d2" data-rec="c1a"><span>↳ <strong>Reply A.1:</strong> "+1 from Tbilisi"</span><span class="wv-rec-badge">waiting</span></div>
+              <div class="wv-rec-node d1" data-rec="c2"><span>↳ <strong>Reply B:</strong> "Loved the visuals"</span><span class="wv-rec-badge">waiting</span></div>
+            </div>
+
+            <div class="wv-sh-box">
+              <div style="font-size:0.76rem;font-weight:700;margin-bottom:8px;color:var(--primary)"><fa-icon name="layers"></fa-icon> Active Call Stack</div>
+              <div data-rec-stack></div>
+            </div>
+          </div>
+
+          <p class="wv-caption" aria-live="polite"></p>
+        </div>
+
+        <div class="code-example">
+          <div class="example-label">Recursive Tree Counter — Click Run</div>
+          <pre><code class="language-javascript">const thread = {
+  text: "Great course!",
+  replies: [
+    { text: "Agreed!", replies: [{ text: "+1 from Tbilisi", replies: [] }] },
+    { text: "Loved the visuals", replies: [] }
+  ]
+};
+
+function countComments(node) {
+  // Base case + recursive step combined cleanly:
+  let total = 1; // count this node itself
+  for (const child of node.replies) {
+    total += countComments(child);
+  }
+  return total;
+}
+
+console.log("Total comments in thread:", countComments(thread)); // 4</code></pre>
+        </div>
+
+        <h2>Common Mistakes</h2>
+        <div class="info-box warning">
+          <div class="info-box-title"><fa-icon name="warn"></fa-icon> Four Debugging &amp; Performance Traps</div>
+          <ul>
+            <li><strong>The <code>console.log(obj)</code> live-reference trap:</strong> DevTools evaluates an expanded object <em>when you click the arrow</em>, not when <code>console.log</code> ran. If the object mutated later, log a snapshot with <code>console.log(structuredClone(obj))</code>!</li>
+            <li><strong>Hidden <code>O(n²)</code> inside array methods:</strong> Calling <code>.includes()</code> or <code>.find()</code> inside a <code>.filter()</code> or <code>.map()</code> loop is still a nested loop!</li>
+            <li><strong>Missing a base case in recursion:</strong> Immediately triggers <code>RangeError: Maximum call stack size exceeded</code>.</li>
+            <li><strong>Guessing instead of checking the Network tab:</strong> Half of "JavaScript bugs" in API apps are actually <code>404</code> typos in the URL or unexpected JSON shapes visible in 2 seconds in DevTools → Network.</li>
+          </ul>
+        </div>
+
+        <h2><fa-icon name="wrench"></fa-icon> Practice Exercise: Optimize an <code>O(n²)</code> Common-Tags Finder to <code>O(n)</code></h2>
+        <p>
+          Two articles have tag lists. Rewrite <code>findSharedTags(tagsA, tagsB)</code> using a <code>Set</code> so
+          membership lookups run in <code>O(1)</code> instead of calling <code>tagsB.includes(tag)</code> inside
+          <code>.filter()</code>!
+        </p>
+
+        <div class="code-example">
+          <div class="example-label">Starter — Click Edit &amp; Run</div>
+          <pre><code class="language-javascript">function findSharedTags(tagsA, tagsB) {
+  // ❌ Currently O(n × m): .includes() scans all of tagsB on every tag in tagsA!
+  // TODO: Create `const setB = new Set(tagsB)` and check `setB.has(tag)` instead.
+  // Bonus: Wrap the result in `[...new Set(...)]` so duplicates aren't repeated.
+  return tagsA.filter((tag) =&gt; tagsB.includes(tag));
+}
+
+console.log(
+  findSharedTags(["js", "react", "css", "js"], ["css", "typescript", "react", "vite"])
+);
+// Expected: ["react", "css"]</code></pre>
+        </div>
+
+        <details>
+          <summary>Show Solution</summary>
+          <div class="code-example">
+            <div class="example-label">Solution</div>
+            <pre><code class="language-javascript">function findSharedTags(tagsA, tagsB) {
+  const setB = new Set(tagsB);
+  return [...new Set(tagsA.filter((tag) =&gt; setB.has(tag)))];
+}
+
+console.log(
+  findSharedTags(["js", "react", "css", "js"], ["css", "typescript", "react", "vite"])
+);
+// ["react", "css"]</code></pre>
+          </div>
+        </details>
+
+        <h2>Summary</h2>
+        <div class="info-box note">
+          <div class="info-box-title"><fa-icon name="check"></fa-icon> Key Takeaways</div>
+          <ul>
+            <li>Debug systematically: reproduce → read the top frame of the stack trace → pause with a breakpoint → inspect actual values → fix one cause at a time.</li>
+            <li>Use DevTools <strong>Sources breakpoints</strong>, <strong>Network tab</strong>, and <code>console.table()</code> instead of scattering dozens of blind logs.</li>
+            <li>Build <strong>Big-O intuition</strong>: replacing nested <code>O(n²)</code> array searches with a <code>Set</code> or <code>Map</code> (<code>O(1)</code> lookup) keeps large UIs smooth at 60fps.</li>
+            <li><strong>Recursion</strong> cleanly traverses arbitrary-depth trees (DOM, menus, comments) as long as every path reaches a clear <strong>base case</strong>.</li>
+          </ul>
+        </div>
+
+        <div class="page-navigation">
+          <a href="canvas-basics.html" class="nav-button">← Canvas &amp; Animation</a>
+          <a href="react-introduction.html" class="nav-button">React Introduction →</a>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-css.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js"></script>
+  <script src="assets/sidebar.js"></script>
+  <script src="assets/icons.js"></script>
+  <script src="assets/script.js"></script>
+  <script src="assets/visuals.js"></script>
+  <script src="assets/debugging-visuals.js"></script>
+</body>
+</html>

@@ -407,3 +407,9 @@ See the **Interactive Visuals Coverage** checklist in `README.md` for the full l
 - Built shared Part 0 visuals module (`docs/assets/foundations-visuals.css` & `docs/assets/foundations-visuals.js`) integrated with `docs/assets/visuals.js`.
 - Extended `docs/assets/icons.js` (+7 hardware/IT Soft Flat Color SVG icons: `cpu`, `memory`, `drive`, `binary`, `terminal`, `server`, `power` — now 84 total, exported to `docs/assets/icons/*.svg`) and added `docs/assets/og/foundations.png` (`1200×630`).
 - Wired Part 0 into `docs/assets/sidebar.js`, `index.html`, `docs/web-fundamentals.html`, Quick Search (`Foundations` filter tab in `scripts/build-search-index.js` & `docs/assets/search.js` → 58 lessons, 1,035 sections, 7 projects), and `README.md`.
+
+## Part 3 Capstone: Debugging & Algorithmic Thinking (`feat/js-debugging-algorithms`)
+
+- Added `docs/debugging-algorithms.html` as the capstone lesson of Part 3: systematic debugging workflow, error types, DevTools breakpoints & Network tab, Big-O UI performance intuition (`Map`/`Set` `O(n)` vs nested `O(n²)`), and tree recursion (DOM/menus/comments), plus Common Mistakes, runnable `O(n)` Practice Exercise, and Summary.
+- Built `docs/assets/debugging-visuals.css` & `docs/assets/debugging-visuals.js` with 4 interactive labs: Simulated DevTools Breakpoint & Scope Inspector, Stack Trace Detective, Big-O Growth Explorer (`N = 10` to `10,000`), and Nested Comment Tree Recursion Visualizer.
+- Wired `debugging-algorithms.html` into `sidebar.js`, `canvas-basics.html`, `react-introduction.html`, `index.html`, `README.md`, and regenerated `docs/assets/search-index.js`.

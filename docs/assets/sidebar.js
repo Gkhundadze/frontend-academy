@@ -78,6 +78,7 @@
         { href: 'modern-javascript.html',         label: 'Modern JS (ES6+)' },
         { href: 'javascript-classes.html',        label: 'JavaScript Classes' },
         { href: 'canvas-basics.html',             label: 'Canvas & Animation' },
+        { href: 'debugging-algorithms.html',      label: 'Debugging & Algorithmic Thinking' },
       ]
     },
     {
