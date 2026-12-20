@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bits, Electricity &amp; Digital Data - Frontend Course</title>
+  <meta name="description" content="Why computers only speak 0 and 1: transistors, logic gates, bits and bytes, how UTF-8 stores English and Georgian text, and how pixels become RGB numbers.">
+  <link rel="canonical" href="https://gkhundadze.github.io/frontend-academy/docs/binary-data-representation.html">
+  <meta name="theme-color" content="#4F46E5">
+
+  <!-- Link previews (Discord, Facebook, Slack, X…) -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Frontend Academy">
+  <meta property="og:title" content="Bits, Electricity &amp; Digital Data · Frontend Academy">
+  <meta property="og:description" content="Why computers only speak 0 and 1: transistors, logic gates, bits and bytes, how UTF-8 stores English and Georgian text, and how pixels become RGB numbers.">
+  <meta property="og:url" content="https://gkhundadze.github.io/frontend-academy/docs/binary-data-representation.html">
+  <meta property="og:image" content="https://gkhundadze.github.io/frontend-academy/docs/assets/og/foundations.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Frontend Academy, Part 0: Computer &amp; IT Foundations">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-okaidia.min.css" rel="stylesheet" />
+  <script>(function(){try{if(localStorage.getItem('theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}})();</script>
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/visuals.css">
+  <link rel="stylesheet" href="assets/foundations-visuals.css">
+  <link rel="icon" href="../favicon.ico">
+</head>
+<body>
+  <div class="docs-container">
+
+    <nav class="sidebar" data-current-title="Bits, Electricity &amp; Digital Data"></nav>
+
+    <main class="main-content">
+      <div class="content-wrapper">
+
+        <h1><fa-icon name="binary" badge></fa-icon> Bits, Electricity &amp; Digital Data</h1>
+
+        <p>
+          Everyone has heard that <em>"computers only understand zeroes and ones."</em> But have you ever wondered
+          <strong>why</strong>? And if there are only <code>0</code>s and <code>1</code>s inside a chip, how on earth
+          does your screen display Georgian letters like <code>გამარჯობა</code>, full-color photographs, YouTube
+          music, and interactive web buttons?
+        </p>
+
+        <h2>1. Why <code>0</code> and <code>1</code>? Electricity, Transistors &amp; Logic Gates</h2>
+
+        <p>
+          Humans count in <strong>base-10</strong> (<code>0–9</code>) simply because we have ten fingers. Early
+          engineers actually tried building base-10 electronic computers using ten voltage levels (<code>0.1V</code>, <code>0.2V</code>,
+          <code>0.3V</code>…), and ran into a physical nightmare: heat and tiny electrical noise made <code>0.3V</code> drift into <code>0.4V</code>,
+          corrupting calculations constantly!
+        </p>
+        <p>
+          The breakthrough was using just <strong>two unmistakable states</strong>:
+          <strong>OFF (<code>~0V</code> = <code>0</code>)</strong> and <strong>ON (<code>high voltage</code> = <code>1</code>)</strong>. Even if electrical noise
+          bumps the wire slightly, OFF and ON stay unmistakably distinct.
+        </p>
+
+        <div class="info-box note">
+          <div class="info-box-title"><fa-icon name="cpu"></fa-icon> Billions of Microscopic Switches</div>
+          <p>
+            A modern laptop or phone processor packs <strong>15 to 50+ billion transistors</strong> onto a fingernail-sized
+            piece of silicon. A transistor is simply a microscopic switch with no moving parts—controlled purely by
+            electricity! Wiring 2–6 transistors together forms a <strong>Logic Gate</strong> (<code>AND</code>,
+            <code>OR</code>, <code>NOT</code>, <code>XOR</code>) that makes decisions and adds numbers.
+          </p>
+        </div>
+
+        <div class="wv" data-wv="logicGates">
+          <div class="wv-head">
+            <div class="wv-title"><fa-icon name="bolt"></fa-icon> Transistor Logic Gate Lab</div>
+            <div class="wv-toolbar">
+              <button type="button" class="wv-btn" data-gate="AND" aria-pressed="true">AND</button>
+              <button type="button" class="wv-btn" data-gate="OR" aria-pressed="false">OR</button>
+              <button type="button" class="wv-btn" data-gate="XOR" aria-pressed="false">XOR</button>
+              <button type="button" class="wv-btn" data-gate="NOT" aria-pressed="false">NOT</button>
+            </div>
+          </div>
+
+          <div class="wv-lg-layout">
+            <div class="wv-lg-board">
+              <div class="wv-lg-inputs">
+                <button type="button" class="wv-lg-switch" data-sw="a">Input A: 1</button>
+                <button type="button" class="wv-lg-switch" data-sw="b">Input B: 0</button>
+              </div>
+              <div style="font-weight:800;color:var(--text-muted)">→</div>
+              <div class="wv-lg-gate-box" data-gate-label>AND Gate</div>
+              <div style="font-weight:800;color:var(--text-muted)">→</div>
+              <div class="wv-lg-led" data-led>Output: 0</div>
+            </div>
+
+            <div>
+              <table class="wv-lg-table" aria-label="Truth table">
+                <thead><tr><th>A</th><th>B</th><th>Out</th></tr></thead>
+                <tbody data-truth-body></tbody>
+              </table>
+            </div>
+          </div>
+
+          <p class="wv-caption" aria-live="polite"></p>
+        </div>
+
+        <h2>2. Bits, Bytes, and Counting in Binary</h2>
+
+        <p>
+          A single <code>0</code> or <code>1</code> is called a <strong>bit</strong> (short for <em>binary digit</em>). By itself, 1 bit can
+          only answer a yes/no question (<code>true</code> / <code>false</code>). To represent bigger numbers, computers group
+          <strong>8 bits together into 1 Byte</strong>.
+        </p>
+        <p>
+          Just like base-10 place values double by <code>×10</code> (<code>1, 10, 100, 1000</code>), binary place values double by
+          <strong><code>×2</code></strong> from right to left: <code>128, 64, 32, 16, 8, 4, 2, 1</code>. That means a single
+          8-bit byte can hold any whole number from <strong><code>0</code> to <code>255</code></strong> (<code>256</code> distinct possibilities)!
+        </p>
+
+        <div class="wv" data-wv="byteBoard">
+          <div class="wv-head">
+            <div class="wv-title"><fa-icon name="binary"></fa-icon> 8-Bit Byte Switchboard (Click Any Bit!)</div>
+            <div class="wv-toolbar">
+              <button type="button" class="wv-btn" data-preset="0">0 (Empty)</button>
+              <button type="button" class="wv-btn" data-preset="42">42</button>
+              <button type="button" class="wv-btn" data-preset="65">65 ('A')</button>
+              <button type="button" class="wv-btn" data-preset="255">255 (Max)</button>
+            </div>
+          </div>
+
+          <div class="wv-byte-grid">
+            <button type="button" class="wv-bit-btn" data-bit="128"><span class="val">0</span><span class="wt">128</span></button>
+            <button type="button" class="wv-bit-btn" data-bit="64"><span class="val">1</span><span class="wt">64</span></button>
+            <button type="button" class="wv-bit-btn" data-bit="32"><span class="val">0</span><span class="wt">32</span></button>
+            <button type="button" class="wv-bit-btn" data-bit="16"><span class="val">0</span><span class="wt">16</span></button>
+            <button type="button" class="wv-bit-btn" data-bit="8"><span class="val">0</span><span class="wt">8</span></button>
+            <button type="button" class="wv-bit-btn" data-bit="4"><span class="val">0</span><span class="wt">4</span></button>
+            <button type="button" class="wv-bit-btn" data-bit="2"><span class="val">0</span><span class="wt">2</span></button>
+            <button type="button" class="wv-bit-btn" data-bit="1"><span class="val">1</span><span class="wt">1</span></button>
+          </div>
+
+          <div class="wv-byte-readouts">
+            <div class="wv-byte-stat"><div class="k">Decimal (0–255)</div><div class="v" data-out="dec">65</div></div>
+            <div class="wv-byte-stat"><div class="k">Active Bit Math</div><div class="v" data-out="sum">64 + 1 = 65</div></div>
+            <div class="wv-byte-stat"><div class="k">Hexadecimal (CSS/Memory)</div><div class="v" data-out="hex">0x41</div></div>
+            <div class="wv-byte-stat"><div class="k">ASCII Letter</div><div class="v" data-out="ascii">'A'</div></div>
+          </div>
+        </div>
+
+        <div class="info-box tip">
+          <div class="info-box-title"><fa-icon name="tip"></fa-icon> Why Programmers Love Hexadecimal (<code>0–9, A–F</code>)</div>
+          <p>
+            Notice the <strong>Hexadecimal</strong> readout above (<code>0x41</code> or <code>0xFF</code> = <code>255</code>)!
+            Writing 24 binary bits like <code>01001111 01000110 11100101</code> is exhausting for humans, while
+            base-16 packs every 4 bits into one neat character (<code>0–9</code> and <code>A–F</code>). That's why CSS colors like
+            <code>#4F46E5</code> are 6 hex digits—literally <strong>3 bytes</strong> (<code>4F</code> = Red <code>79</code>, <code>46</code> = Green <code>70</code>, <code>E5</code> = Blue <code>229</code>)!
+          </p>
+        </div>
+
+        <h3>Real-World File Size Ladder</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Unit</th>
+              <th>Approximate Size</th>
+              <th>Real Web Development Example</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>1 Byte (8 bits)</strong></td><td>1 byte</td><td>One English letter (<code>'A'</code>) or one color channel (<code>0–255</code>)</td></tr>
+            <tr><td><strong>1 Kilobyte (KB)</strong></td><td>~1,000 bytes</td><td>A small SVG icon (~<code>0.4 KB</code>) or clean HTML page (~<code>15 KB</code>)</td></tr>
+            <tr><td><strong>1 Megabyte (MB)</strong></td><td>~1,000 KB (1 million bytes)</td><td>An unoptimized smartphone photo (~<code>4 MB</code> — slow on mobile 4G!)</td></tr>
+            <tr><td><strong>1 Gigabyte (GB)</strong></td><td>~1,000 MB (1 billion bytes)</td><td>An HD movie or your laptop's active RAM (<code>8–32 GB</code>)</td></tr>
+            <tr><td><strong>1 Terabyte (TB)</strong></td><td>~1,000 GB (1 trillion bytes)</td><td>A full NVMe SSD drive (<code>1–2 TB</code>)</td></tr>
+          </tbody>
+        </table>
+
+        <h2>3. How Text Lives in Memory: ASCII, Unicode &amp; UTF-8</h2>
+
+        <p>
+          In the 1960s, American engineers agreed on a lookup table called <strong>ASCII</strong>: <code>65</code> = <code>'A'</code>,
+          <code>66</code> = <code>'B'</code>, <code>97</code> = <code>'a'</code>, <code>32</code> = <code>' '</code> (space). One byte (<code>0–255</code>) was plenty for English—but completely
+          broke when computers spread across the world to Georgian (<code>ქართული</code>), Japanese, Arabic, math symbols, and
+          emojis!
+        </p>
+        <p>
+          Today the entire web runs on <strong>Unicode encoded as UTF-8</strong>:
+        </p>
+        <ul>
+          <li><strong>Unicode</strong> assigns every character in human history a unique ID number (a <em>code point</em> like <code>U+10D2</code> for <code>გ</code>).</li>
+          <li><strong>UTF-8</strong> stores that code point smartly using <strong>1 to 4 bytes</strong>: English letters stay a compact <strong>1 byte</strong>, Georgian letters take <strong>3 bytes each</strong>, and emojis take <strong>4 bytes</strong>!</li>
+        </ul>
+
+        <div class="wv" data-wv="utf8Lab">
+          <div class="wv-head">
+            <div class="wv-title"><fa-icon name="globe"></fa-icon> Live UTF-8 Text-to-Bytes X-Ray</div>
+            <div class="wv-toolbar">
+              <button type="button" class="wv-btn" data-utf-preset="Hi! კოდი">Hi! კოდი</button>
+              <button type="button" class="wv-btn" data-utf-preset="გამარჯობა">გამარჯობა</button>
+              <button type="button" class="wv-btn" data-utf-preset="ფასი: ₾50">ფასი: ₾50</button>
+              <button type="button" class="wv-btn" data-utf-preset="Web 🚀">Web 🚀</button>
+            </div>
+          </div>
+
+          <div class="wv-utf-input-row">
+            <input type="text" class="wv-utf-input" value="Hi! კოდი" maxlength="14" aria-label="Type text to inspect UTF-8 bytes">
+            <label style="display:inline-flex;align-items:center;gap:6px;font-size:0.82rem;font-weight:600;cursor:pointer">
+              <input type="checkbox" data-utf-broken> Simulate Missing <code>charset="UTF-8"</code>
+            </label>
+          </div>
+
+          <div class="wv-fd-pills" data-utf-summary></div>
+          <div class="wv-utf-cards" aria-live="polite"></div>
+        </div>
+
+        <p>
+          Try checking <strong>Simulate Missing <code>charset="UTF-8"</code></strong> above! When a browser reads
+          3-byte Georgian UTF-8 characters using an old 1-byte Western table (<code>Latin-1</code>), <code>კოდი</code> turns into
+          garbled symbols (<code>áƒ™áƒ áƒ“áƒ˜</code>). Now you already understand why every single HTML file you'll
+          ever write starts with <code>&lt;meta charset="UTF-8"&gt;</code>!
+        </p>
+
+        <h2>4. How Images, Colors &amp; Sound Become Numbers</h2>
+
+        <p>
+          Once you can store numbers as bytes, you can store <em>anything</em>:
+        </p>
+        <ul>
+          <li><strong>Colors &amp; Images:</strong> Your screen is a tight grid of millions of tiny dots called <strong>pixels</strong>. Each pixel blends three sub-lights—<strong>Red</strong>, <strong>Green</strong>, and <strong>Blue (RGB)</strong>—each stored as 1 byte (<code>0</code> = off to <code>255</code> = full brightness). An uncompressed <code>1920×1080</code> photo is <code>2,073,600 pixels × 3 bytes ≈ 6.2 MB</code>, which formats like <code>WebP</code> and <code>AVIF</code> compress mathematically down to <code>~120 KB</code>!</li>
+          <li><strong>Audio:</strong> Sound is air vibration. A microphone measures the wave height <code>44,100</code> times every second (44.1 kHz) and saves each measurement as a 16-bit (2-byte) number.</li>
+          <li><strong>Video:</strong> Simply <code>24–60</code> compressed image frames flashed per second alongside an audio stream!</li>
+        </ul>
+
+        <div class="wv" data-wv="pixelGrid">
+          <div class="wv-head">
+            <div class="wv-title"><fa-icon name="palette"></fa-icon> Pixel RGB Memory Magnifier (Hover or Click to Paint!)</div>
+          </div>
+
+          <div class="wv-px-layout">
+            <div class="wv-px-canvas" role="group" aria-label="6 by 6 interactive pixel grid"></div>
+            <div class="wv-fd-detail" style="margin-top:0" aria-live="polite"></div>
+          </div>
+        </div>
+
+        <h2>Common Misconceptions</h2>
+        <div class="info-box warning">
+          <div class="info-box-title"><fa-icon name="warn"></fa-icon> Watch Out for These Traps</div>
+          <ul>
+            <li><strong>Internet Speed (<code>Mbps</code>) vs File Size (<code>MB</code>):</strong> Small <code>b</code> means <strong>bits</strong>; capital <code>B</code> means <strong>Bytes (8 bits)</strong>! A <code>100 Mbps</code> (megabits/sec) internet plan downloads at roughly <code>100 ÷ 8 = 12.5 MB/s</code> (megabytes/sec).</li>
+            <li><strong><code>string.length</code> vs Byte Size:</strong> A 9-letter Georgian word like <code>"გამარჯობა"</code> has 9 characters, so 9 × 3 = <strong>27 bytes</strong> in UTF-8, whereas <code>"123456789"</code> takes only <strong>9 bytes</strong>.</li>
+          </ul>
+        </div>
+
+        <h2><fa-icon name="wrench"></fa-icon> Practice Exercise: Explore UTF-8 Bytes &amp; Binary in JavaScript</h2>
+        <p>
+          JavaScript gives you built-in tools like <code>.toString(2)</code> (convert a number to binary) and
+          <code>new TextEncoder().encode(text)</code> (reveal the exact UTF-8 bytes in RAM). Complete the helper below
+          and click <strong>Run</strong>!
+        </p>
+
+        <div class="code-example">
+          <div class="example-label">Starter — Click Edit &amp; Run</div>
+          <pre><code class="language-javascript">function inspectData(label, text) {
+  const bytes = new TextEncoder().encode(text);
+  // TODO: convert the first byte (bytes[0]) to an 8-digit binary string using .toString(2).padStart(8, "0")
+  const firstByteBinary = "TODO";
+
+  console.log(`${label}: "${text}" → ${text.length} chars, ${bytes.length} UTF-8 bytes | first byte = ${firstByteBinary}`);
+}
+
+inspectData("English",  "HTML");
+inspectData("Georgian", "ვები");
+inspectData("Currency", "₾99");</code></pre>
+        </div>
+
+        <details>
+          <summary>Show Solution</summary>
+          <div class="code-example">
+            <div class="example-label">Solution</div>
+            <pre><code class="language-javascript">function inspectData(label, text) {
+  const bytes = new TextEncoder().encode(text);
+  const firstByteBinary = bytes[0].toString(2).padStart(8, "0");
+
+  console.log(`${label}: "${text}" → ${text.length} chars, ${bytes.length} UTF-8 bytes | first byte = ${firstByteBinary}`);
+}
+
+inspectData("English",  "HTML");
+inspectData("Georgian", "ვები");
+inspectData("Currency", "₾99");</code></pre>
+          </div>
+        </details>
+
+        <h2>Summary</h2>
+        <div class="info-box note">
+          <div class="info-box-title"><fa-icon name="check"></fa-icon> What You Learned</div>
+          <ul>
+            <li>Computers use binary (<code>0</code> = low voltage, <code>1</code> = high voltage) because two-state transistor switches are fast and immune to electrical noise.</li>
+            <li>Logic gates (<code>AND</code>, <code>OR</code>, <code>NOT</code>, <code>XOR</code>) combine transistors to make decisions and perform arithmetic.</li>
+            <li><strong>8 bits = 1 Byte</strong> (<code>0–255</code>), often written concisely as two hexadecimal digits (<code>0x00</code>–<code>0xFF</code>).</li>
+            <li><strong>UTF-8</strong> encodes every Unicode character using 1 byte for ASCII English, 3 bytes for Georgian script, and 4 bytes for emojis.</li>
+            <li>Screen colors (<code>RGB</code> hex codes like <code>#4F46E5</code>), photos, audio, and video are all sequences of numbers stored in bytes.</li>
+          </ul>
+        </div>
+
+        <div class="page-navigation">
+          <a href="computer-hardware-boot.html" class="nav-button">← Inside the Machine: Hardware &amp; Boot</a>
+          <a href="operating-systems-processes.html" class="nav-button">Operating Systems, Processes &amp; Files →</a>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-css.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js"></script>
+  <script src="assets/sidebar.js"></script>
+  <script src="assets/icons.js"></script>
+  <script src="assets/script.js"></script>
+  <script src="assets/visuals.js"></script>
+  <script src="assets/foundations-visuals.js"></script>
+</body>
+</html>

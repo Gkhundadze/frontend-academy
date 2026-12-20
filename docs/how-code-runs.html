@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How Code Runs - Frontend Course</title>
+  <meta name="description" content="How human-written code reaches CPU transistors: machine code, compilers vs interpreters vs V8 JIT, Stack vs Heap memory, and what Cloud servers really are.">
+  <link rel="canonical" href="https://gkhundadze.github.io/frontend-academy/docs/how-code-runs.html">
+  <meta name="theme-color" content="#4F46E5">
+
+  <!-- Link previews (Discord, Facebook, Slack, X…) -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Frontend Academy">
+  <meta property="og:title" content="How Code Runs · Frontend Academy">
+  <meta property="og:description" content="How human-written code reaches CPU transistors: machine code, compilers vs interpreters vs V8 JIT, Stack vs Heap memory, and what Cloud servers really are.">
+  <meta property="og:url" content="https://gkhundadze.github.io/frontend-academy/docs/how-code-runs.html">
+  <meta property="og:image" content="https://gkhundadze.github.io/frontend-academy/docs/assets/og/foundations.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Frontend Academy, Part 0: Computer &amp; IT Foundations">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-okaidia.min.css" rel="stylesheet" />
+  <script>(function(){try{if(localStorage.getItem('theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}})();</script>
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/visuals.css">
+  <link rel="stylesheet" href="assets/foundations-visuals.css">
+  <link rel="icon" href="../favicon.ico">
+</head>
+<body>
+  <div class="docs-container">
+
+    <nav class="sidebar" data-current-title="How Code Runs"></nav>
+
+    <main class="main-content">
+      <div class="content-wrapper">
+
+        <h1><fa-icon name="bolt" badge></fa-icon> How Code Runs: From Human Text to Silicon</h1>
+
+        <p>
+          You now know two big truths: CPUs only execute raw binary instructions on electrical switches, yet developers
+          write clean, human-readable lines like <code>const total = 100 * 1.18;</code>. So how does a sentence typed
+          on your keyboard turn into billions of tiny voltage pulses inside your processor?
+        </p>
+
+        <h2>1. The Abstraction Ladder: Why Programming Languages Exist</h2>
+
+        <p>
+          Every layer in computing hides messy hardware details behind a cleaner human language:
+        </p>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Layer</th>
+              <th>What It Looks Like</th>
+              <th>Who Uses It</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Machine Code (Binary)</strong></td>
+              <td><code>10110000 01100100 ...</code></td>
+              <td>Executed directly by CPU silicon (almost impossible for humans to maintain)</td>
+            </tr>
+            <tr>
+              <td><strong>Assembly Language</strong></td>
+              <td><code>MOV R1, 100</code> / <code>ADD R1, 18</code></td>
+              <td>Hardware drivers, microcontrollers, extreme performance tuning</td>
+            </tr>
+            <tr>
+              <td><strong>Systems Languages</strong></td>
+              <td><code>C</code>, <code>C++</code>, <code>Rust</code>, <code>Go</code></td>
+              <td>Operating system kernels, browsers (Chrome's V8 is written in C++!), game engines</td>
+            </tr>
+            <tr>
+              <td><strong>High-Level Languages</strong></td>
+              <td><code>JavaScript</code>, <code>TypeScript</code>, <code>Python</code></td>
+              <td>Web apps, APIs, AI tooling — readable, safe, automatic memory management!</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h2>2. Step-by-Step: How Your Browser Executes One Line of Code</h2>
+
+        <p>
+          Inside every web browser lives a <strong>JavaScript Engine</strong> (such as <strong>V8</strong> in Chrome
+          and Edge, <strong>SpiderMonkey</strong> in Firefox, or <strong>JavaScriptCore</strong> in Safari). That
+          engine is itself a super-fast compiled program that translates your text into real CPU instructions in
+          microseconds:
+        </p>
+
+        <div class="wv" data-wv="codePipeline">
+          <div class="wv-head">
+            <div class="wv-title"><fa-icon name="cpu"></fa-icon> Code-to-CPU Execution Pipeline (V8 Engine)</div>
+            <div class="wv-toolbar">
+              <button type="button" class="wv-btn primary" data-act="play"><fa-icon name="play"></fa-icon> Play</button>
+              <button type="button" class="wv-btn" data-act="next">Next step</button>
+              <button type="button" class="wv-btn" data-act="reset"><fa-icon name="reset"></fa-icon> Reset</button>
+            </div>
+          </div>
+
+          <div class="wv-pipe-stages">
+            <div class="wv-pipe-stage">1. Source Text</div>
+            <div class="wv-pipe-stage">2. Tokens</div>
+            <div class="wv-pipe-stage">3. AST Tree</div>
+            <div class="wv-pipe-stage">4. Bytecode / JIT</div>
+            <div class="wv-pipe-stage">5. CPU &amp; RAM</div>
+          </div>
+
+          <div class="wv-pipe-view" aria-live="polite"></div>
+        </div>
+
+        <div class="info-box note">
+          <div class="info-box-title"><fa-icon name="tip"></fa-icon> Why Syntax Errors Happen Before Code Runs</div>
+          <p>
+            Notice <strong>Step 2 (Tokens)</strong> and <strong>Step 3 (AST)</strong>! If you forget a closing bracket
+            or misspell a keyword, the parser fails while building the Abstract Syntax Tree—so the engine stops right
+            there with a <code>SyntaxError</code> before executing a single line.
+          </p>
+        </div>
+
+        <h2>3. Compiler vs Interpreter vs Modern JIT</h2>
+
+        <p>
+          Programming languages generally reach the CPU through one of three translation strategies. Click each tab
+          below to compare how they trade off startup speed against peak performance:
+        </p>
+
+        <div class="wv" data-wv="execModes">
+          <div class="wv-head">
+            <div class="wv-title"><fa-icon name="sliders"></fa-icon> Three Ways Code Reaches Silicon</div>
+            <div class="wv-toolbar">
+              <button type="button" class="wv-btn" data-exec-mode="aot" aria-pressed="false">Ahead-of-Time Compiler</button>
+              <button type="button" class="wv-btn" data-exec-mode="interp" aria-pressed="false">Classic Interpreter</button>
+              <button type="button" class="wv-btn" data-exec-mode="jit" aria-pressed="true">Modern JIT (JavaScript V8)</button>
+            </div>
+          </div>
+
+          <div class="wv-pipe-view" style="min-height:auto"></div>
+          <div class="wv-fd-detail" aria-live="polite"></div>
+        </div>
+
+        <h2>4. Where Variables Live in RAM: Stack vs Heap</h2>
+
+        <p>
+          When your program runs inside its OS process, its slice of RAM is split into two distinct workspaces:
+        </p>
+        <ul>
+          <li><strong>The Call Stack (Fast, Neat Desk):</strong> Stores active function calls (<em>stack frames</em>) and small fixed-size values (numbers, booleans). When a function finishes, its frame pops straight off the top in nanoseconds!</li>
+          <li><strong>The Memory Heap (Flexible Warehouse):</strong> Stores dynamic, resizable data like objects (<code>{ name: "Nino" }</code>), arrays, and DOM nodes. The Stack simply holds a memory address (a <em>pointer</em>) pointing to the object on the Heap.</li>
+          <li><strong>Garbage Collector (Automatic Cleanup Crew):</strong> Periodically checks the Heap for objects that no variable on the Stack points to anymore, and automatically frees that RAM so your app doesn't leak memory.</li>
+        </ul>
+
+        <div class="wv" data-wv="stackHeap">
+          <div class="wv-head">
+            <div class="wv-title"><fa-icon name="memory"></fa-icon> Live Call Stack &amp; Memory Heap Animator</div>
+            <div class="wv-toolbar">
+              <button type="button" class="wv-btn primary" data-act="play"><fa-icon name="play"></fa-icon> Play</button>
+              <button type="button" class="wv-btn" data-act="next">Next step</button>
+              <button type="button" class="wv-btn" data-act="reset"><fa-icon name="reset"></fa-icon> Reset</button>
+            </div>
+          </div>
+
+          <div class="wv-sh-grid">
+            <div class="wv-sh-box">
+              <div style="font-size:0.76rem;font-weight:700;margin-bottom:8px;color:var(--text-secondary)">Program Source</div>
+              <div class="wv-sh-code-line" data-sh-line="0">1. const price = 25;</div>
+              <div class="wv-sh-code-line" data-sh-line="1">2. const user = { name: "Nino", pro: true };</div>
+              <div class="wv-sh-code-line" data-sh-line="2">3. greet(user); // creates temp badge</div>
+              <div class="wv-sh-code-line" data-sh-line="3">4. // greet() returns → GC cleans Heap!</div>
+            </div>
+
+            <div class="wv-sh-box">
+              <div style="font-size:0.76rem;font-weight:700;margin-bottom:8px;color:var(--primary)"><fa-icon name="layers"></fa-icon> Call Stack (Fast, LIFO)</div>
+              <div data-sh-stack></div>
+            </div>
+
+            <div class="wv-sh-box">
+              <div style="font-size:0.76rem;font-weight:700;margin-bottom:8px;color:#10b981"><fa-icon name="box"></fa-icon> Memory Heap (Objects)</div>
+              <div data-sh-heap></div>
+            </div>
+          </div>
+
+          <p class="wv-caption" aria-live="polite"></p>
+        </div>
+
+        <h2>5. Bonus Reality Check: What Is "The Cloud" Really?</h2>
+
+        <div class="info-box important">
+          <div class="info-box-title"><fa-icon name="server"></fa-icon> There Is No Floating Cloud!</div>
+          <p>
+            When people say an app is hosted "in the cloud" (AWS, Google Cloud, Cloudflare, Vercel, GitHub Pages),
+            there is nothing floating in the sky. <strong>The Cloud is simply huge air-conditioned warehouses filled
+            with racks of monitor-less Linux computers</strong>—each with CPUs, RAM, NVMe SSDs, and ultra-fast fiber
+            network cards—rented out by the second!
+          </p>
+        </div>
+
+        <p>
+          That means when your browser visits a website, <strong>two computers are running code together</strong>:
+        </p>
+        <ul>
+          <li><strong>The Server (Cloud Linux Computer):</strong> Runs backend code and databases 24/7 and sends back HTML, CSS, JavaScript, and JSON data over the network.</li>
+          <li><strong>The Client (Your Browser on Your Laptop/Phone):</strong> Downloads that code into your own RAM, runs your JavaScript inside V8 on your CPU, and paints the interface on your GPU!</li>
+        </ul>
+
+        <h2>Common Misconceptions</h2>
+        <div class="info-box warning">
+          <div class="info-box-title"><fa-icon name="warn"></fa-icon> Clearing Up Common Myths</div>
+          <ul>
+            <li><strong>"JavaScript is slow because it's interpreted":</strong> That was true in 1998! Modern JIT engines like V8 compile hot JavaScript paths straight into optimized native CPU instructions.</li>
+            <li><strong>"HTML and CSS are compiled into machine code like C++":</strong> HTML and CSS are declarative languages (markup and styling rules) parsed by the browser's rendering engine into a DOM tree and visual pixels, whereas JavaScript is a full programming language executed by the JS engine.</li>
+          </ul>
+        </div>
+
+        <h2><fa-icon name="wrench"></fa-icon> Practice Exercise: Build a Mini Tokenizer</h2>
+        <p>
+          Just like Step 2 of V8's pipeline, write a tiny tokenizer that classifies each word in a simple math statement
+          as a <code>"KEYWORD"</code>, <code>"NUMBER"</code>, <code>"OPERATOR"</code>, or <code>"IDENTIFIER"</code>!
+        </p>
+
+        <div class="code-example">
+          <div class="example-label">Starter — Click Edit &amp; Run</div>
+          <pre><code class="language-javascript">function tokenize(statement) {
+  const keywords = new Set(["const", "let", "return"]);
+  const operators = new Set(["=", "+", "-", "*", "/"]);
+
+  return statement.trim().split(/\s+/).map((word) =&gt; {
+    if (keywords.has(word)) return { type: "KEYWORD", value: word };
+    if (operators.has(word)) return { type: "OPERATOR", value: word };
+    // TODO: If !Number.isNaN(Number(word)), return { type: "NUMBER", value: Number(word) }
+    return { type: "IDENTIFIER", value: word };
+  });
+}
+
+console.log(tokenize("const total = 100 * 1.18"));</code></pre>
+        </div>
+
+        <details>
+          <summary>Show Solution</summary>
+          <div class="code-example">
+            <div class="example-label">Solution</div>
+            <pre><code class="language-javascript">function tokenize(statement) {
+  const keywords = new Set(["const", "let", "return"]);
+  const operators = new Set(["=", "+", "-", "*", "/"]);
+
+  return statement.trim().split(/\s+/).map((word) =&gt; {
+    if (keywords.has(word)) return { type: "KEYWORD", value: word };
+    if (operators.has(word)) return { type: "OPERATOR", value: word };
+    if (!Number.isNaN(Number(word))) return { type: "NUMBER", value: Number(word) };
+    return { type: "IDENTIFIER", value: word };
+  });
+}
+
+console.log(tokenize("const total = 100 * 1.18"));</code></pre>
+          </div>
+        </details>
+
+        <h2>Summary</h2>
+        <div class="info-box note">
+          <div class="info-box-title"><fa-icon name="check"></fa-icon> What You Learned</div>
+          <ul>
+            <li>High-level languages let humans write clear intent, which engines translate down into CPU machine instructions.</li>
+            <li>Modern JavaScript engines like Chrome's <strong>V8</strong> turn source text into <strong>Tokens → AST → Bytecode → JIT Native Machine Code</strong>.</li>
+            <li>Programs split RAM into the fast <strong>Call Stack</strong> (function frames &amp; primitives) and the <strong>Memory Heap</strong> (dynamic objects cleaned up by the <strong>Garbage Collector</strong>).</li>
+            <li><strong>The Cloud</strong> is simply rented Linux computers running 24/7 in data centers, working together with the visitor's browser.</li>
+          </ul>
+        </div>
+
+        <div class="page-navigation">
+          <a href="operating-systems-processes.html" class="nav-button">← Operating Systems, Processes &amp; Files</a>
+          <a href="it-ecosystem-roles.html" class="nav-button">The Modern IT Ecosystem →</a>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-css.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js"></script>
+  <script src="assets/sidebar.js"></script>
+  <script src="assets/icons.js"></script>
+  <script src="assets/script.js"></script>
+  <script src="assets/visuals.js"></script>
+  <script src="assets/foundations-visuals.js"></script>
+</body>
+</html>

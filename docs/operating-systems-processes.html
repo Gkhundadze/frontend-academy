@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Operating Systems, Processes &amp; Files - Frontend Course</title>
+  <meta name="description" content="How Operating Systems manage CPU, RAM, processes, threads, filesystems, and why the graphical folder window and terminal command line show the exact same tree.">
+  <link rel="canonical" href="https://gkhundadze.github.io/frontend-academy/docs/operating-systems-processes.html">
+  <meta name="theme-color" content="#4F46E5">
+
+  <!-- Link previews (Discord, Facebook, Slack, X…) -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Frontend Academy">
+  <meta property="og:title" content="Operating Systems, Processes &amp; Files · Frontend Academy">
+  <meta property="og:description" content="How Operating Systems manage CPU, RAM, processes, threads, filesystems, and why the graphical folder window and terminal command line show the exact same tree.">
+  <meta property="og:url" content="https://gkhundadze.github.io/frontend-academy/docs/operating-systems-processes.html">
+  <meta property="og:image" content="https://gkhundadze.github.io/frontend-academy/docs/assets/og/foundations.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Frontend Academy, Part 0: Computer &amp; IT Foundations">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-okaidia.min.css" rel="stylesheet" />
+  <script>(function(){try{if(localStorage.getItem('theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}})();</script>
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/visuals.css">
+  <link rel="stylesheet" href="assets/foundations-visuals.css">
+  <link rel="icon" href="../favicon.ico">
+</head>
+<body>
+  <div class="docs-container">
+
+    <nav class="sidebar" data-current-title="Operating Systems, Processes &amp; Files"></nav>
+
+    <main class="main-content">
+      <div class="content-wrapper">
+
+        <h1><fa-icon name="terminal" badge></fa-icon> Operating Systems, Processes &amp; Files</h1>
+
+        <p>
+          In Lesson 1, we followed the power button all the way to the moment UEFI/BIOS loaded the
+          <strong>Operating System (OS)</strong> into RAM. Once the OS wakes up, it becomes the orchestra conductor of
+          your entire machine—standing between every app you run (like Chrome or VS Code) and the physical hardware underneath.
+        </p>
+
+        <h2>1. Why Apps Can't Touch Hardware Directly</h2>
+
+        <p>
+          Imagine if every browser tab, game, and music app had unrestricted access to raw RAM and your SSD:
+        </p>
+        <ul>
+          <li>A buggy calculator app could accidentally overwrite your family photos on the SSD.</li>
+          <li>A malicious website could read your banking password right out of another browser tab's RAM.</li>
+          <li>Two programs trying to draw pixels on the screen at the exact same microsecond would turn your display into scrambled static.</li>
+        </ul>
+        <p>
+          To prevent chaos, the core of the Operating System—called the <strong>Kernel</strong>—runs in a privileged
+          ring of hardware protection. Regular apps run in safe sandboxes ("User Space"). Whenever your browser wants to
+          open a file, allocate RAM, or send a Wi-Fi packet, it politely asks the Kernel via a <strong>System Call</strong>.
+        </p>
+
+        <h2>2. Meet the Major Operating Systems in IT</h2>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Operating System</th>
+              <th>Where You'll See It as a Developer</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Windows</strong></td>
+              <td>The most widely used desktop OS worldwide; ships with PowerShell and <strong>WSL2</strong> (which runs a real Linux kernel inside Windows!).</td>
+            </tr>
+            <tr>
+              <td><strong>macOS</strong></td>
+              <td>Built on a UNIX foundation (so its Terminal shares commands with Linux); popular on engineering and design teams.</td>
+            </tr>
+            <tr>
+              <td><strong>Linux</strong> (Ubuntu, Debian, Alpine…)</td>
+              <td>Free, open-source, lightweight, and rock-solid. <strong>Over 96% of the world's web servers, cloud containers (Docker), and CI/CD pipelines run Linux!</strong></td>
+            </tr>
+            <tr>
+              <td><strong>Android &amp; iOS</strong></td>
+              <td>Mobile OSs (Android runs on a Linux kernel; iOS shares macOS's Darwin UNIX core)—where over half of all web traffic views your frontend code!</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h2>3. Processes, Threads &amp; Process Isolation</h2>
+
+        <p>
+          Every running program gets wrapped by the OS into a <strong>Process</strong> (identified by a unique number
+          called a <strong>PID</strong>, or Process ID):
+        </p>
+        <ul>
+          <li><strong>Process = Isolated House:</strong> Each process gets its own private <strong>Virtual Memory</strong> space. Even Chrome splits <em>each open website tab into a separate OS process</em>—so if one website crashes or runs an infinite loop, your other tabs and VS Code keep working smoothly!</li>
+          <li><strong>Threads = Workers Inside the House:</strong> Inside one browser-tab process, a network thread downloads images, a compositor thread scrolls smoothly, and <strong>one Main Thread</strong> runs your JavaScript and updates the DOM. (Remember that fact—it will make Async JavaScript click effortlessly later!)</li>
+          <li><strong>CPU Time-Slicing:</strong> Even if you only have 4 or 8 CPU cores, the OS Scheduler switches cores between dozens of active processes every few milliseconds, creating the illusion that 80 programs are running simultaneously.</li>
+        </ul>
+
+        <div class="wv" data-wv="osManager">
+          <div class="wv-head">
+            <div class="wv-title"><fa-icon name="sliders"></fa-icon> Mini OS Task Manager &amp; Process Isolation Lab</div>
+            <div class="wv-toolbar">
+              <button type="button" class="wv-btn" data-launch="browser">+ Browser Tab</button>
+              <button type="button" class="wv-btn" data-launch="vscode">+ VS Code</button>
+              <button type="button" class="wv-btn" data-launch="music">+ Music App</button>
+              <button type="button" class="wv-btn primary" data-launch="loop"><fa-icon name="warn"></fa-icon> Launch Buggy Tab!</button>
+            </div>
+          </div>
+
+          <div class="wv-os-grid">
+            <div>
+              <div class="wv-os-meter">
+                <div style="display:flex;justify-content:space-between;font-size:0.82rem;font-weight:700">
+                  <span><fa-icon name="memory"></fa-icon> Physical RAM Usage</span>
+                  <span data-os-ram-text>2.6 / 8 GB</span>
+                </div>
+                <div class="wv-os-meter-bar"><div class="wv-os-meter-fill" data-os-ram-bar style="width:32%"></div></div>
+              </div>
+
+              <div class="wv-os-cores">
+                <div class="wv-os-core" data-core="1"></div>
+                <div class="wv-os-core" data-core="2"></div>
+              </div>
+            </div>
+
+            <div class="wv-os-procs" aria-live="polite"></div>
+          </div>
+
+          <p class="wv-caption">Launch apps—then try <strong>Launch Buggy Tab!</strong> to see why one frozen tab doesn't bring down the whole OS.</p>
+        </div>
+
+        <h2>4. Filesystems, Hidden Dotfiles &amp; the Command Line (CLI)</h2>
+
+        <p>
+          On your SSD, every file is just a stream of bytes. The OS organizes those bytes into a tree of folders
+          (directories) and files:
+        </p>
+        <ul>
+          <li><strong>File Extensions Are Hints, Not Magic:</strong> Naming a file <code>index.html</code> or <code>photo.png</code> tells the OS which app should open it, but renaming <code>photo.png</code> to <code>photo.html</code> doesn't turn pixels into HTML text—the bytes inside stay identical!</li>
+          <li><strong>Hidden "Dotfiles" (<code>.git</code>, <code>.env</code>):</strong> In engineering, configuration files whose names start with a dot (like <code>.env</code> for API settings or <code>.git</code> for version history) are hidden by default in Finder/Explorer so users don't delete them by accident.</li>
+          <li><strong>Case Sensitivity Warning:</strong> Windows and macOS usually treat <code>Logo.png</code> and <code>logo.png</code> as the same file—but <strong>Linux web servers treat them as two completely different files</strong>! Always use lowercase, hyphenated filenames (<code>hero-banner.webp</code>) in web projects.</li>
+        </ul>
+
+        <h3>Demystifying the Terminal: Two Windows into the Same Room</h3>
+        <p>
+          Movies make the dark Command Line (<strong>CLI / Terminal</strong>) look like "hacker magic." In reality,
+          <strong>File Explorer / Finder (GUI)</strong> and the <strong>Terminal (CLI)</strong> are looking at the
+          <strong>exact same folders</strong>! Developers love the terminal simply because typing one short command
+          (<code>npm run dev</code> or <code>git commit</code>) automates tasks that would take twenty mouse clicks.
+        </p>
+
+        <div class="wv" data-wv="cliMirror">
+          <div class="wv-head">
+            <div class="wv-title"><fa-icon name="terminal"></fa-icon> Visual Folder Window ↔ Terminal Sync Mirror</div>
+            <div class="wv-toolbar">
+              <button type="button" class="wv-btn" data-cmd="pwd">Run <code>pwd</code></button>
+              <button type="button" class="wv-btn" data-cmd="ls">Run <code>ls</code></button>
+              <button type="button" class="wv-btn" data-cmd="mkdir">Run <code>mkdir demo-app</code></button>
+              <label style="display:inline-flex;align-items:center;gap:5px;font-size:0.8rem;font-weight:600;cursor:pointer">
+                <input type="checkbox" data-cli-dots> Show Hidden Dotfiles (<code>.git</code>, <code>.env</code>)
+              </label>
+            </div>
+          </div>
+
+          <div class="wv-cli-split">
+            <div class="wv-gui-pane">
+              <div style="font-size:0.78rem;font-weight:700;margin-bottom:6px;color:var(--text-secondary)"><fa-icon name="folder"></fa-icon> Graphical Folder Explorer (Click folders/files!)</div>
+              <div class="wv-gui-path">/home/student</div>
+              <div class="wv-gui-items"></div>
+            </div>
+
+            <div class="wv-term-pane">
+              <div style="font-size:0.74rem;color:#64748b;margin-bottom:6px">Terminal — bash / zsh</div>
+              <div class="wv-term-log" aria-live="polite"></div>
+            </div>
+          </div>
+        </div>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Command</th>
+              <th>Stands For</th>
+              <th>What It Does</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>pwd</code></td><td>Print Working Directory</td><td>Shows which folder you are currently standing in</td></tr>
+            <tr><td><code>ls</code> (or <code>ls -la</code>)</td><td>List</td><td>Lists files and folders here (<code>-a</code> reveals hidden <code>.dotfiles</code>)</td></tr>
+            <tr><td><code>cd projects</code> / <code>cd ..</code></td><td>Change Directory</td><td>Enters <code>projects</code>, or steps one level up (<code>..</code>)</td></tr>
+            <tr><td><code>mkdir my-site</code></td><td>Make Directory</td><td>Creates a new folder named <code>my-site</code></td></tr>
+          </tbody>
+        </table>
+
+        <h2>Common Misconceptions</h2>
+        <div class="info-box warning">
+          <div class="info-box-title"><fa-icon name="warn"></fa-icon> Avoid These Beginner Pitfalls</div>
+          <ul>
+            <li><strong>Putting spaces or uppercase letters in project folder/file names:</strong> <code>My First Website/Hero Image.PNG</code> causes ugly <code>%20</code> URLs and <code>404 Not Found</code> bugs on Linux servers. Always write <code>my-first-website/hero-image.png</code>!</li>
+            <li><strong>Thinking Terminal commands can't affect real files:</strong> Creating or deleting a folder in the Terminal modifies the exact same folder you see on your Desktop.</li>
+          </ul>
+        </div>
+
+        <h2><fa-icon name="wrench"></fa-icon> Practice Exercise: Linux-Safe Filename Sanitizer</h2>
+        <p>
+          Before deploying websites to Linux servers, tools often clean messy human filenames (<code>"Hero Banner Final.PNG"</code>)
+          into clean lowercase, hyphen-separated web slugs (<code>"hero-banner-final.png"</code>). Complete the function below and
+          click <strong>Run</strong>!
+        </p>
+
+        <div class="code-example">
+          <div class="example-label">Starter — Click Edit &amp; Run</div>
+          <pre><code class="language-javascript">function toWebSafeFilename(rawName) {
+  // TODO:
+  // 1. Trim leading/trailing spaces and convert to lowercase (.trim().toLowerCase())
+  // 2. Replace one or more spaces with a single hyphen (.replace(/\s+/g, "-"))
+  return rawName;
+}
+
+console.log(toWebSafeFilename("  Hero Banner.PNG "));   // Expected: "hero-banner.png"
+console.log(toWebSafeFilename("About   Us  Page.HTML")); // Expected: "about-us-page.html"</code></pre>
+        </div>
+
+        <details>
+          <summary>Show Solution</summary>
+          <div class="code-example">
+            <div class="example-label">Solution</div>
+            <pre><code class="language-javascript">function toWebSafeFilename(rawName) {
+  return rawName.trim().toLowerCase().replace(/\s+/g, "-");
+}
+
+console.log(toWebSafeFilename("  Hero Banner.PNG "));    // "hero-banner.png"
+console.log(toWebSafeFilename("About   Us  Page.HTML")); // "about-us-page.html"</code></pre>
+          </div>
+        </details>
+
+        <h2>Summary</h2>
+        <div class="info-box note">
+          <div class="info-box-title"><fa-icon name="check"></fa-icon> What You Learned</div>
+          <ul>
+            <li>The <strong>Operating System Kernel</strong> safely mediates between user programs and physical CPU, RAM, SSD, and network hardware.</li>
+            <li>Developers build on Windows, macOS, or Linux—and deploy almost every website onto <strong>Linux</strong> servers (which are strictly case-sensitive!).</li>
+            <li>Running apps live in isolated <strong>Processes</strong> (each browser tab is its own process!), while <strong>Threads</strong> execute tasks inside a process.</li>
+            <li>Graphical folder windows (GUI) and the <strong>Terminal (CLI)</strong> inspect and manipulate the exact same filesystem tree.</li>
+          </ul>
+        </div>
+
+        <div class="page-navigation">
+          <a href="binary-data-representation.html" class="nav-button">← Bits, Electricity &amp; Digital Data</a>
+          <a href="how-code-runs.html" class="nav-button">How Code Runs →</a>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-css.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js"></script>
+  <script src="assets/sidebar.js"></script>
+  <script src="assets/icons.js"></script>
+  <script src="assets/script.js"></script>
+  <script src="assets/visuals.js"></script>
+  <script src="assets/foundations-visuals.js"></script>
+</body>
+</html>

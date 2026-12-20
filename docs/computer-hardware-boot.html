@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inside the Machine: Hardware &amp; Boot - Frontend Course</title>
+  <meta name="description" content="How a computer actually works inside: CPU, RAM, SSD, GPU, motherboard buses, and what happens from pressing Power through BIOS/UEFI to the Operating System.">
+  <link rel="canonical" href="https://gkhundadze.github.io/frontend-academy/docs/computer-hardware-boot.html">
+  <meta name="theme-color" content="#4F46E5">
+
+  <!-- Link previews (Discord, Facebook, Slack, X…) -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Frontend Academy">
+  <meta property="og:title" content="Inside the Machine: Hardware &amp; Boot · Frontend Academy">
+  <meta property="og:description" content="How a computer actually works inside: CPU, RAM, SSD, GPU, motherboard buses, and what happens from pressing Power through BIOS/UEFI to the Operating System.">
+  <meta property="og:url" content="https://gkhundadze.github.io/frontend-academy/docs/computer-hardware-boot.html">
+  <meta property="og:image" content="https://gkhundadze.github.io/frontend-academy/docs/assets/og/foundations.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Frontend Academy, Part 0: Computer &amp; IT Foundations">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-okaidia.min.css" rel="stylesheet" />
+  <script>(function(){try{if(localStorage.getItem('theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}})();</script>
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/visuals.css">
+  <link rel="stylesheet" href="assets/foundations-visuals.css">
+  <link rel="icon" href="../favicon.ico">
+</head>
+<body>
+  <div class="docs-container">
+
+    <nav class="sidebar" data-current-title="Inside the Machine: Hardware &amp; Boot"></nav>
+
+    <main class="main-content">
+      <div class="content-wrapper">
+
+        <h1><fa-icon name="cpu" badge></fa-icon> Inside the Machine: Hardware &amp; Boot</h1>
+
+        <p>
+          Welcome to <strong>Part 0</strong>! Before you write a single line of HTML, CSS, or JavaScript, let's lift
+          the lid off the machine in front of you. When you understand what physically lives inside a computer—and
+          where your code goes when you press <strong>Run</strong>—programming stops feeling like mysterious magic
+          and starts making calm, logical sense.
+        </p>
+
+        <div class="info-box note">
+          <div class="info-box-title"><fa-icon name="tip"></fa-icon> Zero Experience Required (and Why We Start at Part 0)</div>
+          <p>
+            Programmers famously start counting from <code>0</code> instead of <code>1</code> (you'll soon see why in
+            memory addresses!). Whether you're using a Windows PC, a MacBook, an Android phone, or renting a cloud
+            server in Frankfurt, <strong>every modern computer is built from the exact same core parts</strong>.
+          </p>
+        </div>
+
+        <h2>1. What Is a Computer, Really?</h2>
+
+        <p>
+          Stripped of screens, keyboards, and shiny aluminum cases, every computer in the world does just four things
+          at breathtaking speed:
+        </p>
+        <ol>
+          <li><strong>Input:</strong> Receives signals from the outside world (keyboard tap, mouse click, touch screen, microphone, or a network cable).</li>
+          <li><strong>Memory &amp; Storage:</strong> Remembers data—either temporarily while working on it, or permanently for years.</li>
+          <li><strong>Processing:</strong> Follows tiny mathematical and logical rules step by step.</li>
+          <li><strong>Output:</strong> Sends results back out (lighting up millions of screen pixels, playing sound, or sending network packets).</li>
+        </ol>
+
+        <h2>2. The Core Components on the Motherboard</h2>
+
+        <p>
+          Inside a computer sits a main circuit board called the <strong>Motherboard</strong>. Think of the motherboard
+          as a miniature city connected by ultra-fast copper highways called <strong>buses</strong> (such as
+          <code>PCIe</code> and memory channels). Every major chip plugs into this board so they can exchange data:
+        </p>
+
+        <div class="wv" data-wv="motherboard">
+          <div class="wv-head">
+            <div class="wv-title"><fa-icon name="cpu"></fa-icon> Interactive Motherboard X-Ray</div>
+            <div class="wv-toolbar">
+              <button type="button" class="wv-btn primary" data-act="play"><fa-icon name="play"></fa-icon> Simulate Opening Browser</button>
+              <button type="button" class="wv-btn" data-act="reset"><fa-icon name="reset"></fa-icon> Reset</button>
+            </div>
+          </div>
+
+          <div class="wv-mb-stage">
+            <button type="button" class="wv-mb-node" data-actor="cpu">
+              <span class="wv-mb-node-top"><fa-icon name="cpu"></fa-icon> CPU</span>
+              <span class="wv-mb-node-sub">8 Cores · 3.8 GHz</span>
+              <span class="wv-mb-tag">Executes code</span>
+            </button>
+
+            <button type="button" class="wv-mb-node" data-actor="ram">
+              <span class="wv-mb-node-top"><fa-icon name="memory"></fa-icon> RAM</span>
+              <span class="wv-mb-node-sub">16 GB DDR5 (Volatile)</span>
+              <span class="wv-mb-tag">Active workspace</span>
+            </button>
+
+            <button type="button" class="wv-mb-node" data-actor="ssd">
+              <span class="wv-mb-node-top"><fa-icon name="drive"></fa-icon> NVMe SSD</span>
+              <span class="wv-mb-node-sub">512 GB Flash (Permanent)</span>
+              <span class="wv-mb-tag">Long-term files</span>
+            </button>
+
+            <button type="button" class="wv-mb-node" data-actor="bios">
+              <span class="wv-mb-node-top"><fa-icon name="power"></fa-icon> UEFI / BIOS</span>
+              <span class="wv-mb-node-sub">Motherboard Flash Chip</span>
+              <span class="wv-mb-tag">Wakes hardware</span>
+            </button>
+
+            <button type="button" class="wv-mb-node" data-actor="gpu">
+              <span class="wv-mb-node-top"><fa-icon name="monitor"></fa-icon> GPU</span>
+              <span class="wv-mb-node-sub">Thousands of Parallel Cores</span>
+              <span class="wv-mb-tag">Paints pixels &amp; AI</span>
+            </button>
+
+            <button type="button" class="wv-mb-node" data-actor="nic">
+              <span class="wv-mb-node-top"><fa-icon name="globe"></fa-icon> Network (NIC)</span>
+              <span class="wv-mb-node-sub">Wi-Fi 6 / Gigabit Ethernet</span>
+              <span class="wv-mb-tag">Internet packets</span>
+            </button>
+          </div>
+
+          <div class="wv-fd-detail" aria-live="polite"></div>
+          <p class="wv-caption">Click any hardware chip to inspect it, or press <strong>Simulate Opening Browser</strong>.</p>
+        </div>
+
+        <h3>Modern Hardware Reality: Desktop Parts vs SoC (System on a Chip)</h3>
+        <p>
+          In a desktop tower, you can physically see a separate CPU, removable RAM sticks, and a large graphics card
+          (GPU). In smartphones and modern laptops (like Apple M-series or Snapdragon chips), engineers shrink the
+          <strong>CPU, GPU, Neural/AI Engine, and Unified RAM onto one single silicon package</strong> called an
+          <strong>SoC (System on a Chip)</strong>. Because electricity travels millimeters instead of centimeters,
+          SoCs use far less battery while running remarkably fast.
+        </p>
+
+        <h2>3. How the CPU Actually Thinks: Fetch → Decode → Execute</h2>
+
+        <p>
+          Despite running complex video games, browsers, and AI tools, a <strong>CPU (Central Processing Unit)</strong>
+          is surprisingly simple at its core. Inside each CPU core are three tiny helpers:
+        </p>
+        <ul>
+          <li><strong>Control Unit &amp; Program Counter (PC):</strong> Keeps track of <em>which</em> instruction in RAM comes next.</li>
+          <li><strong>Registers (<code>R1</code>, <code>R2</code>…):</strong> Tiny, lightning-fast pockets right inside the CPU that hold the exact numbers being worked on right now.</li>
+          <li><strong>ALU (Arithmetic Logic Unit):</strong> The silicon calculator that adds, subtracts, and compares values (<code>25 + 17 = 42</code>, <code>A &gt; B</code>).</li>
+        </ul>
+        <p>
+          When a CPU is rated at <strong>3.5 GHz</strong> (gigahertz), its internal crystal clock ticks
+          <strong>3,500,000,000 times every second</strong>, driving a relentless three-step rhythm:
+          <strong>Fetch</strong> the next instruction from memory → <strong>Decode</strong> what it asks →
+          <strong>Execute</strong> it!
+        </p>
+
+        <div class="wv" data-wv="cpuCycle">
+          <div class="wv-head">
+            <div class="wv-title"><fa-icon name="bolt"></fa-icon> Miniature CPU Clock Simulator</div>
+            <div class="wv-toolbar">
+              <button type="button" class="wv-btn primary" data-act="play"><fa-icon name="play"></fa-icon> Run CPU</button>
+              <button type="button" class="wv-btn" data-act="next">Step Clock</button>
+              <button type="button" class="wv-btn" data-act="reset"><fa-icon name="reset"></fa-icon> Reset</button>
+            </div>
+          </div>
+
+          <div class="wv-cpu-grid">
+            <div class="wv-cpu-panel">
+              <div class="wv-cpu-panel-head"><span><fa-icon name="cpu"></fa-icon> Inside the CPU Core</span><span>Registers &amp; ALU</span></div>
+              <div class="wv-cpu-regs">
+                <div class="wv-cpu-reg"><div class="k">Program Counter (Next Addr)</div><div class="v" data-reg="pc">00</div></div>
+                <div class="wv-cpu-reg"><div class="k">Current Instruction</div><div class="v" data-reg="ir">—</div></div>
+                <div class="wv-cpu-reg"><div class="k">Register R1</div><div class="v" data-reg="r1">0</div></div>
+                <div class="wv-cpu-reg"><div class="k">Register R2</div><div class="v" data-reg="r2">0</div></div>
+                <div class="wv-cpu-reg" style="grid-column: span 2"><div class="k">ALU (Arithmetic Logic Unit)</div><div class="v" data-reg="alu">Idle</div></div>
+              </div>
+            </div>
+
+            <div class="wv-cpu-panel">
+              <div class="wv-cpu-panel-head"><span><fa-icon name="memory"></fa-icon> RAM (Working Memory)</span><span>Address → Contents</span></div>
+              <div class="wv-ram-list">
+                <div class="wv-ram-row" data-ram="0"><span>[00] Instruction</span><span>LOAD R1, [04]</span></div>
+                <div class="wv-ram-row" data-ram="1"><span>[01] Instruction</span><span>LOAD R2, [05]</span></div>
+                <div class="wv-ram-row" data-ram="2"><span>[02] Instruction</span><span>ADD R1, R2</span></div>
+                <div class="wv-ram-row" data-ram="3"><span>[03] Instruction</span><span>STORE R1, [06]</span></div>
+                <div class="wv-ram-row" data-ram="4"><span>[04] Data (Input A)</span><input type="number" value="25" data-in-a aria-label="Input A in RAM"></div>
+                <div class="wv-ram-row" data-ram="5"><span>[05] Data (Input B)</span><input type="number" value="17" data-in-b aria-label="Input B in RAM"></div>
+                <div class="wv-ram-row" data-ram="6"><span>[06] Data (Output)</span><strong data-ram-out>0</strong></div>
+              </div>
+            </div>
+          </div>
+
+          <p class="wv-caption" aria-live="polite"></p>
+        </div>
+
+        <h2>4. Why Do We Need Both RAM and an SSD? (The Memory Hierarchy)</h2>
+
+        <p>
+          Beginners often ask: <em>"If my laptop already has a 512 GB SSD, why does it also need 16 GB of RAM—and
+          even tinier L1/L2/L3 caches inside the CPU?"</em>
+        </p>
+        <p>
+          The answer is a law of physics and cost: <strong>fast memory is expensive and loses data when power turns off
+          (volatile), while permanent storage is much slower.</strong> If the CPU waited directly on an SSD—or worse,
+          an internet server—for every variable, your computer would crawl like a snail.
+        </p>
+
+        <div class="wv" data-wv="memRace">
+          <div class="wv-head">
+            <div class="wv-title"><fa-icon name="rabbit"></fa-icon> Memory Speed Race (Scaled to Human Time)</div>
+            <div class="wv-toolbar">
+              <button type="button" class="wv-btn primary" data-act="play"><fa-icon name="play"></fa-icon> Race 1 Byte!</button>
+              <button type="button" class="wv-btn" data-act="reset"><fa-icon name="reset"></fa-icon> Reset</button>
+            </div>
+          </div>
+
+          <div class="wv-race-rows">
+            <div class="wv-race-row">
+              <div class="wv-race-meta">
+                <strong>1. CPU L1 Cache (~1 nanosecond)</strong>
+                <span>If this took <strong>1 second</strong>… · <em data-race-status>Ready</em></span>
+              </div>
+              <div class="wv-race-bar-wrap"><div class="wv-race-bar fast" data-race-bar></div></div>
+            </div>
+
+            <div class="wv-race-row">
+              <div class="wv-race-meta">
+                <strong>2. DDR5 RAM (~80 nanoseconds)</strong>
+                <span>…RAM takes <strong>1 minute 20 seconds</strong> · <em data-race-status>Ready</em></span>
+              </div>
+              <div class="wv-race-bar-wrap"><div class="wv-race-bar mid" data-race-bar></div></div>
+            </div>
+
+            <div class="wv-race-row">
+              <div class="wv-race-meta">
+                <strong>3. NVMe SSD (~50,000 nanoseconds)</strong>
+                <span>…SSD takes <strong>14 hours</strong> · <em data-race-status>Ready</em></span>
+              </div>
+              <div class="wv-race-bar-wrap"><div class="wv-race-bar slow" data-race-bar></div></div>
+            </div>
+
+            <div class="wv-race-row">
+              <div class="wv-race-meta">
+                <strong>4. Internet Server in Frankfurt (~45 milliseconds)</strong>
+                <span>…Network takes <strong>1.4 years!</strong> · <em data-race-status>Ready</em></span>
+              </div>
+              <div class="wv-race-bar-wrap"><div class="wv-race-bar net" data-race-bar></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="info-box tip">
+          <div class="info-box-title"><fa-icon name="tip"></fa-icon> Why Frontend Engineers Care About This</div>
+          <p>
+            Look at row 4 above! Fetching data over the network is <strong>millions of times slower</strong> than
+            reading a variable in RAM. That single physical fact explains why we cache images, bundle CSS/JS, show
+            loading skeletons, and optimize network requests throughout web development.
+          </p>
+        </div>
+
+        <h2>5. From Power Button to Desktop: BIOS, UEFI &amp; the Boot Sequence</h2>
+
+        <p>
+          Here is a classic engineering puzzle: <em>To run Windows, macOS, or Linux, the Operating System must live in
+          <strong>RAM</strong>. But when your computer is turned off, RAM is completely empty! How does a "brain-dead"
+          CPU know how to load the Operating System from the SSD?</em>
+        </p>
+
+        <p>
+          The secret is a small permanent flash chip soldered right onto the motherboard containing <strong>firmware</strong>
+          — historically called <strong>BIOS</strong> (Basic Input/Output System) and on modern machines called
+          <strong>UEFI</strong> (Unified Extensible Firmware Interface). The CPU is hard-wired in silicon to read its
+          very first wake-up instructions from that chip!
+        </p>
+
+        <div class="wv" data-wv="bootSeq">
+          <div class="wv-head">
+            <div class="wv-title"><fa-icon name="power"></fa-icon> Power-On Boot Sequence Simulator</div>
+            <div class="wv-toolbar">
+              <button type="button" class="wv-btn primary" data-act="play"><fa-icon name="play"></fa-icon> Play</button>
+              <button type="button" class="wv-btn" data-act="next">Next step</button>
+              <button type="button" class="wv-btn" data-act="reset"><fa-icon name="reset"></fa-icon> Reset</button>
+              <label style="display:inline-flex;align-items:center;gap:5px;font-size:0.8rem;font-weight:600;cursor:pointer">
+                <input type="checkbox" data-boot-fault> Simulate Missing RAM (POST Error)
+              </label>
+            </div>
+          </div>
+
+          <div class="wv-boot-track">
+            <div class="wv-boot-card">
+              <div class="t">STEP 1</div>
+              <div class="lbl">Power Good</div>
+              <div class="desc">PSU stabilizes voltage &amp; wakes CPU</div>
+            </div>
+            <div class="wv-boot-card">
+              <div class="t">STEP 2</div>
+              <div class="lbl">UEFI / BIOS</div>
+              <div class="desc">CPU reads motherboard flash firmware</div>
+            </div>
+            <div class="wv-boot-card">
+              <div class="t">STEP 3</div>
+              <div class="lbl">POST Check</div>
+              <div class="desc">Power-On Self-Test verifies RAM, CPU, SSD</div>
+            </div>
+            <div class="wv-boot-card">
+              <div class="t">STEP 4</div>
+              <div class="lbl">Bootloader</div>
+              <div class="desc">Finds EFI boot partition on SSD</div>
+            </div>
+            <div class="wv-boot-card">
+              <div class="t">STEP 5</div>
+              <div class="lbl">OS Kernel</div>
+              <div class="desc">OS loads into RAM &amp; takes over!</div>
+            </div>
+          </div>
+
+          <div class="wv-boot-screen" aria-live="polite"></div>
+        </div>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Term</th>
+              <th>What It Means in Plain English</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>BIOS / UEFI</strong></td>
+              <td>Built-in motherboard firmware (and the setup screen you can enter by pressing <kbd>F2</kbd> or <kbd>Del</kbd> at startup to pick boot drives or enable virtualization). UEFI is the modern, faster, secure successor to 1980s BIOS.</td>
+            </tr>
+            <tr>
+              <td><strong>POST</strong></td>
+              <td><em>Power-On Self-Test</em> — a quick hardware roll-call before booting. If a RAM stick is loose, POST halts and flashes an LED or beeps an error code.</td>
+            </tr>
+            <tr>
+              <td><strong>Bootloader</strong></td>
+              <td>A tiny hand-off program at the start of your SSD (Windows Boot Manager, Apple iBoot, Linux GRUB) whose only job is loading the Operating System Kernel into RAM.</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h2>Common Misconceptions</h2>
+        <div class="info-box warning">
+          <div class="info-box-title"><fa-icon name="warn"></fa-icon> Watch Out for These Mix-Ups</div>
+          <ul>
+            <li><strong>"My computer is out of memory" — RAM vs Storage:</strong> People often say "memory" for both. If you can't save a 10 GB movie, your <strong>SSD storage</strong> is full. If opening 40 Chrome tabs makes your laptop sluggish, your <strong>RAM</strong> is full!</li>
+            <li><strong>"More GHz always beats more cores":</strong> Clock speed (GHz) is how fast one core ticks; cores let the computer run multiple tasks in parallel (like playing music, running VS Code, and rendering a web page simultaneously).</li>
+            <li><strong>"BIOS lives on my hard drive":</strong> Even if you remove the SSD completely, UEFI/BIOS still opens on screen—because it lives on its own chip on the motherboard!</li>
+          </ul>
+        </div>
+
+        <h2><fa-icon name="wrench"></fa-icon> Practice Exercise: Hardware Bottleneck Detective</h2>
+        <p>
+          Run the small diagnostic script below, then edit the <code>diagnoseSystem</code> rules so it accurately
+          identifies whether a slow machine needs more <strong>RAM</strong>, a faster <strong>SSD</strong>, or a faster
+          <strong>Network</strong>!
+        </p>
+
+        <div class="code-example">
+          <div class="example-label">Interactive Diagnostic Check — Click Edit &amp; Run</div>
+          <pre><code class="language-javascript">function diagnoseBottleneck({ ramUsedGB, ramTotalGB, bootTimeSec, apiPingMs }) {
+  if (bootTimeSec &gt; 45) {
+    return "Storage bottleneck: Upgrade old spinning HDD to an NVMe SSD!";
+  }
+  // TODO: If ramUsedGB is at least 90% of ramTotalGB (ramUsedGB / ramTotalGB &gt;= 0.9),
+  // return "RAM bottleneck: Too many active apps/tabs in working memory!"
+  if (apiPingMs &gt; 800) {
+    return "Network bottleneck: Remote server or Wi-Fi connection is slow!";
+  }
+  return "System healthy: CPU, RAM, SSD, and Network look balanced!";
+}
+
+console.log("Laptop A:", diagnoseBottleneck({ ramUsedGB: 15.2, ramTotalGB: 16, bootTimeSec: 8, apiPingMs: 45 }));
+console.log("Laptop B:", diagnoseBottleneck({ ramUsedGB: 4.0,  ramTotalGB: 16, bootTimeSec: 70, apiPingMs: 45 }));
+console.log("Laptop C:", diagnoseBottleneck({ ramUsedGB: 6.0,  ramTotalGB: 16, bootTimeSec: 9, apiPingMs: 40 }));</code></pre>
+        </div>
+
+        <details>
+          <summary>Show Solution</summary>
+          <div class="code-example">
+            <div class="example-label">Solution</div>
+            <pre><code class="language-javascript">function diagnoseBottleneck({ ramUsedGB, ramTotalGB, bootTimeSec, apiPingMs }) {
+  if (bootTimeSec &gt; 45) {
+    return "Storage bottleneck: Upgrade old spinning HDD to an NVMe SSD!";
+  }
+  if (ramUsedGB / ramTotalGB &gt;= 0.9) {
+    return "RAM bottleneck: Too many active apps/tabs in working memory!";
+  }
+  if (apiPingMs &gt; 800) {
+    return "Network bottleneck: Remote server or Wi-Fi connection is slow!";
+  }
+  return "System healthy: CPU, RAM, SSD, and Network look balanced!";
+}
+
+console.log("Laptop A:", diagnoseBottleneck({ ramUsedGB: 15.2, ramTotalGB: 16, bootTimeSec: 8, apiPingMs: 45 }));
+console.log("Laptop B:", diagnoseBottleneck({ ramUsedGB: 4.0,  ramTotalGB: 16, bootTimeSec: 70, apiPingMs: 45 }));
+console.log("Laptop C:", diagnoseBottleneck({ ramUsedGB: 6.0,  ramTotalGB: 16, bootTimeSec: 9, apiPingMs: 40 }));</code></pre>
+          </div>
+        </details>
+
+        <h2>Summary</h2>
+        <div class="info-box note">
+          <div class="info-box-title"><fa-icon name="check"></fa-icon> What You Learned</div>
+          <ul>
+            <li>The <strong>Motherboard</strong> connects every part over high-speed buses (or inside one unified <strong>SoC</strong> chip on phones and modern laptops).</li>
+            <li>The <strong>CPU</strong> executes instructions via a rapid <strong>Fetch → Decode → Execute</strong> clock cycle; the <strong>GPU</strong> handles massive parallel pixel &amp; AI math.</li>
+            <li><strong>RAM</strong> is the ultra-fast volatile workbench for running programs; an <strong>SSD</strong> is permanent storage that keeps files when powered off.</li>
+            <li>CPU caches are nanoseconds away, RAM is tens of nanoseconds, SSDs are tens of microseconds, and network servers are milliseconds—millions of times slower!</li>
+            <li>Pressing Power triggers <strong>UEFI / BIOS</strong> firmware → <strong>POST</strong> hardware test → <strong>Bootloader</strong> → loading the <strong>Operating System Kernel</strong> into RAM.</li>
+          </ul>
+        </div>
+
+        <div class="page-navigation">
+          <a href="../index.html" class="nav-button">← Course Home</a>
+          <a href="binary-data-representation.html" class="nav-button">Bits, Electricity &amp; Digital Data →</a>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-css.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js"></script>
+  <script src="assets/sidebar.js"></script>
+  <script src="assets/icons.js"></script>
+  <script src="assets/script.js"></script>
+  <script src="assets/visuals.js"></script>
+  <script src="assets/foundations-visuals.js"></script>
+</body>
+</html>
