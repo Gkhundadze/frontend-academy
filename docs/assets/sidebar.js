@@ -82,7 +82,17 @@
       ]
     },
     {
-      title: 'Part 4: React',
+      title: 'Part 4: Tooling & TypeScript',
+      items: [
+        { href: 'terminal-npm-vite.html',           label: 'Terminal, npm & Vite Tooling' },
+        { href: 'typescript-basics.html',           label: 'TypeScript Fundamentals' },
+        { href: 'typescript-interfaces-unions.html', label: 'Interfaces, Unions & Type Narrowing' },
+        { href: 'typescript-generics-async.html',   label: 'Generics, Utility Types & APIs' },
+        { href: 'typescript-dom-migration.html',    label: 'TypeScript with the DOM & Setup' },
+      ]
+    },
+    {
+      title: 'Part 5: React',
       items: [
         { href: 'react-introduction.html',      label: 'React Introduction' },
         { href: 'react-components.html',        label: 'Components & JSX' },
@@ -99,7 +109,7 @@
       ]
     },
     {
-      title: 'Part 5: Design Thinking',
+      title: 'Part 6: Design Thinking',
       items: [
         { href: 'design-thinking-intro.html', label: 'Introduction to Design Thinking' },
         { href: 'user-research.html',         label: 'User Research & Personas' },
@@ -107,7 +117,7 @@
       ]
     },
     {
-      title: 'Part 6: Professional Skills',
+      title: 'Part 7: Professional Skills',
       items: [
         { href: 'performance-optimization.html', label: 'Performance Optimization' },
         { href: 'accessibility.html',            label: 'Web Accessibility' },

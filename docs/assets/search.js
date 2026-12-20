@@ -36,6 +36,7 @@
     { key: 'html',        label: 'HTML' },
     { key: 'css',         label: 'CSS' },
     { key: 'js',          label: 'JS' },
+    { key: 'ts',          label: 'TypeScript' },
     { key: 'react',       label: 'React' },
     { key: 'design',      label: 'Design' },
     { key: 'skills',      label: 'Skills' },

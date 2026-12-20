@@ -413,3 +413,13 @@ See the **Interactive Visuals Coverage** checklist in `README.md` for the full l
 - Added `docs/debugging-algorithms.html` as the capstone lesson of Part 3: systematic debugging workflow, error types, DevTools breakpoints & Network tab, Big-O UI performance intuition (`Map`/`Set` `O(n)` vs nested `O(n²)`), and tree recursion (DOM/menus/comments), plus Common Mistakes, runnable `O(n)` Practice Exercise, and Summary.
 - Built `docs/assets/debugging-visuals.css` & `docs/assets/debugging-visuals.js` with 4 interactive labs: Simulated DevTools Breakpoint & Scope Inspector, Stack Trace Detective, Big-O Growth Explorer (`N = 10` to `10,000`), and Nested Comment Tree Recursion Visualizer.
 - Wired `debugging-algorithms.html` into `sidebar.js`, `canvas-basics.html`, `react-introduction.html`, `index.html`, `README.md`, and regenerated `docs/assets/search-index.js`.
+
+## Part 4: Modern Tooling & TypeScript (`feat/part4-tooling-typescript`)
+
+- Added 5 new lessons bridging vanilla JS to modern production frontend stacks:
+  - `docs/terminal-npm-vite.html` — Node.js, npm, interactive `package.json` anatomy, Vite HMR vs `dist/` build, Prettier & ESLint.
+  - `docs/typescript-basics.html` — static type annotations, inference, interactive typed function anatomy, `unknown` vs `any`.
+  - `docs/typescript-interfaces-unions.html` — `interface` vs `type`, literal unions, Discriminated Unions for UI state, and type narrowing.
+  - `docs/typescript-generics-async.html` — generics (`<T>`), `Omit`/`Pick`/`Partial`/`Record`, typed `fetchJson<T>`, and runtime validation (Zod).
+  - `docs/typescript-dom-migration.html` — typed DOM queries & events, strict `tsconfig.json`, and gradual JS→TS migration playbook.
+- Added `docs/assets/og/ts.png` (`1200×630`), renumbered React (`Part 5`), Design Thinking (`Part 6`), and Professional Skills (`Part 7`) consistently across `sidebar.js`, `index.html`, `README.md`, 19 OG metadata tags, and Quick Search (`TypeScript` filter tab → 64 lessons, 1,078 sections, 7 projects).

@@ -25,9 +25,10 @@ const PARTS = {
   html:        { label: 'HTML',        full: 'Part 1: HTML',                      icon: 'globe' },
   css:         { label: 'CSS',         full: 'Part 2: CSS',                       icon: 'palette' },
   js:          { label: 'JS',          full: 'Part 3: JavaScript',                icon: 'bolt' },
-  react:       { label: 'React',       full: 'Part 4: React',                     icon: 'atom' },
-  design:      { label: 'Design',      full: 'Part 5: Design Thinking',           icon: 'compass' },
-  skills:      { label: 'Skills',      full: 'Part 6: Professional Skills',       icon: 'rocket' },
+  ts:          { label: 'TypeScript',  full: 'Part 4: Tooling & TypeScript',      icon: 'shield' },
+  react:       { label: 'React',       full: 'Part 5: React',                     icon: 'atom' },
+  design:      { label: 'Design',      full: 'Part 6: Design Thinking',           icon: 'compass' },
+  skills:      { label: 'Skills',      full: 'Part 7: Professional Skills',       icon: 'rocket' },
   proj:        { label: 'Projects',    full: 'Practice Projects',                 icon: 'wrench' },
 };
 
@@ -37,9 +38,10 @@ function partKeyFromTitle(title) {
   if (t.includes('part 1')) return 'html';
   if (t.includes('part 2')) return 'css';
   if (t.includes('part 3')) return 'js';
-  if (t.includes('part 4')) return 'react';
-  if (t.includes('part 5')) return 'design';
-  if (t.includes('part 6')) return 'skills';
+  if (t.includes('part 4')) return 'ts';
+  if (t.includes('part 5')) return 'react';
+  if (t.includes('part 6')) return 'design';
+  if (t.includes('part 7')) return 'skills';
   if (t.includes('project')) return 'proj';
   return null;
 }
