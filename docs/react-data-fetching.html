@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Server State &amp; Data Fetching - Frontend Course</title>
+  <meta name="description" content="Manage API data in React like a pro with TanStack Query (React Query): caching, stale-while-revalidate, race-condition safety, useQuery, and useMutation.">
+  <link rel="canonical" href="https://gkhundadze.github.io/frontend-academy/docs/react-data-fetching.html">
+  <meta name="theme-color" content="#4F46E5">
+
+  <!-- Link previews (Discord, Facebook, Slack, X…) -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Frontend Academy">
+  <meta property="og:title" content="Server State &amp; Data Fetching · Frontend Academy">
+  <meta property="og:description" content="Manage API data in React like a pro with TanStack Query (React Query): caching, stale-while-revalidate, race-condition safety, useQuery, and useMutation.">
+  <meta property="og:url" content="https://gkhundadze.github.io/frontend-academy/docs/react-data-fetching.html">
+  <meta property="og:image" content="https://gkhundadze.github.io/frontend-academy/docs/assets/og/react.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Frontend Academy, Part 5: React">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-okaidia.min.css" rel="stylesheet" />
+  <script>(function(){try{if(localStorage.getItem('theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}})();</script>
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/visuals.css">
+  <link rel="stylesheet" href="assets/foundations-visuals.css">
+  <link rel="stylesheet" href="assets/react-ecosystem-visuals.css">
+  <link rel="icon" href="../favicon.ico">
+</head>
+<body>
+  <div class="docs-container">
+
+    <nav class="sidebar" data-current-title="Server State &amp; Data Fetching"></nav>
+
+    <main class="main-content">
+      <div class="content-wrapper">
+
+        <h1><fa-icon name="bolt" badge></fa-icon> Server State &amp; Data Fetching (TanStack Query)</h1>
+
+        <p>
+          In <a href="react-hooks.html">React Hooks</a>, you fetched data inside a <code>useEffect</code>. That works
+          great for learning—but in a multi-page production app, hand-rolling <code>useEffect</code> + <code>fetch</code>
+          in every component quickly turns painful:
+        </p>
+        <ul>
+          <li>Navigating away and returning to <code>/movies</code> throws away the data and flashes a loading spinner all over again.</li>
+          <li>Two components needing <code>/api/user</code> fire two duplicate network requests.</li>
+          <li>Typing fast in a search box can trigger <strong>race conditions</strong> (an older slow response overwriting a newer fast response!).</li>
+          <li>You end up copy-pasting <code>isLoading</code>, <code>error</code>, retry, and <code>AbortController</code> boilerplate everywhere.</li>
+        </ul>
+
+        <h2>1. Client State vs Server State</h2>
+
+        <p>
+          Modern React architecture separates two totally different kinds of state:
+        </p>
+        <ul>
+          <li><strong>Client UI State:</strong> Owned locally by the browser—dark mode toggle, modal open/closed, sidebar collapsed. Use <code>useState</code> or Context.</li>
+          <li><strong>Server State:</strong> Lives remotely in a database; your browser only holds a temporary <em>cached snapshot</em> that can become stale. Tools like <strong>TanStack Query</strong> (formerly React Query) specialize in syncing, caching, and refreshing server state automatically!</li>
+        </ul>
+
+        <div class="wv" data-wv="cacheLab">
+          <div class="wv-head">
+            <div class="wv-title"><fa-icon name="rocket"></fa-icon> Raw <code>useEffect</code> vs TanStack Query Cache Simulator</div>
+            <div class="wv-toolbar">
+              <button type="button" class="wv-btn primary" data-cache-visit><fa-icon name="play"></fa-icon> Open /movies Page</button>
+              <button type="button" class="wv-btn" data-act="reset"><fa-icon name="reset"></fa-icon> Reset Cache</button>
+              <span class="wv-fd-pill brand" data-cache-count>Visits to /movies: 0</span>
+            </div>
+          </div>
+
+          <div class="wv-cache-grid">
+            <div class="wv-cache-card">
+              <strong>Without Cache (Raw <code>useEffect</code>)</strong>
+              <div class="wv-cache-log" data-cache-naive aria-live="polite"></div>
+            </div>
+            <div class="wv-cache-card">
+              <strong>With TanStack Query (<code>useQuery</code>)</strong>
+              <div class="wv-cache-log" data-cache-rq aria-live="polite"></div>
+            </div>
+          </div>
+
+          <p class="wv-caption">Click <strong>Open /movies Page</strong> twice! On Visit #2, TanStack Query renders cached data in <strong>0ms</strong> while silently checking the server for updates.</p>
+        </div>
+
+        <h2>2. Reading Data with <code>useQuery</code></h2>
+
+        <p>
+          Install with <code>npm install @tanstack/react-query</code>, wrap your app once in
+          <code>&lt;QueryClientProvider&gt;</code>, and fetch any API resource with a unique <code>queryKey</code>:
+        </p>
+
+        <div class="code-example">
+          <div class="example-label">MoviesList.tsx — Automatic Caching, Loading, Errors &amp; Deduplication</div>
+          <pre><code class="language-tsx">import { useQuery } from '@tanstack/react-query';
+
+interface Movie { id: number; title: string; rating: number; }
+
+async function fetchMovies(genre: string): Promise&lt;Movie[]&gt; {
+  const res = await fetch(`/api/movies?genre=${encodeURIComponent(genre)}`);
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  return res.json();
+}
+
+export function MoviesList({ genre }: { genre: string }) {
+  // Whenever `genre` changes, TanStack Query automatically caches &amp; fetches under ['movies', genre]!
+  const { data, isPending, isError, error } = useQuery({
+    queryKey: ['movies', genre],
+    queryFn: () =&gt; fetchMovies(genre),
+    staleTime: 60_000, // Treat data as fresh for 60 seconds
+  });
+
+  if (isPending) return &lt;p&gt;Loading skeleton…&lt;/p&gt;;
+  if (isError)   return &lt;p role="alert"&gt;Could not load movies: {error.message}&lt;/p&gt;;
+
+  return (
+    &lt;ul&gt;
+      {data.map((m) =&gt; &lt;li key={m.id}&gt;{m.title} ({m.rating}/10)&lt;/li&gt;)}
+    &lt;/ul&gt;
+  );
+}</code></pre>
+        </div>
+
+        <h2>3. Updating Data with <code>useMutation</code> &amp; Cache Invalidation</h2>
+
+        <p>
+          For <code>POST</code>, <code>PATCH</code>, or <code>DELETE</code> actions (like saving a favorite or posting
+          a review), use <code>useMutation</code>—and call <code>queryClient.invalidateQueries()</code> on success so
+          every component displaying that list refreshes automatically!
+        </p>
+
+        <div class="code-example">
+          <div class="example-label">Adding a Movie &amp; Auto-Refreshing the Cached List</div>
+          <pre><code class="language-tsx">import { useMutation, useQueryClient } from '@tanstack/react-query';
+
+function AddFavoriteButton({ movieId }: { movieId: number }) {
+  const queryClient = useQueryClient();
+
+  const mutation = useMutation({
+    mutationFn: async () =&gt; {
+      const res = await fetch('/api/favorites', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ movieId }),
+      });
+      if (!res.ok) throw new Error('Failed to save favorite');
+    },
+    onSuccess: () =&gt; {
+      // Marks ['favorites'] stale so every Favorites counter/list updates automatically!
+      queryClient.invalidateQueries({ queryKey: ['favorites'] });
+    },
+  });
+
+  return (
+    &lt;button disabled={mutation.isPending} onClick={() =&gt; mutation.mutate()}&gt;
+      {mutation.isPending ? 'Saving…' : 'Save Favorite'}
+    &lt;/button&gt;
+  );
+}</code></pre>
+        </div>
+
+        <h2>Common Mistakes</h2>
+        <div class="info-box warning">
+          <div class="info-box-title"><fa-icon name="warn"></fa-icon> Data-Fetching Pitfalls</div>
+          <ul>
+            <li><strong>Forgetting parameters in <code>queryKey</code>:</strong> If <code>queryFn</code> depends on <code>page</code> or <code>search</code>, include them in <code>queryKey: ['movies', search, page]</code>—otherwise changing the search won't refetch!</li>
+            <li><strong>Copying <code>useQuery</code> data into <code>useState</code>:</strong> Don't mirror server data into local state; read <code>data</code> directly from <code>useQuery</code> so it never goes out of sync.</li>
+            <li><strong>Forgetting to throw on <code>!res.ok</code>:</strong> Remember <code>fetch()</code> only rejects on network failures, not HTTP 404/500—always check <code>if (!res.ok) throw new Error(...)</code> so TanStack Query enters <code>isError</code>!</li>
+          </ul>
+        </div>
+
+        <h2><fa-icon name="wrench"></fa-icon> Practice Exercise: Pick the Right <code>queryKey</code></h2>
+        <p>
+          Suppose a <code>&lt;ProductCatalog category={category} page={page} /&gt;</code> component fetches products
+          for a given category and page number. What should its <code>queryKey</code> be, and what should
+          <code>onSuccess</code> invalidate after an admin deletes a product?
+        </p>
+
+        <details>
+          <summary>Show Solution</summary>
+          <div class="code-example">
+            <div class="example-label">Solution</div>
+            <pre><code class="language-tsx">// 1. Query key includes every variable the request depends on:
+queryKey: ['products', { category, page }]
+
+// 2. Prefix invalidation refreshes ALL cached product pages/categories at once!
+queryClient.invalidateQueries({ queryKey: ['products'] });</code></pre>
+          </div>
+        </details>
+
+        <h2>Summary</h2>
+        <div class="info-box note">
+          <div class="info-box-title"><fa-icon name="check"></fa-icon> Key Takeaways</div>
+          <ul>
+            <li>Treat remote API data as <strong>Server State</strong> (a cached snapshot), separate from local UI state.</li>
+            <li><strong>TanStack Query</strong> gives you automatic caching, deduplication, retries, background revalidation, and clean loading/error states via <code>useQuery</code>.</li>
+            <li>Use <code>useMutation</code> + <code>invalidateQueries</code> to keep all views synchronized after writes.</li>
+          </ul>
+        </div>
+
+        <div class="page-navigation">
+          <a href="react-router.html" class="nav-button">← Routing &amp; Multi-Page Apps</a>
+          <a href="react-supabase-auth.html" class="nav-button">Full-Stack React: Auth &amp; Database →</a>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-jsx.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-typescript.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-tsx.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js"></script>
+  <script src="assets/sidebar.js"></script>
+  <script src="assets/icons.js"></script>
+  <script src="assets/script.js"></script>
+  <script src="assets/visuals.js"></script>
+  <script src="assets/react-ecosystem-visuals.js"></script>
+</body>
+</html>

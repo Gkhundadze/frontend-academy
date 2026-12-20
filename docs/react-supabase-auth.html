@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Full-Stack React: Auth &amp; Database - Frontend Course</title>
+  <meta name="description" content="Ship real persistent React apps with user accounts and PostgreSQL using Supabase (BaaS): client setup, CRUD queries, AuthProvider, and Row-Level Security (RLS).">
+  <link rel="canonical" href="https://gkhundadze.github.io/frontend-academy/docs/react-supabase-auth.html">
+  <meta name="theme-color" content="#4F46E5">
+
+  <!-- Link previews (Discord, Facebook, Slack, X…) -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Frontend Academy">
+  <meta property="og:title" content="Full-Stack React: Auth &amp; Database · Frontend Academy">
+  <meta property="og:description" content="Ship real persistent React apps with user accounts and PostgreSQL using Supabase (BaaS): client setup, CRUD queries, AuthProvider, and Row-Level Security (RLS).">
+  <meta property="og:url" content="https://gkhundadze.github.io/frontend-academy/docs/react-supabase-auth.html">
+  <meta property="og:image" content="https://gkhundadze.github.io/frontend-academy/docs/assets/og/react.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Frontend Academy, Part 5: React">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-okaidia.min.css" rel="stylesheet" />
+  <script>(function(){try{if(localStorage.getItem('theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}})();</script>
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="icon" href="../favicon.ico">
+</head>
+<body>
+  <div class="docs-container">
+
+    <nav class="sidebar" data-current-title="Full-Stack React: Auth &amp; Database"></nav>
+
+    <main class="main-content">
+      <div class="content-wrapper">
+
+        <h1><fa-icon name="server" badge></fa-icon> Full-Stack React: Auth &amp; Database (Supabase)</h1>
+
+        <p>
+          <code>localStorage</code> is great for single-device demos, but real portfolio products need
+          <strong>user accounts</strong> and a <strong>real cloud database</strong> so a user's notes, bookmarks, or
+          orders sync across their phone and laptop. With a <strong>Backend-as-a-Service (BaaS)</strong> like
+          <strong>Supabase</strong> (open-source PostgreSQL + Authentication + File Storage), a frontend engineer can
+          ship a real full-stack application in an afternoon!
+        </p>
+
+        <h2>1. Connecting Vite + React to Supabase</h2>
+
+        <p>
+          Install the client library (<code>npm install @supabase/supabase-js</code>), put your public project URL and
+          publishable <code>anon</code> key in <code>.env</code>, and initialize one shared client module:
+        </p>
+
+        <div class="code-example">
+          <div class="example-label">src/lib/supabase.ts</div>
+          <pre><code class="language-typescript">import { createClient } from '@supabase/supabase-js';
+
+export const supabase = createClient(
+  import.meta.env.VITE_SUPABASE_URL,
+  import.meta.env.VITE_SUPABASE_ANON_KEY
+);</code></pre>
+        </div>
+
+        <div class="info-box warning">
+          <div class="info-box-title"><fa-icon name="shield"></fa-icon> Wait — Is the Anon Key Safe in Frontend Code?</div>
+          <p>
+            <strong>Yes—ONLY when Row-Level Security (RLS) is enabled on every database table!</strong> Never put a
+            Supabase <code>service_role</code> (admin) key in frontend code; that secret bypasses all security rules
+            and belongs strictly on a private backend server.
+          </p>
+        </div>
+
+        <h2>2. Reading &amp; Writing PostgreSQL Rows</h2>
+
+        <p>
+          Supabase automatically exposes a clean TypeScript SDK on top of PostgreSQL tables (which pairs brilliantly
+          with TanStack Query from the previous lesson!):
+        </p>
+
+        <div class="code-example">
+          <div class="example-label">Querying &amp; Inserting Rows Safely</div>
+          <pre><code class="language-typescript">interface Bookmark {
+  id: number;
+  title: string;
+  url: string;
+  user_id: string;
+}
+
+// Read bookmarks sorted newest-first
+export async function getBookmarks(): Promise&lt;Bookmark[]&gt; {
+  const { data, error } = await supabase
+    .from('bookmarks')
+    .select('id, title, url, user_id')
+    .order('created_at', { ascending: false });
+
+  if (error) throw new Error(error.message);
+  return data;
+}
+
+// Insert a new bookmark
+export async function addBookmark(title: string, url: string) {
+  const { error } = await supabase.from('bookmarks').insert({ title, url });
+  if (error) throw new Error(error.message);
+}</code></pre>
+        </div>
+
+        <h2>3. Real Authentication with <code>AuthProvider</code> Context</h2>
+
+        <p>
+          Combining what you learned in <a href="react-context.html">Context API</a> with Supabase Auth gives your
+          entire React tree live login state (automatically syncing across reloads and browser tabs!):
+        </p>
+
+        <div class="code-example">
+          <div class="example-label">src/context/AuthContext.tsx</div>
+          <pre><code class="language-tsx">import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
+import type { User } from '@supabase/supabase-js';
+import { supabase } from '../lib/supabase';
+
+interface AuthCtx {
+  user: User | null;
+  loading: boolean;
+  signOut: () =&gt; Promise&lt;void&gt;;
+}
+
+const AuthContext = createContext&lt;AuthCtx | null&gt;(null);
+
+export function AuthProvider({ children }: { children: ReactNode }) {
+  const [user, setUser] = useState&lt;User | null&gt;(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() =&gt; {
+    // 1. Restore existing session on page load
+    supabase.auth.getSession().then(({ data }) =&gt; {
+      setUser(data.session?.user ?? null);
+      setLoading(false);
+    });
+
+    // 2. Subscribe to future logins / logouts
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) =&gt; {
+      setUser(session?.user ?? null);
+    });
+
+    return () =&gt; subscription.unsubscribe();
+  }, []);
+
+  const value = useMemo(() =&gt; ({
+    user,
+    loading,
+    signOut: async () =&gt; { await supabase.auth.signOut(); },
+  }), [user, loading]);
+
+  return &lt;AuthContext value={value}&gt;{children}&lt;/AuthContext&gt;;
+}
+
+export function useAuth() {
+  const ctx = useContext(AuthContext);
+  if (!ctx) throw new Error('useAuth must be used inside &lt;AuthProvider&gt;');
+  return ctx;
+}</code></pre>
+        </div>
+
+        <h2>4. The Security Foundation: Row-Level Security (RLS)</h2>
+
+        <p>
+          Never rely only on hiding a "Delete" button in React—anyone can open DevTools and send an HTTP request
+          directly! <strong>Row-Level Security</strong> enforces authorization right inside PostgreSQL itself:
+        </p>
+
+        <div class="code-example">
+          <div class="example-label">PostgreSQL RLS Policy (Run Once in Supabase SQL Editor)</div>
+          <pre><code class="language-sql">ALTER TABLE bookmarks ENABLE ROW LEVEL SECURITY;
+
+-- Users can ONLY read, insert, or delete rows whose user_id matches their verified auth token!
+CREATE POLICY "Users manage own bookmarks"
+  ON bookmarks
+  FOR ALL
+  USING (auth.uid() = user_id)
+  WITH CHECK (auth.uid() = user_id);</code></pre>
+        </div>
+
+        <h2>Common Mistakes</h2>
+        <div class="info-box warning">
+          <div class="info-box-title"><fa-icon name="warn"></fa-icon> Full-Stack Security &amp; Auth Traps</div>
+          <ul>
+            <li><strong>Leaving RLS disabled on a new table:</strong> Means anyone on the internet with your public <code>anon</code> key can read or wipe every user's rows! Always enable RLS before shipping.</li>
+            <li><strong>Forgetting the <code>loading</code> state in <code>AuthProvider</code>:</strong> Redirecting to <code>/login</code> before <code>getSession()</code> resolves flashes the login page even for signed-in users.</li>
+          </ul>
+        </div>
+
+        <h2><fa-icon name="wrench"></fa-icon> Practice Exercise: Guard a Protected Dashboard Route</h2>
+        <p>
+          How should <code>&lt;ProtectedRoute /&gt;</code> handle all three states of <code>useAuth()</code>
+          (<code>loading === true</code>, <code>user === null</code>, and logged-in <code>user</code>)?
+        </p>
+
+        <details>
+          <summary>Show Solution</summary>
+          <div class="code-example">
+            <div class="example-label">Solution</div>
+            <pre><code class="language-tsx">import { Navigate, Outlet } from 'react-router';
+import { useAuth } from '../context/AuthContext';
+
+export function ProtectedRoute() {
+  const { user, loading } = useAuth();
+
+  if (loading) return &lt;p&gt;Checking session…&lt;/p&gt;;
+  if (!user)   return &lt;Navigate to="/login" replace /&gt;;
+  return &lt;Outlet /&gt;;
+}</code></pre>
+          </div>
+        </details>
+
+        <h2>Summary</h2>
+        <div class="info-box note">
+          <div class="info-box-title"><fa-icon name="check"></fa-icon> Key Takeaways</div>
+          <ul>
+            <li>BaaS platforms like <strong>Supabase</strong> give frontend engineers real PostgreSQL databases, authentication, and storage immediately.</li>
+            <li>Wrap auth session state in a clean <code>AuthProvider</code> Context with a <code>loading</code> flag and cleanup subscription.</li>
+            <li>Always enforce permissions on the database side using <strong>Row-Level Security (RLS)</strong>—never trust frontend UI hiding alone.</li>
+          </ul>
+        </div>
+
+        <div class="page-navigation">
+          <a href="react-data-fetching.html" class="nav-button">← Server State &amp; Data Fetching</a>
+          <a href="nextjs-rendering-overview.html" class="nav-button">Rendering &amp; Next.js Overview →</a>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-jsx.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-typescript.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-tsx.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-sql.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js"></script>
+  <script src="assets/sidebar.js"></script>
+  <script src="assets/icons.js"></script>
+  <script src="assets/script.js"></script>
+</body>
+</html>

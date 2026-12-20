@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>React with TypeScript - Frontend Course</title>
+  <meta name="description" content="Combine React 19 with TypeScript: typing component props, children, useState, useRef, DOM events, custom hooks, and generic reusable components.">
+  <link rel="canonical" href="https://gkhundadze.github.io/frontend-academy/docs/react-typescript.html">
+  <meta name="theme-color" content="#4F46E5">
+
+  <!-- Link previews (Discord, Facebook, Slack, X…) -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Frontend Academy">
+  <meta property="og:title" content="React with TypeScript · Frontend Academy">
+  <meta property="og:description" content="Combine React 19 with TypeScript: typing component props, children, useState, useRef, DOM events, custom hooks, and generic reusable components.">
+  <meta property="og:url" content="https://gkhundadze.github.io/frontend-academy/docs/react-typescript.html">
+  <meta property="og:image" content="https://gkhundadze.github.io/frontend-academy/docs/assets/og/react.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Frontend Academy, Part 5: React">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-okaidia.min.css" rel="stylesheet" />
+  <script>(function(){try{if(localStorage.getItem('theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}})();</script>
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="icon" href="../favicon.ico">
+</head>
+<body>
+  <div class="docs-container">
+
+    <nav class="sidebar" data-current-title="React with TypeScript"></nav>
+
+    <main class="main-content">
+      <div class="content-wrapper">
+
+        <h1><fa-icon name="atom" badge></fa-icon> React with TypeScript</h1>
+
+        <p>
+          In Part 4 you learned TypeScript, and in Part 5 you mastered React 19. Putting them together in
+          <strong><code>.tsx</code></strong> files is the everyday standard on almost every commercial frontend team.
+          When a component's <code>props</code> are typed, VS Code autocompletes every prop you can pass and catches
+          missing or misspelled props immediately—even across 100 components!
+        </p>
+
+        <h2>1. Typing Component Props &amp; <code>children</code></h2>
+
+        <p>
+          A React component is just a function whose single parameter is <code>props</code>. Define an
+          <code>interface</code> or <code>type</code> right above the component and use <code>React.ReactNode</code>
+          for <code>children</code> (which accepts strings, numbers, JSX elements, arrays, or <code>null</code>):
+        </p>
+
+        <div class="code-example">
+          <div class="example-label">ProductCard.tsx — Props, Optional Props &amp; Children</div>
+          <pre><code class="language-tsx">import type { ReactNode } from 'react';
+
+interface ProductCardProps {
+  title: string;
+  price: number;
+  badge?: string;                  // optional prop
+  onAddToCart: (title: string) =&gt; void; // callback prop
+  children?: ReactNode;            // any valid JSX child
+}
+
+export function ProductCard({
+  title,
+  price,
+  badge,
+  onAddToCart,
+  children,
+}: ProductCardProps) {
+  return (
+    &lt;article className="card"&gt;
+      {badge &amp;&amp; &lt;span className="badge"&gt;{badge}&lt;/span&gt;}
+      &lt;h3&gt;{title}&lt;/h3&gt;
+      &lt;p&gt;₾{price.toFixed(2)}&lt;/p&gt;
+      {children}
+      &lt;button type="button" onClick={() =&gt; onAddToCart(title)}&gt;Add to Cart&lt;/button&gt;
+    &lt;/article&gt;
+  );
+}</code></pre>
+        </div>
+
+        <h2>2. Typing Hooks: <code>useState</code>, <code>useRef</code> &amp; Discriminated Unions</h2>
+
+        <p>
+          TypeScript infers simple state automatically (<code>useState(0)</code> → <code>number</code>,
+          <code>useState("")</code> → <code>string</code>). You only pass a generic <code>&lt;...&gt;</code> when the
+          initial value is <code>null</code>, an empty array <code>[]</code>, or a union type!
+        </p>
+
+        <div class="code-example">
+          <div class="example-label">Typing useState &amp; useRef Cleanly</div>
+          <pre><code class="language-tsx">import { useRef, useState } from 'react';
+
+interface User {
+  id: number;
+  name: string;
+}
+
+// Discriminated union from Part 4 shines in React state!
+type Status =
+  | { kind: 'idle' }
+  | { kind: 'loading' }
+  | { kind: 'ready'; user: User }
+  | { kind: 'error'; message: string };
+
+export function ProfileSearch() {
+  // ✅ Simple primitive: inferred automatically as string
+  const [query, setQuery] = useState('');
+
+  // ✅ Union / empty initial value: pass generic explicitly
+  const [status, setStatus] = useState&lt;Status&gt;({ kind: 'idle' });
+  const [history, setHistory] = useState&lt;string[]&gt;([]);
+
+  // ✅ DOM ref: start with null and specify the exact HTML element type
+  const inputRef = useRef&lt;HTMLInputElement&gt;(null);
+
+  function focusSearch() {
+    inputRef.current?.focus(); // optional chaining handles null safely!
+  }
+
+  return &lt;input ref={inputRef} value={query} onChange={(e) =&gt; setQuery(e.target.value)} /&gt;;
+}</code></pre>
+        </div>
+
+        <h2>3. Typing React Event Handlers</h2>
+
+        <p>
+          When you write an inline arrow function like <code>onChange={(e) =&gt; setQuery(e.target.value)}</code>,
+          TypeScript <strong>infers <code>e</code> automatically</strong>! You only need an explicit event type when
+          extracting the handler into a separate named function:
+        </p>
+
+        <div class="code-example">
+          <div class="example-label">Named Event Handlers with React Event Types</div>
+          <pre><code class="language-tsx">import type { ChangeEvent, FormEvent } from 'react';
+
+function handleInputChange(event: ChangeEvent&lt;HTMLInputElement&gt;) {
+  console.log('Typed value:', event.target.value);
+}
+
+function handleSubmit(event: FormEvent&lt;HTMLFormElement&gt;) {
+  event.preventDefault();
+  console.log('Form submitted safely!');
+}</code></pre>
+        </div>
+
+        <div class="info-box tip">
+          <div class="info-box-title"><fa-icon name="tip"></fa-icon> VS Code Shortcut for Event Types</div>
+          <p>
+            Never memorize React's event type names! Write <code>onChange={(e) =&gt; {}}</code> inline, hover your
+            mouse over <code>e</code> in VS Code, and copy the exact type tooltip if you extract the function.
+          </p>
+        </div>
+
+        <h2>4. Extending Native HTML Props (<code>ComponentPropsWithoutRef</code>)</h2>
+
+        <p>
+          Building a reusable design-system <code>&lt;Button&gt;</code> that should accept every standard HTML
+          <code>&lt;button&gt;</code> attribute (<code>disabled</code>, <code>type</code>, <code>aria-label</code>,
+          <code>onClick</code>) plus your custom <code>variant</code> prop? Don't manually re-list 30 attributes—extend
+          <code>ComponentPropsWithoutRef&lt;'button'&gt;</code>!
+        </p>
+
+        <div class="code-example">
+          <div class="example-label">Reusable Design-System Button in 10 Lines</div>
+          <pre><code class="language-tsx">import type { ComponentPropsWithoutRef } from 'react';
+
+interface ButtonProps extends ComponentPropsWithoutRef&lt;'button'&gt; {
+  variant?: 'primary' | 'ghost';
+}
+
+export function Button({ variant = 'primary', className = '', ...rest }: ButtonProps) {
+  return &lt;button className={`btn btn-${variant} ${className}`} {...rest} /&gt;;
+}
+
+// Now supports disabled, type="submit", aria-label, onClick — all with full autocomplete!</code></pre>
+        </div>
+
+        <h2>Common Mistakes</h2>
+        <div class="info-box warning">
+          <div class="info-box-title"><fa-icon name="warn"></fa-icon> Avoid These React + TS Pitfalls</div>
+          <ul>
+            <li><strong>Typing empty array state as <code>useState([])</code> without a generic:</strong> TypeScript infers <code>never[]</code>, refusing any item you try to add later! Always write <code>useState&lt;Movie[]&gt;([])</code>.</li>
+            <li><strong>Using <code>React.FC</code> unnecessarily:</strong> Plain function declarations <code>function Card({ title }: CardProps)</code> are simpler, support generics cleanly, and are the modern React 19 recommendation.</li>
+          </ul>
+        </div>
+
+        <h2><fa-icon name="wrench"></fa-icon> Practice Exercise: Type a Reusable <code>Alert</code> Component</h2>
+        <p>
+          Define <code>AlertProps</code> so <code>&lt;Alert&gt;</code> accepts:
+        </p>
+        <ol>
+          <li><code>tone</code>: literal union <code>'info' | 'success' | 'error'</code></li>
+          <li><code>title</code>: required <code>string</code></li>
+          <li><code>onDismiss</code>: optional callback <code>() =&gt; void</code></li>
+          <li><code>children</code>: <code>ReactNode</code></li>
+        </ol>
+
+        <details>
+          <summary>Show Solution</summary>
+          <div class="code-example">
+            <div class="example-label">Alert.tsx Solution</div>
+            <pre><code class="language-tsx">import type { ReactNode } from 'react';
+
+interface AlertProps {
+  tone: 'info' | 'success' | 'error';
+  title: string;
+  onDismiss?: () =&gt; void;
+  children: ReactNode;
+}
+
+export function Alert({ tone, title, onDismiss, children }: AlertProps) {
+  return (
+    &lt;div role="alert" className={`alert alert-${tone}`}&gt;
+      &lt;strong&gt;{title}&lt;/strong&gt;
+      &lt;div&gt;{children}&lt;/div&gt;
+      {onDismiss &amp;&amp; &lt;button type="button" onClick={onDismiss}&gt;Dismiss&lt;/button&gt;}
+    &lt;/div&gt;
+  );
+}</code></pre>
+          </div>
+        </details>
+
+        <h2>Summary</h2>
+        <div class="info-box note">
+          <div class="info-box-title"><fa-icon name="check"></fa-icon> Key Takeaways</div>
+          <ul>
+            <li>Type component props with an <code>interface</code> and use <code>ReactNode</code> for <code>children</code>.</li>
+            <li>Provide explicit generics to <code>useState&lt;T&gt;</code> for empty arrays, <code>null</code>able objects, and discriminated unions, and to <code>useRef&lt;HTML...Element&gt;(null)</code>.</li>
+            <li>Use <code>ComponentPropsWithoutRef&lt;'button'&gt;</code> to inherit every native HTML attribute cleanly.</li>
+          </ul>
+        </div>
+
+        <div class="page-navigation">
+          <a href="react-hooks-usecontext.html" class="nav-button">← Context: Best Practices</a>
+          <a href="react-router.html" class="nav-button">Routing &amp; Multi-Page Apps →</a>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-jsx.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-typescript.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-tsx.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js"></script>
+  <script src="assets/sidebar.js"></script>
+  <script src="assets/icons.js"></script>
+  <script src="assets/script.js"></script>
+</body>
+</html>

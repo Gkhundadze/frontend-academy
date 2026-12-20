@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rendering &amp; Next.js Overview - Frontend Course</title>
+  <meta name="description" content="Understand modern web rendering architectures: CSR (Vite SPA), SSR, SSG, and React Server Components (RSC) in Next.js App Router—and how to choose the right one.">
+  <link rel="canonical" href="https://gkhundadze.github.io/frontend-academy/docs/nextjs-rendering-overview.html">
+  <meta name="theme-color" content="#4F46E5">
+
+  <!-- Link previews (Discord, Facebook, Slack, X…) -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Frontend Academy">
+  <meta property="og:title" content="Rendering &amp; Next.js Overview · Frontend Academy">
+  <meta property="og:description" content="Understand modern web rendering architectures: CSR (Vite SPA), SSR, SSG, and React Server Components (RSC) in Next.js App Router—and how to choose the right one.">
+  <meta property="og:url" content="https://gkhundadze.github.io/frontend-academy/docs/nextjs-rendering-overview.html">
+  <meta property="og:image" content="https://gkhundadze.github.io/frontend-academy/docs/assets/og/react.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Frontend Academy, Part 5: React">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-okaidia.min.css" rel="stylesheet" />
+  <script>(function(){try{if(localStorage.getItem('theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}})();</script>
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/visuals.css">
+  <link rel="stylesheet" href="assets/foundations-visuals.css">
+  <link rel="stylesheet" href="assets/react-ecosystem-visuals.css">
+  <link rel="icon" href="../favicon.ico">
+</head>
+<body>
+  <div class="docs-container">
+
+    <nav class="sidebar" data-current-title="Rendering &amp; Next.js Overview"></nav>
+
+    <main class="main-content">
+      <div class="content-wrapper">
+
+        <h1><fa-icon name="layers" badge></fa-icon> Rendering Architectures &amp; Next.js Overview</h1>
+
+        <p>
+          Everything you've built in React so far runs as a <strong>Client-Side Rendered (CSR) Single-Page App</strong>
+          powered by Vite: the server sends an almost empty <code>&lt;div id="root"&gt;&lt;/div&gt;</code>, and the
+          visitor's browser downloads JavaScript to render the UI. In job interviews and production teams, you will
+          also constantly hear about <strong>SSR</strong>, <strong>SSG</strong>, <strong>Hydration</strong>, and
+          <strong>Next.js</strong>. Let's make them crystal clear!
+        </p>
+
+        <h2>1. Interactive Rendering Waterfall Comparator</h2>
+
+        <p>
+          Click each rendering strategy below to compare what HTML arrives first, how fast content becomes visible, and
+          which real-world products choose each approach:
+        </p>
+
+        <div class="wv" data-wv="renderModes">
+          <div class="wv-head">
+            <div class="wv-title"><fa-icon name="chart"></fa-icon> CSR vs SSR vs SSG vs React Server Components</div>
+            <div class="wv-toolbar">
+              <button type="button" class="wv-btn" data-rm="csr" aria-pressed="true">CSR (Vite SPA)</button>
+              <button type="button" class="wv-btn" data-rm="ssr" aria-pressed="false">SSR (Server-Rendered)</button>
+              <button type="button" class="wv-btn" data-rm="ssg" aria-pressed="false">SSG (Static Build)</button>
+              <button type="button" class="wv-btn" data-rm="rsc" aria-pressed="false">RSC (Next.js App Router)</button>
+            </div>
+          </div>
+
+          <div class="wv-rm-timeline" aria-live="polite"></div>
+          <div class="wv-fd-detail" aria-live="polite"></div>
+        </div>
+
+        <h2>2. What Is Next.js? (Full-Stack React Framework)</h2>
+
+        <p>
+          React itself is a UI library—it intentionally doesn't include routing, server rendering, or image
+          optimization. <strong>Next.js</strong> is the most popular full-stack React meta-framework, adding:
+        </p>
+        <ul>
+          <li><strong>File-System Routing:</strong> Creating <code>app/movies/[id]/page.tsx</code> automatically creates the route <code>/movies/:id</code>!</li>
+          <li><strong>Server Components by Default:</strong> Components can be <code>async</code> functions that query a database directly on the server without shipping database code or secret keys to the browser.</li>
+          <li><strong><code>"use client"</code> Islands:</strong> Only interactive components that use <code>useState</code>, <code>useEffect</code>, or <code>onClick</code> opt into the browser JavaScript bundle!</li>
+          <li><strong>Built-in SEO Metadata &amp; Image Optimization:</strong> Generates Open Graph tags per product page and serves resized WebP/AVIF images automatically.</li>
+        </ul>
+
+        <div class="code-example">
+          <div class="example-label">Next.js App Router: Async Server Component + Client Island</div>
+          <pre><code class="language-tsx">// app/movies/[id]/page.tsx — Runs ONLY on the server! Zero client JS for DB fetch!
+import { FavoriteButton } from './FavoriteButton';
+
+export default async function MoviePage({ params }: { params: Promise&lt;{ id: string }&gt; }) {
+  const { id } = await params;
+  const res = await fetch(`https://api.example.com/movies/${id}`);
+  const movie = await res.json();
+
+  return (
+    &lt;main&gt;
+      &lt;h1&gt;{movie.title}&lt;/h1&gt;
+      &lt;p&gt;{movie.overview}&lt;/p&gt;
+      {/* Interactive button marked "use client" hydrates cleanly inside the server page */}
+      &lt;FavoriteButton movieId={movie.id} /&gt;
+    &lt;/main&gt;
+  );
+}</code></pre>
+        </div>
+
+        <h2>3. When to Choose Vite SPA vs Next.js</h2>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Choose Vite + React SPA (CSR) when…</th>
+              <th>Choose Next.js (SSR / SSG / RSC) when…</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Building a logged-in SaaS dashboard, admin tool, game, or internal app where Google SEO doesn't matter</td>
+              <td>Building an e-commerce store, marketplace, blog, or public directory where Google search &amp; social previews matter</td>
+            </tr>
+            <tr>
+              <td>You want ultra-simple static hosting (GitHub Pages, Netlify, Cloudflare Pages) with zero Node server</td>
+              <td>You want server-side data fetching, API routes, dynamic OG cards, and smaller client JS bundles</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h2>Common Misconceptions</h2>
+        <div class="info-box warning">
+          <div class="info-box-title"><fa-icon name="warn"></fa-icon> Watch Out For</div>
+          <ul>
+            <li><strong>"Every React app must use Next.js":</strong> False! Plain Vite + React + React Router is simpler, faster to build, and often the <em>better</em> engineering choice for authenticated dashboards and client-heavy apps.</li>
+            <li><strong>Trying to call <code>useState</code> or <code>window</code> inside a Server Component:</strong> Server Components run on a Linux server where there is no <code>window</code> or browser click—add <code>"use client"</code> at the top of interactive UI components!</li>
+          </ul>
+        </div>
+
+        <h2><fa-icon name="wrench"></fa-icon> Practice Exercise: Pick the Right Architecture</h2>
+        <p>
+          For each product below, decide whether <strong>SSG</strong>, <strong>SSR/RSC (Next.js)</strong>, or
+          <strong>CSR (Vite SPA)</strong> is the smartest primary fit—then reveal the explanation:
+        </p>
+        <ol>
+          <li>A company's 5-page marketing website &amp; documentation portal</li>
+          <li>An online apartment rental marketplace with 40,000 searchable Georgian listings that must rank on Google</li>
+          <li>A private audio-editing web app behind a login screen</li>
+        </ol>
+
+        <details>
+          <summary>Show Solution</summary>
+          <div class="demo-section">
+            <ol>
+              <li><strong>SSG (Static):</strong> Content changes infrequently; pre-built CDN HTML delivers near-instant loads and perfect SEO.</li>
+              <li><strong>SSR / RSC (Next.js):</strong> Listings change hourly and Google/social link previews must see real titles, prices, and photos immediately in HTML.</li>
+              <li><strong>CSR (Vite SPA):</strong> Behind login (no SEO needed), heavy client-side Canvas/Web Audio interactivity, simplest static hosting.</li>
+            </ol>
+          </div>
+        </details>
+
+        <h2>Summary</h2>
+        <div class="info-box note">
+          <div class="info-box-title"><fa-icon name="check"></fa-icon> Key Takeaways</div>
+          <ul>
+            <li><strong>CSR</strong> renders in the browser; <strong>SSR</strong> renders fresh HTML per request on a server; <strong>SSG</strong> pre-renders HTML once at deploy time.</li>
+            <li><strong>Next.js</strong> extends React with file-based routing, SSR/SSG, and <strong>React Server Components</strong> (keeping heavy non-interactive code off the browser bundle).</li>
+            <li>Great engineers pick tools by requirements—not hype! Next, let's explore how to style React apps cleanly in <a href="react-styling.html">Styling Approaches</a>.</li>
+          </ul>
+        </div>
+
+        <div class="page-navigation">
+          <a href="react-supabase-auth.html" class="nav-button">← Full-Stack React: Auth &amp; Database</a>
+          <a href="react-styling.html" class="nav-button">Styling Approaches →</a>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-jsx.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-typescript.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-tsx.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js"></script>
+  <script src="assets/sidebar.js"></script>
+  <script src="assets/icons.js"></script>
+  <script src="assets/script.js"></script>
+  <script src="assets/visuals.js"></script>
+  <script src="assets/react-ecosystem-visuals.js"></script>
+</body>
+</html>

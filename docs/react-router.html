@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Routing &amp; Multi-Page Apps - Frontend Course</title>
+  <meta name="description" content="Build multi-page React SPAs with React Router: BrowserRouter, Link & NavLink, nested layouts with Outlet, dynamic params, URL search params, 404s and protected routes.">
+  <link rel="canonical" href="https://gkhundadze.github.io/frontend-academy/docs/react-router.html">
+  <meta name="theme-color" content="#4F46E5">
+
+  <!-- Link previews (Discord, Facebook, Slack, X…) -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Frontend Academy">
+  <meta property="og:title" content="Routing &amp; Multi-Page Apps · Frontend Academy">
+  <meta property="og:description" content="Build multi-page React SPAs with React Router: BrowserRouter, Link & NavLink, nested layouts with Outlet, dynamic params, URL search params, 404s and protected routes.">
+  <meta property="og:url" content="https://gkhundadze.github.io/frontend-academy/docs/react-router.html">
+  <meta property="og:image" content="https://gkhundadze.github.io/frontend-academy/docs/assets/og/react.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Frontend Academy, Part 5: React">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-okaidia.min.css" rel="stylesheet" />
+  <script>(function(){try{if(localStorage.getItem('theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}})();</script>
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/visuals.css">
+  <link rel="stylesheet" href="assets/react-ecosystem-visuals.css">
+  <link rel="icon" href="../favicon.ico">
+</head>
+<body>
+  <div class="docs-container">
+
+    <nav class="sidebar" data-current-title="Routing &amp; Multi-Page Apps"></nav>
+
+    <main class="main-content">
+      <div class="content-wrapper">
+
+        <h1><fa-icon name="compass" badge></fa-icon> Routing &amp; Multi-Page Apps (React Router)</h1>
+
+        <p>
+          Real web applications aren't one single screen—they have a home page (<code>/</code>), a catalog
+          (<code>/movies</code>), detail pages (<code>/movies/42</code>), a shopping cart (<code>/cart</code>), and
+          shareable search filters (<code>/movies?q=dune</code>). <strong>React Router</strong> maps URL paths to React
+          components using the browser's <strong>History API</strong> so navigating feels instantaneous with
+          <strong>zero full-page reloads</strong>!
+        </p>
+
+        <h2>1. Interactive SPA Router Simulator</h2>
+
+        <p>
+          Click the navigation buttons, type a search query, or click a movie card below—watch the URL bar, the active
+          <code>&lt;Outlet /&gt;</code> view, and the live hook values (<code>useParams()</code> &amp;
+          <code>useSearchParams()</code>) update without reloading the browser!
+        </p>
+
+        <div class="wv" data-wv="routerLab">
+          <div class="wv-head">
+            <div class="wv-title"><fa-icon name="globe"></fa-icon> Live SPA Client-Side Router Simulator</div>
+          </div>
+
+          <div class="wv-re-browser">
+            <div class="wv-re-bar">
+              <div class="wv-re-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div>
+              <div class="wv-re-url" data-rt-url>https://cinema.ge/movies</div>
+            </div>
+
+            <div class="wv-re-shell">
+              <div class="wv-re-nav">
+                <button type="button" class="wv-btn" data-rt-go="/" aria-pressed="false">Home (/)</button>
+                <button type="button" class="wv-btn" data-rt-go="/movies" aria-pressed="true">Movies (/movies)</button>
+                <button type="button" class="wv-btn" data-rt-go="/broken-url" aria-pressed="false">Test 404 (/broken-url)</button>
+                <input type="search" data-rt-q placeholder="Filter ?q= (try 'dune')" style="padding:5px 10px;border-radius:8px;border:1px solid var(--border-secondary);background:var(--bg-surface);color:var(--text-primary);font-size:0.84rem" aria-label="Filter movies URL query">
+              </div>
+
+              <div class="wv-re-grid">
+                <div class="wv-re-outlet" data-rt-outlet aria-live="polite"></div>
+                <div class="wv-re-inspect" data-rt-inspect aria-live="polite"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <h2>2. Setting Up Routes &amp; Shared Layouts (<code>&lt;Outlet /&gt;</code>)</h2>
+
+        <p>
+          Install React Router with <code>npm install react-router</code>, wrap your app in
+          <code>&lt;BrowserRouter&gt;</code>, and nest child routes inside a shared <code>&lt;Layout /&gt;</code>
+          component so your navbar and footer stay mounted while only the inner <code>&lt;Outlet /&gt;</code> swaps!
+        </p>
+
+        <div class="code-example">
+          <div class="example-label">src/App.tsx — Nested Layouts, Dynamic Params &amp; 404 Catch-All</div>
+          <pre><code class="language-tsx">import { BrowserRouter, Routes, Route, NavLink, Outlet } from 'react-router';
+
+function Layout() {
+  return (
+    &lt;div&gt;
+      &lt;header&gt;
+        {/* Use &lt;NavLink&gt; / &lt;Link&gt; — NEVER raw &lt;a href&gt; for internal routes! */}
+        &lt;NavLink to="/"&gt;Home&lt;/NavLink&gt;
+        &lt;NavLink to="/movies"&gt;Movies&lt;/NavLink&gt;
+      &lt;/header&gt;
+      &lt;main&gt;
+        &lt;Outlet /&gt; {/* Matched child route renders right here */}
+      &lt;/main&gt;
+    &lt;/div&gt;
+  );
+}
+
+export default function App() {
+  return (
+    &lt;BrowserRouter&gt;
+      &lt;Routes&gt;
+        &lt;Route element={&lt;Layout /&gt;}&gt;
+          &lt;Route path="/" element={&lt;HomePage /&gt;} /&gt;
+          &lt;Route path="/movies" element={&lt;MoviesPage /&gt;} /&gt;
+          &lt;Route path="/movies/:id" element={&lt;MovieDetailPage /&gt;} /&gt;
+          &lt;Route path="*" element={&lt;NotFoundPage /&gt;} /&gt;
+        &lt;/Route&gt;
+      &lt;/Routes&gt;
+    &lt;/BrowserRouter&gt;
+  );
+}</code></pre>
+        </div>
+
+        <h2>3. Dynamic Params (<code>useParams</code>) &amp; Shareable URL State (<code>useSearchParams</code>)</h2>
+
+        <p>
+          One mark of an experienced frontend engineer: <strong>store search queries, filters, and pagination in the
+          URL</strong> instead of only in <code>useState</code>! That way, refreshing the page or sending the link to a
+          friend opens the exact same filtered view.
+        </p>
+
+        <div class="code-example">
+          <div class="example-label">Reading :id Params and ?q= Search Params</div>
+          <pre><code class="language-tsx">import { useParams, useSearchParams, useNavigate } from 'react-router';
+
+function MovieDetailPage() {
+  const { id } = useParams&lt;{ id: string }&gt;(); // from /movies/:id
+  const navigate = useNavigate();
+
+  return (
+    &lt;div&gt;
+      &lt;h2&gt;Movie #{id}&lt;/h2&gt;
+      &lt;button onClick={() =&gt; navigate(-1)}&gt;← Go Back&lt;/button&gt;
+    &lt;/div&gt;
+  );
+}
+
+function MoviesFilter() {
+  const [searchParams, setSearchParams] = useSearchParams();
+  const q = searchParams.get('q') ?? '';
+
+  return (
+    &lt;input
+      value={q}
+      onChange={(e) =&gt; setSearchParams(e.target.value ? { q: e.target.value } : {})}
+      placeholder="Search movies..."
+    /&gt;
+  );
+}</code></pre>
+        </div>
+
+        <h2>4. Protected Routes (Redirecting Logged-Out Users)</h2>
+
+        <div class="code-example">
+          <div class="example-label">ProtectedRoute Wrapper Pattern</div>
+          <pre><code class="language-tsx">import { Navigate, Outlet } from 'react-router';
+import { useAuth } from './auth-context';
+
+export function ProtectedRoute() {
+  const { user } = useAuth();
+  // `replace` prevents broken Back-button loops!
+  return user ? &lt;Outlet /&gt; : &lt;Navigate to="/login" replace /&gt;;
+}</code></pre>
+        </div>
+
+        <h2>Common Mistakes</h2>
+        <div class="info-box warning">
+          <div class="info-box-title"><fa-icon name="warn"></fa-icon> Routing Traps to Avoid</div>
+          <ul>
+            <li><strong>Using <code>&lt;a href="/movies"&gt;</code> instead of <code>&lt;Link to="/movies"&gt;</code>:</strong> Triggers a full browser reload, wiping all React Context/cart state!</li>
+            <li><strong>Forgetting SPA Fallback on Hosting:</strong> On Netlify/Vercel, refreshing <code>/movies/42</code> returns a server 404 unless you configure a rewrite sending all paths to <code>index.html</code> (covered in <a href="deployment.html">Deployment</a>).</li>
+          </ul>
+        </div>
+
+        <h2><fa-icon name="wrench"></fa-icon> Practice Exercise: Design an E-Commerce Route Tree</h2>
+        <p>
+          Sketch the <code>&lt;Routes&gt;</code> tree for a Mini E-commerce store with a shared <code>&lt;ShopLayout /&gt;</code>,
+          home catalog (<code>/</code>), product detail (<code>/products/:slug</code>), cart (<code>/cart</code>),
+          protected checkout (<code>/checkout</code>), and a 404 fallback!
+        </p>
+
+        <details>
+          <summary>Show Solution</summary>
+          <div class="code-example">
+            <div class="example-label">Solution</div>
+            <pre><code class="language-tsx">&lt;Routes&gt;
+  &lt;Route element={&lt;ShopLayout /&gt;}&gt;
+    &lt;Route path="/" element={&lt;CatalogPage /&gt;} /&gt;
+    &lt;Route path="/products/:slug" element={&lt;ProductPage /&gt;} /&gt;
+    &lt;Route path="/cart" element={&lt;CartPage /&gt;} /&gt;
+    &lt;Route element={&lt;ProtectedRoute /&gt;}&gt;
+      &lt;Route path="/checkout" element={&lt;CheckoutPage /&gt;} /&gt;
+    &lt;/Route&gt;
+    &lt;Route path="*" element={&lt;NotFoundPage /&gt;} /&gt;
+  &lt;/Route&gt;
+&lt;/Routes&gt;</code></pre>
+          </div>
+        </details>
+
+        <h2>Summary</h2>
+        <div class="info-box note">
+          <div class="info-box-title"><fa-icon name="check"></fa-icon> Key Takeaways</div>
+          <ul>
+            <li>Client-side routing swaps components via <code>&lt;Link&gt;</code> / <code>&lt;NavLink&gt;</code> with zero full-page reloads.</li>
+            <li>Use nested routes + <code>&lt;Outlet /&gt;</code> for persistent navigation shells, <code>useParams()</code> for dynamic IDs, and <code>useSearchParams()</code> for shareable search/filter URLs.</li>
+            <li>Always include a <code>path="*"</code> 404 route and configure server SPA fallback when deploying.</li>
+          </ul>
+        </div>
+
+        <div class="page-navigation">
+          <a href="react-typescript.html" class="nav-button">← React with TypeScript</a>
+          <a href="react-data-fetching.html" class="nav-button">Server State &amp; Data Fetching →</a>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-jsx.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-typescript.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-tsx.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js"></script>
+  <script src="assets/sidebar.js"></script>
+  <script src="assets/icons.js"></script>
+  <script src="assets/script.js"></script>
+  <script src="assets/visuals.js"></script>
+  <script src="assets/react-ecosystem-visuals.js"></script>
+</body>
+</html>
