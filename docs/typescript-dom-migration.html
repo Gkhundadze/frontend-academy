@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TypeScript with the DOM &amp; Setup - Frontend Course</title>
+  <meta name="description" content="Use TypeScript safely with browser DOM elements and events, configure tsconfig.json with strict mode, and migrate vanilla JS projects incrementally.">
+  <link rel="canonical" href="https://gkhundadze.github.io/frontend-academy/docs/typescript-dom-migration.html">
+  <meta name="theme-color" content="#4F46E5">
+
+  <!-- Link previews (Discord, Facebook, Slack, X…) -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Frontend Academy">
+  <meta property="og:title" content="TypeScript with the DOM &amp; Setup · Frontend Academy">
+  <meta property="og:description" content="Use TypeScript safely with browser DOM elements and events, configure tsconfig.json with strict mode, and migrate vanilla JS projects incrementally.">
+  <meta property="og:url" content="https://gkhundadze.github.io/frontend-academy/docs/typescript-dom-migration.html">
+  <meta property="og:image" content="https://gkhundadze.github.io/frontend-academy/docs/assets/og/ts.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Frontend Academy, Part 4: Tooling &amp; TypeScript">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-okaidia.min.css" rel="stylesheet" />
+  <script>(function(){try{if(localStorage.getItem('theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}})();</script>
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="icon" href="../favicon.ico">
+</head>
+<body>
+  <div class="docs-container">
+
+    <nav class="sidebar" data-current-title="TypeScript with the DOM &amp; Setup"></nav>
+
+    <main class="main-content">
+      <div class="content-wrapper">
+
+        <h1><fa-icon name="wrench" badge></fa-icon> TypeScript with the DOM &amp; Project Setup</h1>
+
+        <p>
+          To wrap up Part 4 before diving into React, let's connect TypeScript directly to real browser APIs:
+          <strong>typed DOM elements</strong>, <strong>DOM events</strong>, practical <code>tsconfig.json</code>
+          settings, and how to migrate an existing JavaScript project cleanly without rewriting everything in one night.
+        </p>
+
+        <h2>1. Selecting DOM Elements Safely</h2>
+
+        <p>
+          In plain JS, <code>document.querySelector("#email").value</code> crashes if you misspelled the ID or the
+          element isn't an <code>&lt;input&gt;</code>. In TypeScript, <code>querySelector</code> returns
+          <code>Element | null</code>—forcing you to specify the exact HTML element type <em>and</em> guard against
+          <code>null</code>!
+        </p>
+
+        <div class="code-example">
+          <div class="example-label">Typed DOM Queries &amp; Null Guards</div>
+          <pre><code class="language-typescript">// Pass the exact HTML element type via generic &lt;HTMLInputElement&gt;:
+const emailInput = document.querySelector&lt;HTMLInputElement&gt;("#email");
+const form = document.querySelector&lt;HTMLFormElement&gt;("#signup-form");
+const statusEl = document.querySelector&lt;HTMLParagraphElement&gt;("#status");
+
+if (!emailInput || !form || !statusEl) {
+  throw new Error("Required signup DOM elements are missing!");
+}
+
+// Below this guard, TypeScript knows ALL three are non-null and exact types:
+form.addEventListener("submit", (event: SubmitEvent) =&gt; {
+  event.preventDefault();
+  const email = emailInput.value.trim(); // ✅ .value is typed as string!
+  statusEl.textContent = `Subscribed: ${email}`;
+});</code></pre>
+        </div>
+
+        <h2>2. Common Browser Event &amp; Element Types</h2>
+
+        <table>
+          <thead>
+            <tr>
+              <th>HTML Tag / Event</th>
+              <th>TypeScript Type</th>
+              <th>Unlocked Properties</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>&lt;input&gt;</code></td><td><code>HTMLInputElement</code></td><td><code>.value</code>, <code>.checked</code>, <code>.disabled</code></td></tr>
+            <tr><td><code>&lt;button&gt;</code></td><td><code>HTMLButtonElement</code></td><td><code>.disabled</code>, <code>.type</code></td></tr>
+            <tr><td><code>&lt;form&gt;</code></td><td><code>HTMLFormElement</code></td><td><code>.reset()</code>, <code>new FormData(form)</code></td></tr>
+            <tr><td><code>&lt;canvas&gt;</code></td><td><code>HTMLCanvasElement</code></td><td><code>.getContext("2d")</code>, <code>.width</code>, <code>.height</code></td></tr>
+            <tr><td><code>click</code> / <code>keydown</code> / <code>submit</code></td><td><code>MouseEvent</code> / <code>KeyboardEvent</code> / <code>SubmitEvent</code></td><td><code>e.clientX</code>, <code>e.key</code>, <code>e.preventDefault()</code></td></tr>
+          </tbody>
+        </table>
+
+        <h2>3. Practical <code>tsconfig.json</code> Essentials</h2>
+
+        <p>
+          You don't need to memorize all 100 compiler flags in <code>tsconfig.json</code>. Vite generates a great
+          starting config for you; focus on these 5 high-value flags:
+        </p>
+
+        <div class="code-example">
+          <div class="example-label">Clean Modern tsconfig.json</div>
+          <pre><code class="language-json">{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "strict": true,                  // Turns on strict null checks + noImplicitAny!
+    "noUncheckedIndexedAccess": true,// arr[0] is typed as T | undefined (catches out-of-bounds bugs!)
+    "noEmit": true                   // Vite handles bundling; tsc only checks types
+  },
+  "include": ["src"]
+}</code></pre>
+        </div>
+
+        <h2>4. Migrating a Vanilla JS Project to TypeScript Step-by-Step</h2>
+
+        <p>
+          Real companies rarely rewrite an entire codebase overnight. TypeScript was designed for
+          <strong>gradual migration</strong>:
+        </p>
+        <ol>
+          <li>Start a Vite TypeScript template (or add <code>typescript</code> as a devDependency with <code>"allowJs": true</code>).</li>
+          <li>Rename one small utility file at a time from <code>.js</code> → <code>.ts</code> (e.g. <code>questions.ts</code> or <code>storage.ts</code>).</li>
+          <li>Define interfaces for your core data models first (e.g. <code>interface QuizQuestion</code>).</li>
+          <li>Run <code>npx tsc --noEmit</code> in the terminal until zero red errors remain, then move to the next file!</li>
+        </ol>
+
+        <h2>Common Mistakes</h2>
+        <div class="info-box warning">
+          <div class="info-box-title"><fa-icon name="warn"></fa-icon> DOM TypeScript Pitfalls</div>
+          <ul>
+            <li><strong>Overusing the non-null bang operator (<code>document.querySelector("#btn")!</code>):</strong> If the ID changes in HTML, <code>!</code> hides the risk and crashes at runtime. Prefer a real <code>if (!el) return;</code> or <code>instanceof</code> guard!</li>
+            <li><strong>Turning off <code>"strict": true</code>:</strong> Without strict mode, TypeScript lets <code>null</code> and <code>undefined</code> sneak through silently—losing half its value!</li>
+          </ul>
+        </div>
+
+        <h2><fa-icon name="wrench"></fa-icon> Practice Exercise: Type a Dark Mode Toggle Handler</h2>
+        <p>
+          Add safe TypeScript types and a null guard to our Dark Mode toggle logic from Part 3:
+        </p>
+
+        <div class="code-example">
+          <div class="example-label">Starter (Untyped JS)</div>
+          <pre><code class="language-typescript">// TODO: Define `type Theme = "light" | "dark"`, type `toggleBtn` as HTMLButtonElement,
+// add a null guard, and type `applyTheme(theme: Theme): void`.
+const toggleBtn = document.querySelector("#themeToggle");
+
+function applyTheme(theme) {
+  document.documentElement.setAttribute("data-theme", theme);
+  toggleBtn.setAttribute("aria-pressed", String(theme === "dark"));
+}</code></pre>
+        </div>
+
+        <details>
+          <summary>Show Solution</summary>
+          <div class="code-example">
+            <div class="example-label">Typed TypeScript Solution</div>
+            <pre><code class="language-typescript">type Theme = "light" | "dark";
+
+const toggleBtn = document.querySelector&lt;HTMLButtonElement&gt;("#themeToggle");
+
+function applyTheme(theme: Theme, button: HTMLButtonElement): void {
+  document.documentElement.setAttribute("data-theme", theme);
+  button.setAttribute("aria-pressed", String(theme === "dark"));
+}
+
+if (toggleBtn) {
+  toggleBtn.addEventListener("click", () =&gt; {
+    const current = document.documentElement.getAttribute("data-theme");
+    const next: Theme = current === "dark" ? "light" : "dark";
+    applyTheme(next, toggleBtn);
+  });
+}</code></pre>
+          </div>
+        </details>
+
+        <h2>Summary</h2>
+        <div class="info-box note">
+          <div class="info-box-title"><fa-icon name="check"></fa-icon> Part 4 Complete — Ready for React!</div>
+          <ul>
+            <li>Use typed generics like <code>document.querySelector&lt;HTMLInputElement&gt;()</code> paired with real <code>if (!el)</code> null guards.</li>
+            <li>Always keep <code>"strict": true</code> enabled in <code>tsconfig.json</code> (and consider <code>noUncheckedIndexedAccess</code>).</li>
+            <li>You now have the full modern tooling and TypeScript foundation—next up, <strong>Part 5: React</strong>!</li>
+          </ul>
+        </div>
+
+        <div class="page-navigation">
+          <a href="typescript-generics-async.html" class="nav-button">← Generics, Utility Types &amp; APIs</a>
+          <a href="react-introduction.html" class="nav-button">React Introduction →</a>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-typescript.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-json.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js"></script>
+  <script src="assets/sidebar.js"></script>
+  <script src="assets/icons.js"></script>
+  <script src="assets/script.js"></script>
+</body>
+</html>

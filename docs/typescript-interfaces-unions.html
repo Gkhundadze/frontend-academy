@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interfaces, Unions &amp; Type Narrowing - Frontend Course</title>
+  <meta name="description" content="Model real frontend UI state cleanly in TypeScript: interface vs type, readonly/optional properties, literal unions, discriminated unions, and type narrowing.">
+  <link rel="canonical" href="https://gkhundadze.github.io/frontend-academy/docs/typescript-interfaces-unions.html">
+  <meta name="theme-color" content="#4F46E5">
+
+  <!-- Link previews (Discord, Facebook, Slack, X…) -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Frontend Academy">
+  <meta property="og:title" content="Interfaces, Unions &amp; Type Narrowing · Frontend Academy">
+  <meta property="og:description" content="Model real frontend UI state cleanly in TypeScript: interface vs type, readonly/optional properties, literal unions, discriminated unions, and type narrowing.">
+  <meta property="og:url" content="https://gkhundadze.github.io/frontend-academy/docs/typescript-interfaces-unions.html">
+  <meta property="og:image" content="https://gkhundadze.github.io/frontend-academy/docs/assets/og/ts.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Frontend Academy, Part 4: Tooling &amp; TypeScript">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-okaidia.min.css" rel="stylesheet" />
+  <script>(function(){try{if(localStorage.getItem('theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}})();</script>
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="icon" href="../favicon.ico">
+</head>
+<body>
+  <div class="docs-container">
+
+    <nav class="sidebar" data-current-title="Interfaces, Unions &amp; Type Narrowing"></nav>
+
+    <main class="main-content">
+      <div class="content-wrapper">
+
+        <h1><fa-icon name="layers" badge></fa-icon> Interfaces, Unions &amp; Type Narrowing</h1>
+
+        <p>
+          Where TypeScript truly shines in frontend engineering is <strong>modeling real UI states</strong> so that
+          impossible bugs simply cannot compile. In this lesson, you'll master <code>interface</code> vs
+          <code>type</code>, literal union types, <strong>Discriminated Unions</strong>, and <strong>Type Narrowing</strong>.
+        </p>
+
+        <h2>1. Naming Shapes: <code>interface</code> vs <code>type</code></h2>
+
+        <p>
+          Instead of repeating <code>{ id: number; title: string; price: number }</code> in five functions, define the
+          shape once and reuse it everywhere:
+        </p>
+
+        <div class="code-example">
+          <div class="example-label">interface vs type Alias</div>
+          <pre><code class="language-typescript">// interface: great for object shapes and component props
+interface Product {
+  readonly id: number;  // cannot be accidentally reassigned!
+  title: string;
+  price: number;
+  discountPct?: number; // optional property
+}
+
+// Extending an interface cleanly:
+interface DigitalProduct extends Product {
+  downloadUrl: string;
+}
+
+// type alias: works for objects AND unions, primitives, tuples!
+type Theme = "light" | "dark" | "system";
+type ID = string | number;</code></pre>
+        </div>
+
+        <div class="info-box tip">
+          <div class="info-box-title"><fa-icon name="tip"></fa-icon> Practical Rule of Thumb</div>
+          <p>
+            Don't stress over <code>interface</code> vs <code>type</code> for plain objects—both work great! Use
+            <strong><code>type</code></strong> whenever you need unions (<code>"light" | "dark"</code>), tuples, or
+            utility transformations, and stay consistent with your team's convention for object props.
+          </p>
+        </div>
+
+        <h2>2. Literal Unions: Replacing Magic Strings</h2>
+
+        <p>
+          Plain <code>string</code> allows typos like <code>"laoding"</code> or <code>"primry"</code>. A
+          <strong>Literal Union</strong> restricts a variable to an exact set of allowed values with instant editor
+          autocomplete:
+        </p>
+
+        <div class="code-example">
+          <div class="example-label">Literal Union Types</div>
+          <pre><code class="language-typescript">type ButtonVariant = "primary" | "secondary" | "danger";
+
+function getButtonClass(variant: ButtonVariant): string {
+  switch (variant) {
+    case "primary":   return "btn-indigo";
+    case "secondary": return "btn-slate";
+    case "danger":    return "btn-rose";
+  }
+}
+
+getButtonClass("primary"); // ✅ Autocompletes all 3 options!
+// getButtonClass("primry"); // ❌ Compiler catches typo immediately!</code></pre>
+        </div>
+
+        <h2>3. Discriminated Unions: Eliminating Impossible UI States</h2>
+
+        <p>
+          This is one of the most valuable patterns in modern React and TypeScript! Look at the classic boolean soup
+          used in JavaScript apps:
+        </p>
+
+        <div class="code-example">
+          <div class="example-label">❌ Boolean Soup vs ✅ Discriminated Union</div>
+          <pre><code class="language-typescript">// ❌ BAD: What if isLoading is true AND error is "500" AND movies is null?
+interface MessyFetchState {
+  isLoading: boolean;
+  error: string | null;
+  movies: string[] | null;
+}
+
+// ✅ GOOD: A shared literal tag (`status`) makes impossible states unrepresentable!
+type MoviesState =
+  | { status: "idle" }
+  | { status: "loading" }
+  | { status: "success"; movies: string[] }
+  | { status: "error"; message: string };
+
+function renderStatus(state: MoviesState): string {
+  switch (state.status) {
+    case "idle":    return "Type a movie title to search.";
+    case "loading": return "Loading movies…";
+    case "success": return `Found ${state.movies.length} movies!`; // TS KNOWS `movies` exists here!
+    case "error":   return `Error: ${state.message}`;              // TS KNOWS `message` exists here!
+  }
+}</code></pre>
+        </div>
+
+        <h2>4. Type Narrowing</h2>
+
+        <p>
+          When a variable has a union type like <code>string | number | Date</code>, TypeScript tracks your runtime
+          <code>if</code> checks and automatically <strong>narrows</strong> the type inside each branch:
+        </p>
+
+        <div class="code-example">
+          <div class="example-label">Narrowing with typeof, in, Array.isArray &amp; Truthiness</div>
+          <pre><code class="language-typescript">function formatId(id: string | number): string {
+  if (typeof id === "number") {
+    return id.toFixed(0).padStart(5, "0"); // narrowed to number
+  }
+  return id.trim().toUpperCase();          // narrowed to string
+}
+
+type EmailContact = { email: string };
+type PhoneContact = { phone: string };
+
+function contactLabel(c: EmailContact | PhoneContact): string {
+  if ("email" in c) {
+    return `Mail: ${c.email}`; // narrowed to EmailContact
+  }
+  return `Call: ${c.phone}`;   // narrowed to PhoneContact
+}</code></pre>
+        </div>
+
+        <h2>Common Mistakes</h2>
+        <div class="info-box warning">
+          <div class="info-box-title"><fa-icon name="warn"></fa-icon> Watch Out For</div>
+          <ul>
+            <li><strong>Forgetting <code>typeof null === "object"</code> in JS:</strong> Always check <code>if (value !== null &amp;&amp; typeof value === "object")</code> when narrowing nullable objects.</li>
+            <li><strong>Overusing type assertions (<code>as User</code>):</strong> Writing <code>as</code> tells TypeScript "trust me, don't check!"—prefer real narrowing (<code>if</code> checks or discriminated unions) instead of silencing the compiler.</li>
+          </ul>
+        </div>
+
+        <h2><fa-icon name="wrench"></fa-icon> Practice Exercise: Model a Payment Checkout State</h2>
+        <p>
+          Design a discriminated union <code>PaymentState</code> with four states: <code>"idle"</code>,
+          <code>"processing"</code>, <code>"paid"</code> (carrying <code>receiptId: string</code>), and
+          <code>"failed"</code> (carrying <code>reason: string</code>), then write a clean <code>describePayment(state)</code>
+          handler!
+        </p>
+
+        <details>
+          <summary>Show Solution</summary>
+          <div class="code-example">
+            <div class="example-label">Solution</div>
+            <pre><code class="language-typescript">type PaymentState =
+  | { status: "idle" }
+  | { status: "processing" }
+  | { status: "paid"; receiptId: string }
+  | { status: "failed"; reason: string };
+
+function describePayment(state: PaymentState): string {
+  switch (state.status) {
+    case "idle":       return "Ready to pay";
+    case "processing": return "Contacting bank…";
+    case "paid":       return `Paid! Receipt #${state.receiptId}`;
+    case "failed":     return `Payment declined: ${state.reason}`;
+  }
+}</code></pre>
+          </div>
+        </details>
+
+        <h2>Summary</h2>
+        <div class="info-box note">
+          <div class="info-box-title"><fa-icon name="check"></fa-icon> Key Takeaways</div>
+          <ul>
+            <li>Use <code>interface</code> or <code>type</code> to give reusable names to data shapes; mark immutable fields <code>readonly</code> and optional fields with <code>?</code>.</li>
+            <li><strong>Literal Unions</strong> (<code>"light" | "dark"</code>) replace fragile magic strings.</li>
+            <li><strong>Discriminated Unions</strong> (tagging objects with <code>status</code>) eliminate impossible combinations of UI flags.</li>
+            <li>TypeScript automatically narrows union types inside <code>switch</code>, <code>typeof</code>, <code>in</code>, and <code>Array.isArray()</code> checks.</li>
+          </ul>
+        </div>
+
+        <div class="page-navigation">
+          <a href="typescript-basics.html" class="nav-button">← TypeScript Fundamentals</a>
+          <a href="typescript-generics-async.html" class="nav-button">Generics, Utility Types &amp; APIs →</a>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-typescript.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js"></script>
+  <script src="assets/sidebar.js"></script>
+  <script src="assets/icons.js"></script>
+  <script src="assets/script.js"></script>
+</body>
+</html>

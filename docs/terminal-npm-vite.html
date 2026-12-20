@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Terminal, npm &amp; Vite Tooling - Frontend Course</title>
+  <meta name="description" content="Bridge browser sandboxes to real professional projects: Node.js, npm, package.json, lockfiles, Vite dev server & production builds, .env files, ESLint and Prettier.">
+  <link rel="canonical" href="https://gkhundadze.github.io/frontend-academy/docs/terminal-npm-vite.html">
+  <meta name="theme-color" content="#4F46E5">
+
+  <!-- Link previews (Discord, Facebook, Slack, X…) -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Frontend Academy">
+  <meta property="og:title" content="Terminal, npm &amp; Vite Tooling · Frontend Academy">
+  <meta property="og:description" content="Bridge browser sandboxes to real professional projects: Node.js, npm, package.json, lockfiles, Vite dev server & production builds, .env files, ESLint and Prettier.">
+  <meta property="og:url" content="https://gkhundadze.github.io/frontend-academy/docs/terminal-npm-vite.html">
+  <meta property="og:image" content="https://gkhundadze.github.io/frontend-academy/docs/assets/og/ts.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Frontend Academy, Part 4: Tooling &amp; TypeScript">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-okaidia.min.css" rel="stylesheet" />
+  <script>(function(){try{if(localStorage.getItem('theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}})();</script>
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/visuals.css">
+  <link rel="icon" href="../favicon.ico">
+</head>
+<body>
+  <div class="docs-container">
+
+    <nav class="sidebar" data-current-title="Terminal, npm &amp; Vite Tooling"></nav>
+
+    <main class="main-content">
+      <div class="content-wrapper">
+
+        <h1><fa-icon name="terminal" badge></fa-icon> Terminal, npm &amp; Vite Tooling</h1>
+
+        <p>
+          So far, you've been able to open an <code>index.html</code> file straight in your browser with zero setup.
+          That's fantastic for learning HTML, CSS, and vanilla JavaScript—but modern production projects (TypeScript,
+          React, Tailwind, automated tests) rely on a fast local developer toolchain powered by <strong>Node.js</strong>,
+          <strong>npm</strong>, and <strong>Vite</strong>.
+        </p>
+
+        <h2>1. Why Do Frontend Developers Install Node.js?</h2>
+
+        <p>
+          Wait—isn't Node.js for backend servers? Yes, <em>and</em> it's also the engine that runs all modern frontend
+          developer tools on your laptop! Because your browser cannot directly execute raw TypeScript (<code>.ts</code>)
+          or JSX (<code>.jsx</code> / <code>.tsx</code>), Node.js runs local tools that:
+        </p>
+        <ul>
+          <li>Download open-source libraries (<code>react</code>, <code>typescript</code>, <code>vitest</code>) with one command.</li>
+          <li>Run a local dev server with instant Hot Module Replacement (<strong>HMR</strong>) so saving a file updates the page in milliseconds without losing form state.</li>
+          <li>Compile, minify, and bundle your source files into tiny, super-fast <code>.html</code>, <code>.css</code>, and <code>.js</code> files inside <code>dist/</code> ready for real browsers!</li>
+        </ul>
+
+        <div class="code-example">
+          <div class="example-label">Verify Your Local Environment in the Terminal</div>
+          <pre><code class="language-bash"># Check installed versions (LTS Node 20+ or 22+ recommended)
+node -v
+npm -v</code></pre>
+        </div>
+
+        <h2>2. Anatomy of <code>package.json</code> &amp; <code>node_modules</code></h2>
+
+        <p>
+          Every modern JavaScript/TypeScript project has a blueprint file at its root called
+          <strong><code>package.json</code></strong>. Click any highlighted section below to see what it controls:
+        </p>
+
+        <div class="wv" data-wv="anatomy">
+          <div class="wv-title"><fa-icon name="file"></fa-icon> Interactive <code>package.json</code> Explorer (Click Each Part)</div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px">
+            <button type="button" class="wv-part is-on" data-k="scripts" style="--c:#4f46e5">"scripts"</button>
+            <button type="button" class="wv-part" data-k="deps" style="--c:#10b981">"dependencies"</button>
+            <button type="button" class="wv-part" data-k="devdeps" style="--c:#f59e0b">"devDependencies"</button>
+            <button type="button" class="wv-part" data-k="lock" style="--c:#0ea5e9">package-lock.json</button>
+            <button type="button" class="wv-part" data-k="nm" style="--c:#f43f5e">node_modules/</button>
+          </div>
+          <div class="wv-explain" style="padding:12px 14px;border-radius:8px;border-left:4px solid #4f46e5;background:var(--bg-secondary);font-size:0.9rem">
+            <strong>"scripts"</strong> — Shortcut commands you run with <code>npm run dev</code>, <code>npm run build</code>, or <code>npm test</code> so every teammate runs the exact same workflow.
+          </div>
+          <div class="wv-explain-src" hidden>
+            <div data-for="scripts"><strong>"scripts"</strong> — Shortcut commands you run with <code>npm run dev</code>, <code>npm run build</code>, or <code>npm test</code> so every teammate runs the exact same workflow.</div>
+            <div data-for="deps"><strong>"dependencies"</strong> — Libraries shipped inside your live app to end users (e.g. <code>react</code>, <code>react-dom</code>, <code>react-router</code>). Installed with <code>npm install react</code>.</div>
+            <div data-for="devdeps"><strong>"devDependencies"</strong> — Tools used <em>only</em> while developing, type-checking, or building (<code>vite</code>, <code>typescript</code>, <code>eslint</code>, <code>vitest</code>). Never sent to the user's browser! Installed with <code>npm install -D typescript</code>.</div>
+            <div data-for="lock"><strong>package-lock.json</strong> — Locks the <em>exact</em> version of every nested package so "works on my laptop" matches your teammate's laptop and CI servers 100%. <strong>Always commit this file to Git!</strong></div>
+            <div data-for="nm"><strong>node_modules/</strong> — The massive downloaded folder containing thousands of files (often 100–300 MB). <strong>NEVER commit <code>node_modules/</code> to Git!</strong> Put it in <code>.gitignore</code>; teammates recreate it anytime by running <code>npm install</code>.</div>
+          </div>
+        </div>
+
+        <div class="code-example">
+          <div class="example-label">Typical Modern package.json</div>
+          <pre><code class="language-json">{
+  "name": "my-frontend-app",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc &amp;&amp; vite build",
+    "preview": "vite preview",
+    "lint": "eslint ."
+  },
+  "dependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.0",
+    "vite": "^6.0.0"
+  }
+}</code></pre>
+        </div>
+
+        <h2>3. Creating and Running a Project with Vite</h2>
+
+        <p>
+          <strong>Vite</strong> (French for <em>"fast"</em>) is today's standard frontend build tool for vanilla JS,
+          TypeScript, and React projects. You can scaffold a clean TypeScript project in under 10 seconds:
+        </p>
+
+        <div class="code-example">
+          <div class="example-label">Scaffold a TypeScript or React + TypeScript Project</div>
+          <pre><code class="language-bash"># Vanilla TypeScript project
+npm create vite@latest my-ts-app -- --template vanilla-ts
+cd my-ts-app
+npm install
+npm run dev       # Starts instant local server at http://localhost:5173
+
+# When ready to ship to production:
+npm run build     # Outputs minified HTML/CSS/JS to dist/
+npm run preview   # Tests the real production dist/ build locally</code></pre>
+        </div>
+
+        <div class="info-box tip">
+          <div class="info-box-title"><fa-icon name="tip"></fa-icon> Dev Server vs Production Build</div>
+          <ul>
+            <li><strong>During Development (<code>npm run dev</code>):</strong> Vite serves files individually as native ES Modules and swaps only the changed file in milliseconds (HMR).</li>
+            <li><strong>For Production (<code>npm run build</code>):</strong> Vite strips TypeScript types, removes unused code (<em>tree-shaking</em>), combines modules, minifies whitespace, and adds content hashes (<code>index-8f3a1c.js</code>) for safe long-term browser caching!</li>
+          </ul>
+        </div>
+
+        <h2>4. Code Quality Guardrails: Prettier &amp; ESLint</h2>
+
+        <p>
+          Professional teams never waste code-review time arguing about spaces vs tabs or semicolons:
+        </p>
+        <table>
+          <thead>
+            <tr>
+              <th>Tool</th>
+              <th>Job</th>
+              <th>Example Catch</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Prettier</strong></td>
+              <td>Automatic Code Formatter</td>
+              <td>Formats indentation, quotes, and line wrapping identically every time you press <kbd>Ctrl+S</kbd></td>
+            </tr>
+            <tr>
+              <td><strong>ESLint</strong></td>
+              <td>Static Code Linter</td>
+              <td>Catches real logic hazards: unused variables, missing React <code>useEffect</code> dependencies, unreachable code</td>
+            </tr>
+            <tr>
+              <td><strong>TypeScript (<code>tsc</code>)</strong></td>
+              <td>Static Type Checker</td>
+              <td>Catches wrong argument types, typos in property names, and unhandled <code>null</code>/<code>undefined</code> values</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h2>Common Mistakes</h2>
+        <div class="info-box warning">
+          <div class="info-box-title"><fa-icon name="warn"></fa-icon> Tooling Mistakes to Avoid</div>
+          <ul>
+            <li><strong>Committing <code>node_modules/</code> or <code>dist/</code> to Git:</strong> Bloats repositories with tens of thousands of generated files. Always list <code>node_modules</code>, <code>dist</code>, and <code>.env</code> in <code>.gitignore</code>!</li>
+            <li><strong>Deleting <code>package-lock.json</code> randomly:</strong> Breaks reproducible builds across teammates and CI pipelines.</li>
+            <li><strong>Opening a Vite/TypeScript <code>index.html</code> via <code>file://</code>:</strong> Always run <code>npm run dev</code> so Vite can transpile TypeScript and JSX on the fly.</li>
+          </ul>
+        </div>
+
+        <h2><fa-icon name="wrench"></fa-icon> Practice Exercise: Audit a Broken <code>.gitignore</code> &amp; <code>package.json</code></h2>
+        <p>
+          Complete the audit script below so it catches the two biggest tooling mistakes before a developer commits code!
+        </p>
+
+        <div class="code-example">
+          <div class="example-label">Starter — Click Edit &amp; Run</div>
+          <pre><code class="language-javascript">function auditProjectFiles(stagedFiles) {
+  const warnings = [];
+  for (const file of stagedFiles) {
+    if (file.startsWith("node_modules/")) {
+      warnings.push(`BLOCK: Never commit ${file} — add node_modules/ to .gitignore`);
+    }
+    // TODO: Also warn if file === ".env" or file.startsWith("dist/")
+  }
+  return warnings.length ? warnings : ["All staged files look clean!"];
+}
+
+console.log(auditProjectFiles(["src/main.ts", "package.json", "package-lock.json", "node_modules/vite/index.js", ".env", "dist/bundle.js"]));</code></pre>
+        </div>
+
+        <details>
+          <summary>Show Solution</summary>
+          <div class="code-example">
+            <div class="example-label">Solution</div>
+            <pre><code class="language-javascript">function auditProjectFiles(stagedFiles) {
+  const warnings = [];
+  for (const file of stagedFiles) {
+    if (file.startsWith("node_modules/")) {
+      warnings.push(`BLOCK: Never commit ${file} — add node_modules/ to .gitignore`);
+    } else if (file === ".env") {
+      warnings.push("BLOCK: Never commit .env secrets — add .env to .gitignore");
+    } else if (file.startsWith("dist/")) {
+      warnings.push(`BLOCK: Never commit build output ${file} — add dist/ to .gitignore`);
+    }
+  }
+  return warnings.length ? warnings : ["All staged files look clean!"];
+}
+
+console.log(auditProjectFiles(["src/main.ts", "package.json", "package-lock.json", "node_modules/vite/index.js", ".env", "dist/bundle.js"]));</code></pre>
+          </div>
+        </details>
+
+        <h2>Summary</h2>
+        <div class="info-box note">
+          <div class="info-box-title"><fa-icon name="check"></fa-icon> Key Takeaways</div>
+          <ul>
+            <li><strong>Node.js &amp; npm</strong> power local frontend tooling, package installation, and project scripts.</li>
+            <li>Commit <code>package.json</code> and <code>package-lock.json</code>; always ignore <code>node_modules/</code>, <code>dist/</code>, and <code>.env</code>.</li>
+            <li><strong>Vite</strong> provides instant HMR during development (<code>npm run dev</code>) and optimized, tree-shaken bundles for production (<code>npm run build</code>).</li>
+            <li><strong>Prettier</strong> formats code, <strong>ESLint</strong> catches code smells, and <strong>TypeScript</strong> catches type bugs before code ever runs.</li>
+          </ul>
+        </div>
+
+        <div class="page-navigation">
+          <a href="debugging-algorithms.html" class="nav-button">← Debugging &amp; Algorithmic Thinking</a>
+          <a href="typescript-basics.html" class="nav-button">TypeScript Fundamentals →</a>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-json.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js"></script>
+  <script src="assets/sidebar.js"></script>
+  <script src="assets/icons.js"></script>
+  <script src="assets/script.js"></script>
+  <script src="assets/visuals.js"></script>
+</body>
+</html>

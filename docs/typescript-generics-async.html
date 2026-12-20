@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Generics, Utility Types &amp; APIs - Frontend Course</title>
+  <meta name="description" content="Write reusable typed utilities and safe API layers in TypeScript: generics, Partial/Pick/Omit/Record utility types, typed fetch helpers, and runtime validation.">
+  <link rel="canonical" href="https://gkhundadze.github.io/frontend-academy/docs/typescript-generics-async.html">
+  <meta name="theme-color" content="#4F46E5">
+
+  <!-- Link previews (Discord, Facebook, Slack, X…) -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Frontend Academy">
+  <meta property="og:title" content="Generics, Utility Types &amp; APIs · Frontend Academy">
+  <meta property="og:description" content="Write reusable typed utilities and safe API layers in TypeScript: generics, Partial/Pick/Omit/Record utility types, typed fetch helpers, and runtime validation.">
+  <meta property="og:url" content="https://gkhundadze.github.io/frontend-academy/docs/typescript-generics-async.html">
+  <meta property="og:image" content="https://gkhundadze.github.io/frontend-academy/docs/assets/og/ts.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Frontend Academy, Part 4: Tooling &amp; TypeScript">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-okaidia.min.css" rel="stylesheet" />
+  <script>(function(){try{if(localStorage.getItem('theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}})();</script>
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="icon" href="../favicon.ico">
+</head>
+<body>
+  <div class="docs-container">
+
+    <nav class="sidebar" data-current-title="Generics, Utility Types &amp; APIs"></nav>
+
+    <main class="main-content">
+      <div class="content-wrapper">
+
+        <h1><fa-icon name="puzzle" badge></fa-icon> Generics, Utility Types &amp; APIs</h1>
+
+        <p>
+          Think of a <strong>Generic (<code>&lt;T&gt;</code>)</strong> as a <em>type variable</em>—just like function
+          parameters pass values into a function, generics pass <em>types</em> into a function, interface, or Promise so
+          you write reusable code once without falling back to <code>any</code>!
+        </p>
+
+        <h2>1. Why Generics Exist</h2>
+
+        <p>
+          You've actually already seen built-in generics: <code>Array&lt;string&gt;</code>, <code>Set&lt;number&gt;</code>,
+          and <code>Promise&lt;User&gt;</code>. Writing your own generic function preserves the exact type of whatever
+          the caller passes in:
+        </p>
+
+        <div class="code-example">
+          <div class="example-label">Generic Function &amp; Generic API Envelope</div>
+          <pre><code class="language-typescript">// T is filled in automatically from the argument you pass!
+function getFirst&lt;T&gt;(items: T[]): T | undefined {
+  return items[0];
+}
+
+const firstNum = getFirst([10, 20, 30]);       // inferred as number | undefined
+const firstName = getFirst(["Nino", "Luka"]);  // inferred as string | undefined
+
+// Generic wrapper for paginated REST API responses:
+interface PaginatedResponse&lt;T&gt; {
+  items: T[];
+  page: number;
+  totalPages: number;
+}
+
+interface Movie { id: number; title: string; rating: number; }
+type MoviePage = PaginatedResponse&lt;Movie&gt;;</code></pre>
+        </div>
+
+        <h2>2. The 5 Essential Built-In Utility Types</h2>
+
+        <p>
+          Instead of copy-pasting and duplicating interfaces when you need a "create form" or "partial patch" version
+          of a model, TypeScript ships built-in <strong>Utility Types</strong> that derive new types automatically:
+        </p>
+
+        <div class="code-example">
+          <div class="example-label">Partial, Pick, Omit, Record &amp; Required</div>
+          <pre><code class="language-typescript">interface User {
+  id: number;
+  name: string;
+  email: string;
+  role: "student" | "mentor" | "admin";
+}
+
+// 1. Omit&lt;T, Keys&gt;: Creating a new user before the server assigns an `id`
+type NewUserInput = Omit&lt;User, "id"&gt;;
+
+// 2. Partial&lt;T&gt;: Updating only the fields the user edited in Settings
+type UserPatch = Partial&lt;NewUserInput&gt;;
+
+// 3. Pick&lt;T, Keys&gt;: Lightweight card preview needing only two fields
+type UserBadge = Pick&lt;User, "name" | "role"&gt;;
+
+// 4. Record&lt;KeyType, ValueType&gt;: Dictionary / lookup map
+const roleColors: Record&lt;User["role"], string&gt; = {
+  student: "#4f46e5",
+  mentor:  "#10b981",
+  admin:   "#f43f5e",
+};</code></pre>
+        </div>
+
+        <h2>3. Typing <code>fetch()</code> — and the Crucial Runtime Boundary!</h2>
+
+        <p>
+          Here is a rule every senior TypeScript engineer knows by heart:
+          <strong>TypeScript checks your code at compile time, NOT at runtime!</strong> An external API can still
+          return unexpected fields, <code>null</code>, or an error object after your app is deployed.
+        </p>
+
+        <div class="code-example">
+          <div class="example-label">Reusable Typed fetchJson&lt;T&gt; Helper</div>
+          <pre><code class="language-typescript">async function fetchJson&lt;T&gt;(url: string): Promise&lt;T&gt; {
+  const res = await fetch(url);
+  if (!res.ok) {
+    throw new Error(`HTTP ${res.status}: ${res.statusText}`);
+  }
+  return (await res.json()) as T;
+}
+
+// Clean typed usage:
+// const movies = await fetchJson&lt;Movie[]&gt;("/api/movies");</code></pre>
+        </div>
+
+        <div class="info-box important">
+          <div class="info-box-title"><fa-icon name="shield"></fa-icon> Modern Best Practice: Runtime Validation (Zod)</div>
+          <p>
+            Notice <code>as T</code> above—it tells TypeScript what you <em>expect</em> the API to return, without
+            verifying it at runtime. In production apps, teams validate untrusted API JSON and user forms at runtime
+            using tiny schema libraries like <strong>Zod</strong> (<code>const MovieSchema = z.object({ id: z.number(), title: z.string() })</code>),
+            which both validates the live JSON <em>and</em> automatically generates the TypeScript type
+            (<code>type Movie = z.infer&lt;typeof MovieSchema&gt;</code>)!
+          </p>
+        </div>
+
+        <h2>Common Mistakes</h2>
+        <div class="info-box warning">
+          <div class="info-box-title"><fa-icon name="warn"></fa-icon> Watch Out For</div>
+          <ul>
+            <li><strong>Duplicating interfaces manually:</strong> Maintaining separate <code>User</code>, <code>CreateUser</code>, and <code>EditUser</code> copies causes drift—derive them from one source of truth with <code>Omit</code> and <code>Partial</code>!</li>
+            <li><strong>Assuming <code>as MyType</code> validates API JSON:</strong> Type assertions are erased at build time; always guard untrusted external data with <code>response.ok</code> and runtime checks.</li>
+          </ul>
+        </div>
+
+        <h2><fa-icon name="wrench"></fa-icon> Practice Exercise: Derive Form &amp; Cache Types with Utility Types</h2>
+        <p>
+          Given <code>interface Course { id: string; title: string; weeks: number; published: boolean; }</code>,
+          derive three types without repeating any property names:
+        </p>
+        <ol>
+          <li><code>CourseDraft</code> — omits <code>"id"</code></li>
+          <li><code>CourseUpdate</code> — makes every field in <code>CourseDraft</code> optional</li>
+          <li><code>CourseLookup</code> — maps course IDs (<code>string</code>) to <code>Course</code> objects using <code>Record</code></li>
+        </ol>
+
+        <details>
+          <summary>Show Solution</summary>
+          <div class="code-example">
+            <div class="example-label">Solution</div>
+            <pre><code class="language-typescript">interface Course {
+  id: string;
+  title: string;
+  weeks: number;
+  published: boolean;
+}
+
+type CourseDraft  = Omit&lt;Course, "id"&gt;;
+type CourseUpdate = Partial&lt;CourseDraft&gt;;
+type CourseLookup = Record&lt;string, Course&gt;;</code></pre>
+          </div>
+        </details>
+
+        <h2>Summary</h2>
+        <div class="info-box note">
+          <div class="info-box-title"><fa-icon name="check"></fa-icon> Key Takeaways</div>
+          <ul>
+            <li><strong>Generics (<code>&lt;T&gt;</code>)</strong> parameterize functions and types so reusable utilities keep full type safety.</li>
+            <li>Master the big five utility types: <code>Omit</code>, <code>Pick</code>, <code>Partial</code>, <code>Required</code>, and <code>Record</code>.</li>
+            <li>TypeScript types disappear at runtime—always check <code>response.ok</code> and validate untrusted API payloads (manually or with a schema validator like Zod).</li>
+          </ul>
+        </div>
+
+        <div class="page-navigation">
+          <a href="typescript-interfaces-unions.html" class="nav-button">← Interfaces, Unions &amp; Type Narrowing</a>
+          <a href="typescript-dom-migration.html" class="nav-button">TypeScript with the DOM &amp; Setup →</a>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-typescript.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js"></script>
+  <script src="assets/sidebar.js"></script>
+  <script src="assets/icons.js"></script>
+  <script src="assets/script.js"></script>
+</body>
+</html>

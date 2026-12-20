@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TypeScript Fundamentals - Frontend Course</title>
+  <meta name="description" content="Learn TypeScript from JavaScript: why static types catch bugs early, primitive and array types, object shapes, function annotations, type inference, and unknown vs any.">
+  <link rel="canonical" href="https://gkhundadze.github.io/frontend-academy/docs/typescript-basics.html">
+  <meta name="theme-color" content="#4F46E5">
+
+  <!-- Link previews (Discord, Facebook, Slack, X…) -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Frontend Academy">
+  <meta property="og:title" content="TypeScript Fundamentals · Frontend Academy">
+  <meta property="og:description" content="Learn TypeScript from JavaScript: why static types catch bugs early, primitive and array types, object shapes, function annotations, type inference, and unknown vs any.">
+  <meta property="og:url" content="https://gkhundadze.github.io/frontend-academy/docs/typescript-basics.html">
+  <meta property="og:image" content="https://gkhundadze.github.io/frontend-academy/docs/assets/og/ts.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Frontend Academy, Part 4: Tooling &amp; TypeScript">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-okaidia.min.css" rel="stylesheet" />
+  <script>(function(){try{if(localStorage.getItem('theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}})();</script>
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/visuals.css">
+  <link rel="icon" href="../favicon.ico">
+</head>
+<body>
+  <div class="docs-container">
+
+    <nav class="sidebar" data-current-title="TypeScript Fundamentals"></nav>
+
+    <main class="main-content">
+      <div class="content-wrapper">
+
+        <h1><fa-icon name="shield" badge></fa-icon> TypeScript Fundamentals</h1>
+
+        <p>
+          <strong>TypeScript</strong> is not a totally different language from JavaScript—it is
+          <strong>JavaScript with static type annotations</strong>. Everything you learned in Part 3 still works
+          identically! The magic is that TypeScript checks your code <em>while you type in VS Code</em>, catching
+          typos, missing properties, and <code>undefined</code> crashes before a single user ever opens your site.
+        </p>
+
+        <div class="info-box note">
+          <div class="info-box-title"><fa-icon name="tip"></fa-icon> How TypeScript Runs in Browsers</div>
+          <p>
+            Browsers only execute JavaScript. When you run <code>npm run dev</code> or <code>npm run build</code>,
+            TypeScript checks all your types—and then <strong>strips the type annotations away</strong>, outputting
+            clean, zero-overhead JavaScript!
+          </p>
+        </div>
+
+        <h2>1. Why Commercial Frontend Teams Use TypeScript</h2>
+
+        <p>Look at this classic JavaScript bug that passes silently until a paying customer clicks Checkout:</p>
+
+        <div class="code-example">
+          <div class="example-label">JavaScript vs TypeScript — Catching Bugs at Edit Time</div>
+          <pre><code class="language-typescript">// Plain JS allows passing a string "20" or misspelling .price as .prise!
+function calculateTotal(price: number, quantity: number): number {
+  return price * quantity;
+}
+
+calculateTotal(25, 2);     // ✅ 50
+// calculateTotal("25", 2); // ❌ Red squiggle in VS Code: Argument of type 'string' is not assignable to parameter of type 'number'!</code></pre>
+        </div>
+
+        <p>
+          Beyond catching bugs, TypeScript powers <strong>instant autocomplete</strong> across hundreds of files: type
+          <code>user.</code> and VS Code immediately lists every valid field and method on <code>user</code>!
+        </p>
+
+        <h2>2. Primitive Types, Arrays &amp; Type Inference</h2>
+
+        <p>
+          One of the biggest beginner mistakes is over-annotating everything. TypeScript has smart
+          <strong>Type Inference</strong>—when you initialize a variable right away, it already knows its type!
+        </p>
+
+        <div class="code-example">
+          <div class="example-label">Primitives, Arrays &amp; Inference</div>
+          <pre><code class="language-typescript">// ✅ Let TypeScript infer obvious initialized values:
+let username = "Nino";       // inferred as string
+let score = 95;              // inferred as number
+let isLoggedIn = true;       // inferred as boolean
+
+// ✅ Annotate when a variable starts empty or uninitialized:
+let errorMessage: string | null = null;
+const tags: string[] = [];   // without : string[], TS wouldn't know what goes in []
+const ratings: number[] = [5, 4, 5];
+
+// Tuple: fixed-length array with specific types per slot (just like React useState!)
+const coords: [number, number] = [41.7151, 44.8271]; // Tbilisi lat, lng</code></pre>
+        </div>
+
+        <h2>3. Typing Functions &amp; Objects</h2>
+
+        <p>
+          Always annotate <strong>function parameters</strong> (because TypeScript cannot guess what callers will pass
+          in). Return types are usually inferred automatically, though annotating them on public functions catches
+          accidental missing <code>return</code> statements!
+        </p>
+
+        <div class="wv" data-wv="anatomy">
+          <div class="wv-title"><fa-icon name="bolt"></fa-icon> Anatomy of a Typed Function (Click Each Part)</div>
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:12px;font-family:ui-monospace,Consolas,monospace">
+            <span>function</span>
+            <button type="button" class="wv-part is-on" data-k="name" style="--c:#4f46e5">formatPrice</button>
+            <span>(</span>
+            <button type="button" class="wv-part" data-k="p1" style="--c:#10b981">amount: number</button>
+            <span>,</span>
+            <button type="button" class="wv-part" data-k="p2" style="--c:#f59e0b">currency = "₾"</button>
+            <span>):</span>
+            <button type="button" class="wv-part" data-k="ret" style="--c:#0ea5e9">string</button>
+            <span>{ ... }</span>
+          </div>
+          <div class="wv-explain" style="padding:12px 14px;border-radius:8px;border-left:4px solid #4f46e5;background:var(--bg-secondary);font-size:0.9rem">
+            <strong>Function Name</strong> — Callers hovering over <code>formatPrice</code> anywhere in the project immediately see its full typed signature.
+          </div>
+          <div class="wv-explain-src" hidden>
+            <div data-for="name"><strong>Function Name</strong> — Callers hovering over <code>formatPrice</code> anywhere in the project immediately see its full typed signature.</div>
+            <div data-for="p1"><strong>Required Typed Parameter (<code>amount: number</code>)</strong> — Guarantees <code>amount.toFixed(2)</code> is always safe and rejects strings or <code>undefined</code>.</div>
+            <div data-for="p2"><strong>Default Parameter (<code>currency = "₾"</code>)</strong> — Automatically optional for callers AND automatically inferred as <code>string</code>!</div>
+            <div data-for="ret"><strong>Return Type (<code>: string</code>)</strong> — Guarantees the function returns a <code>string</code> on every code path (use <code>: void</code> for functions that don't return a value).</div>
+          </div>
+        </div>
+
+        <div class="code-example">
+          <div class="example-label">Object Shapes, Optional Properties &amp; Void</div>
+          <pre><code class="language-typescript">function printStudent(student: { name: string; age: number; city?: string }): void {
+  // city is optional (string | undefined), so provide a safe fallback with ??:
+  console.log(`${student.name} (${student.age}) — ${student.city ?? "Remote"}`);
+}
+
+printStudent({ name: "Giorgi", age: 22, city: "Batumi" }); // ✅
+printStudent({ name: "Mariam", age: 24 });                  // ✅ city is optional!</code></pre>
+        </div>
+
+        <h2>4. Avoid <code>any</code> — Prefer <code>unknown</code></h2>
+
+        <p>
+          Sometimes you genuinely don't know a value's shape yet (for example, raw data returned by
+          <code>JSON.parse()</code> or a <code>catch (err)</code> block). TypeScript has two "top types" for this, and
+          one is dramatically safer than the other:
+        </p>
+
+        <div class="code-example">
+          <div class="example-label">Why unknown Beats any Every Time</div>
+          <pre><code class="language-typescript">// ❌ 'any' turns OFF TypeScript completely — crashes at runtime!
+let risky: any = 42;
+risky.toUpperCase(); // No warning in editor… CRASHES in browser!
+
+// ✅ 'unknown' forces you to verify the type BEFORE using it:
+let safeInput: unknown = "frontend academy";
+
+if (typeof safeInput === "string") {
+  console.log(safeInput.toUpperCase()); // ✅ TypeScript now knows it's a string!
+}</code></pre>
+        </div>
+
+        <h2>Common Mistakes</h2>
+        <div class="info-box warning">
+          <div class="info-box-title"><fa-icon name="warn"></fa-icon> Beginner TypeScript Mistakes</div>
+          <ul>
+            <li><strong>Using <code>any</code> as an escape hatch:</strong> Every <code>any</code> spreads silently and disables autocomplete and bug checks for everything downstream.</li>
+            <li><strong>Using capitalized wrapper types (<code>String</code>, <code>Number</code>, <code>Boolean</code>):</strong> Always use lowercase <code>string</code>, <code>number</code>, <code>boolean</code>!</li>
+            <li><strong>Over-annotating obvious local variables:</strong> Write <code>const count = 0;</code> instead of redundant <code>const count: number = 0;</code>.</li>
+          </ul>
+        </div>
+
+        <h2><fa-icon name="wrench"></fa-icon> Practice Exercise: Add Safe TypeScript Annotations</h2>
+        <p>
+          Read the untyped JavaScript function below and decide the exact TypeScript parameter types, optional fields,
+          and return type—then open the Solution to compare!
+        </p>
+
+        <div class="code-example">
+          <div class="example-label">Starter (Untyped JS — Convert Mentally or in VS Code / TS Playground)</div>
+          <pre><code class="language-typescript">// TODO: Annotate `items` (array of { title: string; price: number; inStock: boolean }),
+// optional `taxRate` (number, default 0.18), and return type (number).
+function computeCartTotal(items, taxRate = 0.18) {
+  const subtotal = items
+    .filter((item) =&gt; item.inStock)
+    .reduce((sum, item) =&gt; sum + item.price, 0);
+  return +(subtotal * (1 + taxRate)).toFixed(2);
+}</code></pre>
+        </div>
+
+        <details>
+          <summary>Show Solution</summary>
+          <div class="code-example">
+            <div class="example-label">Typed TypeScript Solution</div>
+            <pre><code class="language-typescript">type CartProduct = {
+  title: string;
+  price: number;
+  inStock: boolean;
+};
+
+function computeCartTotal(items: CartProduct[], taxRate = 0.18): number {
+  const subtotal = items
+    .filter((item) =&gt; item.inStock)
+    .reduce((sum, item) =&gt; sum + item.price, 0);
+  return +(subtotal * (1 + taxRate)).toFixed(2);
+}</code></pre>
+          </div>
+        </details>
+
+        <h2>Summary</h2>
+        <div class="info-box note">
+          <div class="info-box-title"><fa-icon name="check"></fa-icon> Key Takeaways</div>
+          <ul>
+            <li>TypeScript is JavaScript plus compile-time type checking; types are erased when building for browsers.</li>
+            <li>Trust <strong>type inference</strong> for initialized variables; explicitly type function parameters and empty arrays/collections.</li>
+            <li>Always use lowercase <code>string</code>, <code>number</code>, <code>boolean</code>, <code>void</code>, and optional <code>?</code> fields.</li>
+            <li>Reach for <code>unknown</code> + runtime checks (<code>typeof</code>) instead of <code>any</code>.</li>
+          </ul>
+        </div>
+
+        <div class="page-navigation">
+          <a href="terminal-npm-vite.html" class="nav-button">← Terminal, npm &amp; Vite Tooling</a>
+          <a href="typescript-interfaces-unions.html" class="nav-button">Interfaces, Unions &amp; Type Narrowing →</a>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-typescript.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js"></script>
+  <script src="assets/sidebar.js"></script>
+  <script src="assets/icons.js"></script>
+  <script src="assets/script.js"></script>
+  <script src="assets/visuals.js"></script>
+</body>
+</html>

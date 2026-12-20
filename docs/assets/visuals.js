@@ -419,4 +419,12 @@
     stageTools, setActive, setLine, clearLines, stepper, initAnatomy, moveAlong,
     register,
   };
+
+  // Auto-wire built-in widgets (such as data-wv="anatomy") on pages that load
+  // visuals.js standalone without a separate page-specific visuals script.
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => register({}), { once: true });
+  } else {
+    register({});
+  }
 })();
