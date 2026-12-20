@@ -1,0 +1,402 @@
+/* ==========================================================================
+   Frontend Academy — Custom Cinema Video Player (.fa-video)
+   --------------------------------------------------------------------------
+   Reusable 16:9 zero-CLS educational video card with custom Play overlay,
+   scrubbing timeline, audio exclusivity, playback speed, Loop mode,
+   Fullscreen support, and file://-safe bilingual (KA / EN) subtitles.
+   ========================================================================== */
+
+.fa-video {
+  margin: 1.5rem 0;
+  border-radius: 14px;
+  border: 1px solid var(--border-primary);
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.fa-video:focus-within {
+  border-color: var(--primary-border);
+}
+
+/* ---------- Header Bar ---------- */
+
+.fa-video-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
+  padding: 11px 15px;
+  border-bottom: 1px solid var(--border-primary);
+  background: var(--bg-surface);
+}
+
+.fa-video-title-wrap {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+}
+
+.fa-video-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.fa-video-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  background: var(--primary-subtle);
+  color: var(--primary);
+  border: 1px solid var(--primary-border);
+}
+
+/* ---------- Subtitle Language Pill Switcher (KA / EN / Off) ---------- */
+
+.fa-video-cc-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px;
+  border-radius: 8px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-primary);
+}
+
+.fa-video-cc-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  padding: 0 6px 0 5px;
+  user-select: none;
+}
+
+.fa-video-cc-btn {
+  font: inherit;
+  font-size: 0.73rem;
+  font-weight: 700;
+  padding: 3px 8px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.fa-video-cc-btn:hover {
+  color: var(--text-primary);
+}
+
+.fa-video-cc-btn[aria-pressed="true"] {
+  background: var(--primary);
+  color: var(--text-inverse);
+}
+
+.fa-video-cc-btn:focus-visible {
+  outline: 2px solid var(--border-focus);
+  outline-offset: 1px;
+}
+
+/* ---------- 16:9 Cinema Stage ---------- */
+
+.fa-video-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: radial-gradient(circle at 50% 42%, #182238 0%, #0b101d 75%);
+  overflow: hidden;
+  user-select: none;
+}
+
+.fa-video-stage:fullscreen,
+.fa-video-stage:-webkit-full-screen {
+  aspect-ratio: auto;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #050811;
+}
+
+.fa-video-el {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  cursor: pointer;
+}
+
+/* ---------- Center Big Play / Replay Overlay ---------- */
+
+.fa-video-bigplay {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.28);
+  background: rgba(79, 70, 229, 0.88);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  transition: transform 0.18s ease, background-color 0.18s ease, opacity 0.2s ease;
+  z-index: 3;
+}
+
+.fa-video-bigplay svg {
+  width: 28px;
+  height: 28px;
+  fill: currentColor;
+}
+
+.fa-video-bigplay:hover {
+  transform: scale(1.08);
+  background: rgba(67, 56, 202, 0.96);
+}
+
+.fa-video-bigplay:focus-visible {
+  outline: 3px solid #a5b4fc;
+  outline-offset: 3px;
+}
+
+.fa-video.is-playing .fa-video-bigplay {
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.9);
+}
+
+/* ---------- Live Subtitle Overlay ---------- */
+
+.fa-video-subtitle {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 58px;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 3;
+  transition: bottom 0.2s ease;
+}
+
+.fa-video-subtitle[hidden] {
+  display: none !important;
+}
+
+.fa-video-subtitle-text {
+  display: inline-block;
+  max-width: min(92%, 680px);
+  padding: 6px 14px;
+  border-radius: 9px;
+  background: rgba(11, 16, 29, 0.84);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  color: #f8fafc;
+  font-size: 0.92rem;
+  font-weight: 500;
+  line-height: 1.45;
+  text-align: center;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+}
+
+.fa-video-stage:fullscreen .fa-video-subtitle-text {
+  font-size: 1.25rem;
+  padding: 10px 20px;
+  max-width: 82%;
+}
+
+/* ---------- Bottom Control Bar ---------- */
+
+.fa-video-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 18px 12px 10px;
+  background: linear-gradient(to top, rgba(6, 10, 20, 0.92) 0%, rgba(6, 10, 20, 0.55) 65%, transparent 100%);
+  color: #f8fafc;
+  transition: opacity 0.22s ease;
+}
+
+.fa-video-ctrl {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 30px;
+  min-width: 30px;
+  padding: 0 8px;
+  border-radius: 7px;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  background: rgba(30, 41, 59, 0.72);
+  color: #f1f5f9;
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.fa-video-ctrl:hover {
+  background: rgba(51, 65, 85, 0.92);
+  border-color: rgba(165, 180, 252, 0.5);
+}
+
+.fa-video-ctrl[aria-pressed="true"] {
+  background: rgba(79, 70, 229, 0.88);
+  border-color: #818cf8;
+  color: #ffffff;
+}
+
+.fa-video-ctrl:focus-visible {
+  outline: 2px solid #a5b4fc;
+  outline-offset: 2px;
+}
+
+.fa-video-ctrl svg.fa-v-ic {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---------- Scrubbing Progress Track ---------- */
+
+.fa-video-scrub-wrap {
+  position: relative;
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  height: 24px;
+  min-width: 70px;
+}
+
+.fa-video-scrub {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(
+    to right,
+    #818cf8 0%,
+    #6366f1 var(--pct, 0%),
+    rgba(148, 163, 184, 0.32) var(--pct, 0%),
+    rgba(148, 163, 184, 0.32) 100%
+  );
+  cursor: pointer;
+  outline: none;
+}
+
+.fa-video-scrub::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 2px solid #4f46e5;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+  transition: transform 0.12s;
+}
+
+.fa-video-scrub::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+}
+
+.fa-video-scrub::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 2px solid #4f46e5;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+}
+
+.fa-video-scrub:focus-visible {
+  outline: 2px solid #a5b4fc;
+  outline-offset: 3px;
+}
+
+.fa-video-time {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 0.74rem;
+  font-variant-numeric: tabular-nums;
+  color: #cbd5e1;
+  white-space: nowrap;
+  padding: 0 2px;
+}
+
+/* ---------- Footer Caption ---------- */
+
+.fa-video-foot {
+  padding: 10px 15px;
+  border-top: 1px solid var(--border-primary);
+  background: var(--bg-secondary);
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.fa-video-foot strong {
+  color: var(--text-primary);
+}
+
+@media (max-width: 640px) {
+  .fa-video-head {
+    padding: 9px 12px;
+  }
+  .fa-video-bigplay {
+    width: 56px;
+    height: 56px;
+  }
+  .fa-video-subtitle {
+    bottom: 50px;
+    left: 10px;
+    right: 10px;
+  }
+  .fa-video-subtitle-text {
+    font-size: 0.8rem;
+    padding: 4px 10px;
+  }
+  .fa-video-bar {
+    gap: 5px;
+    padding: 12px 8px 8px;
+  }
+  .fa-video-ctrl {
+    height: 28px;
+    min-width: 28px;
+    padding: 0 6px;
+    font-size: 0.7rem;
+  }
+  .fa-video-time {
+    font-size: 0.68rem;
+  }
+}

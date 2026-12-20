@@ -25,6 +25,7 @@
   <link rel="stylesheet" href="assets/style.css">
   <link rel="stylesheet" href="assets/visuals.css">
   <link rel="stylesheet" href="assets/foundations-visuals.css">
+  <link rel="stylesheet" href="assets/video-player.css">
   <link rel="icon" href="../favicon.ico">
 </head>
 <body>
@@ -66,13 +67,80 @@
           <li><strong>Output:</strong> Sends results back out (lighting up millions of screen pixels, playing sound, or sending network packets).</li>
         </ol>
 
+        <div class="fa-video"
+             data-video-src="assets/video/01-computer-four-steps.mp4"
+             data-video-title="3D Explainer: Input → Memory → Process → Output"
+             data-video-badge="0:15 · 3D Audio">
+          <script type="application/json" class="fa-video-cues">[
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "en": "Every computer on earth does just four things.",
+              "ka": "დედამიწაზე არსებული ყველა კომპიუტერი სულ ოთხ მოქმედებას ასრულებს."
+            },
+            {
+              "start": 3.0,
+              "end": 6.2,
+              "en": "It takes your input, holds it in memory,",
+              "ka": "იღებს შენს შეყვანილ სიგნალს (Input), დროებით ინახავს მეხსიერებაში,"
+            },
+            {
+              "start": 6.2,
+              "end": 9.6,
+              "en": "processes tiny logical rules,",
+              "ka": "ამუშავებს უმცირეს ლოგიკურ წესებს პროცესორში,"
+            },
+            {
+              "start": 9.6,
+              "end": 15.2,
+              "en": "and sends the result straight to your screen.",
+              "ka": "და მიღებულ შედეგს პირდაპირ შენს ეკრანზე აგზავნის (Output)."
+            }
+          ]</script>
+          <div class="fa-video-caption-src">
+            <strong>Watch in 15s:</strong> Follow a single <code>A</code> keypress as electrical signals enter <strong>Memory</strong>, get transformed inside the <strong>Processor</strong>, and light up pixels on the <strong>Output</strong> display.
+          </div>
+        </div>
+
         <h2>2. The Core Components on the Motherboard</h2>
 
         <p>
           Inside a computer sits a main circuit board called the <strong>Motherboard</strong>. Think of the motherboard
           as a miniature city connected by ultra-fast copper highways called <strong>buses</strong> (such as
-          <code>PCIe</code> and memory channels). Every major chip plugs into this board so they can exchange data:
+          <code>PCIe</code> and memory channels). Every major chip plugs into this board so they can exchange data.
         </p>
+
+        <h3>Desktop Motherboards vs Modern SoC (System on a Chip)</h3>
+        <p>
+          In a desktop tower, you can physically see a separate CPU, removable RAM sticks, and a large graphics card
+          (GPU). In smartphones and modern laptops (like Apple M-series or Snapdragon chips), engineers shrink the
+          <strong>CPU, GPU, Neural/AI Engine, and Unified RAM onto one single silicon package</strong> called an
+          <strong>SoC (System on a Chip)</strong>. Because electricity travels millimeters instead of centimeters,
+          SoCs use far less battery while running remarkably fast.
+        </p>
+
+        <div class="fa-video"
+             data-video-src="assets/video/02-motherboard-to-soc.mp4"
+             data-video-title="3D Explainer: Desktop Motherboard vs Smartphone SoC"
+             data-video-badge="0:15 · 3D Audio">
+          <script type="application/json" class="fa-video-cues">[
+            {
+              "start": 0.0,
+              "end": 7.5,
+              "en": "Inside a desktop, the motherboard connects your CPU, RAM, SSD, GPU, and Wi-Fi along copper highways.",
+              "ka": "დესკტოპ კომპიუტერში დედაპლატა სპილენძის მაგისტრალებით აკავშირებს CPU-ს, RAM-ს, SSD-ს, GPU-სა და Wi-Fi-ს."
+            },
+            {
+              "start": 7.5,
+              "end": 15.2,
+              "en": "In phones and modern laptops, engineers shrink them all onto one super-fast chip.",
+              "ka": "სმარტფონებსა და თანამედროვე ლეპტოპებში კი ინჟინრები ამ ყველაფერს ერთ ულტრა-სწრაფ ჩიპში (SoC) აერთიანებენ."
+            }
+          ]</script>
+          <div class="fa-video-caption-src">
+            <strong>Watch first, then explore below:</strong> After seeing how motherboard chips talk (and fuse into an <strong>SoC</strong>), click each component in the <strong>Interactive Motherboard X-Ray</strong> below!
+          </div>
+        </div>
 
         <div class="wv" data-wv="motherboard">
           <div class="wv-head">
@@ -125,15 +193,6 @@
           <p class="wv-caption">Click any hardware chip to inspect it, or press <strong>Simulate Opening Browser</strong>.</p>
         </div>
 
-        <h3>Modern Hardware Reality: Desktop Parts vs SoC (System on a Chip)</h3>
-        <p>
-          In a desktop tower, you can physically see a separate CPU, removable RAM sticks, and a large graphics card
-          (GPU). In smartphones and modern laptops (like Apple M-series or Snapdragon chips), engineers shrink the
-          <strong>CPU, GPU, Neural/AI Engine, and Unified RAM onto one single silicon package</strong> called an
-          <strong>SoC (System on a Chip)</strong>. Because electricity travels millimeters instead of centimeters,
-          SoCs use far less battery while running remarkably fast.
-        </p>
-
         <h2>3. How the CPU Actually Thinks: Fetch → Decode → Execute</h2>
 
         <p>
@@ -151,6 +210,35 @@
           <strong>Fetch</strong> the next instruction from memory → <strong>Decode</strong> what it asks →
           <strong>Execute</strong> it!
         </p>
+
+        <div class="fa-video"
+             data-video-src="assets/video/03-cpu-fetch-decode-execute.mp4"
+             data-video-title="3D Explainer: The CPU Fetch → Decode → Execute Cycle"
+             data-video-badge="0:15 · 3D Audio">
+          <script type="application/json" class="fa-video-cues">[
+            {
+              "start": 0.0,
+              "end": 4.2,
+              "en": "Inside your CPU, a relentless rhythm repeats billions of times a second.",
+              "ka": "CPU-ს შიგნით ერთი უწყვეტი რიტმი წამში მილიარდობითჯერ მეორდება."
+            },
+            {
+              "start": 4.2,
+              "end": 10.0,
+              "en": "Fetch an instruction from RAM, decode what it asks, and execute the math.",
+              "ka": "წამოიღე ბრძანება RAM-იდან (Fetch), გაშიფრე რას ითხოვს (Decode) და შეასრულე გამოთვლა (Execute)."
+            },
+            {
+              "start": 10.0,
+              "end": 15.2,
+              "en": "Turning tiny steps into complex apps.",
+              "ka": "სწორედ ეს პაწაწინა ნაბიჯები იქცევა ურთულეს აპლიკაციებად."
+            }
+          ]</script>
+          <div class="fa-video-caption-src">
+            <strong>Notice <code>25 + 17 = 42</code> in the video:</strong> Now step through that exact instruction cycle (or edit the numbers yourself!) in the <strong>Miniature CPU Clock Simulator</strong> below.
+          </div>
+        </div>
 
         <div class="wv" data-wv="cpuCycle">
           <div class="wv-head">
@@ -202,6 +290,29 @@
           (volatile), while permanent storage is much slower.</strong> If the CPU waited directly on an SSD—or worse,
           an internet server—for every variable, your computer would crawl like a snail.
         </p>
+
+        <div class="fa-video"
+             data-video-src="assets/video/04-ssd-vs-ram.mp4"
+             data-video-title="3D Explainer: Permanent SSD Shelf vs Fast RAM Workbench"
+             data-video-badge="0:15 · 3D Audio">
+          <script type="application/json" class="fa-video-cues">[
+            {
+              "start": 0.0,
+              "end": 6.8,
+              "en": "Think of your SSD as a giant permanent bookshelf and RAM as your fast working desk.",
+              "ka": "წარმოიდგინე SSD როგორც დიდი მუდმივი წიგნების თარო, ხოლო RAM — როგორც სწრაფი სამუშაო მაგიდა."
+            },
+            {
+              "start": 6.8,
+              "end": 15.2,
+              "en": "Pull the power and your desk clears, while everything on the shelf stays safe.",
+              "ka": "კვების გათიშვისას სამუშაო მაგიდა (RAM) სუფთავდება, თაროზე (SSD) შენახული ფაილები კი უსაფრთხოდ რჩება."
+            }
+          ]</script>
+          <div class="fa-video-caption-src">
+            <strong>Why two kinds of memory?</strong> Watch how unplugging power clears <strong>RAM</strong> while <strong>SSD</strong> stays intact—then click <strong>Race 1 Byte!</strong> below to feel their massive speed gap.
+          </div>
+        </div>
 
         <div class="wv" data-wv="memRace">
           <div class="wv-head">
@@ -270,6 +381,35 @@
           <strong>UEFI</strong> (Unified Extensible Firmware Interface). The CPU is hard-wired in silicon to read its
           very first wake-up instructions from that chip!
         </p>
+
+        <div class="fa-video"
+             data-video-src="assets/video/05-uefi-bios-boot-sequence.mp4"
+             data-video-title="3D Explainer: Power Button → UEFI / BIOS → POST → OS Kernel"
+             data-video-badge="0:15 · 3D Audio">
+          <script type="application/json" class="fa-video-cues">[
+            {
+              "start": 0.0,
+              "end": 3.5,
+              "en": "When you press Power, RAM is completely empty.",
+              "ka": "როდესაც ჩართვის ღილაკს აჭერ, RAM მეხსიერება სრულიად ცარიელია."
+            },
+            {
+              "start": 3.5,
+              "end": 9.2,
+              "en": "So a built-in motherboard chip called UEFI wakes up first, checks your hardware,",
+              "ka": "ამიტომ პირველად დედაპლატაზე ჩაშენებული UEFI/BIOS ჩიპი იღვიძებს, ამოწმებს ნაწილებს (POST),"
+            },
+            {
+              "start": 9.2,
+              "end": 15.2,
+              "en": "and loads the operating system into memory.",
+              "ka": "და ოპერაციულ სისტემას RAM მეხსიერებაში ტვირთავს."
+            }
+          ]</script>
+          <div class="fa-video-caption-src">
+            <strong>Now break it on purpose:</strong> Below, check <strong>Simulate Missing RAM (POST Error)</strong> and press Play to see what UEFI/BIOS does when hardware fails the startup check!
+          </div>
+        </div>
 
         <div class="wv" data-wv="bootSeq">
           <div class="wv-head">
@@ -427,5 +567,6 @@ console.log("Laptop C:", diagnoseBottleneck({ ramUsedGB: 6.0,  ramTotalGB: 16, b
   <script src="assets/script.js"></script>
   <script src="assets/visuals.js"></script>
   <script src="assets/foundations-visuals.js"></script>
+  <script src="assets/video-player.js"></script>
 </body>
 </html>
