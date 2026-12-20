@@ -538,7 +538,7 @@
   function initPackets(root) {
     addSpeed(root);
     const NS = 'http://www.w3.org/2000/svg';
-    const svg = $(root, 'svg');
+    const svg = $(root, ':scope > svg');
     const caption = $(root, '.wv-caption');
     const btnSend = $(root, '[data-act="send"]');
     const cutBox = $(root, '[data-act="cut"]');
@@ -1393,7 +1393,7 @@
     const NS = 'http://www.w3.org/2000/svg';
     const tools = stageTools(root);
     const scroller = $(root, '.wv-trip-map');
-    const svg = $(scroller, 'svg');
+    const svg = $(scroller, ':scope > svg');
     const caption = $(root, '.wv-caption');
     const select = $(root, '[data-act="dest"]');
     const cdnBox = $(root, '[data-act="cdn"]');
