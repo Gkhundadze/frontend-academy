@@ -18,7 +18,7 @@
 
   const SPRITE_ID = 'fa-icon-sprite';
 
-  // 77 custom Soft Flat Color icons (24×24 viewBox, no url(#) gradients so
+  // 84 custom Soft Flat Color icons (24×24 viewBox, no url(#) gradients so
   // <use href="#..."> renders identically across Chrome, Firefox & Safari)
   const SYMBOLS = {
     // ================= 1. STATUS, CALLOUTS & FEEDBACK =================
@@ -220,6 +220,49 @@
       '<rect x="6.5" y="2.5" width="11" height="19" rx="2.5" fill="#334155"/>' +
       '<rect x="8.2" y="5" width="7.6" height="12.5" rx="1" fill="#38BDF8"/>' +
       '<circle cx="12" cy="19.5" r="0.9" fill="#CBD5E1"/>',
+
+    cpu:
+      '<path d="M9 2v3M12 2v3M15 2v3M9 19v3M12 19v3M15 19v3M2 9h3M2 12h3M2 15h3M19 9h3M19 12h3M19 15h3" fill="none" stroke="#94A3B8" stroke-width="2" stroke-linecap="round"/>' +
+      '<rect x="5" y="5" width="14" height="14" rx="2.8" fill="#4F46E5"/>' +
+      '<rect x="8.2" y="8.2" width="7.6" height="7.6" rx="1.5" fill="#A5B4FC"/>' +
+      '<circle cx="12" cy="12" r="1.7" fill="#312E81"/>',
+
+    memory:
+      '<path d="M5 17v3M8.5 17v3M12 17v3M15.5 17v3M19 17v3" fill="none" stroke="#F59E0B" stroke-width="2.1" stroke-linecap="round"/>' +
+      '<rect x="2.2" y="6.5" width="19.6" height="10.8" rx="2.2" fill="#10B981"/>' +
+      '<rect x="4.8" y="9" width="3.4" height="5.8" rx="0.8" fill="#1E293B"/>' +
+      '<rect x="10.3" y="9" width="3.4" height="5.8" rx="0.8" fill="#1E293B"/>' +
+      '<rect x="15.8" y="9" width="3.4" height="5.8" rx="0.8" fill="#1E293B"/>',
+
+    drive:
+      '<rect x="3.5" y="4" width="17" height="16" rx="2.8" fill="#334155"/>' +
+      '<rect x="5.5" y="6" width="13" height="8" rx="1.4" fill="#475569"/>' +
+      '<path d="M7.5 10h6" fill="none" stroke="#94A3B8" stroke-width="1.8" stroke-linecap="round"/>' +
+      '<rect x="5.5" y="15.8" width="13" height="2.4" rx="1.2" fill="#1E293B"/>' +
+      '<circle cx="16" cy="17" r="1.1" fill="#38BDF8"/>',
+
+    binary:
+      '<rect x="2.5" y="3.5" width="19" height="17" rx="3.2" fill="#312E81"/>' +
+      '<rect x="6" y="7.2" width="4" height="9.6" rx="2" fill="none" stroke="#38BDF8" stroke-width="2"/>' +
+      '<path d="M14.2 8.6 16 7.4v9.4M13.8 16.8h4.4" fill="none" stroke="#34D399" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
+
+    terminal:
+      '<rect x="2.5" y="4" width="19" height="16" rx="2.8" fill="#1E293B"/>' +
+      '<rect x="2.5" y="4" width="19" height="4" rx="2" fill="#334155"/>' +
+      '<path d="M6.8 11l3.2 2.6-3.2 2.6" fill="none" stroke="#34D399" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>' +
+      '<path d="M12.2 16.2h4.8" fill="none" stroke="#38BDF8" stroke-width="2.2" stroke-linecap="round"/>',
+
+    server:
+      '<rect x="3" y="3.5" width="18" height="7.2" rx="2" fill="#475569"/>' +
+      '<rect x="3" y="13.3" width="18" height="7.2" rx="2" fill="#334155"/>' +
+      '<circle cx="7" cy="7.1" r="1.3" fill="#34D399"/>' +
+      '<circle cx="7" cy="16.9" r="1.3" fill="#38BDF8"/>' +
+      '<path d="M11.5 7.1h6M11.5 16.9h6" fill="none" stroke="#CBD5E1" stroke-width="1.9" stroke-linecap="round"/>',
+
+    power:
+      '<circle cx="12" cy="12" r="10" fill="#ECFDF5"/>' +
+      '<path d="M8.3 7.6a6.2 6.2 0 1 0 7.4 0" fill="none" stroke="#10B981" stroke-width="2.3" stroke-linecap="round"/>' +
+      '<path d="M12 4.8v6.4" fill="none" stroke="#059669" stroke-width="2.4" stroke-linecap="round"/>',
 
     file:
       '<path d="M5 4.5A2 2 0 0 1 7 2.5h7l5 5v12a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-15Z" fill="#E2E8F0"/>' +
