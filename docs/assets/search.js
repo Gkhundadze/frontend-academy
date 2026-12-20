@@ -20,25 +20,26 @@
   const IS_DASHBOARD = !!document.querySelector('.dashboard');
 
   const QUICK_TOPICS = [
+    'BIOS / UEFI',
+    'UTF-8',
     'Flexbox',
     'CSS Grid',
     'Event Loop',
     'Promise.all',
     'useState',
-    '<dialog>',
     ':has()',
-    'Fetch API',
   ];
 
   const FILTER_TABS = [
-    { key: 'all',    label: 'All' },
-    { key: 'html',   label: 'HTML' },
-    { key: 'css',    label: 'CSS' },
-    { key: 'js',     label: 'JS' },
-    { key: 'react',  label: 'React' },
-    { key: 'design', label: 'Design' },
-    { key: 'skills', label: 'Skills' },
-    { key: 'proj',   label: 'Projects' },
+    { key: 'all',         label: 'All' },
+    { key: 'foundations', label: 'Foundations' },
+    { key: 'html',        label: 'HTML' },
+    { key: 'css',         label: 'CSS' },
+    { key: 'js',          label: 'JS' },
+    { key: 'react',       label: 'React' },
+    { key: 'design',      label: 'Design' },
+    { key: 'skills',      label: 'Skills' },
+    { key: 'proj',        label: 'Projects' },
   ];
 
   let indexPromise = null;

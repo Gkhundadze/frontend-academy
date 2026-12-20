@@ -1,10 +1,11 @@
 # <img src="docs/assets/icons/rocket.svg" width="28" height="28" alt="" align="absmiddle"> Frontend Development Course
 
-A complete, hands-on learning path for modern frontend web development. This course takes you from absolute beginner to proficient frontend developer through 20 weeks of structured lessons and real-world projects.
+A complete, hands-on learning path for modern frontend web development—starting from absolute zero IT background (how computers, BIOS, binary, operating systems, and code execution work) all the way to React applications and production deployment.
 
 ## <img src="docs/assets/icons/book.svg" width="22" height="22" alt="" align="absmiddle"> Course Overview
 
 This comprehensive course covers:
+- **Computer & IT Foundations**: Hardware, CPU/RAM/SSD/GPU, BIOS/UEFI boot, binary & UTF-8, operating systems, how code runs (V8 JIT, Stack/Heap), and IT roles
 - **HTML**: Structure, semantics, media, tables, SEO, forms and modern interactive elements
 - **CSS**: Styling, layout, responsive design and animation, including modern CSS
 - **JavaScript**: Programming basics to advanced concepts
@@ -12,10 +13,10 @@ This comprehensive course covers:
 - **Design Thinking**: User research, personas, wireframing and prototyping
 - **Professional Skills**: Performance, accessibility, Git, deployment, collaboration
 
-**Duration**: 20 weeks
-**Lessons**: 53 lessons in 6 parts
+**Duration**: 22 weeks live (expanding toward 30-week full Junior Frontend Engineer track)
+**Lessons**: 58 lessons in 7 parts (`Part 0` – `Part 6`)
 **Projects**: 7 hands-on practice projects (all with full source code), more coming
-**Format**: Web-based documentation with code examples
+**Format**: Web-based documentation with live interactive simulators and runnable code examples
 
 ## <img src="docs/assets/icons/folder.svg" width="22" height="22" alt="" align="absmiddle"> Repository Structure
 
@@ -32,6 +33,13 @@ frontend-academy/
 │   │   ├── search-index.js  # Pre-built client-side search index (file:// safe)
 │   │   ├── visuals.css/.js  # Shared interactive lesson animation engine
 │   │   └── script.js        # Code editor, Run sandbox, dark mode, mobile menu
+│   │
+│   │   # Part 0: Computer & IT Foundations
+│   ├── computer-hardware-boot.html
+│   ├── binary-data-representation.html
+│   ├── operating-systems-processes.html
+│   ├── how-code-runs.html
+│   ├── it-ecosystem-roles.html
 │   │
 │   │   # Part 1: HTML
 │   ├── web-fundamentals.html
@@ -117,69 +125,77 @@ Then open: `http://localhost:8000`
 
 ## <img src="docs/assets/icons/book.svg" width="22" height="22" alt="" align="absmiddle"> Course Curriculum
 
-### Part 1: HTML (Weeks 1-2)
+### Part 0: Computer & IT Foundations (Weeks 1-2)
+
+Build a rock-solid mental model from absolute zero before writing code:
+
+- **Week 1**: Inside the Machine (Hardware, CPU/RAM/SSD/GPU, BIOS/UEFI & Boot), Bits, Electricity & Digital Data (transistors, logic gates, binary, UTF-8, RGB pixels), Operating Systems, Processes & Files (Kernel, Linux, GUI ↔ CLI)
+- **Week 2**: How Code Runs (Machine code, Compiler vs Interpreter vs V8 JIT, Stack vs Heap, Cloud servers), The Modern IT Ecosystem (Frontend, Backend, Databases, Cloud/DevOps, QA, UI/UX, Agile SDLC)
+
+### Part 1: HTML (Weeks 3-4)
 
 Learn the structure of the web:
 
-- **Week 1**: Web Fundamentals, HTML Basics, Links, Images & Media, Tables
-- **Week 2**: Semantic HTML, Head, Meta & SEO, HTML Forms (inputs & native validation), Interactive Elements (`<details>`, `<dialog>`, `popover`)
+- **Week 3**: Web Fundamentals, HTML Basics, Links, Images & Media, Tables
+- **Week 4**: Semantic HTML, Head, Meta & SEO, HTML Forms (inputs & native validation), Interactive Elements (`<details>`, `<dialog>`, `popover`)
 
-### Part 2: CSS (Weeks 3-6)
+### Part 2: CSS (Weeks 5-8)
 
 Style, lay out and animate pages:
 
-- **Week 3**: CSS Basics, CSS Colors, CSS Units, Typography & Web Fonts
-- **Week 4**: Box Model, Positioning & z-index, Pseudo-Classes & Pseudo-Elements
-- **Week 5**: Flexbox, CSS Grid, Responsive Design, Responsive Images
-- **Week 6**: Transitions & Animations, SCSS Basics, CSS Architecture + **Project**: Responsive Landing Page
+- **Week 5**: CSS Basics, CSS Colors, CSS Units, Typography & Web Fonts
+- **Week 6**: Box Model, Positioning & z-index, Pseudo-Classes & Pseudo-Elements
+- **Week 7**: Flexbox, CSS Grid, Responsive Design, Responsive Images
+- **Week 8**: Transitions & Animations, SCSS Basics, CSS Architecture + **Project**: Responsive Landing Page
 
 **Project**: Responsive Landing Page
 
-### Part 3: JavaScript (Weeks 7-12)
+### Part 3: JavaScript (Weeks 9-14)
 
 Master programming and interactivity:
 
-- **Week 7**: JavaScript Basics (variables, operators, conditionals, loops, functions), Objects & Arrays
-- **Week 8**: Array Methods (`map`, `filter`, `reduce`), DOM Manipulation
-- **Week 9**: Web Storage API (`localStorage`, `sessionStorage`), Event Handling + **Projects**: Dark Mode Toggle & Burger Menu
-- **Week 10**: Async JavaScript (Promises, `async`/`await`), Fetch & Working with APIs
-- **Week 11**: Advanced JavaScript (closures, `this`, prototypes, Event Loop), Modern JS (ES6+ & ES Modules), JavaScript Classes
-- **Week 12**: Canvas & Animation + **Projects**: Snake Game, Memory Game & Quiz App
+- **Week 9**: JavaScript Basics (variables, operators, conditionals, loops, functions), Objects & Arrays
+- **Week 10**: Array Methods (`map`, `filter`, `reduce`), DOM Manipulation
+- **Week 11**: Web Storage API (`localStorage`, `sessionStorage`), Event Handling + **Projects**: Dark Mode Toggle & Burger Menu
+- **Week 12**: Async JavaScript (Promises, `async`/`await`), Fetch & Working with APIs
+- **Week 13**: Advanced JavaScript (closures, `this`, prototypes, Event Loop), Modern JS (ES6+ & ES Modules), JavaScript Classes
+- **Week 14**: Canvas & Animation + **Projects**: Snake Game, Memory Game & Quiz App
 
 **Projects**: Dark Mode Toggle, Burger Menu, Snake Game, Memory Game, Quiz App
 
-### Part 4: React (Weeks 13-17)
+### Part 4: React (Weeks 15-19)
 
 Build modern single-page applications:
 
-- **Week 13**: React Introduction, Components & JSX
-- **Week 14**: Props & State, Event Handling + **Project**: Tic Tac Toe
-- **Week 15**: Lists & Keys, Forms in React
-- **Week 16**: React Hooks (`useEffect`, `useRef`, custom hooks), Context API, Context: Best Practices (`useMemo`, React 19 `use()`)
-- **Week 17**: Styling Approaches (CSS Modules, CSS-in-JS, utility classes), Tailwind CSS
+- **Week 15**: React Introduction, Components & JSX
+- **Week 16**: Props & State, Event Handling + **Project**: Tic Tac Toe
+- **Week 17**: Lists & Keys, Forms in React
+- **Week 18**: React Hooks (`useEffect`, `useRef`, custom hooks), Context API, Context: Best Practices (`useMemo`, React 19 `use()`)
+- **Week 19**: Styling Approaches (CSS Modules, CSS-in-JS, utility classes), Tailwind CSS
 
 **Projects**: Tic Tac Toe (Movie Database App and Mini E-commerce coming soon)
 
-### Part 5: Design Thinking (Week 18)
+### Part 5: Design Thinking (Week 20)
 
 Design user-centered interfaces before writing code:
 
-- **Week 18**: Introduction to Design Thinking, User Research & Personas, Wireframing & Prototyping
+- **Week 20**: Introduction to Design Thinking, User Research & Personas, Wireframing & Prototyping
 
-### Part 6: Professional Skills (Weeks 19-20)
+### Part 6: Professional Skills (Weeks 21-22)
 
 Industry best practices for shipping production apps:
 
-- **Week 19**: Performance Optimization (Core Web Vitals), Web Accessibility (WCAG & ARIA), Git & GitHub
-- **Week 20**: Team Collaboration, Deployment & **Final Portfolio Showcase**
+- **Week 21**: Performance Optimization (Core Web Vitals), Web Accessibility (WCAG & ARIA), Git & GitHub
+- **Week 22**: Team Collaboration, Deployment & **Final Portfolio Showcase**
 
 ## <img src="docs/assets/icons/sparkle.svg" width="22" height="22" alt="" align="absmiddle"> Interactive Visuals Coverage
 
 Interactive animations and step-by-step illustrations (`docs/assets/visuals.js`) are being rolled out across the curriculum.
-Current progress: **9 / 53 lessons · 87 interactive widgets**.
+Current progress: **14 / 58 lessons · 102 interactive widgets**.
 
 | Part | Progress | Completed Lessons |
 |---|---|---|
+| **Part 0: Computer & IT Foundations** | 5 / 5 | Inside the Machine: Hardware & Boot (4), Bits, Electricity & Digital Data (4), Operating Systems, Processes & Files (2), How Code Runs (3), The Modern IT Ecosystem (2) |
 | **Part 1: HTML** | 7 / 8 | Web Fundamentals (17), HTML Basics (14), Links, Images & Media (15), Tables (6), Semantic HTML (5), Head, Meta & SEO (5), HTML Forms (9) |
 | **Part 2: CSS** | 1 / 14 | CSS Basics (8) |
 | **Part 3: JavaScript** | 1 / 12 | Async JavaScript (8) |
@@ -188,7 +204,14 @@ Current progress: **9 / 53 lessons · 87 interactive widgets**.
 | **Part 6: Professional Skills** | 0 / 5 | — |
 
 <details>
-<summary>Full 53-lesson visuals checklist</summary>
+<summary>Full 58-lesson visuals checklist</summary>
+
+#### Part 0: Computer & IT Foundations (5 / 5)
+- [x] [Inside the Machine: Hardware & Boot](docs/computer-hardware-boot.html) — 4 widgets (`foundations-visuals.js`)
+- [x] [Bits, Electricity & Digital Data](docs/binary-data-representation.html) — 4 widgets (`foundations-visuals.js`)
+- [x] [Operating Systems, Processes & Files](docs/operating-systems-processes.html) — 2 widgets (`foundations-visuals.js`)
+- [x] [How Code Runs](docs/how-code-runs.html) — 3 widgets (`foundations-visuals.js`)
+- [x] [The Modern IT Ecosystem](docs/it-ecosystem-roles.html) — 2 widgets (`foundations-visuals.js`)
 
 #### Part 1: HTML (7 / 8)
 - [x] [Web Fundamentals](docs/web-fundamentals.html) — 17 widgets (`web-visuals.js`)
@@ -300,11 +323,11 @@ Each project includes:
 ### <img src="docs/assets/icons/palette.svg" width="19" height="19" alt="" align="absmiddle"> Beautiful UI
 
 - Modern Indigo documentation design system (`docs/assets/style.css`)
-- Custom **Soft Flat Color SVG Icon Library** (`docs/assets/icons.js`, 77 `<fa-icon>` icons — works offline and on `file://` with zero external dependencies)
+- Custom **Soft Flat Color SVG Icon Library** (`docs/assets/icons.js`, 84 `<fa-icon>` icons — works offline and on `file://` with zero external dependencies)
 - Syntax-highlighted code blocks with copy-to-clipboard
 - Responsive layout (works on mobile)
 - Sidebar navigation that remembers its scroll position between lessons
-- Instant **Quick Search (`Ctrl+K` / `/`)** Command Palette across all 53 lessons, 995 sections, technical terms and 7 projects (with category filters, animated-lesson filter, keyboard navigation and recent history)
+- Instant **Quick Search (`Ctrl+K` / `/`)** Command Palette across all 58 lessons, 1035 sections, technical terms and 7 projects (with category filters, animated-lesson filter, keyboard navigation and recent history)
 - Light and dark theme with zero-flash `<head>` initialization (no FOUC)
 - Social preview cards (Open Graph & Twitter meta tags) across all lessons and projects
 

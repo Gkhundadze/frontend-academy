@@ -395,3 +395,15 @@ See the **Interactive Visuals Coverage** checklist in `README.md` for the full l
 - **Design Thinking capstone framing & Part 2 CSS interactive exercises (`feat/css-design-exercises`):**
   - Added a Week 18 Portfolio Capstone framing callout, Capstone Problem-Statement Practice Exercise, and accurate curriculum links to `docs/design-thinking-intro.html`.
   - Added live, editable HTML+CSS **Practice Exercise** sections (Starter + collapsible Solution) across all 14 Part 2 CSS lessons (`css-basics` through `css-architecture`) and regenerated `docs/assets/search-index.js`.
+
+## Part 0: Computer & IT Foundations (`feat/part0-computer-it-foundations`)
+
+- Added a complete zero-experience introductory module (**5 lessons · 15 interactive widgets**) before `Part 1: HTML`:
+  - `docs/computer-hardware-boot.html` — Motherboard X-Ray, Power-On → UEFI/BIOS → POST (with fault simulation) → Bootloader → OS stepper, Miniature CPU Fetch–Decode–Execute simulator, and Memory Hierarchy Speed Race.
+  - `docs/binary-data-representation.html` — Transistor Logic Gate Lab (`AND`/`OR`/`XOR`/`NOT`), 8-Bit Byte Switchboard (`0–255`), Live UTF-8 Text Inspector (English, Georgian & missing-`UTF-8` mojibake simulator), and 24-bit RGB Pixel Magnifier.
+  - `docs/operating-systems-processes.html` — Mini OS Task Manager & Process Isolation Lab (with runaway infinite-loop tab) and Visual Folder Explorer ↔ Command Line (CLI) Sync Mirror (including hidden `.git`/`.env` dotfiles).
+  - `docs/how-code-runs.html` — V8 Code-to-CPU Execution Pipeline (`Source → Tokens → AST → Bytecode/JIT → CPU`), Compiler vs Interpreter vs JIT comparator, and live Call Stack vs Memory Heap / Garbage Collection animator.
+  - `docs/it-ecosystem-roles.html` — "One Tap Across the Full IT Stack" Tbilisi checkout walkthrough and Interactive IT Career Map across 8 tech roles.
+- Built shared Part 0 visuals module (`docs/assets/foundations-visuals.css` & `docs/assets/foundations-visuals.js`) integrated with `docs/assets/visuals.js`.
+- Extended `docs/assets/icons.js` (+7 hardware/IT Soft Flat Color SVG icons: `cpu`, `memory`, `drive`, `binary`, `terminal`, `server`, `power` — now 84 total, exported to `docs/assets/icons/*.svg`) and added `docs/assets/og/foundations.png` (`1200×630`).
+- Wired Part 0 into `docs/assets/sidebar.js`, `index.html`, `docs/web-fundamentals.html`, Quick Search (`Foundations` filter tab in `scripts/build-search-index.js` & `docs/assets/search.js` → 58 lessons, 1,035 sections, 7 projects), and `README.md`.

@@ -21,17 +21,19 @@ const DOCS_DIR = path.join(ROOT, 'docs');
 const OUT_FILE = path.join(DOCS_DIR, 'assets', 'search-index.js');
 
 const PARTS = {
-  html:   { label: 'HTML',     full: 'Part 1: HTML',                icon: 'globe' },
-  css:    { label: 'CSS',      full: 'Part 2: CSS',                 icon: 'palette' },
-  js:     { label: 'JS',       full: 'Part 3: JavaScript',          icon: 'bolt' },
-  react:  { label: 'React',    full: 'Part 4: React',               icon: 'atom' },
-  design: { label: 'Design',   full: 'Part 5: Design Thinking',     icon: 'compass' },
-  skills: { label: 'Skills',   full: 'Part 6: Professional Skills', icon: 'rocket' },
-  proj:   { label: 'Projects', full: 'Practice Projects',           icon: 'wrench' },
+  foundations: { label: 'Foundations', full: 'Part 0: Computer & IT Foundations', icon: 'cpu' },
+  html:        { label: 'HTML',        full: 'Part 1: HTML',                      icon: 'globe' },
+  css:         { label: 'CSS',         full: 'Part 2: CSS',                       icon: 'palette' },
+  js:          { label: 'JS',          full: 'Part 3: JavaScript',                icon: 'bolt' },
+  react:       { label: 'React',       full: 'Part 4: React',                     icon: 'atom' },
+  design:      { label: 'Design',      full: 'Part 5: Design Thinking',           icon: 'compass' },
+  skills:      { label: 'Skills',      full: 'Part 6: Professional Skills',       icon: 'rocket' },
+  proj:        { label: 'Projects',    full: 'Practice Projects',                 icon: 'wrench' },
 };
 
 function partKeyFromTitle(title) {
   const t = String(title || '').toLowerCase();
+  if (t.includes('part 0')) return 'foundations';
   if (t.includes('part 1')) return 'html';
   if (t.includes('part 2')) return 'css';
   if (t.includes('part 3')) return 'js';

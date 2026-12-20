@@ -22,6 +22,16 @@
   // ---------------------------------------------------------------------------
   const NAV_CONFIG = [
     {
+      title: 'Part 0: Computer & IT Foundations',
+      items: [
+        { href: 'computer-hardware-boot.html',      label: 'Inside the Machine: Hardware & Boot' },
+        { href: 'binary-data-representation.html',  label: 'Bits, Electricity & Digital Data' },
+        { href: 'operating-systems-processes.html', label: 'Operating Systems, Processes & Files' },
+        { href: 'how-code-runs.html',               label: 'How Code Runs' },
+        { href: 'it-ecosystem-roles.html',          label: 'The Modern IT Ecosystem' },
+      ]
+    },
+    {
       title: 'Part 1: HTML',
       items: [
         { href: 'web-fundamentals.html', label: 'Web Fundamentals' },
