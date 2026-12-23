@@ -231,6 +231,43 @@
           <p class="wv-caption">Click any hardware chip to inspect it, or press <strong>Simulate Opening Browser</strong>.</p>
         </div>
 
+        <div class="fa-tutor" data-tutor-id="02-motherboard-to-soc">
+          <script type="application/json" class="fa-tutor-data">{
+            "id": "02-motherboard-to-soc",
+            "title": "ქართული აუდიო-მენტორი: დედაპლატა და თანამედროვე SoC ჩიპი",
+            "badge": "KA აუდიო · ქვიზი",
+            "audioMain": "assets/audio/02-motherboard-to-soc-main.mp3",
+            "transcript": "კომპიუტერის შიგნით ყველა ნაწილს ერთმანეთთან მთავარი დაფა — დედაპლატა (Motherboard) აკავშირებს. წარმოიდგინე პატარა ქალაქი, სადაც CPU, RAM, SSD, GPU და Wi-Fi სპილენძის მაგისტრალებით უკავშირდება ერთმანეთს. დიდ პერსონალურ კომპიუტერში ეს ნაწილები ცალ-ცალკეა ჩასმული. სმარტფონებსა და თანამედროვე ლეპტოპებში კი ინჟინრებმა ისინი ერთ პატარა სილიკონის ჩიპში (SoC) გააერთიანეს. რადგან ელექტრო სიგნალს სანტიმეტრების ნაცვლად მხოლოდ მილიმეტრების გავლა უწევს, მოწყობილობა ძალიან სწრაფია და ბატარეასაც ზოგავს. ახლა შეკითხვა შენთვის: რატომ ხარჯავს თანამედროვე სმარტფონის ერთიანი SoC ჩიპი ნაკლებ ენერგიას და რატომ მუშაობს ასე სწრაფად?",
+            "question": "რატომ ხარჯავს თანამედროვე სმარტფონის ერთიანი SoC ჩიპი ნაკლებ ენერგიას და რატომ მუშაობს ასე სწრაფად?",
+            "options": [
+              {
+                "label": "სმარტფონს RAM საერთოდ არ აქვს",
+                "correct": false,
+                "audio": "assets/audio/02-motherboard-to-soc-wrong-no-ram.mp3",
+                "explain": "არა, სმარტფონსაც აუცილებლად სჭირდება RAM — უბრალოდ ის ცალკე პლანკის ნაცვლად ერთიან SoC პაკეტშია გაერთიანებული."
+              },
+              {
+                "label": "მთავარი ნაწილები ერთ ჩიპშია და სიგნალი მილიმეტრებს გადის",
+                "correct": true,
+                "audio": "assets/audio/02-motherboard-to-soc-ok.mp3",
+                "explain": "ზუსტად! რადგან CPU, GPU და RAM ერთ ჩიპშია მოთავსებული, სიგნალს მილიმეტრების გავლა უწევს — ეს სიჩქარეს ზრდის და ბატარეას ზოგავს."
+              },
+              {
+                "label": "მუდმივად ინტერნეტიდან იღებს გამოთვლებს",
+                "correct": false,
+                "audio": "assets/audio/02-motherboard-to-soc-wrong-internet.mp3",
+                "explain": "ინტერნეტი აქ არაფერ შუაშია — მიზეზი წმინდა ფიზიკურია და ჩიპის შიგნით ნაწილებს შორის მანძილს უკავშირდება."
+              },
+              {
+                "label": "სმარტფონს GPU (ვიდეობარათი) გამორთული აქვს",
+                "correct": false,
+                "audio": "assets/audio/02-motherboard-to-soc-wrong-no-gpu.mp3",
+                "explain": "GPU სმარტფონს ნამდვილად აქვს — სხვანაირად ეკრანზე გრაფიკა და ვიდეო ვერ დაიხატებოდა."
+              }
+            ]
+          }</script>
+        </div>
+
         <h2>3. How the CPU Actually Thinks: Fetch → Decode → Execute</h2>
 
         <p>
@@ -315,6 +352,43 @@
           </div>
 
           <p class="wv-caption" aria-live="polite"></p>
+        </div>
+
+        <div class="fa-tutor" data-tutor-id="03-cpu-fetch-decode-execute">
+          <script type="application/json" class="fa-tutor-data">{
+            "id": "03-cpu-fetch-decode-execute",
+            "title": "ქართული აუდიო-მენტორი: როგორ ფიქრობს პროცესორი (CPU)?",
+            "badge": "KA აუდიო · ქვიზი",
+            "audioMain": "assets/audio/03-cpu-fetch-decode-execute-main.mp3",
+            "transcript": "თუმცა კომპიუტერი რთულ თამაშებსა და პროგრამებს უშვებს, პროცესორი (CPU) შიგნით საოცრად მარტივად მუშაობს. მის ბირთვში სამი მთავარი დამხმარეა: Program Counter (რომელიც აკონტროლებს, რომელი ბრძანებაა შემდეგი), Registers (უსწრაფესი პატარა ჯიბეები მიმდინარე რიცხვებისთვის) და ALU (Arithmetic Logic Unit), რომელიც ნამდვილი კალკულატორივით აჯამებს და ადარებს რიცხვებს. პროცესორი წამში მილიარდჯერ იმეორებს სამ ნაბიჯს: Fetch → Decode → Execute. ახლა შეკითხვა შენთვის: როცა პროცესორი 25-ს უმატებს 17-ს, CPU-ს რომელი ბლოკი ასრულებს თავად მათემატიკურ შეკრებას?",
+            "question": "როცა პროცესორი 25-ს უმატებს 17-ს, CPU-ს რომელი ბლოკი ასრულებს თავად მათემატიკურ შეკრებას?",
+            "options": [
+              {
+                "label": "Program Counter (პროგრამის მთვლელი)",
+                "correct": false,
+                "audio": "assets/audio/03-cpu-fetch-decode-execute-wrong-pc.mp3",
+                "explain": "Program Counter მხოლოდ იმას იმახსოვრებს, RAM-ის რომელ მისამართზეა შემდეგი ბრძანება — თავად გამოთვლას არ აკეთებს."
+              },
+              {
+                "label": "Registers (რეგისტრები R1, R2)",
+                "correct": false,
+                "audio": "assets/audio/03-cpu-fetch-decode-execute-wrong-reg.mp3",
+                "explain": "რეგისტრები მხოლოდ უსწრაფესი პატარა ჯიბეებია, სადაც რიცხვები დროებით დევს გამოთვლამდე."
+              },
+              {
+                "label": "ALU (არითმეტიკულ-ლოგიკური ბლოკი)",
+                "correct": true,
+                "audio": "assets/audio/03-cpu-fetch-decode-execute-ok.mp3",
+                "explain": "ზუსტად! ALU (Arithmetic Logic Unit) არის პროცესორის სილიკონის კალკულატორი, რომელიც ყველა შეკრებასა და შედარებას ასრულებს."
+              },
+              {
+                "label": "NVMe SSD (მყარი დისკი)",
+                "correct": false,
+                "audio": "assets/audio/03-cpu-fetch-decode-execute-wrong-ssd.mp3",
+                "explain": "SSD ფაილების გრძელვადიანი საწყობია და პროცესორის ბირთვში არ ზის."
+              }
+            ]
+          }</script>
         </div>
 
         <h2>4. Why Do We Need Both RAM and an SSD? (The Memory Hierarchy)</h2>
@@ -403,6 +477,43 @@
             reading a variable in RAM. That single physical fact explains why we cache images, bundle CSS/JS, show
             loading skeletons, and optimize network requests throughout web development.
           </p>
+        </div>
+
+        <div class="fa-tutor" data-tutor-id="04-ssd-vs-ram">
+          <script type="application/json" class="fa-tutor-data">{
+            "id": "04-ssd-vs-ram",
+            "title": "ქართული აუდიო-მენტორი: RAM vs SSD — სამუშაო მაგიდა და კარადა",
+            "badge": "KA აუდიო · ქვიზი",
+            "audioMain": "assets/audio/04-ssd-vs-ram-main.mp3",
+            "transcript": "ბევრ დამწყებს ერევა, რა განსხვავებაა RAM-სა და SSD-ს შორის, რადგან ორივეს „მეხსიერებას“ ეძახიან. წარმოიდგინე სამუშაო ოთახი: SSD არის დიდი წიგნების კარადა, სადაც შენი ყველა ფაილი და პროგრამა წლობით ინახება. RAM კი შენი სწრაფი სამუშაო მაგიდაა — როცა პროგრამას ხსნი, კომპიუტერი მას კარადიდან მაგიდაზე დებს, რომ პროცესორმა მომენტალურად იმუშაოს. მაგრამ როგორც კი დენი გაითიშება, მაგიდა მთლიანად სუფთავდება, კარადაში კი ყველაფერი უსაფრთხოდ რჩება. ახლა პატარა შეკითხვა შენთვის: თუ 40 ბრაუზერის ტაბი გახსენი და ლეპტოპი გაჭედა, თუმცა დისკზე 300 GB თავისუფალია — რომელი ნაწილი გადაიტვირთა?",
+            "question": "თუ 40 ბრაუზერის ტაბი გახსენი და ლეპტოპი გაჭედა, თუმცა დისკზე 300 GB თავისუფალია — რომელი ნაწილი გადაიტვირთა?",
+            "options": [
+              {
+                "label": "NVMe SSD (მუდმივი დისკი)",
+                "correct": false,
+                "audio": "assets/audio/04-ssd-vs-ram-wrong-ssd.mp3",
+                "explain": "SSD-ზე ხომ 300 GB თავისუფალია — საწყობში ადგილი საკმარისია, გახსნილი ტაბები კი აქტიურ „სამუშაო მაგიდას“ ავსებს."
+              },
+              {
+                "label": "RAM (ოპერატიული მეხსიერება)",
+                "correct": true,
+                "audio": "assets/audio/04-ssd-vs-ram-ok.mp3",
+                "explain": "ზუსტად! 40 გახსნილი ტაბი შენს სამუშაო მაგიდას — RAM-ს ავსებს. დისკზე თავისუფალი ადგილი ამ დროს არაფერ შუაშია!"
+              },
+              {
+                "label": "UEFI / BIOS ჩიპი",
+                "correct": false,
+                "audio": "assets/audio/04-ssd-vs-ram-wrong-bios.mp3",
+                "explain": "UEFI / BIOS მხოლოდ კომპიუტერის ჩართვის პირველ წამებში მუშაობს და გახსნილ ტაბებს არ ინახავს."
+              },
+              {
+                "label": "Wi-Fi (ქსელის ბარათი)",
+                "correct": false,
+                "audio": "assets/audio/04-ssd-vs-ram-wrong-wifi.mp3",
+                "explain": "Wi-Fi ბარათს მხოლოდ ინტერნეტიდან მოაქვს გვერდები, ხოლო უკვე გახსნილი 40 ტაბი შენი კომპიუტერის აქტიურ მეხსიერებაში დევს."
+              }
+            ]
+          }</script>
         </div>
 
         <h2>5. From Power Button to Desktop: BIOS, UEFI &amp; the Boot Sequence</h2>
@@ -515,6 +626,43 @@
             </tr>
           </tbody>
         </table>
+
+        <div class="fa-tutor" data-tutor-id="05-uefi-bios-boot-sequence">
+          <script type="application/json" class="fa-tutor-data">{
+            "id": "05-uefi-bios-boot-sequence",
+            "title": "ქართული აუდიო-მენტორი: ჩართვის ღილაკიდან სამუშაო მაგიდამდე (BIOS / UEFI)",
+            "badge": "KA აუდიო · ქვიზი",
+            "audioMain": "assets/audio/05-uefi-bios-boot-sequence-main.mp3",
+            "transcript": "აქ ერთი საინტერესო გამოცანაა: ოპერაციული სისტემა რომ იმუშაოს, ის RAM-ში უნდა იყოს ჩატვირთული, მაგრამ გამორთულ კომპიუტერში RAM სრულიად ცარიელია. საინტერესოა, როგორ ხვდება პროცესორი ჩართვის წამს, საიდან წამოიღოს სისტემა. საიდუმლო დედაპლატაზე მიმაგრებულ პატარა ჩიპშია, რომელშიც BIOS / UEFI წერია. ჩართვისთანავე CPU სწორედ ამ ჩიპს კითხულობს და ამოწმებს RAM-სა და მეხსიერებას, შემდეგ კი Bootloader-ი ოპერაციულ სისტემას RAM-ში უშვებს. ახლა შეკითხვა შენთვის: თუ კომპიუტერიდან SSD დისკს მთლიანად ამოიღებ და ჩართვის ღილაკს დააჭერ, გაიხსნება თუ არა ეკრანზე UEFI / BIOS-ის მენიუ?",
+            "question": "თუ კომპიუტერიდან SSD დისკს მთლიანად ამოიღებ და ჩართვის ღილაკს დააჭერ, გაიხსნება თუ არა ეკრანზე UEFI / BIOS-ის მენიუ?",
+            "options": [
+              {
+                "label": "არა, რადგან BIOS დისკზეა შენახული",
+                "correct": false,
+                "audio": "assets/audio/05-uefi-bios-boot-sequence-wrong-on-ssd.mp3",
+                "explain": "ბევრს მართლა ასე ჰგონია, მაგრამ BIOS/UEFI დისკზე არ არის შენახული — ის დედაპლატაზევე ზის საკუთარ პატარა ფლეშ ჩიპში."
+              },
+              {
+                "label": "არა, რადგან ჩართვისას RAM ცარიელია",
+                "correct": false,
+                "audio": "assets/audio/05-uefi-bios-boot-sequence-wrong-ram.mp3",
+                "explain": "ჩართვის მომენტში RAM ყოველთვის ცარიელია (თუნდაც SSD შიგნით იყოს) — BIOS სწორედ ცარიელი RAM-ის პირობებში იღვიძებს!"
+              },
+              {
+                "label": "კი, რადგან BIOS დედაპლატის საკუთარ ჩიპშია",
+                "correct": true,
+                "audio": "assets/audio/05-uefi-bios-boot-sequence-ok.mp3",
+                "explain": "ზუსტად! UEFI / BIOS SSD დისკზე არ წერია — ის დედაპლატის საკუთარ ფლეშ ჩიპში ცხოვრობს, ამიტომ დისკის გარეშეც იხსნება!"
+              },
+              {
+                "label": "მხოლოდ მაშინ, თუ ინტერნეტი ჩართულია",
+                "correct": false,
+                "audio": "assets/audio/05-uefi-bios-boot-sequence-wrong-internet.mp3",
+                "explain": "ინტერნეტი საერთოდ არ სჭირდება — UEFI / BIOS ფიზიკურად შენი დედაპლატის ჩიპშია ჩაწერილი ქარხნიდანვე."
+              }
+            ]
+          }</script>
+        </div>
 
         <h2>Common Misconceptions</h2>
         <div class="info-box warning">
