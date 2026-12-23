@@ -26,6 +26,7 @@
   <link rel="stylesheet" href="assets/visuals.css">
   <link rel="stylesheet" href="assets/foundations-visuals.css">
   <link rel="stylesheet" href="assets/video-player.css">
+  <link rel="stylesheet" href="assets/audio-tutor.css">
   <link rel="icon" href="../favicon.ico">
 </head>
 <body>
@@ -100,6 +101,43 @@
           <div class="fa-video-caption-src">
             <strong>Watch in 15s:</strong> Follow a single <code>A</code> keypress as electrical signals enter <strong>Memory</strong>, get transformed inside the <strong>Processor</strong>, and light up pixels on the <strong>Output</strong> display.
           </div>
+        </div>
+
+        <div class="fa-tutor" data-tutor-id="01-computer-four-steps">
+          <script type="application/json" class="fa-tutor-data">{
+            "id": "01-computer-four-steps",
+            "title": "ქართული აუდიო-მენტორი: რას აკეთებს ყველა კომპიუტერი?",
+            "badge": "KA აუდიო · ქვიზი",
+            "audioMain": "assets/audio/01-computer-four-steps-main.mp3",
+            "transcript": "გარეგნულად კომპიუტერი, სმარტფონი და ბანკომატი ძალიან განსხვავდება, მაგრამ შიგნით ყველა მათგანი სულ ოთხ მარტივ საქმეს აკეთებს. პირველია Input — გარედან სიგნალის მიღება, როცა კლავიშს აჭერ, ეკრანს ეხები ან მიკროფონში საუბრობ. მეორეა Memory — კომპიუტერი ამ ინფორმაციას დროებით ან გრძელვადიანად ინახავს. მესამეა Processing — პროცესორი ზუსტი წესების მიხედვით ამუშავებს მონაცემებს. და მეოთხეა Output — შედეგის გარეთ გამოტანა, იქნება ეს ეკრანზე გამოსახულება თუ დინამიკში ხმა. ახლა პატარა შეკითხვა შენთვის: როცა ტელეფონის მიკროფონში ხმოვან შეტყობინებას წერ, მიკროფონში შენი ხმის ჩაწერა ამ ოთხი ეტაპიდან რომელია?",
+            "question": "როცა ტელეფონის მიკროფონში ხმოვან შეტყობინებას წერ, მიკროფონით ხმის მიღება ამ ოთხი ეტაპიდან რომელია?",
+            "options": [
+              {
+                "label": "Input (შეყვანა)",
+                "correct": true,
+                "audio": "assets/audio/01-computer-four-steps-ok.mp3",
+                "explain": "ზუსტად! მიკროფონი, კლავიატურა, მაუსი და სენსორული ეკრანი Input მოწყობილობებია — ისინი გარე სამყაროდან სიგნალს აწვდიან კომპიუტერს."
+              },
+              {
+                "label": "Memory (მეხსიერება)",
+                "correct": false,
+                "audio": "assets/audio/01-computer-four-steps-wrong-memory.mp3",
+                "explain": "მეხსიერება მხოლოდ მას შემდეგ ერთვება, რაც ხმა უკვე შესულია და შენახვა სჭირდება (RAM-ში ან SSD-ზე) — ჯერ სიგნალი უნდა მიიღოს კომპიუტერმა!"
+              },
+              {
+                "label": "Processing (დამუშავება)",
+                "correct": false,
+                "audio": "assets/audio/01-computer-four-steps-wrong-processing.mp3",
+                "explain": "დამუშავება მაშინ იწყება, როცა პროცესორი ჩაწერილ ხმას ფაილად გარდაქმნის — მიკროფონით ხმის მიღება კი ყველაზე პირველი ეტაპია."
+              },
+              {
+                "label": "Output (გამოტანა)",
+                "correct": false,
+                "audio": "assets/audio/01-computer-four-steps-wrong-output.mp3",
+                "explain": "Output პირიქით არის — როცა ხმა დინამიკიდან გარეთ გამოდის. მიკროფონში საუბრისას კი ინფორმაცია კომპიუტერში შედის!"
+              }
+            ]
+          }</script>
         </div>
 
         <h2>2. The Core Components on the Motherboard</h2>
@@ -568,5 +606,6 @@ console.log("Laptop C:", diagnoseBottleneck({ ramUsedGB: 6.0,  ramTotalGB: 16, b
   <script src="assets/visuals.js"></script>
   <script src="assets/foundations-visuals.js"></script>
   <script src="assets/video-player.js"></script>
+  <script src="assets/audio-tutor.js"></script>
 </body>
 </html>

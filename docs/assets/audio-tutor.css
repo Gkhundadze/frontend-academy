@@ -1,0 +1,475 @@
+/* ==========================================================================
+   Frontend Academy — Georgian Audio Mentor & Comprehension Check (.fa-tutor)
+   --------------------------------------------------------------------------
+   Reusable file://-safe audio explainer card with Play/Pause, scrubbing bar,
+   speed control, collapsible Georgian transcript, auto-revealed end-of-clip
+   quiz, spoken Georgian reactions (ok/hint), and localStorage progress.
+   ========================================================================== */
+
+.fa-tutor {
+  margin: 1.5rem 0;
+  border-radius: 14px;
+  border: 1px solid var(--border-primary);
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  transition: border-color 0.2s ease;
+}
+
+.fa-tutor:focus-within {
+  border-color: var(--primary-border);
+}
+
+.fa-tutor.is-passed {
+  border-color: color-mix(in srgb, var(--success) 45%, var(--border-primary));
+}
+
+/* ---------- Header ---------- */
+
+.fa-tutor-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  padding: 11px 15px;
+  border-bottom: 1px solid var(--border-primary);
+  background: linear-gradient(135deg, var(--primary-subtle) 0%, var(--bg-surface) 65%);
+}
+
+.fa-tutor-title-wrap {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+}
+
+.fa-tutor-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.93rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.fa-tutor-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  background: var(--primary-subtle);
+  color: var(--primary);
+  border: 1px solid var(--primary-border);
+}
+
+.fa-tutor.is-passed .fa-tutor-badge {
+  background: var(--success-bg);
+  color: var(--success);
+  border-color: color-mix(in srgb, var(--success) 40%, transparent);
+}
+
+.fa-tutor-head-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.fa-tutor-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border-primary);
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.fa-tutor-pill-btn:hover {
+  border-color: var(--primary-border);
+  color: var(--primary);
+}
+
+.fa-tutor-pill-btn[aria-expanded="true"],
+.fa-tutor-pill-btn.is-active {
+  background: var(--primary-subtle);
+  border-color: var(--primary-border);
+  color: var(--primary);
+}
+
+/* ---------- Audio Player Deck ---------- */
+
+.fa-tutor-deck {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+}
+
+.fa-tutor-play {
+  position: relative;
+  flex: none;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: none;
+  background: var(--primary);
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--primary) 35%, transparent);
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.fa-tutor-play:hover {
+  transform: scale(1.05);
+  background: var(--primary-hover, var(--primary));
+}
+
+.fa-tutor-play:active {
+  transform: scale(0.97);
+}
+
+.fa-tutor-play svg {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+}
+
+.fa-tutor.is-playing .fa-tutor-play::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 2px solid var(--primary);
+  opacity: 0.5;
+  animation: fa-tutor-ring 1.6s ease-out infinite;
+}
+
+@keyframes fa-tutor-ring {
+  0% { transform: scale(0.95); opacity: 0.65; }
+  100% { transform: scale(1.28); opacity: 0; }
+}
+
+.fa-tutor-track-col {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.fa-tutor-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.fa-tutor-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.fa-tutor-eq {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 12px;
+}
+
+.fa-tutor-eq i {
+  display: block;
+  width: 2.5px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--primary);
+  transition: height 0.2s;
+}
+
+.fa-tutor.is-playing .fa-tutor-eq i {
+  animation: fa-tutor-bar 0.9s ease-in-out infinite alternate;
+}
+.fa-tutor.is-playing .fa-tutor-eq i:nth-child(2) { animation-delay: 0.2s; }
+.fa-tutor.is-playing .fa-tutor-eq i:nth-child(3) { animation-delay: 0.4s; }
+.fa-tutor.is-playing .fa-tutor-eq i:nth-child(4) { animation-delay: 0.15s; }
+
+@keyframes fa-tutor-bar {
+  0% { height: 3px; }
+  100% { height: 12px; }
+}
+
+.fa-tutor-time {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.fa-tutor-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(
+    to right,
+    var(--primary) 0%,
+    var(--primary) var(--pct, 0%),
+    var(--border-secondary) var(--pct, 0%),
+    var(--border-secondary) 100%
+  );
+  outline: none;
+  cursor: pointer;
+}
+
+.fa-tutor-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--primary);
+  border: 2px solid var(--bg-surface);
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.25);
+  cursor: pointer;
+}
+
+.fa-tutor-range::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--primary);
+  border: 2px solid var(--bg-surface);
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.25);
+  cursor: pointer;
+}
+
+.fa-tutor-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.fa-tutor-controls-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.fa-tutor-quiz-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 11px;
+  border-radius: 8px;
+  border: 1px solid var(--primary-border);
+  background: var(--primary-subtle);
+  color: var(--primary);
+  font: inherit;
+  font-size: 0.77rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.15s, transform 0.15s;
+}
+
+.fa-tutor-quiz-toggle:hover {
+  background: color-mix(in srgb, var(--primary) 16%, var(--bg-surface));
+}
+
+/* ---------- Transcript Drawer ---------- */
+
+.fa-tutor-transcript {
+  padding: 12px 16px;
+  border-top: 1px solid var(--border-primary);
+  background: var(--bg-secondary);
+  font-size: 0.87rem;
+  line-height: 1.65;
+  color: var(--text-secondary);
+}
+
+.fa-tutor-transcript p {
+  margin: 0;
+  padding-left: 12px;
+  border-left: 3px solid var(--primary);
+}
+
+/* ---------- Comprehension Quiz Drawer ---------- */
+
+.fa-tutor-quiz {
+  padding: 15px 16px 16px;
+  border-top: 1px solid var(--border-primary);
+  background: var(--bg-secondary);
+  animation: fa-tutor-fade 0.28s ease;
+}
+
+@keyframes fa-tutor-fade {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.fa-tutor-q-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.fa-tutor-question {
+  margin: 0;
+  font-size: 0.94rem;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--text-primary);
+}
+
+.fa-tutor-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.fa-tutor-opt {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1.5px solid var(--border-primary);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 0.86rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s, background-color 0.15s, transform 0.12s;
+}
+
+.fa-tutor-opt:hover:not(:disabled) {
+  border-color: var(--primary);
+  background: var(--primary-subtle);
+  transform: translateY(-1px);
+}
+
+.fa-tutor-opt-letter {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  display: grid;
+  place-items: center;
+  font-size: 0.75rem;
+  font-weight: 800;
+  background: var(--bg-secondary);
+  color: var(--text-muted);
+  border: 1px solid var(--border-primary);
+}
+
+.fa-tutor-opt.is-correct {
+  border-color: var(--success);
+  background: var(--success-bg);
+  color: var(--text-primary);
+}
+
+.fa-tutor-opt.is-correct .fa-tutor-opt-letter {
+  background: var(--success);
+  color: #ffffff;
+  border-color: var(--success);
+}
+
+.fa-tutor-opt.is-wrong {
+  border-color: var(--danger);
+  background: var(--danger-bg);
+  color: var(--text-primary);
+}
+
+.fa-tutor-opt.is-wrong .fa-tutor-opt-letter {
+  background: var(--danger);
+  color: #ffffff;
+  border-color: var(--danger);
+}
+
+.fa-tutor-feedback {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 12px;
+  padding: 11px 13px;
+  border-radius: 10px;
+  border: 1px solid var(--border-primary);
+  font-size: 0.86rem;
+  line-height: 1.55;
+}
+
+.fa-tutor-feedback.is-correct {
+  background: var(--success-bg);
+  border-color: color-mix(in srgb, var(--success) 45%, transparent);
+  color: var(--text-primary);
+}
+
+.fa-tutor-feedback.is-wrong {
+  background: var(--danger-bg);
+  border-color: color-mix(in srgb, var(--danger) 45%, transparent);
+  color: var(--text-primary);
+}
+
+.fa-tutor-fb-text {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.fa-tutor-fb-text fa-icon {
+  flex: none;
+  margin-top: 2px;
+}
+
+/* ---------- Mobile & Reduced Motion ---------- */
+
+@media (max-width: 640px) {
+  .fa-tutor-deck {
+    align-items: flex-start;
+    gap: 11px;
+    padding: 12px;
+  }
+  .fa-tutor-play {
+    width: 42px;
+    height: 42px;
+  }
+  .fa-tutor-options {
+    grid-template-columns: 1fr;
+  }
+  .fa-tutor-feedback {
+    flex-direction: column;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fa-tutor.is-playing .fa-tutor-play::after,
+  .fa-tutor.is-playing .fa-tutor-eq i,
+  .fa-tutor-quiz {
+    animation: none;
+  }
+}
