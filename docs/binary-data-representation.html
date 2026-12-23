@@ -25,6 +25,7 @@
   <link rel="stylesheet" href="assets/style.css">
   <link rel="stylesheet" href="assets/visuals.css">
   <link rel="stylesheet" href="assets/foundations-visuals.css">
+  <link rel="stylesheet" href="assets/video-player.css">
   <link rel="icon" href="../favicon.ico">
 </head>
 <body>
@@ -66,6 +67,41 @@
             electricity! Wiring 2–6 transistors together forms a <strong>Logic Gate</strong> (<code>AND</code>,
             <code>OR</code>, <code>NOT</code>, <code>XOR</code>) that makes decisions and adds numbers.
           </p>
+        </div>
+
+        <div class="fa-video"
+             data-video-src="assets/video/06-transistors-logic-gates.mp4"
+             data-video-title="3D Explainer: Electricity, Transistors &amp; Logic Gates"
+             data-video-badge="0:15 · 3D Audio">
+          <script type="application/json" class="fa-video-cues">[
+            {
+              "start": 0.0,
+              "end": 3.4,
+              "en": "Computers speak in just two crystal-clear states:",
+              "ka": "კომპიუტერები სულ ორ მკაფიო მდგომარეობაზე საუბრობენ:"
+            },
+            {
+              "start": 3.4,
+              "end": 6.8,
+              "en": "power off for zero, power on for one.",
+              "ka": "გამორთული დენი — ნული (0), ჩართული დენი — ერთი (1)."
+            },
+            {
+              "start": 6.8,
+              "end": 10.6,
+              "en": "Billions of microscopic transistor switches combine into logic gates",
+              "ka": "მილიარდობით მიკროსკოპული ტრანზისტორი ლოგიკურ კარიბჭეებად ერთიანდება,"
+            },
+            {
+              "start": 10.6,
+              "end": 15.2,
+              "en": "to think at lightning speed.",
+              "ka": "რომ ელვის სისწრაფით იფიქროს და გამოთვალოს."
+            }
+          ]</script>
+          <div class="fa-video-caption-src">
+            <strong>Watch in 15s:</strong> See how electrical <strong>OFF (<code>0</code>)</strong> and <strong>ON (<code>1</code>)</strong> signals combine inside an <code>AND</code> logic gate—and scale up to billions of microscopic transistor switches on a processor.
+          </div>
         </div>
 
         <div class="wv" data-wv="logicGates">
@@ -114,6 +150,41 @@
           <strong><code>×2</code></strong> from right to left: <code>128, 64, 32, 16, 8, 4, 2, 1</code>. That means a single
           8-bit byte can hold any whole number from <strong><code>0</code> to <code>255</code></strong> (<code>256</code> distinct possibilities)!
         </p>
+
+        <div class="fa-video"
+             data-video-src="assets/video/07-bits-bytes-binary.mp4"
+             data-video-title="3D Explainer: Bits, Bytes &amp; Counting in Binary"
+             data-video-badge="0:15 · 3D Audio">
+          <script type="application/json" class="fa-video-cues">[
+            {
+              "start": 0.0,
+              "end": 2.8,
+              "en": "A single zero or one is a bit.",
+              "ka": "ერთი ნული ან ერთიანი არის ბიტი (Bit)."
+            },
+            {
+              "start": 2.8,
+              "end": 6.0,
+              "en": "Group eight bits together and you get one byte—",
+              "ka": "დააჯგუფე რვა ბიტი ერთად და მიიღებ ერთ ბაიტს (1 Byte) —"
+            },
+            {
+              "start": 6.0,
+              "end": 9.6,
+              "en": "enough combinations to build numbers, colors,",
+              "ka": "საკმარის კომბინაციებს რიცხვების, ფერების,"
+            },
+            {
+              "start": 9.6,
+              "end": 15.2,
+              "en": "and even the letter A.",
+              "ka": "და თუნდაც ასო A-ს ასაწყობად."
+            }
+          ]</script>
+          <div class="fa-video-caption-src">
+            <strong>Watch in 15s:</strong> Eight individual <code>0</code>/<code>1</code> bits line up into <strong>1 Byte</strong>—lighting up <code>01000001</code> to form the number <code>65</code> and the letter <code>'A'</code>.
+          </div>
+        </div>
 
         <div class="wv" data-wv="byteBoard">
           <div class="wv-head">
@@ -189,6 +260,41 @@
           <li><strong>UTF-8</strong> stores that code point smartly using <strong>1 to 4 bytes</strong>: English letters stay a compact <strong>1 byte</strong>, Georgian letters take <strong>3 bytes each</strong>, and emojis take <strong>4 bytes</strong>!</li>
         </ul>
 
+        <div class="fa-video"
+             data-video-src="assets/video/08-unicode-utf8-encoding.mp4"
+             data-video-title="3D Explainer: How UTF-8 Stores Every Language"
+             data-video-badge="0:15 · 3D Audio">
+          <script type="application/json" class="fa-video-cues">[
+            {
+              "start": 0.0,
+              "end": 3.6,
+              "en": "To store every language on Earth, the web uses UTF-8.",
+              "ka": "დედამიწის ყველა ენის შესანახად ვები იყენებს UTF-8-ს."
+            },
+            {
+              "start": 3.6,
+              "end": 6.4,
+              "en": "Simple English letters take one byte,",
+              "ka": "მარტივი ინგლისური ასოები 1 ბაიტს იკავებს,"
+            },
+            {
+              "start": 6.4,
+              "end": 9.4,
+              "en": "world scripts like Georgian take three,",
+              "ka": "მსოფლიო დამწერლობები, მათ შორის ქართული — 3 ბაიტს,"
+            },
+            {
+              "start": 9.4,
+              "end": 15.2,
+              "en": "and emojis take four.",
+              "ka": "ხოლო ემოჯიები — 4 ბაიტს."
+            }
+          ]</script>
+          <div class="fa-video-caption-src">
+            <strong>Watch in 15s:</strong> Compare how <strong>UTF-8</strong> adapts byte size cleanly across English (<code>1 byte</code>), Georgian script (<code>3 bytes</code>), and modern emojis (<code>4 bytes</code>).
+          </div>
+        </div>
+
         <div class="wv" data-wv="utf8Lab">
           <div class="wv-head">
             <div class="wv-title"><fa-icon name="globe"></fa-icon> Live UTF-8 Text-to-Bytes X-Ray</div>
@@ -228,6 +334,41 @@
           <li><strong>Audio:</strong> Sound is air vibration. A microphone measures the wave height <code>44,100</code> times every second (44.1 kHz) and saves each measurement as a 16-bit (2-byte) number.</li>
           <li><strong>Video:</strong> Simply <code>24–60</code> compressed image frames flashed per second alongside an audio stream!</li>
         </ul>
+
+        <div class="fa-video"
+             data-video-src="assets/video/09-pixels-rgb-sound-binary.mp4"
+             data-video-title="3D Explainer: Pixels, RGB Color &amp; Sound as Binary"
+             data-video-badge="0:15 · 3D Audio">
+          <script type="application/json" class="fa-video-cues">[
+            {
+              "start": 0.0,
+              "end": 3.6,
+              "en": "Zoom into any photo and each pixel is just three numbers—",
+              "ka": "მიაახლოვე ნებისმიერი ფოტო და თითოეული პიქსელი სულ სამი რიცხვია —"
+            },
+            {
+              "start": 3.6,
+              "end": 6.2,
+              "en": "red, green, and blue.",
+              "ka": "წითელი (R), მწვანე (G) და ლურჯი (B)."
+            },
+            {
+              "start": 6.2,
+              "end": 9.4,
+              "en": "Slice a sound wave into numbers too,",
+              "ka": "დაჭერი ხმის ტალღაც რიცხვებად,"
+            },
+            {
+              "start": 9.4,
+              "end": 15.2,
+              "en": "and pictures, music, and video all become binary.",
+              "ka": "და სურათები, მუსიკა და ვიდეო — ყველაფერი ბინარულ კოდად იქცევა."
+            }
+          ]</script>
+          <div class="fa-video-caption-src">
+            <strong>Watch in 15s:</strong> Zoom from a full landscape down into a single <strong>RGB pixel</strong> and a sampled <strong>sound wave</strong>, then watch both turn into streams of <code>0</code>s and <code>1</code>s.
+          </div>
+        </div>
 
         <div class="wv" data-wv="pixelGrid">
           <div class="wv-head">
@@ -318,5 +459,6 @@ inspectData("Currency", "₾99");</code></pre>
   <script src="assets/script.js"></script>
   <script src="assets/visuals.js"></script>
   <script src="assets/foundations-visuals.js"></script>
+  <script src="assets/video-player.js"></script>
 </body>
 </html>

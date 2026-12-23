@@ -205,7 +205,7 @@ Current progress: **20 / 69 lessons · 111 interactive widgets**.
 
 | Part | Progress | Completed Lessons |
 |---|---|---|
-| **Part 0: Computer & IT Foundations** | 5 / 5 | Inside the Machine: Hardware & Boot (4 + 5 3D videos), Bits, Electricity & Digital Data (4), Operating Systems, Processes & Files (2), How Code Runs (3), The Modern IT Ecosystem (2) |
+| **Part 0: Computer & IT Foundations** | 5 / 5 | Inside the Machine: Hardware & Boot (4 + 5 3D videos), Bits, Electricity & Digital Data (4 + 4 3D videos), Operating Systems, Processes & Files (2), How Code Runs (3), The Modern IT Ecosystem (2) |
 | **Part 1: HTML** | 7 / 8 | Web Fundamentals (17), HTML Basics (14), Links, Images & Media (15), Tables (6), Semantic HTML (5), Head, Meta & SEO (5), HTML Forms (9) |
 | **Part 2: CSS** | 1 / 14 | CSS Basics (8) |
 | **Part 3: JavaScript** | 2 / 13 | Async JavaScript (8), Debugging & Algorithmic Thinking (4) |
@@ -219,7 +219,7 @@ Current progress: **20 / 69 lessons · 111 interactive widgets**.
 
 #### Part 0: Computer & IT Foundations (5 / 5)
 - [x] [Inside the Machine: Hardware & Boot](docs/computer-hardware-boot.html) — 4 widgets (`foundations-visuals.js`) + 5 narrated 3D animations (`video-player.js`, KA/EN subtitles)
-- [x] [Bits, Electricity & Digital Data](docs/binary-data-representation.html) — 4 widgets (`foundations-visuals.js`)
+- [x] [Bits, Electricity & Digital Data](docs/binary-data-representation.html) — 4 widgets (`foundations-visuals.js`) + 4 narrated 3D animations (`video-player.js`, KA/EN subtitles)
 - [x] [Operating Systems, Processes & Files](docs/operating-systems-processes.html) — 2 widgets (`foundations-visuals.js`)
 - [x] [How Code Runs](docs/how-code-runs.html) — 3 widgets (`foundations-visuals.js`)
 - [x] [The Modern IT Ecosystem](docs/it-ecosystem-roles.html) — 2 widgets (`foundations-visuals.js`)
