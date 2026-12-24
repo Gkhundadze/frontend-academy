@@ -1,14 +1,15 @@
 #!/usr/bin/env node
 /**
- * Generate static Georgian MP3 audio clips via ElevenLabs Text-to-Speech API.
+ * Generate static Georgian MP3 audio clips via Google Gemini TTS or ElevenLabs.
  *
  * Usage:
- *   node scripts/generate-audio.mjs --list-voices
- *   node scripts/generate-audio.mjs scripts/audio-scripts/01-computer-four-steps.json
- *   node scripts/generate-audio.mjs scripts/audio-scripts/01-computer-four-steps.json --force
+ *   node scripts/generate-audio.mjs scripts/audio-scripts/06-transistors-logic-gates.json
+ *   node scripts/generate-audio.mjs scripts/audio-scripts/06-transistors-logic-gates.json --force
+ *   node scripts/generate-audio.mjs scripts/audio-scripts/06-transistors-logic-gates.json --only=main --force
+ *   node scripts/generate-audio.mjs --provider=gemini scripts/audio-scripts/06-transistors-logic-gates.json
+ *   node scripts/generate-audio.mjs --list-voices   (ElevenLabs)
  *
- * Reads ELEVENLABS_API_KEY, ELEVENLABS_VOICE_ID, ELEVENLABS_MODEL_ID from .env
- * (never prints or logs secrets).
+ * Reads configuration from .env (never prints or logs secrets).
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -38,22 +39,138 @@ function loadDotEnv() {
 
 loadDotEnv();
 
-const API_KEY = process.env.ELEVENLABS_API_KEY;
-if (!API_KEY || API_KEY === 'your_elevenlabs_api_key_here') {
-  console.error('Error: ELEVENLABS_API_KEY is missing in .env (or environment).');
-  process.exit(1);
+const args = process.argv.slice(2);
+const providerFlag = args.find(a => a.startsWith('--provider='));
+const modelFlag = args.find(a => a.startsWith('--model='));
+const PROVIDER = (providerFlag ? providerFlag.slice('--provider='.length) : (process.env.TTS_PROVIDER || (process.env.GEMINI_API_KEY ? 'gemini' : 'elevenlabs'))).toLowerCase();
+
+const DEFAULT_ELEVEN_VOICE = 'JBFqnCBsd6RMkjVDRZzb'; // George
+const DEFAULT_GEMINI_STYLE = 'Speak in warm, calm, clear Georgian like a friendly tech mentor explaining a concept to a beginner. Natural steady pacing, crisp diction, no rushing.';
+
+/* -------------------------------------------------------------------------- */
+/* Gemini TTS (v1beta REST — direct MP3 or WAV fallback)                      */
+/* -------------------------------------------------------------------------- */
+
+function wrapPcmAsWav(pcmBuf, sampleRate = 24000, channels = 1, bitsPerSample = 16) {
+  const byteRate = sampleRate * channels * (bitsPerSample / 8);
+  const blockAlign = channels * (bitsPerSample / 8);
+  const header = Buffer.alloc(44);
+  header.write('RIFF', 0);
+  header.writeUInt32LE(36 + pcmBuf.length, 4);
+  header.write('WAVE', 8);
+  header.write('fmt ', 12);
+  header.writeUInt32LE(16, 16);
+  header.writeUInt16LE(1, 20); // PCM
+  header.writeUInt16LE(channels, 22);
+  header.writeUInt32LE(sampleRate, 24);
+  header.writeUInt32LE(byteRate, 28);
+  header.writeUInt16LE(blockAlign, 32);
+  header.writeUInt16LE(bitsPerSample, 34);
+  header.write('data', 36);
+  header.writeUInt32LE(pcmBuf.length, 40);
+  return Buffer.concat([header, pcmBuf]);
 }
 
-const args = process.argv.slice(2);
-
-async function listVoices() {
-  const res = await fetch('https://api.elevenlabs.io/v1/voices', {
-    headers: { 'xi-api-key': API_KEY }
-  });
-  if (!res.ok) {
-    console.error(`ElevenLabs API error (${res.status}):`, await res.text());
-    process.exit(1);
+async function synthesizeGemini({ text, style, outPath, modelOverride }) {
+  const apiKey = process.env.GEMINI_API_KEY;
+  if (!apiKey || apiKey === 'your_gemini_api_key_here') {
+    throw new Error('GEMINI_API_KEY is missing in .env (or environment).');
   }
+  const modelId = modelOverride || process.env.GEMINI_MODEL_ID || 'gemini-3.8-flash-tts';
+  const voiceName = process.env.GEMINI_VOICE_NAME || 'Bodi';
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelId)}:generateContent`;
+
+  async function callApi(withMp3Format) {
+    const generationConfig = {
+      responseModalities: ['AUDIO'],
+      speechConfig: {
+        voiceConfig: {
+          prebuiltVoiceConfig: { voiceName }
+        }
+      }
+    };
+    if (withMp3Format) {
+      generationConfig.responseFormat = { audio: { mimeType: 'AUDIO_MP3' } };
+    }
+    return fetch(url, {
+      method: 'POST',
+      headers: {
+        'x-goog-api-key': apiKey,
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        contents: [{ parts: [{ text }] }],
+        generationConfig
+      })
+    });
+  }
+
+  let useMp3 = true;
+  let res = await callApi(useMp3);
+  if (res.status === 400) {
+    const errBody = await res.text();
+    if (/responseFormat|mimeType|AUDIO_MP3/i.test(errBody)) {
+      useMp3 = false;
+      res = await callApi(useMp3);
+    } else {
+      throw new Error(`Gemini TTS failed (400): ${errBody}`);
+    }
+  }
+
+  // Respect Free Tier RPM limits (HTTP 429) with automatic wait & retry; stop immediately on daily quota
+  for (let attempt = 1; res.status === 429 && attempt <= 5; attempt++) {
+    const errBody = await res.text();
+    if (/PerDay|Daily/i.test(errBody)) {
+      throw new Error(`Gemini Daily Free Tier quota reached (RPD). Resume tomorrow or enable billing.\n${errBody.slice(0, 400)}`);
+    }
+    const match = errBody.match(/retry in\s+([\d.]+)s/i) || errBody.match(/"retryDelay"\s*:\s*"(\d+)s"/i);
+    const waitSec = Math.ceil(match ? Number(match[1]) : 60) + 2;
+    console.log(`  [rate-limit] Free Tier RPM hit — waiting ${waitSec}s before retry ${attempt}/5...`);
+    await new Promise(r => setTimeout(r, waitSec * 1000));
+    res = await callApi(useMp3);
+  }
+
+  if (!res.ok) {
+    throw new Error(`Gemini TTS failed (${res.status}): ${await res.text()}`);
+  }
+
+  const data = await res.json();
+  const part = data.candidates?.[0]?.content?.parts?.find(p => p.inlineData?.data);
+  if (!part) {
+    throw new Error('Gemini TTS returned no inline audio data: ' + JSON.stringify(data).slice(0, 300));
+  }
+
+  const mime = (part.inlineData.mimeType || '').toLowerCase();
+  let buf = Buffer.from(part.inlineData.data, 'base64');
+  let finalPath = outPath;
+
+  if (mime.includes('l16') || mime.includes('pcm')) {
+    const rateMatch = mime.match(/rate=(\d+)/);
+    const rate = rateMatch ? Number(rateMatch[1]) : 24000;
+    buf = wrapPcmAsWav(buf, rate);
+    if (finalPath.endsWith('.mp3')) {
+      finalPath = finalPath.replace(/\.mp3$/i, '.wav');
+    }
+  } else if (mime.includes('wav') && finalPath.endsWith('.mp3')) {
+    finalPath = finalPath.replace(/\.mp3$/i, '.wav');
+  }
+
+  fs.mkdirSync(path.dirname(finalPath), { recursive: true });
+  fs.writeFileSync(finalPath, buf);
+  return { bytes: buf.length, mime, file: path.basename(finalPath) };
+}
+
+/* -------------------------------------------------------------------------- */
+/* ElevenLabs TTS                                                             */
+/* -------------------------------------------------------------------------- */
+
+async function listElevenVoices() {
+  const apiKey = process.env.ELEVENLABS_API_KEY;
+  if (!apiKey) throw new Error('ELEVENLABS_API_KEY is missing.');
+  const res = await fetch('https://api.elevenlabs.io/v1/voices', {
+    headers: { 'xi-api-key': apiKey }
+  });
+  if (!res.ok) throw new Error(`ElevenLabs API error (${res.status}): ${await res.text()}`);
   const data = await res.json();
   console.log(`Available voices (${data.voices.length}):\n`);
   for (const v of data.voices) {
@@ -62,13 +179,11 @@ async function listVoices() {
   }
 }
 
-const DEFAULT_VOICE_ID = 'JBFqnCBsd6RMkjVDRZzb'; // George — warm multilingual narrator
-
-async function resolveVoiceId() {
+async function resolveElevenVoiceId(apiKey) {
   if (process.env.ELEVENLABS_VOICE_ID) return process.env.ELEVENLABS_VOICE_ID;
   try {
     const res = await fetch('https://api.elevenlabs.io/v1/voices', {
-      headers: { 'xi-api-key': API_KEY }
+      headers: { 'xi-api-key': apiKey }
     });
     if (res.ok) {
       const data = await res.json();
@@ -79,17 +194,17 @@ async function resolveVoiceId() {
         return pick.voice_id;
       }
     }
-  } catch { /* ignore and use default */ }
-  console.log(`Using default multilingual voice: George (${DEFAULT_VOICE_ID})`);
-  return DEFAULT_VOICE_ID;
+  } catch { /* ignore */ }
+  console.log(`Using default multilingual voice: George (${DEFAULT_ELEVEN_VOICE})`);
+  return DEFAULT_ELEVEN_VOICE;
 }
 
-async function synthesize({ text, voiceId, modelId, outPath }) {
+async function synthesizeEleven({ text, voiceId, modelId, outPath, apiKey }) {
   const url = `https://api.elevenlabs.io/v1/text-to-speech/${encodeURIComponent(voiceId)}?output_format=mp3_44100_96`;
   const res = await fetch(url, {
     method: 'POST',
     headers: {
-      'xi-api-key': API_KEY,
+      'xi-api-key': apiKey,
       'Content-Type': 'application/json',
       'Accept': 'audio/mpeg'
     },
@@ -102,19 +217,20 @@ async function synthesize({ text, voiceId, modelId, outPath }) {
       }
     })
   });
-  if (!res.ok) {
-    const errText = await res.text();
-    throw new Error(`TTS failed (${res.status}): ${errText}`);
-  }
+  if (!res.ok) throw new Error(`ElevenLabs TTS failed (${res.status}): ${await res.text()}`);
   const buf = Buffer.from(await res.arrayBuffer());
   fs.mkdirSync(path.dirname(outPath), { recursive: true });
   fs.writeFileSync(outPath, buf);
-  return buf.length;
+  return { bytes: buf.length, mime: 'audio/mpeg', file: path.basename(outPath) };
 }
+
+/* -------------------------------------------------------------------------- */
+/* CLI Entrypoint                                                             */
+/* -------------------------------------------------------------------------- */
 
 async function main() {
   if (args.includes('--list-voices')) {
-    await listVoices();
+    await listElevenVoices();
     return;
   }
 
@@ -123,25 +239,47 @@ async function main() {
   const onlySet = onlyArg ? new Set(onlyArg.slice('--only='.length).split(',')) : null;
   const scriptArg = args.find(a => !a.startsWith('--'));
   if (!scriptArg) {
-    console.error('Usage: node scripts/generate-audio.mjs <script.json> [--force] [--only=main,ok] | --list-voices');
+    console.error('Usage: node scripts/generate-audio.mjs <script.json> [--force] [--only=main,ok] [--provider=gemini|elevenlabs]');
     process.exit(1);
   }
 
   const manifestPath = path.resolve(ROOT, scriptArg);
   const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
-  const voiceId = await resolveVoiceId();
-  const modelId = process.env.ELEVENLABS_MODEL_ID || 'eleven_v3';
 
-  console.log(`Generating clips for "${manifest.id}" with model "${modelId}"...`);
-  for (const [key, clip] of Object.entries(manifest.clips)) {
-    if (onlySet && !onlySet.has(key)) continue;
-    const outPath = path.join(OUT_DIR, clip.file);
-    if (fs.existsSync(outPath) && !force) {
-      console.log(`  [skip] ${clip.file} (already exists; pass --force to overwrite)`);
-      continue;
+  if (PROVIDER === 'gemini') {
+    const modelOverride = modelFlag ? modelFlag.slice('--model='.length) : '';
+    const modelId = modelOverride || process.env.GEMINI_MODEL_ID || 'gemini-3.8-flash-tts';
+    const voiceName = process.env.GEMINI_VOICE_NAME || 'Bodi';
+    const style = manifest.style || DEFAULT_GEMINI_STYLE;
+    console.log(`Generating clips for "${manifest.id}" via Gemini TTS (${modelId}, voice="${voiceName}")...`);
+    for (const [key, clip] of Object.entries(manifest.clips)) {
+      if (onlySet && !onlySet.has(key)) continue;
+      const outPath = path.join(OUT_DIR, clip.file);
+      if (fs.existsSync(outPath) && !force) {
+        console.log(`  [skip] ${clip.file} (already exists; pass --force to overwrite)`);
+        continue;
+      }
+      const info = await synthesizeGemini({ text: clip.tts, style, outPath, modelOverride });
+      console.log(`  [ok]   ${info.file} (${(info.bytes / 1024).toFixed(1)} KB, ${info.mime})`);
     }
-    const bytes = await synthesize({ text: clip.tts, voiceId, modelId, outPath });
-    console.log(`  [ok]   ${clip.file} (${(bytes / 1024).toFixed(1)} KB)`);
+  } else {
+    const apiKey = process.env.ELEVENLABS_API_KEY;
+    if (!apiKey || apiKey === 'your_elevenlabs_api_key_here') {
+      throw new Error('ELEVENLABS_API_KEY is missing in .env.');
+    }
+    const voiceId = await resolveElevenVoiceId(apiKey);
+    const modelId = process.env.ELEVENLABS_MODEL_ID || 'eleven_v3';
+    console.log(`Generating clips for "${manifest.id}" via ElevenLabs (${modelId})...`);
+    for (const [key, clip] of Object.entries(manifest.clips)) {
+      if (onlySet && !onlySet.has(key)) continue;
+      const outPath = path.join(OUT_DIR, clip.file);
+      if (fs.existsSync(outPath) && !force) {
+        console.log(`  [skip] ${clip.file} (already exists; pass --force to overwrite)`);
+        continue;
+      }
+      const info = await synthesizeEleven({ text: clip.tts, voiceId, modelId, outPath, apiKey });
+      console.log(`  [ok]   ${info.file} (${(info.bytes / 1024).toFixed(1)} KB, ${info.mime})`);
+    }
   }
   console.log('\nDone! Files saved to docs/assets/audio/.');
 }

@@ -26,6 +26,7 @@
   <link rel="stylesheet" href="assets/visuals.css">
   <link rel="stylesheet" href="assets/foundations-visuals.css">
   <link rel="stylesheet" href="assets/video-player.css">
+  <link rel="stylesheet" href="assets/audio-tutor.css">
   <link rel="icon" href="../favicon.ico">
 </head>
 <body>
@@ -138,6 +139,43 @@
           <p class="wv-caption" aria-live="polite"></p>
         </div>
 
+        <div class="fa-tutor" data-tutor-id="06-transistors-logic-gates">
+          <script type="application/json" class="fa-tutor-data">{
+            "id": "06-transistors-logic-gates",
+            "title": "ქართული აუდიო-მენტორი: რატომ მხოლოდ 0 და 1? ტრანზისტორები და ლოგიკა",
+            "badge": "KA აუდიო · ქვიზი",
+            "audioMain": "assets/audio/06-transistors-logic-gates-main.mp3",
+            "transcript": "ყველას გაუგია, რომ კომპიუტერს მხოლოდ ნულები და ერთიანები ესმის. ადამიანები ათობით სისტემით იმიტომ ვითვლით, რომ 10 თითი გვაქვს. ადრე ინჟინრებმა სცადეს 10 განსხვავებული ძაბვის დონის გამოყენება, მაგრამ სითბო და ელექტრული ხმაური ძაბვას ცვლიდა და გამოთვლები მუდმივად ერეოდა. გამოსავალი გენიალურად მარტივი აღმოჩნდა: მხოლოდ ორი მკაფიო მდგომარეობა — დენი გამორთულია (0) ან ჩართულია (1). თანამედროვე პროცესორში მილიარდობით მიკროსკოპული ტრანზისტორი ზის, რომლებიც ლოგიკურ კარიბჭეებად (AND, OR, NOT, XOR) ერთიანდება და ელვის სისწრაფით ითვლის. ახლა პატარა შეკითხვა შენთვის: რატომ აირჩიეს ინჟინრებმა კომპიუტერებისთვის მხოლოდ ორი ელექტრული დონე, ათის ნაცვლად?",
+            "question": "რატომ აირჩიეს ინჟინრებმა კომპიუტერებისთვის მხოლოდ ორი ელექტრული დონე (0 და 1), ათი განსხვავებული ძაბვის ნაცვლად?",
+            "options": [
+              {
+                "label": "მათემატიკურად ათობითი სისტემა არ მუშაობს",
+                "correct": false,
+                "audio": "assets/audio/06-transistors-logic-gates-wrong-math.mp3",
+                "explain": "არა, მათემატიკურად ათობითი სისტემაც მშვენივრად მუშაობს — პრობლემა წმინდა ფიზიკური იყო და სადენში ძაბვის რყევას უკავშირდებოდა."
+              },
+              {
+                "label": "ორი მკაფიო მდგომარეობა (OFF/ON) სითბოსა და ხმაურისგან დაცულია",
+                "correct": true,
+                "audio": "assets/audio/06-transistors-logic-gates-ok.mp3",
+                "explain": "ზუსტად! გამორთული (~0V = 0) და ჩართული (მაღალი ძაბვა = 1) მდგომარეობა იმდენად მკაფიოდ განსხვავდება, რომ სითბო და ხმაური მათ ვერ ურევს."
+              },
+              {
+                "label": "ეკრანებს მხოლოდ ორი ფერის ჩვენება შეეძლოთ",
+                "correct": false,
+                "audio": "assets/audio/06-transistors-logic-gates-wrong-screen.mp3",
+                "explain": "ეკრანს მილიონობით ფერის ჩვენება შეუძლია — მთავარი მიზეზი სადენში ძაბვის დონეების სტაბილურობაა."
+              },
+              {
+                "label": "მხოლოდ სმარტფონის ბატარეის დასაზოგად",
+                "correct": false,
+                "audio": "assets/audio/06-transistors-logic-gates-wrong-battery.mp3",
+                "explain": "პირველი კომპიუტერები ბატარეაზე საერთოდ არ მუშაობდა — მთავარი მიზეზი სიგნალის სიზუსტე და სითბო/ხმაურისგან დაცვაა."
+              }
+            ]
+          }</script>
+        </div>
+
         <h2>2. Bits, Bytes, and Counting in Binary</h2>
 
         <p>
@@ -244,6 +282,43 @@
           </tbody>
         </table>
 
+        <div class="fa-tutor" data-tutor-id="07-bits-bytes-binary">
+          <script type="application/json" class="fa-tutor-data">{
+            "id": "07-bits-bytes-binary",
+            "title": "ქართული აუდიო-მენტორი: ბიტები, ბაიტები და ორობითი თვლა",
+            "badge": "KA აუდიო · ქვიზი",
+            "audioMain": "assets/audio/07-bits-bytes-binary-main.mp3",
+            "transcript": "ერთ ცალ 0-ს ან 1-ს ბიტი (bit) ჰქვია. ერთი ბიტით მხოლოდ „დიახ / არა“ პასუხის შენახვა შეიძლება. დიდი რიცხვებისა და ასოების ასაწყობად კომპიუტერი 8 ბიტს ერთ ჯგუფად აერთიანებს და ამას 1 ბაიტს (1 Byte) უწოდებს. ორობით სისტემაში ყოველი პოზიცია მარჯვნიდან მარცხნივ ორმაგდება: 1, 2, 4, 8, 16, 32, 64, 128. როცა ყველა 8 ბიტი ჩართულია, მათი ჯამი 255-ია — ანუ 1 ბაიტში 0-დან 255-მდე (256 კომბინაცია) ნებისმიერი რიცხვი ეტევა. ახლა პატარა შეკითხვა შენთვის: რამდენი ბიტი ქმნის 1 ბაიტს და რა დიაპაზონის რიცხვებს იტევს ის?",
+            "question": "რამდენი ბიტი ქმნის 1 ბაიტს (1 Byte) და რა დიაპაზონის მთელ რიცხვებს იტევს ის?",
+            "options": [
+              {
+                "label": "10 ბიტი (0-დან 100-მდე)",
+                "correct": false,
+                "audio": "assets/audio/07-bits-bytes-binary-wrong-ten.mp3",
+                "explain": "10 ადამიანების ათობითი სისტემის რიცხვია — კომპიუტერები 2-ის ხარისხებით მუშაობენ. დათვალე, რამდენი ბიტია ბაიტის დაფაზე!"
+              },
+              {
+                "label": "8 ბიტი (0-დან 255-მდე)",
+                "correct": true,
+                "audio": "assets/audio/07-bits-bytes-binary-ok.mp3",
+                "explain": "ზუსტად! 8 ბიტი = 1 Byte, და მასში 0-დან 255-მდე (სულ 256) განსხვავებული მნიშვნელობა ეტევა!"
+              },
+              {
+                "label": "4 ბიტი (0-დან 15-მდე)",
+                "correct": false,
+                "audio": "assets/audio/07-bits-bytes-binary-wrong-four.mp3",
+                "explain": "4 ბიტი მხოლოდ ბაიტის ნახევარია (nibble, 0–15). ერთი სრული ბაიტი ორჯერ მეტ ბიტს აერთიანებს!"
+              },
+              {
+                "label": "16 ბიტი (0-დან 65,535-მდე)",
+                "correct": false,
+                "audio": "assets/audio/07-bits-bytes-binary-wrong-sixteen.mp3",
+                "explain": "16 ბიტი უკვე 2 ბაიტია (0–65,535). ერთ ბაიტში ამის ნახევარი ბიტია — სცადე კიდევ ერთხელ!"
+              }
+            ]
+          }</script>
+        </div>
+
         <h2>3. How Text Lives in Memory: ASCII, Unicode &amp; UTF-8</h2>
 
         <p>
@@ -324,6 +399,43 @@
           ever write starts with <code>&lt;meta charset="UTF-8"&gt;</code>!
         </p>
 
+        <div class="fa-tutor" data-tutor-id="08-unicode-utf8-encoding">
+          <script type="application/json" class="fa-tutor-data">{
+            "id": "08-unicode-utf8-encoding",
+            "title": "ქართული აუდიო-მენტორი: როგორ ინახება ქართული ტექსტი და UTF-8",
+            "badge": "KA აუდიო · ქვიზი",
+            "audioMain": "assets/audio/08-unicode-utf8-encoding-main.mp3",
+            "transcript": "1960-იან წლებში ინჟინრებმა შექმნეს ცხრილი ASCII, სადაც თითო ინგლისურ ასოს 1 ბაიტი ერგო (მაგ. 65 = 'A'). მაგრამ როცა კომპიუტერები მთელ მსოფლიოში გავრცელდა, 1 ბაიტი ქართულს, იაპონურს, არაბულსა და ემოჯიებს აღარ ეყო. დღეს მთელი ვები Unicode-ზე და UTF-8-ზე მუშაობს: ინგლისური ასოები ისევ 1 ბაიტია, ქართული ასოები — 3 ბაიტი, ხოლო ემოჯიები — 4 ბაიტი. ახლა პრაქტიკული შეკითხვა შენთვის: რატომ იქცევა ქართული სიტყვა გაუგებარ სიმბოლოებად, თუ HTML გვერდში <meta charset=\"UTF-8\"> დაგვავიწყდა?",
+            "question": "რატომ იქცევა ქართული სიტყვა გაუგებარ სიმბოლოებად (áƒ™áƒ áƒ“áƒ˜), თუ HTML-ში <meta charset=\"UTF-8\"> გამოგვრჩა?",
+            "options": [
+              {
+                "label": "კომპიუტერს ქართული შრიფტი არ უყენია",
+                "correct": false,
+                "audio": "assets/audio/08-unicode-utf8-encoding-wrong-font.mp3",
+                "explain": "შრიფტის არქონისას ცარიელი კვადრატები ჩანს — არეული სიმბოლოები (mojibake) ნიშნავს, რომ ბრაუზერმა ბაიტები არასწორი კოდირებით წაიკითხა!"
+              },
+              {
+                "label": "ინტერნეტმა ბაიტები დაზიანებული მოიტანა",
+                "correct": false,
+                "audio": "assets/audio/08-unicode-utf8-encoding-wrong-internet.mp3",
+                "explain": "ინტერნეტმა ბაიტები უშეცდომოდ მოიტანა — უბრალოდ ბრაუზერმა არ იცის, რომელი კოდირების ცხრილით გადათარგმნოს ისინი ასოებად."
+              },
+              {
+                "label": "ბრაუზერი 3-ბაიტიან ქართულ ასოებს 1-ბაიტიანი ცხრილით კითხულობს",
+                "correct": true,
+                "audio": "assets/audio/08-unicode-utf8-encoding-ok.mp3",
+                "explain": "ზუსტად! UTF-8-ის გარეშე ბრაუზერი 3-ბაიტიან ქართულ ასოებს ძველი 1-ბაიტიანი ცხრილით (Latin-1) ცალ-ცალკე უცნაურ სიმბოლოებად კითხულობს!"
+              },
+              {
+                "label": "ქართული ასოები მხოლოდ 1 ბაიტში ეტევა",
+                "correct": false,
+                "audio": "assets/audio/08-unicode-utf8-encoding-wrong-onebyte.mp3",
+                "explain": "არა, თითო ქართული ასო UTF-8-ში 3 ბაიტს იკავებს — პრობლემა მაშინ ჩნდება, როცა ბრაუზერი ამ 3 ბაიტს თითო-თითოდ კითხულობს!"
+              }
+            ]
+          }</script>
+        </div>
+
         <h2>4. How Images, Colors &amp; Sound Become Numbers</h2>
 
         <p>
@@ -379,6 +491,43 @@
             <div class="wv-px-canvas" role="group" aria-label="6 by 6 interactive pixel grid"></div>
             <div class="wv-fd-detail" style="margin-top:0" aria-live="polite"></div>
           </div>
+        </div>
+
+        <div class="fa-tutor" data-tutor-id="09-pixels-rgb-sound-binary">
+          <script type="application/json" class="fa-tutor-data">{
+            "id": "09-pixels-rgb-sound-binary",
+            "title": "ქართული აუდიო-მენტორი: როგორ იქცევა ფოტო, ფერი და ხმა რიცხვებად",
+            "badge": "KA აუდიო · ქვიზი",
+            "audioMain": "assets/audio/09-pixels-rgb-sound-binary-main.mp3",
+            "transcript": "როგორც კი კომპიუტერმა რიცხვების ბაიტებად შენახვა ისწავლა, მას უკვე ყველაფრის შენახვა შეუძლია. შენი ეკრანი მილიონობით პიქსელის ბადეა — თითო პიქსელი 3 ფერს ურევს (Red, Green, Blue), და თითოეული 1 ბაიტში (0–255) ინახება. ხმა ჰაერის რხევაა, რომელსაც მიკროფონი წამში 44,100-ჯერ ზომავს და რიცხვებად ინახავს; ვიდეო კი წამში 24–60 შეკუმშული ფოტოა ხმასთან ერთად. ახლა პატარა შეკითხვა შენთვის: რა არის ეკრანის ერთი ფერადი პიქსელი კომპიუტერის მეხსიერებაში?",
+            "question": "რა არის ეკრანის ერთი ფერადი პიქსელი კომპიუტერის მეხსიერებაში?",
+            "options": [
+              {
+                "label": "მხოლოდ ერთი ბიტი (0 ან 1)",
+                "correct": false,
+                "audio": "assets/audio/09-pixels-rgb-sound-binary-wrong-onebit.mp3",
+                "explain": "1 ბიტით მხოლოდ 2 ფერი (შავი და თეთრი) გამოვიდოდა — მილიონობით ფერისთვის 3 ფერის არხი (RGB) გვჭირდება!"
+              },
+              {
+                "label": "სამი რიცხვი (Red, Green, Blue — 0-დან 255-მდე)",
+                "correct": true,
+                "audio": "assets/audio/09-pixels-rgb-sound-binary-ok.mp3",
+                "explain": "ზუსტად! ერთი ფერადი პიქსელი არის 3 ბაიტი (3 რიცხვი): Red, Green და Blue სიკაშკაშე 0-დან 255-მდე!"
+              },
+              {
+                "label": "ფერის ინგლისური სახელი ტექსტად",
+                "correct": false,
+                "audio": "assets/audio/09-pixels-rgb-sound-binary-wrong-text.mp3",
+                "explain": "ტექსტური სახელებით 16 მილიონი ფერის აღწერა შეუძლებელია და ბევრ მეხსიერებას დაიკავებდა — მეხსიერებაში სუფთა რიცხვებია!"
+              },
+              {
+                "label": "პატარა აუდიო სემპლი (44.1 kHz)",
+                "correct": false,
+                "audio": "assets/audio/09-pixels-rgb-sound-binary-wrong-audio.mp3",
+                "explain": "აუდიო სემპლები ხმის ტალღას ინახავს და არა ეკრანის ფერს — გაიხსენე, რომელი 3 ფერის არხით იღებს პიქსელი ნებისმიერ ტონს!"
+              }
+            ]
+          }</script>
         </div>
 
         <h2>Common Misconceptions</h2>
@@ -460,5 +609,6 @@ inspectData("Currency", "₾99");</code></pre>
   <script src="assets/visuals.js"></script>
   <script src="assets/foundations-visuals.js"></script>
   <script src="assets/video-player.js"></script>
+  <script src="assets/audio-tutor.js"></script>
 </body>
 </html>
