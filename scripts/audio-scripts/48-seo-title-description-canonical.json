@@ -1,0 +1,62 @@
+{
+  "id": "48-seo-title-description-canonical",
+  "lesson": "docs/html-head-seo.html",
+  "section": "2. Search Engines (SEO) & Canonical URLs",
+  "title_ka": "ქართული აუდიო-მენტორი: SEO, <title> და Canonical ლინკი",
+  "clips": {
+    "main": {
+      "file": "48-seo-title-description-canonical-main.mp3",
+      "tts": "როცა ადამიანი გუგლში რამეს ეძებს, შენი საიტის პირველი შთაბეჭდილება სწორედ ჰედ ტეგში ჩაწერილი მეტა მონაცემებია. თაითლ ტეგი არის ლურჯი სათაური ძიების შედეგში და ბრაუზერის ტაბზე, ხოლო მეტა დესქრიფშენი მოკლე აღწერაა, რომელიც მომხმარებელს კლიკისკენ უბიძგებს. მაგრამ ხშირად ერთი და იგივე გვერდი რამდენიმე მისამართით იხსნება, მაგალითად ფასის სორტირების ან რეკლამის პარამეტრებით. სწორედ აქ ერთვება კანონიკალ ლინკი. ახლა შეკითხვა შენთვის. რა პრობლემას აგვარებს ლინკ რელ კანონიკალ ტეგი საძიებო სისტემებისთვის?",
+      "transcript_ka": "Google-ში შენი საიტის სავიზიტო ბარათი `<title>` (ლურჯი სათაური) და `<meta name=\"description\">` (მოკლე აღწერა) არის! ხშირად ერთი და იგივე გვერდი რამდენიმე URL-ით იხსნება (მაგ. `?sort=price`, `www.` და უ-`www.` ვერსიები), რისთვისაც `<link rel=\"canonical\">` გვჭირდება. ახლა შეკითხვა შენთვის: რა პრობლემას აგვარებს `<link rel=\"canonical\">`?"
+    },
+    "ok": {
+      "file": "48-seo-title-description-canonical-ok.mp3",
+      "tts": "ბრავო! კანონიკალ ლინკი გუგლს ზუსტად ეუბნება, რომელი მისამართია მთავარი ორიგინალი, რომ დუბლიკატმა მისამართებმა შენი გვერდის რეიტინგი არ გაყოს.",
+      "transcript_ka": "ბრავო! `<link rel=\"canonical\">` Google-ს ეუბნება, რომელი URL-ია **ორიგინალი (მთავარი)**, რათა `?sort=price` და მსგავსმა დუბლიკატებმა SEO რეიტინგი არ გაყონ!"
+    },
+    "wrong_css": {
+      "file": "48-seo-title-description-canonical-wrong-css.mp3",
+      "tts": "სტილების ფაილებს ლინკ რელ სთაილშითი აკავშირებს და არა კანონიკალი. კანონიკალ ტეგი მხოლოდ საძიებო სისტემებისთვის მთავარი მისამართის მითითებას ემსახურება. სცადე კიდევ ერთხელ.",
+      "transcript_ka": "CSS-ს `<link rel=\"stylesheet\">` ტვირთავს — `canonical` საძიებო სისტემებისთვის დუბლიკატი URL-ების საკითხს წყვეტს. სცადე კიდევ ერთხელ!"
+    },
+    "wrong_redirect": {
+      "file": "48-seo-title-description-canonical-wrong-redirect.mp3",
+      "tts": "კანონიკალ ტეგი მომხმარებლის ბრაუზერს სხვა გვერდზე ავტომატურად არ გადაამისამართებს. ეს არის მინიშნება მხოლოდ საძიებო რობოტებისთვის. სცადე კიდევ ერთხელ.",
+      "transcript_ka": "`canonical` მომხმარებელს არ არედირექტებს — ეს არის მინიშნება Google-ის ბოტისთვის, რომელი მისამართი ჩათვალოს მთავრად. სცადე კიდევ ერთხელ!"
+    },
+    "wrong_block": {
+      "file": "48-seo-title-description-canonical-wrong-block.mp3",
+      "tts": "გვერდის ძიებიდან დასამალად მეტა რობოტს ნოუინდექსი გამოიყენება და არა კანონიკალი. კანონიკალის მიზანი პირიქით, მთავარი მისამართის გაძლიერებაა. სცადე კიდევ ერთხელ.",
+      "transcript_ka": "ინდექსაციის დასაბლოკად `<meta name=\"robots\" content=\"noindex\">` გამოიყენება — `canonical` პირიქით, მთავარ ორიგინალ URL-ს აჩვენებს. სცადე კიდევ ერთხელ!"
+    }
+  },
+  "quiz": {
+    "question_ka": "რა პრობლემას აგვარებს <link rel=\"canonical\" href=\"...\"> ტეგი?",
+    "options": [
+      {
+        "label": "უკავშირებს საიტს მთავარ CSS სტილების ფაილს",
+        "correct": false,
+        "audio": "assets/audio/48-seo-title-description-canonical-wrong-css.mp3",
+        "explain": "CSS-ისთვის `rel=\"stylesheet\"` გამოიყენება."
+      },
+      {
+        "label": "მომხმარებელს ავტომატურად გადაამისამართებს სხვა დომენზე",
+        "correct": false,
+        "audio": "assets/audio/48-seo-title-description-canonical-wrong-redirect.mp3",
+        "explain": "ავტომატურ რედირექტს სერვერის HTTP 301 აკეთებს და არა canonical ტეგი."
+      },
+      {
+        "label": "Google-ს უჩვენებს, რომელი URL-ია ორიგინალი, როცა დუბლიკატი მისამართები (?sort=, www.) არსებობს",
+        "correct": true,
+        "audio": "assets/audio/48-seo-title-description-canonical-ok.mp3",
+        "explain": "ზუსტად! ყველა დუბლიკატი ვარიანტის SEO ძალა ერთ მთავარ canonical URL-ზე გროვდება."
+      },
+      {
+        "label": "სრულად მალავს გვერდს Google-ის ძიების შედეგებიდან",
+        "correct": false,
+        "audio": "assets/audio/48-seo-title-description-canonical-wrong-block.mp3",
+        "explain": "დასამალად `<meta name=\"robots\" content=\"noindex\">` იწერება."
+      }
+    ]
+  }
+}

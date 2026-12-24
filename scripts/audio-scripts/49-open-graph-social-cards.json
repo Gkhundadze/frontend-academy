@@ -1,0 +1,62 @@
+{
+  "id": "49-open-graph-social-cards",
+  "lesson": "docs/html-head-seo.html",
+  "section": "3. Social Media Previews (Open Graph)",
+  "title_ka": "ქართული აუდიო-მენტორი: Open Graph და სოციალური ბარათები",
+  "clips": {
+    "main": {
+      "file": "49-open-graph-social-cards-main.mp3",
+      "tts": "ალბათ შეგიმჩნევია, რომ ზოგი ლინკი დისქორდში, ფეისბუქში ან სლექში გაზიარებისას ლამაზი სურათით, სათაურით და აღწერით ჩანს, ზოგი კი მხოლოდ შიშველ ლურჯ ტექსტად. ამ განსხვავებას ქმნის ოუფენ გრაფ მეტა ტეგები, როგორიცაა ოუ-ჯი თაითლი, ოუ-ჯი დესქრიფშენი და ოუ-ჯი იმიჯი. ოუ-ჯი იმიჯის ბმული ყოველთვის სრული ეიჩ-თი-თი-პი-ეს მისამართი უნდა იყოს, თორემ სოციალური ქსელი სურათს ვერ იპოვის. ახლა შეკითხვა შენთვის. ზუსტად რას აკონტროლებს ოუფენ გრაფ მეტა ტეგები შენს ეიჩ-თი-ემ-ელ გვერდში?",
+      "transcript_ka": "როცა ლინკს Discord-ში, Facebook-ზე ან Slack-ში აზიარებ, ლამაზი სურათითა და სათაურით შექმნილ ბარათს **Open Graph** (`og:title`, `og:description`, `og:image`) და `twitter:card` მეტა ტეგები მართავს! გახსოვდეს: `og:image`-ს ყოველთვის **სრული აბსოლუტური URL** (`https://...`) სჭირდება. ახლა შეკითხვა შენთვის: რას აკონტროლებს Open Graph მეტა ტეგები?"
+    },
+    "ok": {
+      "file": "49-open-graph-social-cards-ok.mp3",
+      "tts": "ზუსტად! ოუფენ გრაფი აკონტროლებს წინასწარ სანახავ ბარათს სურათითა და სათაურით, როცა შენს ლინკს სოციალურ ქსელებსა და ჩათებში აზიარებენ.",
+      "transcript_ka": "ზუსტად! Open Graph აკონტროლებს **rich preview ბარათს** (სურათი, სათაური, აღწერა), როცა შენი გვერდის ლინკს Discord, Facebook, Slack ან LinkedIn-ში აზიარებენ!"
+    },
+    "wrong_layout": {
+      "file": "49-open-graph-social-cards-wrong-layout.mp3",
+      "tts": "გვერდის დიზაინს და განლაგებას სი-ეს-ესი აკონტროლებს. ოუფენ გრაფ ტეგები თვითონ საიტის შიგნით ვიზუალურად არაფერს ცვლის. სცადე კიდევ ერთხელ.",
+      "transcript_ka": "საიტის შიდა ვიზუალს CSS მართავს — Open Graph მხოლოდ გარეთ, ლინკის გაზიარებისას მუშაობს. სცადე კიდევ ერთხელ!"
+    },
+    "wrong_charts": {
+      "file": "49-open-graph-social-cards-wrong-charts.mp3",
+      "tts": "სიტყვა გრაფმა არ დაგაბნიოს. ოუფენ გრაფი გრაფიკებისა და დიაგრამების დასახატი ბიბლიოთეკა არ არის. ის სოციალურ ქსელებში ლინკის გაზიარებას ემსახურება. სცადე კიდევ ერთხელ.",
+      "transcript_ka": "სიტყვა „Graph“ სოციალური ქსელის გრაფს ნიშნავს და არა დიაგრამებს — სცადე კიდევ ერთხელ!"
+    },
+    "wrong_favicon": {
+      "file": "49-open-graph-social-cards-wrong-favicon.mp3",
+      "tts": "ბრაუზერის ტაბის პატარა აიქონს ფევიქონი, ანუ ლინკ რელ აიქონი აყენებს და არა ოუფენ გრაფი. სცადე კიდევ ერთხელ.",
+      "transcript_ka": "ბრაუზერის ტაბის აიქონს `<link rel=\"icon\">` (favicon) აყენებს — `og:*` სოციალურ გაზიარების ბარათს აკონტროლებს. სცადე კიდევ ერთხელ!"
+    }
+  },
+  "quiz": {
+    "question_ka": "რას აკონტროლებს Open Graph (<meta property=\"og:...\">) მეტა ტეგები?",
+    "options": [
+      {
+        "label": "გვერდის შიდა განლაგებასა და ფერების თემას",
+        "correct": false,
+        "audio": "assets/audio/49-open-graph-social-cards-wrong-layout.mp3",
+        "explain": "საიტის დიზაინი CSS-ით იწერება; `og:*` ტეგები თვითონ გვერდზე უხილავია."
+      },
+      {
+        "label": "მონაცემთა გრაფიკებისა და დიაგრამების ხატვას გვერდზე",
+        "correct": false,
+        "audio": "assets/audio/49-open-graph-social-cards-wrong-charts.mp3",
+        "explain": "Open Graph (შექმნილი Facebook-ის მიერ) ლინკების სოციალურ ბარათებს აღწერს და არა ჩარტებს."
+      },
+      {
+        "label": "მხოლოდ ბრაუზერის ტაბის პატარა აიქონს (favicon)",
+        "correct": false,
+        "audio": "assets/audio/49-open-graph-social-cards-wrong-favicon.mp3",
+        "explain": "Favicon-ს `<link rel=\"icon\">` აყენებს."
+      },
+      {
+        "label": "სურათიან და სათაურიან preview ბარათს, როცა ლინკი Discord, Facebook ან Slack-ში ზიარდება",
+        "correct": true,
+        "audio": "assets/audio/49-open-graph-social-cards-ok.mp3",
+        "explain": "ზუსტად! `og:title`, `og:description` და `og:image` ქმნის სოციალურ preview ბარათს."
+      }
+    ]
+  }
+}
