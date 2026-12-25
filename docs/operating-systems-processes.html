@@ -26,6 +26,7 @@
   <link rel="stylesheet" href="assets/visuals.css">
   <link rel="stylesheet" href="assets/foundations-visuals.css">
   <link rel="stylesheet" href="assets/video-player.css">
+  <link rel="stylesheet" href="assets/audio-tutor.css">
   <link rel="icon" href="../favicon.ico">
 </head>
 <body>
@@ -95,6 +96,43 @@
           </div>
         </div>
 
+        <div class="fa-tutor" data-tutor-id="10-os-kernel-system-calls">
+          <script type="application/json" class="fa-tutor-data">{
+            "id": "10-os-kernel-system-calls",
+            "title": "ქართული აუდიო-მენტორი: რატომ ვერ ეხება პროგრამა რკინას პირდაპირ (Kernel)",
+            "badge": "KA აუდიო · ქვიზი",
+            "audioMain": "assets/audio/10-os-kernel-system-calls-main.mp3",
+            "transcript": "წარმოიდგინე, რომ შენს კომპიუტერში ყველა პროგრამას — ბრაუზერს, თამაშს თუ კალკულატორს — შეუზღუდავი წვდომა ჰქონოდა RAM-ზე და SSD-ზე. ერთ შეცდომიან აპს შეეძლო შემთხვევით შენი ფოტოები წაეშალა, ხოლო მავნე საიტს სხვა ტაბიდან ბანკის პაროლი წაეკითხა. ამ ქაოსის თავიდან ასაცილებლად არსებობს ოპერაციული სისტემის ბირთვი — Kernel. ჩვეულებრივი აპები უსაფრთხო User Space-ში მუშაობენ და როცა ფაილის გახსნა ან ქსელში გასვლა სჭირდებათ, Kernel-ს მიმართავენ System Call-ით. ახლა შეკითხვა შენთვის: რატომ არ აძლევს ოპერაციული სისტემა პროგრამებს უფლებას, პირდაპირ შეეხონ RAM-ს და SSD დისკს?",
+            "question": "რატომ არ აძლევს ოპერაციული სისტემა პროგრამებს უფლებას, პირდაპირ შეეხონ RAM-ს და SSD დისკს?",
+            "options": [
+              {
+                "label": "რადგან RAM და SSD მხოლოდ ინტერნეტის გავლით მუშაობს",
+                "correct": false,
+                "audio": "assets/audio/10-os-kernel-system-calls-wrong-internet.mp3",
+                "explain": "არა, RAM და SSD ფიზიკურად შენს კომპიუტერშია და ოფლაინშიც მუშაობს — მთავარი მიზეზი უსაფრთხოება და წესრიგია!"
+              },
+              {
+                "label": "უსაფრთხოებისა და წესრიგისთვის — Kernel იცავს მეხსიერებასა და ფაილებს შეცდომიანი ან მავნე აპებისგან",
+                "correct": true,
+                "audio": "assets/audio/10-os-kernel-system-calls-ok.mp3",
+                "explain": "ზუსტად! Kernel დაცვის ფარივით დგას პროგრამებსა და აპარატურას შორის, რომ შეცდომიანმა ან მავნე აპმა სხვისი მეხსიერება და ფაილები არ დააზიანოს!"
+              },
+              {
+                "label": "რადგან კომპიუტერში ერთდროულად მხოლოდ ერთი პროგრამა მუშაობს",
+                "correct": false,
+                "audio": "assets/audio/10-os-kernel-system-calls-wrong-one-app.mp3",
+                "explain": "პირიქით — კომპიუტერში ერთდროულად ათობით პროგრამა მუშაობს და სწორედ ამიტომ სჭირდებათ მკაცრი მედიატორი (Kernel)!"
+              },
+              {
+                "label": "რადგან წვდომის უფლებებს მხოლოდ მონიტორის ეკრანი აკონტროლებს",
+                "correct": false,
+                "audio": "assets/audio/10-os-kernel-system-calls-wrong-screen.mp3",
+                "explain": "ეკრანი მხოლოდ Output მოწყობილობაა და უფლებებს ვერ აკონტროლებს — იფიქრე, რა საფრთხე შეიქმნებოდა Kernel-ის დაცვის გარეშე!"
+              }
+            ]
+          }</script>
+        </div>
+
         <h2>2. Meet the Major Operating Systems in IT</h2>
 
         <table>
@@ -123,6 +161,43 @@
             </tr>
           </tbody>
         </table>
+
+        <div class="fa-tutor" data-tutor-id="11-major-operating-systems">
+          <script type="application/json" class="fa-tutor-data">{
+            "id": "11-major-operating-systems",
+            "title": "ქართული აუდიო-მენტორი: Windows, macOS, Linux და მობილური სისტემები",
+            "badge": "KA აუდიო · ქვიზი",
+            "audioMain": "assets/audio/11-major-operating-systems-main.mp3",
+            "transcript": "როგორც დეველოპერს, შეგხვდება 4 მთავარი ოპერაციული სისტემა: Windows (ყველაზე გავრცელებული დესკტოპზე), macOS (UNIX-ზე აგებული, პოპულარული ინჟინრებში), Android და iOS (საიდანაც ვებ-ტრაფიკის ნახევარზე მეტი მოდის) და Linux — უფასო, მსუბუქი, open-source სისტემა, რომელზეც მსოფლიოს ვებ-სერვერებისა და ქლაუდ კონტეინერების 96%-ზე მეტი მუშაობს! ანუ შენი საიტი გამოქვეყნებისას თითქმის გარანტირებულად Linux სერვერზე გაეშვება. ახლა შეკითხვა შენთვის: რომელი ოპერაციული სისტემა მართავს მსოფლიოს ვებ-სერვერების 96%-ზე მეტს?",
+            "question": "რომელი ოპერაციული სისტემა მართავს მსოფლიოს ვებ-სერვერებისა და ქლაუდ ინფრასტრუქტურის 96%-ზე მეტს?",
+            "options": [
+              {
+                "label": "Windows",
+                "correct": false,
+                "audio": "assets/audio/11-major-operating-systems-wrong-windows.mp3",
+                "explain": "Windows ლიდერია დესკტოპ კომპიუტერებზე, მაგრამ ვებ-სერვერებსა და ქლაუდში სხვა open-source სისტემა დომინირებს!"
+              },
+              {
+                "label": "macOS",
+                "correct": false,
+                "audio": "assets/audio/11-major-operating-systems-wrong-macos.mp3",
+                "explain": "macOS მხოლოდ Apple-ის აპარატურაზე მუშაობს — ქლაუდ სერვერებისთვის უფასო ღია კოდის სისტემას იყენებენ!"
+              },
+              {
+                "label": "Linux (უფასო, მსუბუქი და open-source)",
+                "correct": true,
+                "audio": "assets/audio/11-major-operating-systems-ok.mp3",
+                "explain": "ზუსტად! Linux უფასოა, მსუბუქი და ულტრასაიმედო — ამიტომ მსოფლიოს ვებ-სერვერებისა და Docker კონტეინერების 96%-ზე მეტი Linux-ზე მუშაობს!"
+              },
+              {
+                "label": "iOS",
+                "correct": false,
+                "audio": "assets/audio/11-major-operating-systems-wrong-ios.mp3",
+                "explain": "iOS მობილური ოპერაციული სისტემაა iPhone-ებისთვის და ვებ-სერვერებზე არ გამოიყენება. გაიხსენე ქლაუდის მთავარი სისტემა!"
+              }
+            ]
+          }</script>
+        </div>
 
         <h2>3. Processes, Threads &amp; Process Isolation</h2>
 
@@ -167,6 +242,43 @@
           </div>
 
           <p class="wv-caption">Launch apps—then try <strong>Launch Buggy Tab!</strong> to see why one frozen tab doesn't bring down the whole OS.</p>
+        </div>
+
+        <div class="fa-tutor" data-tutor-id="12-processes-threads-isolation">
+          <script type="application/json" class="fa-tutor-data">{
+            "id": "12-processes-threads-isolation",
+            "title": "ქართული აუდიო-მენტორი: პროცესები, ნაკადები და ტაბების იზოლაცია",
+            "badge": "KA აუდიო · ქვიზი",
+            "audioMain": "assets/audio/12-processes-threads-isolation-main.mp3",
+            "transcript": "ყოველი გაშვებული პროგრამა ოპერაციული სისტემისთვის ცალკე Process-ია (თავისი PID ნომრით და იზოლირებული მეხსიერებით). წარმოიდგინე Process როგორც ცალკე სახლი, ხოლო Threads — როგორც მუშები ამ სახლის შიგნით (მათ შორის 1 Main Thread ჯავასკრიპტისთვის). Chrome ყოველ გახსნილ ტაბს ცალკე იზოლირებულ პროცესად უშვებს — ამიტომ თუ ერთ საიტზე უსასრულო ციკლი გაიჭედა, სხვა ტაბები და VS Code უპრობლემოდ აგრძელებს მუშაობას. ახლა შეკითხვა შენთვის: რატომ არ თიშავს მთელ ბრაუზერსა და კომპიუტერს ერთი გაჭედილი ვებ-გვერდი?",
+            "question": "რატომ არ თიშავს მთელ ბრაუზერსა და კომპიუტერს ერთი გაჭედილი ვებ-გვერდი?",
+            "options": [
+              {
+                "label": "თანამედროვე ბრაუზერი თითოეულ ტაბს ცალკე იზოლირებულ OS პროცესში უშვებს",
+                "correct": true,
+                "audio": "assets/audio/12-processes-threads-isolation-ok.mp3",
+                "explain": "ზუსტად! Chrome თითოეულ ტაბს ცალკე იზოლირებულ პროცესში (Process Isolation) უშვებს საკუთარი მეხსიერებით — ერთი ტაბის გაჭედვა სხვებს არ ეხება!"
+              },
+              {
+                "label": "რადგან ბრაუზერი RAM-ს საერთოდ არ იყენებს",
+                "correct": false,
+                "audio": "assets/audio/12-processes-threads-isolation-wrong-no-ram.mp3",
+                "explain": "პირიქით, ბრაუზერი საკმაოდ ბევრ RAM-ს იყენებს — საიდუმლო ისაა, რომ თითოეული ტაბის მეხსიერება იზოლირებულია!"
+              },
+              {
+                "label": "რადგან Wi-Fi როუტერი გაჭედილ კოდს ავტომატურად აჩერებს",
+                "correct": false,
+                "audio": "assets/audio/12-processes-threads-isolation-wrong-wifi.mp3",
+                "explain": "Wi-Fi მხოლოდ ინტერნეტ-პაკეტებს გადმოსცემს — გაჭედილი კოდი შენს CPU-ში ტრიალებს და მას OS-ის პროცესების იზოლაცია აკავებს!"
+              },
+              {
+                "label": "რადგან ერთი ვებ-გვერდი მხოლოდ 1 კილობაიტ მეხსიერებას იკავებს",
+                "correct": false,
+                "audio": "assets/audio/12-processes-threads-isolation-wrong-onekb.mp3",
+                "explain": "არა, ერთი ტაბი ხშირად 100–300 MB RAM-ს იკავებს — დაცვას უზრუნველყოფს თითოეული ტაბის ცალკე პროცესში გაშვება!"
+              }
+            ]
+          }</script>
         </div>
 
         <h2>4. Filesystems, Hidden Dotfiles &amp; the Command Line (CLI)</h2>
@@ -231,6 +343,43 @@
             <tr><td><code>mkdir my-site</code></td><td>Make Directory</td><td>Creates a new folder named <code>my-site</code></td></tr>
           </tbody>
         </table>
+
+        <div class="fa-tutor" data-tutor-id="13-filesystems-dotfiles-cli">
+          <script type="application/json" class="fa-tutor-data">{
+            "id": "13-filesystems-dotfiles-cli",
+            "title": "ქართული აუდიო-მენტორი: ფაილური სისტემა, დამალული ფაილები და ტერმინალი",
+            "badge": "KA აუდიო · ქვიზი",
+            "audioMain": "assets/audio/13-filesystems-dotfiles-cli-main.mp3",
+            "transcript": "SSD-ზე ყველა ფაილი ბაიტების ნაკადია, რომელსაც OS საქაღალდეების ხედ ალაგებს. ფაილების ფანჯარა (GUI) და ტერმინალი (CLI) ზუსტად ერთსა და იმავე საქაღალდეებს უყურებს — უბრალოდ ტერმინალით ერთი მოკლე ბრძანებით (pwd, ls, cd, mkdir) ბევრად სწრაფად მუშაობ. აქვე გახსოვდეს მთავარი ხაფანგი: Windows/macOS ხშირად Logo.png-სა და logo.png-ს ერთ ფაილად თვლის, მაგრამ Linux ვებ-სერვერი დიდ და პატარა ასოებს მკაცრად განასხვავებს! ახლა შეკითხვა შენთვის: თუ შენს ლეპტოპზე სურათი ჩანს, მაგრამ სერვერზე ატვირთვისას 404 შეცდომით ქრება, რა არის ყველაზე ხშირი მიზეზი?",
+            "question": "თუ შენს ლეპტოპზე სურათი ჩანს, მაგრამ სერვერზე ატვირთვისას 404 შეცდომით ქრება, რა არის ყველაზე ხშირი მიზეზი?",
+            "options": [
+              {
+                "label": "PNG ფორმატის სურათები ვებ-სერვერებზე არ მუშაობს",
+                "correct": false,
+                "audio": "assets/audio/13-filesystems-dotfiles-cli-wrong-png.mp3",
+                "explain": "არა, PNG სურათები ყველა ვებ-სერვერზე მშვენივრად მუშაობს — პრობლემა ფაილის სახელის დიდ და პატარა ასოებშია!"
+              },
+              {
+                "label": "ტერმინალმა ფაილი ატვირთვისას თავისით წაშალა",
+                "correct": false,
+                "audio": "assets/audio/13-filesystems-dotfiles-cli-wrong-terminal.mp3",
+                "explain": "ტერმინალი თავისით არაფერს შლის — გაიხსენე, როგორ კითხულობს Linux ფაილების სახელებში დიდ და პატარა ასოებს!"
+              },
+              {
+                "label": "ფაილის გაფართოებამ (.png) სურათის ბაიტები შეცვალა",
+                "correct": false,
+                "audio": "assets/audio/13-filesystems-dotfiles-cli-wrong-ext.mp3",
+                "explain": "გაფართოება შიგთავსს არ ცვლის — 404 Not Found ნიშნავს, რომ სერვერმა ფაილი ზუსტად მაგ სახელით ვერ იპოვა!"
+              },
+              {
+                "label": "Linux სერვერი დიდ და პატარა ასოებს მკაცრად განასხვავებს (Logo.png ≠ logo.png)",
+                "correct": true,
+                "audio": "assets/audio/13-filesystems-dotfiles-cli-ok.mp3",
+                "explain": "ზუსტად! Linux სერვერი მკაცრად case-sensitive-ია — მისთვის Logo.png და logo.png ორი სხვადასხვა ფაილია. ყოველთვის გამოიყენე პატარა ასოები და ტირეები!"
+              }
+            ]
+          }</script>
+        </div>
 
         <h2>Common Misconceptions</h2>
         <div class="info-box warning">
@@ -304,5 +453,6 @@ console.log(toWebSafeFilename("About   Us  Page.HTML")); // "about-us-page.html"
   <script src="assets/visuals.js"></script>
   <script src="assets/foundations-visuals.js"></script>
   <script src="assets/video-player.js"></script>
+  <script src="assets/audio-tutor.js"></script>
 </body>
 </html>
