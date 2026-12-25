@@ -25,6 +25,7 @@
   <link rel="stylesheet" href="assets/style.css">
   <link rel="stylesheet" href="assets/visuals.css">
   <link rel="stylesheet" href="assets/foundations-visuals.css">
+  <link rel="stylesheet" href="assets/video-player.css">
   <link rel="icon" href="../favicon.ico">
 </head>
 <body>
@@ -58,6 +59,41 @@
           ring of hardware protection. Regular apps run in safe sandboxes ("User Space"). Whenever your browser wants to
           open a file, allocate RAM, or send a Wi-Fi packet, it politely asks the Kernel via a <strong>System Call</strong>.
         </p>
+
+        <div class="fa-video"
+             data-video-src="assets/video/10-os-kernel-system-calls.mp4"
+             data-video-title="3D Explainer: OS Kernel Shield &amp; System Calls"
+             data-video-badge="0:15 · 3D Audio">
+          <script type="application/json" class="fa-video-cues">[
+            {
+              "start": 0.0,
+              "end": 3.4,
+              "en": "Apps can never touch your hardware directly.",
+              "ka": "აპლიკაციებს არასდროს შეუძლიათ პირდაპირ შეეხონ შენს აპარატურას."
+            },
+            {
+              "start": 3.4,
+              "end": 7.3,
+              "en": "The Operating System kernel stands as a protective shield,",
+              "ka": "ოპერაციული სისტემის ბირთვი (Kernel) დამცავ ფარად დგას,"
+            },
+            {
+              "start": 7.3,
+              "end": 10.1,
+              "en": "blocking chaotic bugs while safely delivering",
+              "ka": "აჩერებს ქაოტურ ბაგებს და უსაფრთხოდ გადასცემს"
+            },
+            {
+              "start": 10.1,
+              "end": 15.2,
+              "en": "every valid request to RAM and storage.",
+              "ka": "ყველა სწორ მოთხოვნას RAM-სა და მეხსიერებას."
+            }
+          ]</script>
+          <div class="fa-video-caption-src">
+            <strong>Watch in 15s:</strong> See how the <strong>Operating System Kernel</strong> acts as a protective shield—deflecting buggy app requests while safely routing valid <strong>System Calls</strong> to <code>CPU</code>, <code>RAM</code>, and <code>SSD</code>.
+          </div>
+        </div>
 
         <h2>2. Meet the Major Operating Systems in IT</h2>
 
@@ -267,5 +303,6 @@ console.log(toWebSafeFilename("About   Us  Page.HTML")); // "about-us-page.html"
   <script src="assets/script.js"></script>
   <script src="assets/visuals.js"></script>
   <script src="assets/foundations-visuals.js"></script>
+  <script src="assets/video-player.js"></script>
 </body>
 </html>
